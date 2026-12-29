@@ -1,6 +1,6 @@
 {
-  "command": "/Users/YI/.conda/envs/moltworld/bin/python",
-  "args": ["/Users/YI/Desktop/projects/3d_ring_creator/app/main.py"],
+  "command": "python3",
+  "args": ["app/main.py"],
   "auto_start": true,
   "restart_policy": "on_failure",
   "max_restarts": 5,

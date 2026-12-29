@@ -1,0 +1,94 @@
+{
+  "design_title": "Sandworm Lattice Ring (Classic Signet \u2022 Diamond Arch)",
+  "generated_at": "2026-11-09T16:04:24.816530+00:00",
+  "build_time_ms": 2101,
+  "sizing": {
+    "size": 9.0,
+    "key": "9",
+    "label": "US 9 (Average Men's)",
+    "inner_diameter_mm": 18.95,
+    "inner_radius_mm": 9.475,
+    "inner_circumference_mm": 59.53,
+    "inner_diameter_in": 0.746,
+    "category": "men",
+    "iso_eu_size": 59.5,
+    "uk_size": "R 1/2",
+    "jp_size": 19
+  },
+  "selected_material": "Matte Oxidized Dark Silver (925 Sterling)",
+  "material_key": "oxidized_dark_silver",
+  "foundry_shrinkage_compensation_pct": 1.65,
+  "foundry_isotropic_scale_factor": 1.0165,
+  "optimal_build_orientation": "+Y Crown-Up (30\u00b0 Sprued Tilt on Bottom Shank Safe Pad)",
+  "sprue_specification": {
+    "location": "Bottom Palm Shank Center (theta = -90 deg, Z = 0.0 mm)",
+    "pad_dimensions_mm": "3.5 x 5.2 mm un-perforated solid bridge pad",
+    "recommended_sprue_diameter_mm": 3.2
+  },
+  "finish_zones": {
+    "high_polish_collar": "Stepped Bezel Rim & Inner Comfort Bore",
+    "satin_arch_shoulder": "Outer Elliptical Lattice Cage & Arch Borders",
+    "oxidized_patina_recess": "Deep Maw Funnel, Interlocking Spines & Internal Vaulted Gallery"
+  },
+  "dfm_readiness_score_100": 100,
+  "chvorinov_solidification_modulus_mm": 0.427,
+  "est_radial_crush_yield_load_n": 464.7,
+  "exports": {
+    "stl": "ring_sandworm_lattice_us9.stl",
+    "obj": "ring_sandworm_lattice_us9.obj",
+    "3mf": "ring_sandworm_lattice_us9.3mf",
+    "stp": "ring_sandworm_lattice_us9.stp",
+    "glb": "ring_sandworm_lattice_us9.glb",
+    "wax_prescaled_stl": "current_ring_wax_prescaled.stl"
+  },
+  "material_estimates": {
+    "oxidized_dark_silver": {
+      "name": "Matte Oxidized Dark Silver (925 Sterling)",
+      "weight_g": 21.82,
+      "weight_troy_oz": 0.702,
+      "est_cost_usd": 100.03,
+      "foundry_shrinkage_pct": 1.65,
+      "process": "Lost-Wax Investment Casting + Black Rhodium / Oxidized Patina"
+    },
+    "sterling_silver": {
+      "name": "Polished Sterling Silver (925)",
+      "weight_g": 21.82,
+      "weight_troy_oz": 0.702,
+      "est_cost_usd": 91.72,
+      "foundry_shrinkage_pct": 1.65,
+      "process": "Wax 3D Print + Lost-Wax Casting"
+    },
+    "antique_bronze": {
+      "name": "Antique Cast Bronze / Brass",
+      "weight_g": 18.39,
+      "weight_troy_oz": 0.591,
+      "est_cost_usd": 51.91,
+      "foundry_shrinkage_pct": 1.8,
+      "process": "Lost-Wax Casting + Dark Antique Finish"
+    },
+    "steel_316l": {
+      "name": "316L Stainless Steel (Direct Metal DMLS / Binder Jet)",
+      "weight_g": 16.83,
+      "weight_troy_oz": 0.541,
+      "est_cost_usd": 41.49,
+      "foundry_shrinkage_pct": 0.0,
+      "process": "Direct Metal Laser Sintering / Binder Jetting"
+    },
+    "gold_14k": {
+      "name": "14K Solid Gold (Yellow / White / Blackened)",
+      "weight_g": 27.53,
+      "weight_troy_oz": 0.885,
+      "est_cost_usd": 1477.18,
+      "foundry_shrinkage_pct": 1.5,
+      "process": "High-Resolution Wax Print + Precious Metal Casting"
+    },
+    "titanium_ti64": {
+      "name": "Titanium Ti6Al4V (SLM Printed)",
+      "weight_g": 9.33,
+      "weight_troy_oz": 0.3,
+      "est_cost_usd": 113.46,
+      "foundry_shrinkage_pct": 0.0,
+      "process": "Selective Laser Melting (SLM)"
+    }
+  }
+}

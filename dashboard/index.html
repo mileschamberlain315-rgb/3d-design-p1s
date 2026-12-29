@@ -1,266 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3D Product Studio Hub — Bambu Lab P1S</title>
+<title>3D Ring &amp; Product Studio — Sidecar</title>
 <style>
   :root {
-    --bg: #0d1015; --panel: #151922; --card: #1b202c; --border: #272e3f;
-    --text: #eef1f7; --muted: #8b95a7; --orange: #f97316; --green: #22c55e;
-    --amber: #f59e0b; --red: #ef4444; --blue: #38bdf8;
+    --bg-dark: #0d0f13;
+    --bg-panel: #151921;
+    --bg-card: #1c222d;
+    --bg-input: #11151c;
+    --border: #2a3241;
+    --border-accent: #4c5d78;
+    --text-main: #eef2f7;
+    --text-muted: #94a1b5;
+    --accent: #d4a853;
+    --accent-bright: #f2c46d;
+    --orange: #f97316;
+    --cyan: #4cd4c0;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --stage-height: 290px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-  header {
-    position: sticky; top: 0; z-index: 20; background: rgba(21,25,34,0.95); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap;
-    align-items: center; justify-content: space-between; gap: 10px;
+  body {
+    background: var(--bg-dark); color: var(--text-main); font-family: var(--font-sans);
+    height: 100vh; display: flex; flex-direction: column; overflow: hidden;
   }
-  .brand { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-  .pill { font-size: 10.5px; padding: 2px 8px; border-radius: 99px; font-weight: 600; border: 1px solid var(--border); color: var(--muted); }
-  .pill.orange { color: var(--orange); border-color: rgba(249,115,22,0.45); background: rgba(249,115,22,0.12); }
-  .pill.green { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.12); }
-  .pill.amber { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
-  nav { display: flex; gap: 6px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-  nav button {
-    background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 12px;
-    border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+  /* Exact 3d_ring_creator Top Bar */
+  .topbar {
+    min-height: 48px; background: #11141b; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 10px; gap: 7px; flex-shrink: 0; flex-wrap: wrap; z-index: 30;
   }
-  nav button:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-  nav button.active { color: #0d1015; background: var(--orange); border-color: var(--orange); }
-  main { max-width: 1240px; margin: 0 auto; padding: 18px 20px 60px; }
-  .section { display: none; }
-  .section.active { display: block; }
-  .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
-  input[type=text], select, textarea {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    border-radius: 7px; padding: 7px 11px; font-size: 12.5px;
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-logo {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #2d3545, #181c24);
+    border: 1px solid var(--accent); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
   }
-  input[type=text] { min-width: 240px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .brand-title-row { display: flex; align-items: center; gap: 6px; }
+  .brand h1 { font-size: 12.5px; letter-spacing: 0.06em; font-weight: 700; white-space: nowrap; }
+  .sidecar-live-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(52,211,153,0.14); color: var(--ok);
+    border: 1px solid rgba(52,211,153,0.4); padding: 1px 6px; border-radius: 12px;
+    font-size: 9.5px; font-weight: 700; font-family: var(--font-mono); white-space: nowrap;
+  }
+  .live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+  .subtitle { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .switcher {
+    display: flex; align-items: center; gap: 4px; background: var(--bg-input);
+    border: 1px solid var(--border); border-radius: 7px; padding: 3px 5px;
+  }
+  .switcher select {
+    background: transparent; color: var(--text-main); border: none; font-size: 11px;
+    font-weight: 600; outline: none; max-width: 195px;
+  }
+  .nav-btn {
+    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 5px; font-size: 10px; cursor: pointer;
+  }
+  .nav-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600;
+    padding: 3px 7px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border);
+    font-family: var(--font-mono);
+  }
+  .dot.ok { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .exports { display: flex; gap: 3px; align-items: center; }
+  .btn-exp {
+    font-size: 9.5px; font-weight: 700; font-family: var(--font-mono);
+    padding: 2px 5px; border-radius: 4px; text-decoration: none;
+    background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .btn-exp.primary { background: var(--accent); color: #0d0f13; border-color: var(--accent); }
+
+  /* Pinned Interactive 3D Viewport */
+  .stage {
+    height: var(--stage-height); min-height: 150px; max-height: 62vh;
+    position: relative; background: radial-gradient(circle at 50% 42%, #1b212e 0%, #0b0d12 75%);
+    flex-shrink: 0; overflow: hidden;
+  }
+  canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .stage-hud { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .stage-hud button {
+    background: rgba(21,25,33,0.88); color: var(--text-main); border: 1px solid var(--border);
+    border-radius: 5px; padding: 3px 7px; font-size: 10px; font-weight: 600; cursor: pointer;
+  }
+  .stage-hud button.active { background: var(--accent); color: #0d0f13; border-color: var(--accent); }
+  .stage-tele {
+    position: absolute; bottom: 7px; right: 9px; font-size: 10px; color: var(--text-muted);
+    background: rgba(13,15,19,0.8); padding: 3px 7px; border-radius: 5px; border: 1px solid var(--border);
+    font-family: var(--font-mono);
+  }
+
+  /* Draggable Height Resizer Bar (matching 3d_ring_creator!) */
+  .resizer {
+    height: 7px; background: #11141b; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    cursor: ns-resize; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .resizer::after {
+    content: ""; width: 42px; height: 2px; border-radius: 99px; background: var(--border-accent);
+  }
+  .resizer:hover::after { background: var(--accent); }
+
+  /* Sticky Workbench Tabs */
+  .tabs {
+    display: flex; gap: 2px; padding: 5px 8px; background: var(--bg-panel);
+    border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto;
+  }
+  .tabs button {
+    background: transparent; color: var(--text-muted); border: 1px solid transparent;
+    border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .tabs button:hover { color: var(--text-main); background: rgba(255,255,255,0.04); }
+  .tabs button.active { background: var(--bg-card); color: var(--accent-bright); border-color: var(--border-accent); }
+
+  .workbench { flex: 1; overflow-y: auto; padding: 10px; background: var(--bg-dark); }
+  .pane { display: none; }
+  .pane.active { display: block; }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-    display: flex; flex-direction: column; gap: 9px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; margin-bottom: 9px;
   }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .card h3 { font-size: 14px; line-height: 1.3; }
-  .score { font-family: ui-monospace, Menlo, monospace; font-weight: 800; font-size: 13px; color: var(--orange); }
-  .meta { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-  .meta strong { color: var(--text); }
-  .btn {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
-    padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-  }
-  .btn:hover { border-color: var(--orange); color: var(--orange); }
-  .btn.primary { background: var(--orange); color: #0d1015; border-color: var(--orange); }
-  .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
-  .col { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px; min-height: 160px; }
-  .col h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
-  .kitem { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 11.5px; margin-bottom: 7px; }
-  .drop {
-    border: 2px dashed var(--border); border-radius: 10px; padding: 26px; text-align: center;
-    background: var(--panel); color: var(--muted); margin-bottom: 14px;
-  }
-  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
-  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-  .kpi .num { font-size: 22px; font-weight: 800; color: var(--orange); }
-  .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--card); border-radius: 8px; overflow: hidden; }
-  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: var(--panel); color: var(--muted); font-size: 11px; text-transform: uppercase; }
-  .toast {
-    position: fixed; bottom: 18px; right: 18px; background: var(--green); color: #0b0d12;
-    padding: 8px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; display: none;
-  }
+  .card h3 { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 7px; }
+  .slider-row { margin-bottom: 7px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px; }
+  .slider-head .val { font-family: var(--font-mono); color: var(--cyan); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
+  .item { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 7px; padding: 8px; font-size: 11px; }
+  .item .top { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .badge { font-size: 9.5px; padding: 1px 5px; border-radius: 4px; font-weight: 700; font-family: var(--font-mono); }
+  .badge.gold { background: rgba(212,168,83,0.18); color: var(--accent-bright); }
+  .badge.ok { background: rgba(52,211,153,0.15); color: var(--ok); }
+  .badge.warn { background: rgba(251,191,36,0.15); color: var(--warn); }
+  .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 6px; }
+  .kcol { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; padding: 6px; }
+  .kcol h4 { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 3px; margin-bottom: 5px; }
+  textarea { width: 100%; background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; padding: 7px; font-size: 11.5px; font-family: var(--font-sans); }
+  .btn-primary { background: var(--accent); color: #0d0f13; border: none; border-radius: 6px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .diff-row { font-family: var(--font-mono); font-size: 10.5px; padding: 4px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+  .diff-row:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <span>🛠️ 3D Product Studio Hub</span>
-    <span class="pill orange">Bambu Lab P1S · 256³ mm</span>
-    <span class="pill">0.4 mm Nozzle</span>
-    <span class="pill green">PLA Orange / White / Support</span>
-  </div>
-  <div style="display:flex; gap:6px; align-items:center;">
-    <a href="trex_viewer.html" class="btn primary" style="text-decoration:none;">🦖 Open 3D T-Rex Viewer</a>
-  </div>
-</header>
-
-<nav>
-  <button class="active" onclick="tab('designs', this)">Designs Registry (6)</button>
-  <button onclick="tab('kanban', this)">7-Stage Idea-to-Print</button>
-  <button onclick="tab('upload', this)">Upload & Reference Lab</button>
-  <button onclick="tab('rules', this)">P1S Specs & Meta-Critic</button>
-</nav>
-
-<main>
-  <!-- TAB 1: DESIGNS -->
-  <section id="designs" class="section active">
-    <div class="kpi-row">
-      <div class="kpi"><div class="num">6</div><div class="lbl">Registered Designs</div></div>
-      <div class="kpi"><div class="num">7</div><div class="lbl">Validated T-Rex STLs</div></div>
-      <div class="kpi"><div class="num">5/5</div><div class="lbl">Part 1 Plan Ralph Steps</div></div>
-      <div class="kpi"><div class="num">200</div><div class="lbl">Critic Rubric Rules</div></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">◈</div>
+      <div>
+        <div class="brand-title-row">
+          <h1>3D RING &amp; PRODUCT STUDIO</h1>
+          <span class="sidecar-live-pill"><span class="live-dot"></span>Sidecar Live</span>
+        </div>
+        <div class="subtitle">Exact 3d_ring_creator Aux Pane • P1S 256³ mm • Watertight STL / 3MF / OBJ / STP</div>
+      </div>
     </div>
-    <div class="toolbar">
-      <input type="text" id="q" placeholder="Search designs, electronics, materials..." oninput="renderDesigns()" />
-      <select id="fVerdict" onchange="renderDesigns()">
-        <option value="">All Verdicts</option>
-        <option value="REVISE">REVISE / TEST PRINT</option>
-        <option value="SHIP">SHIP</option>
-        <option value="DRAFT">DRAFT</option>
+    <div class="switcher">
+      <button class="nav-btn" onclick="stepModel(-1)">◀</button>
+      <select id="modelSelect" onchange="switchModel()">
+        <option value="006">🦖 #006 Animatronic T-Rex (DX8)</option>
+        <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
+        <option value="001">📡 #001 Spektrum DX8 Stand</option>
+        <option value="002">🚙 #002 1/10 RC Crawler Garage Kit</option>
+        <option value="003">🛹 #003 Tech Deck Obstacle Pack</option>
+        <option value="005">🚁 #005 Static Heli Bench Cradle</option>
       </select>
+      <button class="nav-btn" onclick="stepModel(1)">▶</button>
     </div>
-    <div class="grid" id="designGrid"></div>
-  </section>
-
-  <!-- TAB 2: KANBAN -->
-  <section id="kanban" class="section">
-    <div class="kanban" id="kanbanBoard"></div>
-  </section>
-
-  <!-- TAB 3: UPLOAD LAB -->
-  <section id="upload" class="section">
-    <div class="drop">
-      <strong>Drop sketches, photos, `.STL`, `.3MF`, or `.OBJ` references here</strong><br/>
-      <span style="font-size:11.5px;">Tag every upload to feed <code>ref_ralph/</code> &amp; <code>MEMORY.md</code></span>
-      <div style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <select id="upTag">
-          <option>Copy Skeleton</option>
-          <option>Learn CAD Technique</option>
-          <option>Build From My Idea</option>
-        </select>
-        <input type="file" id="upFile" onchange="addRefItem()" style="font-size:11.5px;" />
+    <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+      <div class="status-pill"><span class="dot ok"></span>2-Manifold ✓</div>
+      <div class="exports">
+        <span class="btn-exp primary">.STL</span>
+        <span class="btn-exp">.3MF</span>
+        <span class="btn-exp">.OBJ</span>
+        <span class="btn-exp">.STP</span>
       </div>
     </div>
-    <div class="card" style="margin-bottom:14px;">
-      <h3>Studio Notes (saved in <code>localStorage</code>)</h3>
-      <textarea id="studioNotes" rows="4" placeholder="Add caliper measurements (e.g., DS3218 ear spacing, cloth sleeve thickness, desired US ring size)..." oninput="saveNotes()"></textarea>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn primary" onclick="copyAiPrompt()">📋 Copy Prompt for AI</button>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Tagged Reference Queue</h3>
-      <div id="refList" class="meta"></div>
-    </div>
-  </section>
+  </header>
 
-  <!-- TAB 4: RULES / SPECS -->
-  <section id="rules" class="section">
-    <table>
-      <thead><tr><th>Spec / Lane</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Printer</strong></td><td>Bambu Lab P1S — 256×256×256 mm enclosed CoreXY, stock 0.4 mm stainless nozzle (300 °C max)</td></tr>
-        <tr><td><strong>On-Hand Filaments</strong></td><td>PLA Orange (ribs/core/accents), PLA White (skull/shells/rings), White Support PLA (interface layer ONLY)</td></tr>
-        <tr><td><strong>DX8 Electronics (#006)</strong></td><td>Lemon Rx LM0080 (~$19.99, 6-ch DSMP/DSMX) · alt AR620 · DS3218MG (pitch) · MG996R (yaw) · MG90S ×3 (jaw/arms) · 5V/6V 5A UBEC</td></tr>
-        <tr><td><strong>4 Strictly Separated Lanes</strong></td><td><code>ref_ralph/</code> (80-rule teardown) · <code>worker_ralph/</code> (CAD/specs) · <code>critic_ralph/</code> (200-rule + Hard 20 gate) · <code>website_ralph/</code> (Hub &amp; Viewer)</td></tr>
-        <tr><td><strong>Hard 20 Pre-Print Gate</strong></td><td>Watertight mesh, ≥2 mm walls, ≤256 mm (safe ≤240 mm), ≤45° overhangs, 0.2/0.3-0.4 mm gaps, varA/B/C coupon, brass inserts at wear joints, honest UNTESTED label</td></tr>
-        <tr><td><strong>4 Core Print Laws</strong></td><td>1) Cut waste/orient first · 2) Draft fast before final · 3) Check reference_inputs &amp; TRACKER.md · 4) 3-Variation Test Print Rule (varA/varB/varC)</td></tr>
-        <tr><td><strong>Sidecar Template</strong></td><td>Cloned from <code>breadforthehumans/3d_ring_creator</code> (<code>ring_studio/</code>, <code>SIDECAR_UI_ENTRYPOINT_AUX_PANE</code>)</td></tr>
-      </tbody>
-    </table>
-  </section>
-</main>
-<div class="toast" id="toast">Copied!</div>
+  <div class="stage" id="stage">
+    <canvas id="c"></canvas>
+    <div class="stage-hud">
+      <button onclick="setView(0.58,0.24,1.0)">Iso</button>
+      <button onclick="setView(0.0,0.08,1.05)">Side</button>
+      <button onclick="setView(1.57,0.12,1.1)">Front</button>
+      <button onclick="setView(0.35,0.15,1.55)">Macro</button>
+      <button id="btnWalk" onclick="toggleWalk()">Walk Bob</button>
+      <button id="btnCloth" class="active" onclick="toggleCloth()">Cloth Sleeve</button>
+      <button id="btnBox" onclick="toggleBox()">P1S 256³</button>
+    </div>
+    <div class="stage-tele" id="tele">Drag to orbit · Scroll to zoom</div>
+  </div>
+
+  <div class="resizer" id="resizer" title="Drag to resize 3D viewport height"></div>
+
+  <nav class="tabs">
+    <button class="active" onclick="openTab('controls', this)">◈ Controls &amp; Zones</button>
+    <button onclick="openTab('registry', this)">Designs (6)</button>
+    <button onclick="openTab('kanban', this)">7-Stage Kanban</button>
+    <button onclick="openTab('history', this)">History &amp; Diffs</button>
+    <button onclick="openTab('notes', this)">Ref Lab &amp; Specs</button>
+  </nav>
+
+  <main class="workbench">
+    <section id="controls" class="pane active">
+      <div class="card">
+        <h3>Live Zone &amp; DX8 Articulation Sliders</h3>
+        <div class="slider-row"><div class="slider-head"><span>CH1 Neck Pitch (DS3218MG)</span><span class="val" id="vPitch">0°</span></div><input id="sPitch" type="range" min="-25" max="22" value="0" oninput="syncSliders()" /></div>
+        <div class="slider-row"><div class="slider-head"><span>CH2 Neck Yaw (MG996R)</span><span class="val" id="vYaw">0°</span></div><input id="sYaw" type="range" min="-40" max="40" value="0" oninput="syncSliders()" /></div>
+        <div class="slider-row"><div class="slider-head"><span>CH3 Jaw Roar (MG90S)</span><span class="val" id="vJaw">12°</span></div><input id="sJaw" type="range" min="0" max="40" value="12" oninput="syncSliders()" /></div>
+        <div class="slider-row"><div class="slider-head"><span>Cloth Sleeve Opacity</span><span class="val" id="vCloth">42%</span></div><input id="sCloth" type="range" min="0" max="90" value="42" oninput="syncSliders()" /></div>
+      </div>
+      <div class="card">
+        <h3>P1S On-Hand Filament Preview</h3>
+        <div style="display:flex; gap:5px;">
+          <button class="btn-primary" onclick="setMat('combo')">PLA Orange + White</button>
+          <button class="nav-btn" style="padding:4px 8px;" onclick="setMat('white')">All PLA White</button>
+          <button class="nav-btn" style="padding:4px 8px;" onclick="setMat('gold')">Cast Gold Ring</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="registry" class="pane">
+      <div class="grid" id="regGrid"></div>
+    </section>
+
+    <section id="kanban" class="pane">
+      <div class="kanban" id="kanbanBoard"></div>
+    </section>
+
+    <section id="history" class="pane">
+      <div class="card">
+        <h3>#006 Animatronic T-Rex — Parameter Diff (v1.0 → v1.1)</h3>
+        <div class="diff-row"><span>neck_rib_pack X-bbox</span><span style="color:var(--ok);">253.88 mm → 243.88 mm ✓</span></div>
+        <div class="diff-row"><span>skull_upper.stl</span><span style="color:var(--ok);">MISSING → 117×52×50.5 mm (watertight)</span></div>
+        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 84.0/100 (REVISE/TEST)</span></div>
+        <div class="diff-row"><span>Total Watertight STLs</span><span style="color:var(--cyan);">6 / 6 → 7 / 7 PASS</span></div>
+      </div>
+    </section>
+
+    <section id="notes" class="pane">
+      <div class="card">
+        <h3>Caliper Measurements &amp; Ref Notes (<code>localStorage</code>)</h3>
+        <textarea id="calNotes" rows="3" placeholder="DS3218 / MG996R ear spacing, cloth thickness, US ring size..." oninput="localStorage.setItem('ring_hub_notes', this.value)"></textarea>
+        <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:10px; color:var(--text-muted);">Synced in repo: <code>ring_studio/</code> + <code>3d-design-p1s</code></span>
+          <button class="btn-primary" onclick="copyPrompt()">Copy Prompt for AI</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Hardware &amp; Verified Repo Sync</h3>
+        <div style="font-size:11px; color:var(--text-muted); line-height:1.5;">
+          <strong style="color:var(--text-main);">Printer:</strong> Bambu Lab P1S (256³ mm, stock 0.4 mm nozzle)<br/>
+          <strong style="color:var(--text-main);">DX8 Electronics:</strong> Lemon Rx LM0080 (~$19.99) · DS3218MG · MG996R · MG90S ×3 · 5A UBEC<br/>
+          <strong style="color:var(--text-main);">Sidecar Source:</strong> Full <code>breadforthehumans/3d_ring_creator</code> cloned inside <code>3d-design-p1s/ring_studio/</code>
+        </div>
+      </div>
+    </section>
+  </main>
 
 <script>
+// Draggable viewport height resizer (matching 3d_ring_creator!)
+const resizer = document.getElementById('resizer');
+const stageEl = document.getElementById('stage');
+let resizing = false;
+resizer.addEventListener('pointerdown', e => { resizing = true; resizer.setPointerCapture(e.pointerId); });
+resizer.addEventListener('pointerup', () => resizing = false);
+resizer.addEventListener('pointermove', e => {
+  if (!resizing) return;
+  const h = Math.max(150, Math.min(window.innerHeight * 0.62, e.clientY - 52));
+  stageEl.style.height = h + 'px';
+  resize();
+});
+
 const DESIGNS = [
-  { id:"006", slug:"006_animatronic_trex_dx8", title:"Hyper-Realistic Animatronic T-Rex (DX8)", cat:"Animatronics", verdict:"REVISE", score:"84.0/100", status:"UNTESTED", stage:"04_test_print", mat:"PLA White + Orange + Support PLA", est:"~11.5 h / ~580 g (coupon 18–36 g)", notes:"7 watertight STLs verified via trimesh. Round 2 tightened rib pack ≤230 mm & added hollow skull_upper. Print coupon_varABC first!" },
-  { id:"001", slug:"001_dx8_transmitter_stand", title:"Spektrum DX8 Balanced Cradle Stand", cat:"RC Stands", verdict:"DRAFT", score:"—", status:"UNTESTED", stage:"02_cad", mat:"PLA White + Orange", est:"~4.2 h / 145 g", notes:"Needs caliper check on DX8 lower rubber grip width & charge port notch." },
-  { id:"002", slug:"002_rc_crawler_garage_kit", title:"1/10 RC Crawler Garage Kit", cat:"RC Scale", verdict:"DRAFT", score:"—", status:"UNTESTED", stage:"01_idea", mat:"PLA Orange", est:"~2.8 h / 78 g", notes:"4× ratchet jack stands + 2× unbranded recovery boards." },
-  { id:"003", slug:"003_techdeck_obstacle_pack", title:"Tech Deck Concrete Obstacle Pack", cat:"Fingerboards", verdict:"DRAFT", score:"—", status:"UNTESTED", stage:"01_idea", mat:"PLA White", est:"~3.5 h / 120 g", notes:"Architectural kicker + grind box w/ 0.20 mm dovetail keys." },
-  { id:"004", slug:"004_parametric_sculpted_ring", title:"Parametric Sculpted Ring Line", cat:"Rings (Template)", verdict:"DRAFT", score:"—", status:"UNTESTED", stage:"02_cad", mat:"PLA White fit / Metal cast", est:"~0.4 h / 4 g", notes:"ASTM US 3–16 via ring_studio/ (3d_ring_creator). Waiting for target US size." },
-  { id:"005", slug:"005_static_heli_rack", title:"Static RC Heli/Plane Bench Cradle", cat:"RC Static", verdict:"DRAFT", score:"—", status:"UNTESTED", stage:"01_idea", mat:"PLA Orange + White", est:"~3.1 h / 105 g", notes:"Static bench display ONLY — zero high-RPM flight-critical rotors." }
+  { id:"006", title:"Animatronic T-Rex (DX8)", stage:"04_test_print", verdict:"REVISE", score:"84.0/100", status:"UNTESTED", est:"~11.5 h / ~651 g" },
+  { id:"004", title:"Parametric Sculpted Ring", stage:"02_cad", verdict:"DRAFT", score:"—", status:"UNTESTED", est:"~0.4 h / 4 g" },
+  { id:"001", title:"Spektrum DX8 Stand", stage:"02_cad", verdict:"DRAFT", score:"—", status:"UNTESTED", est:"~4.2 h / 145 g" },
+  { id:"002", title:"1/10 RC Crawler Garage", stage:"01_idea", verdict:"DRAFT", score:"—", status:"UNTESTED", est:"~2.8 h / 78 g" },
+  { id:"003", title:"Tech Deck Obstacles", stage:"01_idea", verdict:"DRAFT", score:"—", status:"UNTESTED", est:"~3.5 h / 120 g" },
+  { id:"005", title:"Static Heli Bench Cradle", stage:"01_idea", verdict:"DRAFT", score:"—", status:"UNTESTED", est:"~3.1 h / 105 g" }
 ];
+const STAGES = [["01_idea","01 Idea"],["02_cad","02 CAD"],["03_slice","03 Slice"],["04_test_print","04 Test"],["05_check","05 Check"],["06_final","06 Final"],["07_track","07 Track"]];
 
-const STAGES = [
-  ["01_idea","01 Idea"], ["02_cad","02 CAD"], ["03_slice","03 Slice"],
-  ["04_test_print","04 Test Print"], ["05_check_revise","05 Check/Revise"],
-  ["06_final_print","06 Final Print"], ["07_track","07 Track"]
-];
+document.getElementById('regGrid').innerHTML = DESIGNS.map(d => `
+  <div class="item">
+    <div class="top"><span class="badge ${d.verdict==='REVISE'?'warn':'gold'}">#${d.id} ${d.verdict}</span><span style="font-family:var(--font-mono);color:var(--accent-bright);font-weight:700;">${d.score}</span></div>
+    <strong>${d.title}</strong><br/><span style="color:var(--text-muted);">${d.est} · ${d.status}</span>
+  </div>`).join('');
 
-let refs = JSON.parse(localStorage.getItem('studio_refs') || JSON.stringify([
-  { name: "ScreenRecording_12-28-2026 13-28-52 (Drive)", tag: "Learn CAD Technique", note: "T-Rex horizontal walk bob posture (@c07arex)" },
-  { name: "ScreenRecording_12-28-2026 16-11-03 (Drive)", tag: "Copy Skeleton", note: "S-curve ribbed neck & hinged jaw animatronic (@dino_kimchi)" }
-]));
+document.getElementById('kanbanBoard').innerHTML = STAGES.map(([k,l]) => {
+  const its = DESIGNS.filter(d => d.stage === k);
+  return `<div class="kcol"><h4>${l} (${its.length})</h4>` + its.map(d => `<div class="item" style="margin-bottom:4px;"><strong>#${d.id}</strong> ${d.title}</div>`).join('') + `</div>`;
+}).join('');
 
-function tab(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+document.getElementById('calNotes').value = localStorage.getItem('ring_hub_notes') || '';
+function copyPrompt() {
+  const t = document.getElementById('calNotes').value || '(no notes)';
+  navigator.clipboard.writeText(`Next Ralph round on 3d-design-p1s:\n${t}`);
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
 
-function renderDesigns() {
-  const q = document.getElementById('q').value.toLowerCase();
-  const v = document.getElementById('fVerdict').value;
-  const g = document.getElementById('designGrid');
-  g.innerHTML = DESIGNS.filter(d => {
-    const matchQ = (d.title + d.cat + d.mat + d.notes).toLowerCase().includes(q);
-    const matchV = !v || d.verdict === v;
-    return matchQ && matchV;
-  }).map(d => `
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <span class="pill ${d.verdict==='REVISE'?'amber':d.verdict==='SHIP'?'green':''}">#${d.id} · ${d.verdict}</span>
-          <h3 style="margin-top:6px;">${d.title}</h3>
-        </div>
-        <div class="score">${d.score}</div>
-      </div>
-      <div class="meta">
-        <strong>Category:</strong> ${d.cat}<br/>
-        <strong>Materials:</strong> ${d.mat}<br/>
-        <strong>Est. P1S:</strong> ${d.est}<br/>
-        <strong>Print Status:</strong> <span style="color:var(--amber);font-weight:700;">${d.status}</span>
-      </div>
-      <div class="meta">${d.notes}</div>
-    </div>
-  `).join('');
+// 3D Interactive Viewport (supports BOTH T-Rex #006 & Parametric Ring #004!)
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let activeModel = '006', yawCam = 0.58, pitchCam = 0.24, zoom = 1.0;
+let dragging = false, lx = 0, ly = 0, walkOn = false, clothOn = true, showBox = false, matMode = 'combo', tPhase = 0;
+let st = { pitch: 0, yaw: 0, jaw: 12, cloth: 0.42 };
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => dragging = false);
+canvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  yawCam -= (e.clientX - lx) * 0.008;
+  pitchCam = Math.max(-0.5, Math.min(1.45, pitchCam + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
+});
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.55, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.92 : 1.08))); }, { passive: false });
+
+function switchModel() { activeModel = document.getElementById('modelSelect').value; }
+function stepModel(dir) {
+  const s = document.getElementById('modelSelect');
+  s.selectedIndex = (s.selectedIndex + dir + s.options.length) % s.options.length;
+  switchModel();
+}
+function setView(y, p, z) { yawCam = y; pitchCam = p; zoom = z; }
+function toggleWalk() { walkOn = !walkOn; document.getElementById('btnWalk').classList.toggle('active', walkOn); }
+function toggleCloth() { clothOn = !clothOn; document.getElementById('btnCloth').classList.toggle('active', clothOn); }
+function toggleBox() { showBox = !showBox; document.getElementById('btnBox').classList.toggle('active', showBox); }
+function setMat(m) { matMode = m; }
+function syncSliders() {
+  st.pitch = +document.getElementById('sPitch').value;
+  st.yaw = +document.getElementById('sYaw').value;
+  st.jaw = +document.getElementById('sJaw').value;
+  st.cloth = +document.getElementById('sCloth').value / 100;
+  document.getElementById('vPitch').textContent = st.pitch + '°';
+  document.getElementById('vYaw').textContent = st.yaw + '°';
+  document.getElementById('vJaw').textContent = st.jaw + '°';
+  document.getElementById('vCloth').textContent = Math.round(st.cloth * 100) + '%';
 }
 
-function renderKanban() {
-  const b = document.getElementById('kanbanBoard');
-  b.innerHTML = STAGES.map(([key, label]) => {
-    const items = DESIGNS.filter(d => d.stage === key);
-    return `<div class="col"><h4>${label} (${items.length})</h4>` +
-      items.map(d => `<div class="kitem"><strong>#${d.id}</strong> ${d.title}<br/><span style="color:var(--muted);">${d.status}</span></div>`).join('') +
-      `</div>`;
-  }).join('');
+function rotX(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
+function rotY(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
+function rotZ(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
+function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function norm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function makeBox(cx,cy,cz,sx,sy,sz,color,alpha=1,xf=v=>v){
+  const hx=sx/2,hy=sy/2,hz=sz/2;
+  const pts=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]].map(p=>xf([p[0]+cx,p[1]+cy,p[2]+cz]));
+  return[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,4,7,3],[1,2,6,5]].map(f=>({verts:f.map(i=>pts[i]),color,alpha}));
 }
-
-function renderRefs() {
-  document.getElementById('refList').innerHTML = refs.map(r =>
-    `<div style="padding:6px 0;border-bottom:1px solid var(--border);"><strong>${r.name}</strong> <span class="pill orange">${r.tag}</span><br/><span>${r.note || 'Uploaded via Hub'}</span></div>`
-  ).join('');
+function makeTorus(rx,ry,tube,segs,xf,color,alpha=1,axis='z'){
+  const polys=[],tSegs=6,ring=[];
+  for(let i=0;i<segs;i++){const a=(i/segs)*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),loop=[];for(let j=0;j<tSegs;j++){const b=(j/tSegs)*Math.PI*2;const p=axis==='y'?[(rx+tube*cb(b))*ca,tube*Math.sin(b)*1.3,(ry+tube*cb(b))*sa]:[tube*Math.sin(b)*1.2,(ry+tube*cb(b))*sa,(rx+tube*cb(b))*ca];loop.push(xf(p));}ring.push(loop);}
+  for(let i=0;i<segs;i++){const n=(i+1)%segs;for(let j=0;j<tSegs;j++){const m=(j+1)%tSegs;polys.push({verts:[ring[i][j],ring[n][j],ring[n][m],ring[i][m]],color,alpha});}}
+  return polys;
 }
+function cb(b){return Math.cos(b);}
+function proj(p,w,h,yOff=58){let v=rotY(p,yawCam);v=rotX(v,pitchCam);const s=(Math.min(w,h)*0.96*zoom)/(480-v[2]);return{x:w/2+v[0]*s,y:h/2-(v[1]-yOff)*s,z:v[2]};}
 
-function addRefItem() {
-  const f = document.getElementById('upFile').files[0];
-  if (!f) return;
-  refs.unshift({ name: f.name, tag: document.getElementById('upTag').value, note: 'Added locally — drop file in reference_inputs/ to persist in Git' });
-  localStorage.setItem('studio_refs', JSON.stringify(refs));
-  renderRefs();
-}
-
-function saveNotes() {
-  localStorage.setItem('studio_notes', document.getElementById('studioNotes').value);
-}
-
-function copyAiPrompt() {
-  const n = document.getElementById('studioNotes').value || '(add caliper measurements or print feedback)';
-  const p = `Run next Ralph loop round on 3d-design-p1s (Bambu Lab P1S, PLA Orange/White/Support PLA, Spektrum DX8):\nNotes/Measurements: ${n}\nKeep strict 4-agent separation (ref_ralph -> worker_ralph -> critic_ralph -> Meta-Critic -> website_ralph) and output both Mandatory Post-Loop Reports.`;
-  navigator.clipboard.writeText(p).then(() => {
-    const t = document.getElementById('toast');
-    t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200);
+function render(){
+  const w=canvas.clientWidth,h=canvas.clientHeight; ctx.clearRect(0,0,w,h);
+  tPhase += walkOn ? 0.045 : 0;
+  const pal = matMode==='white' ? {a:[235,235,232],b:[210,213,218],c:[120,130,145]} :
+              matMode==='gold'  ? {a:[212,168,83], b:[165,128,58], c:[74,98,84]} :
+                                  {a:[235,235,232],b:[249,115,22], c:[74,98,84]};
+  const polys=[];
+  ctx.strokeStyle='rgba(148,161,181,0.12)'; ctx.lineWidth=1;
+  for(let g=-140;g<=140;g+=35){
+    let p1=proj([g,0,-140],w,h),p2=proj([g,0,140],w,h);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+    p1=proj([-140,0,g],w,h);p2=proj([140,0,g],w,h);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+  }
+  if(showBox){
+    const hs=128,pts=[[-hs,0,-hs],[hs,0,-hs],[hs,0,hs],[-hs,0,hs],[-hs,256,-hs],[hs,256,-hs],[hs,256,hs],[-hs,256,hs]].map(p=>proj(p,w,h));
+    ctx.strokeStyle='rgba(76,212,192,0.45)';ctx.setLineDash([4,4]);
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();});
+    ctx.setLineDash([]);
+  }
+  if (activeModel === '004') {
+    document.getElementById('tele').textContent = 'Parametric Ring · US 9 (Ø 18.95 mm) · 2-Manifold ✓';
+    const rxf = v => add([0,55,0], rotX(v, 0.35 + (walkOn?tPhase*0.4:0)));
+    polys.push(...makeTorus(56, 56, 13, 24, rxf, matMode==='combo'?[212,168,83]:pal.a, 1, 'y'));
+    polys.push(...makeTorus(56, 56, 9, 24, v=>rxf(add(v,[0,14,0])), [242,196,109], 1, 'y'));
+  } else {
+    const pDeg=st.pitch+(walkOn?Math.sin(tPhase*2+0.6)*4.5:0), yDeg=st.yaw+(walkOn?Math.sin(tPhase)*9:0), jDeg=Math.min(42,st.jaw+(walkOn?(Math.sin(tPhase*2+1.1)*0.5+0.5)*5.5:0));
+    document.getElementById('tele').textContent = `#${activeModel} · Pitch ${pDeg.toFixed(1)}° · Yaw ${yDeg.toFixed(1)}° · Jaw ${jDeg.toFixed(1)}°`;
+    polys.push(...makeBox(-20,5,0,145,10,115,[190,196,208]),...makeBox(-36,42,-16,10,68,10,[170,176,188]),...makeBox(-36,42,16,10,68,10,[170,176,188]));
+    const ch=[-18,76+(walkOn?Math.sin(tPhase*2)*4:0),0], cxf=v=>add(ch,rotY(v,(yDeg*0.25)*Math.PI/180));
+    polys.push(...makeBox(0,0,0,66,54,68,pal.a,1,cxf),...makeBox(-6,-4,0,46,34,46,pal.b,1,cxf));
+    const pR=pDeg*Math.PI/180,yR=yDeg*Math.PI/180,rc=[],nb=add(ch,[20,14,0]);
+    for(let i=0;i<9;i++){
+      const f=i/8,lP=pR*(0.25+0.75*f),lY=yR*(0.2+0.8*f),pos=add(nb,rotY(rotZ([f*76,Math.sin(f*Math.PI*0.82)*32+f*30,0],lP),lY)),tilt=(0.38-f*0.42)+lP*0.6,rx=30-f*9.5,ry=25-f*6.5;
+      polys.push(...makeTorus(rx,ry,4.0,14,v=>add(pos,rotY(rotZ(v,tilt),lY)),pal.b,1,'z'));
+      rc.push({pos,rx,ry,tilt,lY});
+    }
+    if(clothOn && st.cloth>0.02){
+      const segs=12,rp=rc.map(r=>{const f=v=>add(r.pos,rotY(rotZ(v,r.tilt),r.lY));return Array.from({length:segs},(_,j)=>{const a=(j/segs)*Math.PI*2;return f([0,(r.ry+5)*Math.sin(a),(r.rx+5)*Math.cos(a)]);});});
+      for(let i=0;i<rp.length-1;i++)for(let j=0;j<segs;j++){const n=(j+1)%segs;polys.push({verts:[rp[i][j],rp[i+1][j],rp[i+1][n],rp[i][n]],color:pal.c,alpha:st.cloth});}
+    }
+    const ht=rc[rc.length-1],hxf=v=>add(ht.pos,rotY(rotZ(v,pR),yR));
+    polys.push(...makeBox(22,14,0,46,30,40,pal.a,1,hxf),...makeBox(54,10,0,44,20,26,pal.a,1,hxf),...makeBox(30,18,-19,11,9,4,[20,24,32],1,hxf),...makeBox(30,18,19,11,9,4,[20,24,32],1,hxf));
+    const jxf=v=>hxf(add([16,-4,0],rotZ(v,-jDeg*Math.PI/180)));
+    polys.push(...makeBox(28,-6,0,58,10,24,pal.a,1,jxf));
+  }
+  const ld=norm([0.45,0.72,0.52]);
+  polys.map(p=>{const pv=p.verts.map(v=>proj(v,w,h));const z=pv.reduce((s,q)=>s+q.z,0)/pv.length;const n=norm(cross(sub(p.verts[1],p.verts[0]),sub(p.verts[2],p.verts[0])));return{pv,z,d:Math.max(0.2,Math.abs(dot(n,ld))),c:p.color,a:p.alpha};}).sort((x,y)=>x.z-y.z).forEach(p=>{
+    ctx.beginPath();ctx.moveTo(p.pv[0].x,p.pv[0].y);for(let i=1;i<p.pv.length;i++)ctx.lineTo(p.pv[i].x,p.pv[i].y);ctx.closePath();
+    ctx.fillStyle=`rgba(${Math.min(255,Math.round(p.c[0]*(0.35+p.d*0.75)))},${Math.min(255,Math.round(p.c[1]*(0.35+p.d*0.75)))},${Math.min(255,Math.round(p.c[2]*(0.35+p.d*0.75)))},${p.a})`;
+    ctx.fill();
+    if(p.a>=0.99){ctx.strokeStyle='rgba(0,0,0,0.16)';ctx.lineWidth=0.6;ctx.stroke();}
   });
+  requestAnimationFrame(render);
 }
-
-document.getElementById('studioNotes').value = localStorage.getItem('studio_notes') || '';
-renderDesigns(); renderKanban(); renderRefs();
+render();
 </script>
 </body>
 </html>
