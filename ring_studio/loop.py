@@ -61,7 +61,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_TODO_FILE = PROJECT_ROOT / "TODO.md"
 LOG_DIR = PROJECT_ROOT / "outputs" / "ralph_loop_logs"
 TODO_ARCHIVE_DIR = LOG_DIR / "todo_archive"
-CONDA_PYTHON = "/Users/YI/.conda/envs/moltworld/bin/python"
+CONDA_PYTHON = sys.executable
 RING_CLI = PROJECT_ROOT / ".agents" / "skills" / "ring-3d-creator" / "scripts" / "ring_cli.py"
 VALIDATE_MESH_CLI = (
     PROJECT_ROOT / ".agents" / "skills" / "ring-3d-creator" / "scripts" / "validate_mesh.py"

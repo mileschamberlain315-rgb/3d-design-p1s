@@ -20,7 +20,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 if not (PROJECT_ROOT / "app" / "main.py").exists():
-    PROJECT_ROOT = Path("/Users/YI/Desktop/projects/3d_ring_creator")
+    PROJECT_ROOT = Path.cwd()
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 

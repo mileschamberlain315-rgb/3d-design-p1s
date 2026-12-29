@@ -70,7 +70,7 @@ from typing import Any, Dict, List, Optional, Tuple
 PROJECT_ROOT = Path(__file__).resolve().parent
 HEART_DIR = PROJECT_ROOT / "rithem_of_my_heart"
 HEART_LOG_DIR = HEART_DIR / "loop_logs"
-CONDA_PYTHON = "/Users/YI/.conda/envs/moltworld/bin/python"
+CONDA_PYTHON = sys.executable
 
 
 def resolve_agy_binary(explicit_path: Optional[str] = None) -> str:
