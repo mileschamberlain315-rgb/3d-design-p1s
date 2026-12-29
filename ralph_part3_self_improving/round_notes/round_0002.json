@@ -1,0 +1,25 @@
+{
+  "round": 2,
+  "timestamp": "2026-12-29T15:16:13+00:00",
+  "agent": "nimble_beacon_87",
+  "spec_version": 1,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "trimesh_dfm",
+  "topic_key": "trex_v3_watertight_check",
+  "verdict": "UPDATED",
+  "useful": 5,
+  "hits": 9,
+  "searches": [
+    "trimesh+shapely DFM audit across 17 v3.2 & v4.1 STLs",
+    "cKDTree air-gap check",
+    "bed-contact & overhang audit"
+  ],
+  "sources": [
+    "outputs/trex_v3_2_organic/",
+    "outputs/trex_v4_walker/",
+    "audit_all_stls.py"
+  ],
+  "friction": "rtree missing in VM; audit_all_stls.py only checks cached metrics.json causing false-green blind spot",
+  "summary": "Caught 4 print-breaking v4.1 floating/shattered shell bugs (v4_02/03/05/07), flipped v4_08 shin, tooth-tip bed contact & 0.00mm cone tips across 17 STLs"
+}

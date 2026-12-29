@@ -23,7 +23,7 @@
     "filament": "PLA White",
     "profile": "0.20mm Standard",
     "watertight": true,
-    "triangles": 728,
+    "triangles": 940,
     "bbox_mm": [
       178.0,
       148.0,
@@ -31,9 +31,10 @@
     ],
     "fits_p1s_256": true,
     "safe_240_margin": true,
-    "volume_cm3": 505.38,
-    "est_grams": 344.7,
-    "size_bytes": 105893
+    "volume_cm3": 423.32,
+    "est_grams": 157.5,
+    "size_bytes": 135811,
+    "components": 1
   },
   {
     "part": "accent_rail",
