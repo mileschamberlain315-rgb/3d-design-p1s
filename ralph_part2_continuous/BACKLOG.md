@@ -22,5 +22,5 @@
 - [x] [synthesize] [p0] [topic:trex_v43_physics_synthesis] Synthesize T-Rex v4.3 20/20 stable bipedal gait physics report, update `designs/006_animatronic_trex.md`, `designs/INDEX.md`, `TRACKER.md`, `DIGEST.md`, and live `product_studio` replica artifact
 
 - [x] [maintain] [p0] [topic:wave4_maintain_hygiene] Wave 4 cross-repo hygiene audit across designs/INDEX.md, TRACKER.md, dashboard/index.html, product_studio/, mech_primitives.py, and .safety.lock (sync dashboard to T-Rex v4.3 20/20 gait & product_studio_replica_live.html)
-- [ ] [discover] [p0] [topic:trex_v44_clearance_rebuild] Rebuild T-Rex v4.4 clearance geometry targeting 0.0000 mm3 pairwise collision across 30 shells × 5 gait phases
+- [x] [discover] [p0] [topic:trex_v44_clearance_rebuild] Rebuild T-Rex v4.4 clearance geometry targeting 0.0000 mm3 pairwise collision across 30 shells × 5 gait phases
 - [x] [maintain] [p2] [topic:ring_studio_path_cleanup] Replace the 3 executable `/Users/YI/` paths found in `ring_studio/` scripts with portable relative paths without altering upstream ring outputs

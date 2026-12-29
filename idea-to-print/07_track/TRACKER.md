@@ -5,7 +5,7 @@
 | ID | Design | Stage | Print Status | VarA/B/C Coupon STL | Material (P1S) | Est. Weight | Critic Score |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `001` | Spektrum DX8 Cradle Stand (`v1.3`) | `04_test_print` | `UNTESTED` | `outputs/001_dx8_stand/001_dx8_coupon_varABC.stl` | PLA White + Orange rails | `~157.5 g` body+rails (`1-shell`, `2.05%` OH) | **`82.0 / 100`** |
-| `002` | 1/10 RC Crawler Garage Kit (`v1.2`) | `04_test_print` | `UNTESTED` | `outputs/002_rc_crawler_garage/002_garage_coupon_varABC.stl` | PLA Orange | `~168.0 g` (`5/5` wt incl. shackles & rack) | **`82.5 / 100`** |
+| `002` | 1/10 RC Crawler Garage Kit (`v1.3`) | `04_test_print` | `UNTESTED` | `outputs/002_rc_crawler_garage/002_garage_coupon_varABC.stl` | PLA Orange | `198.93 g` total (`183.48 g` excl. coupon; `5/5` wt, brim pins) | **`82.5 / 100`** |
 | `003` | Tech Deck Obstacle Pack (`v1.2`) | `04_test_print` | `UNTESTED` | `outputs/003_techdeck_obstacles/003_techdeck_coupon_varABC.stl` *(incl. male key!)* | PLA White + Orange keys | `~223.8 g` (`5w+10%` collector heft) | **`83.0 / 100`** |
 | `004` | Parametric Sculpted Ring | `02_cad` | `UNTESTED` | Pending user US ring size (`ring_studio/` Linux fixed!) | PLA White (fit) / Cast Metal | `~4 g` (fit test) | `72.5 / 100` |
 | `005` | Static Heli Bench Cradle | `04_test_print` | `UNTESTED` | `outputs/005_static_heli_rack/005_heli_coupon_varABC.stl` | PLA White + Orange | `~280.9 g` | `76.0 / 100` |
