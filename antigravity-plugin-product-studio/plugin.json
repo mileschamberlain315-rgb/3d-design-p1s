@@ -1,0 +1,11 @@
+{
+  "name": "product-3d-studio",
+  "displayName": "3D Product Studio (Bambu Lab P1S)",
+  "version": "1.0.0",
+  "description": "Exact 3d_ring_creator sidecar replica upgraded for realistic Bambu Lab P1S 3D-printable products, rigid-body CoM/support-polygon physics, 6-axis DFM auto-orientation, Walking T-Rex Mech v4.3 (20/20 stable gait), and custom STL/OBJ/3MF inspection.",
+  "suggestedPrompts": [
+    "Open the 3D Product Studio sidecar and run an 8-phase bipedal physics sweep on Walking T-Rex Mech v4.3",
+    "Switch to #007 RC Engine Hoist and inspect the Bambu Lab P1S DFM & stability checks",
+    "Upload my custom STL file, auto-orient it for Bambu Lab P1S, and check its tipping margin"
+  ]
+}
