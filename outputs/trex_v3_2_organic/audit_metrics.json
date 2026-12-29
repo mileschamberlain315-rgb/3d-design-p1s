@@ -1,0 +1,67 @@
+[
+  {
+    "file": "trex_v3_2_skull_upper.stl",
+    "tris": 59548,
+    "bbox_mm": [
+      140.51,
+      87.68,
+      61.0
+    ],
+    "volume_cm3": 187.04,
+    "est_grams": 127.6,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v3_2_jaw_lower.stl",
+    "tris": 27568,
+    "bbox_mm": [
+      122.76,
+      85.45,
+      29.27
+    ],
+    "volume_cm3": 66.2,
+    "est_grams": 45.1,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v3_2_chest_shroud.stl",
+    "tris": 43772,
+    "bbox_mm": [
+      71.84,
+      93.89,
+      89.88
+    ],
+    "volume_cm3": 102.58,
+    "est_grams": 70.0,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v3_2_truss_stand.stl",
+    "tris": 1848,
+    "bbox_mm": [
+      184.0,
+      134.0,
+      95.0
+    ],
+    "volume_cm3": 239.47,
+    "est_grams": 163.3,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v3_2_neck_rib_sample.stl",
+    "tris": 1528,
+    "bbox_mm": [
+      9.2,
+      78.0,
+      68.0
+    ],
+    "volume_cm3": 16.25,
+    "est_grams": 11.1,
+    "watertight": true,
+    "safe_240_margin": true
+  }
+]

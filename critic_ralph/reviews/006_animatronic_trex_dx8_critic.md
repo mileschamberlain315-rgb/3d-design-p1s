@@ -60,3 +60,31 @@
   - `tail_pack` now includes **paired anti-twist alignment pin holes (`Ø2.1 mm` for M2.5/filament pegs)** on every interlocking vertebra face.
   - **7 / 7 `watertight=True` · 7 / 7 `safe240=True`** (`~468.2 g` total across all 7 plates!).
 - **Honest Print Cap:** Still **`UNTESTED`** physically until `trex_v2_00_coupon_varABC.stl` is printed and logged.
+
+
+---
+
+## Round 5 Re-Audit (`v3.2 Organic SDF Sculpt` + `TR-01`–`TR-18` Gate — `89.0 / 100` — `READY_FOR_TEST_PRINT` / `REVISE`)
+- **Mesh & CAD:** **5 / 5 printable STLs `watertight=True` & `safe240=True`** (`outputs/trex_v3_2_organic/`):
+  - `trex_v3_2_skull_upper.stl`: `59,548 tris`, **`140.5 × 87.7 × 61.0 mm`** (`watertight=True`, `safe240=True`)
+  - `trex_v3_2_jaw_lower.stl`: `27,568 tris`, **`122.8 × 85.4 × 29.3 mm`** (`watertight=True`, `safe240=True`)
+  - `trex_v3_2_chest_shroud.stl`: `43,772 tris`, **`71.8 × 93.9 × 89.9 mm`** (`watertight=True`, `safe240=True`)
+  - `trex_v3_2_truss_stand.stl`: `1,848 tris`, **`184.0 × 134.0 × 95.0 mm`**, `239.47 cm³` — **upgraded via `manifold3d` boolean union (`watertight=True`, `safe240=True`)!**
+  - `trex_v3_2_neck_rib_sample.stl`: `1,528 tris`, **`9.2 × 78.0 × 68.0 mm`**, crown `9.2 mm` (`R=4.0 mm`) (`watertight=True`, `safe240=True`)
+- **Anatomy & Science Gate (`rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md`):**
+  - **`TR-01` PASS:** Rear skull temporal width ratio jumped **`49.7%` → `62.4%`** (`87.7 / 140.5 mm`, right inside SUE `FMNH PR 2081`'s `60–65%` target!).
+  - **`TR-02` PASS (scaled):** Added **D-shaped front premaxillary teeth + stout banana-shaped maxillary/dentary pegs** (`0.35 mm` nozzle-safe tips).
+  - **`TR-04` PASS:** Cloth-safe neck rib crown widened to **`9.2 mm` (`R=4.0 mm`)** ≥ `6–8 mm` target.
+  - **`TR-05` PASS:** Deeper barrel chest shroud (`93.9 × 89.9 mm`) + **widened rear hatch `X=-50 → -38`** per `crisp_owl_84`.
+  - **`TR-06` PASS:** Forearms angled **inward ("clapping" palms)** toward midline.
+  - **`TR-07` WARN (intentional):** Explicitly tagged **`SKELETAL / ANIMATRONIC`** (open fenestrae); teeth stay exposed unless cloth/lip shroud is added.
+  - **`TR-09` PASS:** Forward-angled orbital rims supporting ~`55°` binocular silhouette.
+- **Packaging Fixes (`crisp_owl_84` Round 1):**
+  - Widened rear chest hatch (`X=-50 → -38`) ✓
+  - Vented Lemon Rx (`42×23 mm`) + 5A UBEC cassette integrated on rear base plate ✓
+  - Coaxial double-shear jaw clevis bosses aligned at `(X=2, Z=6)` ✓ *(note: boolean drill `Ø3.7 mm` reamed bore + physical servo ear caliper check still pending)*
+- **Remaining Risks / Honest Cap (`89.0 / 100`):**
+  1. Individual teeth remain concatenated solids (`calm_finch_45`: keep grouped in Bambu Studio so slicers don't split them into floating debris).
+  2. Rounded `neck_rib_sample` needs `-0.5 mm` Z-sink or flat bottom land in Bambu Studio for bed adhesion.
+  3. **`UNTESTED` physically** — **cannot award `SHIP`** until `coupon_varABC` + a test skull/rib print are logged in `idea-to-print/07_track/TRACKER.md`.
+

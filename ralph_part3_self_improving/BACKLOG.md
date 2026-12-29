@@ -1,6 +1,6 @@
 # Backlog: 3D P1S Studio Self-Improving Ralph
 
-- [ ] [discover] [p0] [approach:cad_engineering] [topic:trex_v3_servo_mounts] Engineer internal servo mount & jaw pivot plan for organic T-Rex v3.1
+- [x] [discover] [p0] [approach:cad_engineering] [topic:trex_v3_servo_mounts] Engineer internal servo mount & jaw pivot plan for organic T-Rex v3.1
 - [ ] [verify] [p1] [approach:trimesh_dfm] [topic:trex_v3_watertight_check] Audit `outputs/trex_v3_organic/` STLs for watertightness, thin teeth & overhang risk
 - [ ] [challenge] [p1] [approach:critic_200_rules] [topic:waste_reduction_001_003] Challenge #001 (`344.7 g`) & #003 (`484.6 g`) filament mass vs target collector feel
 - [ ] [discover] [p1] [approach:reference_teardown] [topic:dx8_mix_programming] Document Spektrum DX8 dual-rate/expo/mix setup for smooth lifelike T-Rex neck & jaw motion

@@ -5,11 +5,11 @@
 - **owner:** Miles
 - **spec_version:** 1
 - **version_start_round:** 1
-- **next_lens:** discover
+- **next_lens:** verify
 - **started_at:** 2026-12-29T04:20:14+00:00
 - **deadline_at:** 2027-01-05T04:20:14+00:00
 - **duration_hours:** 168.0
-- **total_rounds:** 0
+- **total_rounds:** 1
 - **max_rounds:** 100
 - **daily_round_cap:** 12
 - **min_queue:** 3

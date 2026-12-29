@@ -1,0 +1,48 @@
+{
+  "version": "v3.2",
+  "skull_width_ratio_pct": 62.4,
+  "skull_upper": {
+    "tris": 59548,
+    "bbox_mm": [
+      140.5,
+      87.7,
+      61.0
+    ]
+  },
+  "jaw_lower": {
+    "tris": 27568,
+    "bbox_mm": [
+      122.8,
+      85.4,
+      29.3
+    ]
+  },
+  "chest_shroud": {
+    "tris": 43772,
+    "bbox_mm": [
+      71.8,
+      93.9,
+      89.9
+    ]
+  },
+  "truss_stand": {
+    "tris": 984,
+    "bbox_mm": [
+      184.0,
+      134.0,
+      95.0
+    ]
+  },
+  "neck_rib_sample": {
+    "tris": 1528,
+    "crown_width_mm": 9.2
+  },
+  "assembled": {
+    "tris": 149408,
+    "bbox_mm": [
+      361.1,
+      134.0,
+      208.4
+    ]
+  }
+}

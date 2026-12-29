@@ -11,6 +11,7 @@ FOLDERS = [
     ("005 Static Heli Cradle", "outputs/005_static_heli_rack/metrics.json"),
     ("006 T-Rex v1.1 Bust",    "outputs/trex_plates/metrics.json"),
     ("006 T-Rex v2.1 Bipedal", "outputs/trex_v2_full_plates/metrics.json"),
+    ("006 T-Rex v3.2 Organic", "outputs/trex_v3_2_organic/audit_metrics.json"),
 ]
 
 total_stls = total_wt = total_safe = 0
