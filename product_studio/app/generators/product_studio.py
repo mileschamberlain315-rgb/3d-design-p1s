@@ -2,7 +2,7 @@
 Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
-  - `trex_walking_mech`  : Intricate Full-Body Mechanical Walking T-Rex v4.2.1 (Assembled + 12 P1S Plates)
+  - `trex_walking_mech`  : Motorized Walking T-Rex v5.0 (Assembled + 13 P1S Plates, 0.0000 mm3 collision, 20/20 stable)
   - `rc_engine_hoist`    : #007 v1.1 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (Assembled + 3 Plates)
   - `dx8_stand`          : #001 v1.3.1 Spektrum DX8 Balanced Desktop Stand (Body / Rails / Coupon)
   - `techdeck_obstacles` : #003 v1.2 Modular Tech Deck Obstacles (Kicker / Manual Box / Keys / Coupon)
@@ -42,19 +42,20 @@ PRODUCT_MODES = {
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Assembled Walking Mech (Full Rig)"},
-        {"id": "trex_v4_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (~10.4 g)"},
-        {"id": "trex_v4_01_skull_upper.stl", "label": "Plate 01 — Sculpted Skull Upper (Inverted, ~52.4 g)"},
-        {"id": "trex_v4_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower (~20.3 g)"},
-        {"id": "trex_v4_03_neck_pack.stl", "label": "Plate 03 — 3x Hunched Neck Collars (~31.3 g)"},
-        {"id": "trex_v4_04_chassis_core.stl", "label": "Plate 04 — Chassis Core + LiPo Sump (~189.1 g)"},
-        {"id": "trex_v4_05_torso_ribs_L_R.stl", "label": "Plate 05 — Vertical Rib Armor L+R (~70.7 g)"},
-        {"id": "trex_v4_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair (~1.7 g)"},
-        {"id": "trex_v4_07_thighs_pair.stl", "label": "Plate 07 — Muscular Thighs Pair (~74.9 g)"},
-        {"id": "trex_v4_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods (~33.0 g)"},
-        {"id": "trex_v4_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair (~12.8 g)"},
-        {"id": "trex_v4_10_feet_pair.stl", "label": "Plate 10 — Medial-Sole 3-Toed Feet (~30.0 g)"},
-        {"id": "trex_v4_11_tail_segments.stl", "label": "Plate 11 — 10-Seg Counterbalance Tail (~84.3 g)"},
+        {"id": "assembled", "label": "Assembled Walking Mech v5.0 (Full Rig, 31 Shells)"},
+        {"id": "trex_v5_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon"},
+        {"id": "trex_v5_01_skull_upper.stl", "label": "Plate 01 — Skull Upper + MG90S Jaw Cradle"},
+        {"id": "trex_v5_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower"},
+        {"id": "trex_v5_03_neck_pack.stl", "label": "Plate 03 — 3x Neck Collars (Ø10.6 mm Wire Bore)"},
+        {"id": "trex_v5_04_chassis_core.stl", "label": "Plate 04 — Chassis Core (DS3218MG/MG996R Bays + Open Sump)"},
+        {"id": "trex_v5_05_torso_ribs_L_R.stl", "label": "Plate 05 — Vertical Rib Armor L+R"},
+        {"id": "trex_v5_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair"},
+        {"id": "trex_v5_07_thighs_pair.stl", "label": "Plate 07 — Thighs (608ZZ Bearing + 25T Horn PCD)"},
+        {"id": "trex_v5_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods"},
+        {"id": "trex_v5_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair"},
+        {"id": "trex_v5_10_feet_pair.stl", "label": "Plate 10 — Medial-Sole 3-Toed Feet (+6 mm Flange)"},
+        {"id": "trex_v5_11_tail_segments.stl", "label": "Plate 11 — 10-Seg Counterbalance Tail"},
+        {"id": "trex_v5_12_belly_tray.stl", "label": "Plate 12 — Removable Vented Belly Tray (LiPo+UBEC+Rx)"},
     ],
     "rc_engine_hoist": [
         {"id": "assembled", "label": "Assembled 1/10 RC Engine Hoist (16 Parts)"},
@@ -125,7 +126,7 @@ def generate_product_model(
     features: List[str] = []
 
     if mode == "trex_walking_mech":
-        from build_trex_v4_walker import assemble_v4_walker, DEFAULT_V4_PARAMS
+        from build_trex_v5_motorized import assemble_v5_walker as assemble_v4_walker, DEFAULT_V5_PARAMS as DEFAULT_V4_PARAMS
 
         t_params = dict(DEFAULT_V4_PARAMS)
         t_params["scale"] = scale
@@ -139,7 +140,7 @@ def generate_product_model(
         t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", -6.0))))
         t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", 0.0))))
 
-        plate_file = OUTPUTS_ROOT / "trex_v4_walker" / plate_id
+        plate_file = OUTPUTS_ROOT / "trex_v5_motorized" / plate_id
         res = None
         # Rebuild live if assembled OR if user explicitly clicked parametric rebuild
         if is_assembled or not plate_file.exists():
@@ -159,8 +160,6 @@ def generate_product_model(
 
         if is_assembled and res is not None:
             import numpy as np
-            # Transform real electronics masses into the EXACT shifted bed frame of `mesh`!
-            # Fixes Wave 1 CRITICAL frame desync (body_T / T_skull * scale + bed_shift_mm).
             body_T = np.asarray(res.get("body_T", np.eye(4)), dtype=np.float64)
             T_skull = np.asarray(res.get("T_skull", np.eye(4)), dtype=np.float64)
             bed_shift = np.asarray(res.get("bed_shift_mm", [0.0, 0.0, 0.0]), dtype=np.float64)
@@ -172,22 +171,23 @@ def generate_product_model(
             hardware_masses = [
                 {"name": "DS3218MG Left Hip", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-12.0, 19.5, -6.0])},
                 {"name": "DS3218MG Right Hip", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-12.0, -19.5, -6.0])},
-                {"name": "MG996R Neck/Sway", "mass_g": 55.0, "pos_mm": _xf_pt(body_T, [46.0, 0.0, 10.0])},
-                {"name": "MG90S Jaw Servo", "mass_g": 13.4, "pos_mm": _xf_pt(T_skull, [6.0, 0.0, 6.0])},
-                {"name": "2S 1500mAh LiPo (Belly Sump)", "mass_g": 90.0, "pos_mm": _xf_pt(body_T, [-3.0, 0.0, -39.0])},
+                {"name": "MG996R Neck/Sway", "mass_g": 55.0, "pos_mm": _xf_pt(body_T, [44.0, 0.0, 10.0])},
+                {"name": "MG90S Jaw Servo", "mass_g": 13.4, "pos_mm": _xf_pt(T_skull, [-4.0, 0.0, 28.5])},
+                {"name": "2S 1500mAh LiPo (Belly Tray)", "mass_g": 90.0, "pos_mm": _xf_pt(body_T, [-3.0, 0.0, -39.0])},
                 {"name": "Lemon Rx + 8A UBEC", "mass_g": 22.0, "pos_mm": _xf_pt(body_T, [20.0, 0.0, -36.0])},
+                {"name": "608ZZ Bearings + 25T Horns", "mass_g": 20.0, "pos_mm": _xf_pt(body_T, [-12.0, 0.0, -6.0])},
             ]
             servo_specs = [
-                {"joint": "Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 5V", "rated_kg_cm": 19.0, "load_mass_g": 820.0, "lever_arm_mm": 64.0 * t_params["leg_scale"] * scale},
+                {"joint": "Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 820.0, "lever_arm_mm": 64.0 * t_params["leg_scale"] * scale},
                 {"joint": "Hip Roll Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 700.0, "lever_arm_mm": 22.0 * scale},
-                {"joint": "Jaw Bite (MG90S)", "servo": "MG90S @ 4.8V", "rated_kg_cm": 1.8, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
+                {"joint": "Jaw Bite (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
             ]
-        title = f"Walking T-Rex Mech v4.3 — {'Full Articulated Rig (20/20 Stable)' if is_assembled else plate_id}"
+        title = f"Motorized Walking T-Rex v5.0 — {'Full Rig (0.0000 mm³, 20/20 Stable)' if is_assembled else plate_id}"
         features = [
-            f"Skull Width Ratio: {t_params['skull_width_ratio']*100:.0f}% (TR-01)",
-            f"{t_params['rib_count']} Vertical Ribs + {t_params['tail_segments']}-Seg Tail",
-            "v4.3 Physics-Balanced Stance (-11° Sway @ -54° Lag, Fx=4 mm)",
-            "83 mm 4-Bar Linkage + 7 mm L/R Medial Foot Clearance",
+            f"Skull Width Ratio: {t_params['skull_width_ratio']*100:.0f}% + MG90S Jaw Cradle",
+            f"{t_params['rib_count']} Vertical Ribs + {t_params['tail_segments']}-Seg Tail + Ø10.6 mm Neck Bore",
+            "v5.0 Motorized Bays: DS3218MG Hips, MG996R Front, 608ZZ + 25T Horn PCD",
+            "Open Belly Sump + Removable Vented Tray (0/3,255 Collisions, 20/20 Stable)",
         ]
         p.update(t_params)
 

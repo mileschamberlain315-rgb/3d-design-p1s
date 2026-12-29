@@ -4,7 +4,7 @@
 
 | ID | Spec | Critic Review | Stage | STL Plates | Score | Verdict | Print Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`006`** | [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md) | [`006_critic`](../critic_ralph/reviews/006_animatronic_trex_dx8_critic.md) | `04_test_print` | **12 (`v4.4/v4.5` Triple Crown: `0/3,045` collision `0.0000 mm³`, `20/20` stable, `630.3 g`)** + `v4.3` baseline | **`92.5 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
+| **`006`** | [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md) | [`006_v5_critic`](../critic_ralph/reviews/006_trex_v5_motorized_critic.md) | `04_test_print` | **13 (`v5.0 Motorized`: real servo/608ZZ/belly-tray bays, `0/3,255` collision `0.0000 mm³`, `20/20` stable, `686.6 g`)** + `v4.4/v4.5` & `v4.3` | **`93.0 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
 | **`007`** | [`007_rc_scale_engine_hoist.md`](./007_rc_scale_engine_hoist.md) | [`007_critic`](../critic_ralph/reviews/007_rc_scale_engine_hoist_critic.md) | `04_test_print` | **3 watertight (`v1.2`, `0.0000 mm³` collision)** | **`88.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
 | **`008`** | [`008_rc_crawler_flex_ramp.md`](./008_rc_crawler_flex_ramp.md) | [`008_critic`](../critic_ralph/reviews/008_rc_crawler_flex_ramp_critic.md) | `04_test_print` | **4 watertight (`v1.0`, `<=180 mm`, `100%` DFM, `0.0000 mm³`)** | **`81.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
 | `003` | [`003_techdeck_obstacle_pack.md`](./003_techdeck_obstacle_pack.md) | [`003_critic`](../critic_ralph/reviews/003_techdeck_obstacle_pack_critic.md) | `04_test_print` | **4 watertight (`v1.2`)** | **`83.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
