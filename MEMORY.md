@@ -30,3 +30,6 @@
 - Exact stretch cloth sleeve thickness & unstretched diameter (e.g., 4-way Lycra/spandex sock).
 - Failed test-print photos in `reference_inputs/failed_prints/` (none uploaded yet).
 - Desired ring-maker template US size & metal vs. PLA test goal.
+
+## Confirmed Facts
+- (2026-12-29) T-Rex science rules expanded to TR-01–TR-18 in `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md`: rear skull ~65% L, dental formula `4` D-premax / `11–12` max / `11–15` dentary (`58–60` total), filled crocodilian dorsal neck, thick jaw cheeks (`m. pterygoideus ventralis`), SUE 2018 gastralia `44 in` wide / `9–10 t`, muscular tail (square base → tall mid → circular tip, caudals 12–14), ~`2×` turning agility, `Boeye 2026` toe-strike gait (`5–11 m/s`) vs `Sellers 2017` (`12–17 mph`) vs `van Bijlert 2021` (`1.28 m/s`, `0.66 Hz`), closed-mouth booming (`Riede 2016`), matte `200–320 GSM` 4-way stretch nylon-spandex sleeve.
