@@ -2,7 +2,7 @@
 Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
-  - `trex_walking_mech`  : Motorized Walking T-Rex v5.0 (Assembled + 13 P1S Plates, 0.0000 mm3 collision, 20/20 stable)
+  - `trex_walking_mech`  : Lifelike Motorized Walking T-Rex v6.0 (Articulated Feet, Neck Rib Hoops, 13 P1S Plates, 0/3,696 Collisions)
   - `rc_engine_hoist`    : #007 v1.1 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (Assembled + 3 Plates)
   - `dx8_stand`          : #001 v1.3.1 Spektrum DX8 Balanced Desktop Stand (Body / Rails / Coupon)
   - `techdeck_obstacles` : #003 v1.2 Modular Tech Deck Obstacles (Kicker / Manual Box / Keys / Coupon)
@@ -42,20 +42,20 @@ PRODUCT_MODES = {
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Assembled Walking Mech v5.0 (Full Rig, 31 Shells)"},
-        {"id": "trex_v5_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon"},
-        {"id": "trex_v5_01_skull_upper.stl", "label": "Plate 01 — Skull Upper + MG90S Jaw Cradle"},
-        {"id": "trex_v5_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower"},
-        {"id": "trex_v5_03_neck_pack.stl", "label": "Plate 03 — 3x Neck Collars (Ø10.6 mm Wire Bore)"},
-        {"id": "trex_v5_04_chassis_core.stl", "label": "Plate 04 — Chassis Core (DS3218MG/MG996R Bays + Open Sump)"},
-        {"id": "trex_v5_05_torso_ribs_L_R.stl", "label": "Plate 05 — Vertical Rib Armor L+R"},
-        {"id": "trex_v5_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair"},
-        {"id": "trex_v5_07_thighs_pair.stl", "label": "Plate 07 — Thighs (608ZZ Bearing + 25T Horn PCD)"},
-        {"id": "trex_v5_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods"},
-        {"id": "trex_v5_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair"},
-        {"id": "trex_v5_10_feet_pair.stl", "label": "Plate 10 — Medial-Sole 3-Toed Feet (+6 mm Flange)"},
-        {"id": "trex_v5_11_tail_segments.stl", "label": "Plate 11 — 10-Seg Counterbalance Tail"},
-        {"id": "trex_v5_12_belly_tray.stl", "label": "Plate 12 — Removable Vented Belly Tray (LiPo+UBEC+Rx)"},
+        {"id": "assembled", "label": "Assembled Lifelike T-Rex v6.0 (33 Shells, Articulated Feet)"},
+        {"id": "trex_v6_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon"},
+        {"id": "trex_v6_01_skull_upper.stl", "label": "Plate 01 — Sculpted Skull + Brow Ridges + MG90S Cradle"},
+        {"id": "trex_v6_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower"},
+        {"id": "trex_v6_03_neck_pack.stl", "label": "Plate 03 — 3x Curved Neck Rib Hoops (Ø10.6 mm Bore)"},
+        {"id": "trex_v6_04_chassis_core.stl", "label": "Plate 04 — Chassis Core (DS3218MG/MG996R Bays + Open Sump)"},
+        {"id": "trex_v6_05_torso_ribs_L_R.stl", "label": "Plate 05 — Rounded Chest Shroud + Rib Armor L+R"},
+        {"id": "trex_v6_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair"},
+        {"id": "trex_v6_07_thighs_pair.stl", "label": "Plate 07 — Thighs (608ZZ Bearing + 25T Horn PCD)"},
+        {"id": "trex_v6_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods"},
+        {"id": "trex_v6_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair"},
+        {"id": "trex_v6_10_feet_pair.stl", "label": "Plate 10 — Articulated Hinged Curling Toe Feet (4 Shells)"},
+        {"id": "trex_v6_11_tail_segments.stl", "label": "Plate 11 — 10-Seg Counterbalance Tail"},
+        {"id": "trex_v6_12_belly_tray.stl", "label": "Plate 12 — Removable Vented Belly Tray (LiPo+UBEC+Rx)"},
     ],
     "rc_engine_hoist": [
         {"id": "assembled", "label": "Assembled 1/10 RC Engine Hoist (16 Parts)"},
@@ -126,7 +126,7 @@ def generate_product_model(
     features: List[str] = []
 
     if mode == "trex_walking_mech":
-        from build_trex_v5_motorized import assemble_v5_walker as assemble_v4_walker, DEFAULT_V5_PARAMS as DEFAULT_V4_PARAMS
+        from build_trex_v6_lifelike import assemble_v6_walker as assemble_v4_walker, DEFAULT_V6_PARAMS as DEFAULT_V4_PARAMS
 
         t_params = dict(DEFAULT_V4_PARAMS)
         t_params["scale"] = scale
@@ -140,7 +140,7 @@ def generate_product_model(
         t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", -6.0))))
         t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", 0.0))))
 
-        plate_file = OUTPUTS_ROOT / "trex_v5_motorized" / plate_id
+        plate_file = OUTPUTS_ROOT / "trex_v6_lifelike" / plate_id
         res = None
         # Rebuild live if assembled OR if user explicitly clicked parametric rebuild
         if is_assembled or not plate_file.exists():
@@ -182,12 +182,12 @@ def generate_product_model(
                 {"joint": "Hip Roll Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 700.0, "lever_arm_mm": 22.0 * scale},
                 {"joint": "Jaw Bite (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
             ]
-        title = f"Motorized Walking T-Rex v5.0 — {'Full Rig (0.0000 mm³, 20/20 Stable)' if is_assembled else plate_id}"
+        title = f"Lifelike Walking T-Rex v6.0 — {'Full Rig (Articulated Feet, 0.0000 mm³, 20/20 Stable)' if is_assembled else plate_id}"
         features = [
-            f"Skull Width Ratio: {t_params['skull_width_ratio']*100:.0f}% + MG90S Jaw Cradle",
-            f"{t_params['rib_count']} Vertical Ribs + {t_params['tail_segments']}-Seg Tail + Ø10.6 mm Neck Bore",
-            "v5.0 Motorized Bays: DS3218MG Hips, MG996R Front, 608ZZ + 25T Horn PCD",
-            "Open Belly Sump + Removable Vented Tray (0/3,255 Collisions, 20/20 Stable)",
+            f"Skull Width Ratio: {t_params['skull_width_ratio']*100:.0f}% + Lacrimal Brow Ridges + MG90S Cradle",
+            f"Curved Neck Rib Hoops (Ø10.6 mm Bore) + {t_params['rib_count']} Ribs + {t_params['tail_segments']}-Seg Tail",
+            "Articulated Hinged Curling Toe Feet (M3 Knuckle, -18°/+22° ROM, 100% DFM)",
+            "v6.0 Real-Motor Bays: DS3218MG/MG996R/608ZZ/Belly Tray (0/3,696 Collisions, 20/20 Stable)",
         ]
         p.update(t_params)
 

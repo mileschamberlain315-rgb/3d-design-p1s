@@ -1,0 +1,210 @@
+[
+  {
+    "file": "trex_v6_00_coupon_varABC.stl",
+    "expected_components": 1,
+    "actual_components": 1,
+    "tris": 692,
+    "bbox_mm": [
+      96.0,
+      36.0,
+      18.0
+    ],
+    "volume_cm3": 22.02,
+    "est_grams": 10.4,
+    "bed_flat_mm2": 3456.0,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_01_skull_upper.stl",
+    "expected_components": 1,
+    "actual_components": 1,
+    "tris": 37510,
+    "bbox_mm": [
+      117.24,
+      68.59,
+      46.92
+    ],
+    "volume_cm3": 103.18,
+    "est_grams": 48.6,
+    "bed_flat_mm2": 1684.3,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_02_jaw_lower.stl",
+    "expected_components": 1,
+    "actual_components": 1,
+    "tris": 18982,
+    "bbox_mm": [
+      97.57,
+      58.9,
+      24.51
+    ],
+    "volume_cm3": 36.24,
+    "est_grams": 17.1,
+    "bed_flat_mm2": 216.6,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_03_neck_pack.stl",
+    "expected_components": 3,
+    "actual_components": 3,
+    "tris": 3710,
+    "bbox_mm": [
+      106.0,
+      65.56,
+      62.8
+    ],
+    "volume_cm3": 52.08,
+    "est_grams": 24.5,
+    "bed_flat_mm2": 352.1,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_04_chassis_core.stl",
+    "expected_components": 1,
+    "actual_components": 1,
+    "tris": 2372,
+    "bbox_mm": [
+      170.0,
+      84.0,
+      98.0
+    ],
+    "volume_cm3": 456.18,
+    "est_grams": 215.0,
+    "bed_flat_mm2": 1728.5,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_05_torso_ribs_L_R.stl",
+    "expected_components": 2,
+    "actual_components": 2,
+    "tris": 9544,
+    "bbox_mm": [
+      134.89,
+      194.26,
+      52.66
+    ],
+    "volume_cm3": 103.25,
+    "est_grams": 48.7,
+    "bed_flat_mm2": 1325.2,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_06_forearms_pair.stl",
+    "expected_components": 2,
+    "actual_components": 2,
+    "tris": 1460,
+    "bbox_mm": [
+      88.38,
+      26.7,
+      13.31
+    ],
+    "volume_cm3": 3.62,
+    "est_grams": 1.7,
+    "bed_flat_mm2": 146.6,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_07_thighs_pair.stl",
+    "expected_components": 2,
+    "actual_components": 2,
+    "tris": 2066,
+    "bbox_mm": [
+      144.22,
+      85.5,
+      33.85
+    ],
+    "volume_cm3": 129.29,
+    "est_grams": 60.9,
+    "bed_flat_mm2": 2756.9,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_08_shins_linkages.stl",
+    "expected_components": 4,
+    "actual_components": 4,
+    "tris": 1912,
+    "bbox_mm": [
+      194.0,
+      83.73,
+      24.1
+    ],
+    "volume_cm3": 45.7,
+    "est_grams": 21.5,
+    "bed_flat_mm2": 1836.3,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_09_ankles_pair.stl",
+    "expected_components": 2,
+    "actual_components": 2,
+    "tris": 1310,
+    "bbox_mm": [
+      60.0,
+      47.76,
+      21.4
+    ],
+    "volume_cm3": 14.12,
+    "est_grams": 6.7,
+    "bed_flat_mm2": 520.6,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_10_feet_pair.stl",
+    "expected_components": 4,
+    "actual_components": 4,
+    "tris": 5086,
+    "bbox_mm": [
+      131.52,
+      107.48,
+      30.08
+    ],
+    "volume_cm3": 60.42,
+    "est_grams": 28.5,
+    "bed_flat_mm2": 5804.1,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_11_tail_segments.stl",
+    "expected_components": 10,
+    "actual_components": 10,
+    "tris": 3206,
+    "bbox_mm": [
+      196.07,
+      123.09,
+      41.7
+    ],
+    "volume_cm3": 181.58,
+    "est_grams": 85.6,
+    "bed_flat_mm2": 5163.0,
+    "watertight": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "trex_v6_12_belly_tray.stl",
+    "expected_components": 1,
+    "actual_components": 1,
+    "tris": 476,
+    "bbox_mm": [
+      122.0,
+      58.0,
+      25.2
+    ],
+    "volume_cm3": 36.93,
+    "est_grams": 17.4,
+    "bed_flat_mm2": 6339.3,
+    "watertight": true,
+    "safe_240_margin": true
+  }
+]
