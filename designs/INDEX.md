@@ -1,12 +1,13 @@
 # Central Design Registry (`designs/INDEX.md`)
 
-> Single source of truth synced with `critic_ralph/reviews/` (**6 / 6 audited, 6 / 6 backed by real CAD engines/OpenSCAD STLs!**), `idea-to-print/07_track/TRACKER.md`, and `dashboard/index.html`.
+> Single source of truth synced with `critic_ralph/reviews/` (**7 / 7 audited, 7 / 7 backed by real CAD engines/OpenSCAD/Manifold3D STLs!**), `idea-to-print/07_track/TRACKER.md`, `DIGEST.md`, and `dashboard/index.html`.
 
 | ID | Spec | Critic Review | Stage | STL Plates | Score | Verdict | Print Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`006`** | [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md) | [`006_critic`](../critic_ralph/reviews/006_animatronic_trex_dx8_critic.md) | `04_test_print` | **12 (`v4.1` walker)** + 5 (`v3.2`) + 14 prev | **`91.0 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
-| `002` | [`002_rc_crawler_garage_kit.md`](./002_rc_crawler_garage_kit.md) | [`002_critic`](../critic_ralph/reviews/002_rc_crawler_garage_kit_critic.md) | `04_test_print` | 5 watertight (`v1.2`) | **`79.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
-| `003` | [`003_techdeck_obstacle_pack.md`](./003_techdeck_obstacle_pack.md) | [`003_critic`](../critic_ralph/reviews/003_techdeck_obstacle_pack_critic.md) | `04_test_print` | 4 watertight | **`77.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
-| `001` | [`001_dx8_transmitter_stand.md`](./001_dx8_transmitter_stand.md) | [`001_critic`](../critic_ralph/reviews/001_dx8_transmitter_stand_critic.md) | `04_test_print` | 3 watertight | **`76.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
+| **`006`** | [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md) | [`006_critic`](../critic_ralph/reviews/006_animatronic_trex_dx8_critic.md) | `04_test_print` | **12 (`v4.2.1` walker)** + 5 (`v3.2`) + 14 prev | **`92.5 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
+| **`007`** | [`007_rc_scale_engine_hoist.md`](./007_rc_scale_engine_hoist.md) | [`007_critic`](../critic_ralph/reviews/007_rc_scale_engine_hoist_critic.md) | `04_test_print` | **3 watertight (`v1.1` + casters)** | **`88.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
+| `003` | [`003_techdeck_obstacle_pack.md`](./003_techdeck_obstacle_pack.md) | [`003_critic`](../critic_ralph/reviews/003_techdeck_obstacle_pack_critic.md) | `04_test_print` | **4 watertight (`v1.2`)** | **`83.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
+| `002` | [`002_rc_crawler_garage_kit.md`](./002_rc_crawler_garage_kit.md) | [`002_critic`](../critic_ralph/reviews/002_rc_crawler_garage_kit_critic.md) | `04_test_print` | **5 watertight (`v1.2`)** | **`82.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
+| `001` | [`001_dx8_transmitter_stand.md`](./001_dx8_transmitter_stand.md) | [`001_critic`](../critic_ralph/reviews/001_dx8_transmitter_stand_critic.md) | `04_test_print` | **3 watertight (`v1.3`)** | **`82.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
 | `005` | [`005_static_heli_rack.md`](./005_static_heli_rack.md) | [`005_critic`](../critic_ralph/reviews/005_static_heli_rack_critic.md) | `04_test_print` | 3 watertight | **`76.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
-| `004` | [`004_parametric_sculpted_ring.md`](./004_parametric_sculpted_ring.md) | [`004_critic`](../critic_ralph/reviews/004_parametric_sculpted_ring_critic.md) | `02_cad` | `ring_studio/` | **`72.5 / 100`** | **`REVISE`** | `UNTESTED` |
+| `004` | [`004_parametric_sculpted_ring.md`](./004_parametric_sculpted_ring.md) | [`004_critic`](../critic_ralph/reviews/004_parametric_sculpted_ring_critic.md) | `02_cad` | `ring_studio/` (`manifold3d 4.0` fixed!) | **`72.5 / 100`** | **`REVISE`** | `UNTESTED` |

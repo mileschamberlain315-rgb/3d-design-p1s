@@ -1,74 +1,62 @@
 [
   {
-    "part": "coupon_varABC",
     "file": "003_techdeck_coupon_varABC.stl",
-    "filament": "PLA White",
-    "profile": "0.20mm Draft",
-    "watertight": true,
-    "triangles": 192,
+    "tris": 200,
     "bbox_mm": [
       102.0,
-      30.0,
+      57.8,
       12.0
     ],
-    "fits_p1s_256": true,
-    "safe_240_margin": true,
-    "volume_cm3": 23.02,
-    "est_grams": 15.7,
-    "size_bytes": 24157
+    "volume_cm3": 32.64,
+    "est_grams": 19.4,
+    "bed_flat_mm2": 2730.4,
+    "oh45_mm2": 0.0,
+    "watertight": true,
+    "safe_240_margin": true
   },
   {
-    "part": "kicker_ramp",
     "file": "003_kicker_ramp.stl",
-    "filament": "PLA White",
-    "profile": "0.16mm Optimal",
-    "watertight": true,
-    "triangles": 392,
+    "tris": 404,
     "bbox_mm": [
       145.0,
       82.0,
       44.0
     ],
-    "fits_p1s_256": true,
-    "safe_240_margin": true,
-    "volume_cm3": 332.74,
-    "est_grams": 226.9,
-    "size_bytes": 58190
+    "volume_cm3": 274.11,
+    "est_grams": 81.6,
+    "bed_flat_mm2": 11295.4,
+    "oh45_mm2": 1165.5,
+    "watertight": true,
+    "safe_240_margin": true
   },
   {
-    "part": "manual_box",
     "file": "003_manual_box_coping.stl",
-    "filament": "PLA White",
-    "profile": "0.16mm Optimal",
-    "watertight": true,
-    "triangles": 396,
+    "tris": 400,
     "bbox_mm": [
       165.0,
       70.0,
       34.0
     ],
-    "fits_p1s_256": true,
-    "safe_240_margin": true,
-    "volume_cm3": 377.9,
-    "est_grams": 257.7,
-    "size_bytes": 58655
+    "volume_cm3": 379.89,
+    "est_grams": 113.1,
+    "bed_flat_mm2": 10820.8,
+    "oh45_mm2": 1485.9,
+    "watertight": true,
+    "safe_240_margin": true
   },
   {
-    "part": "dovetail_keys",
     "file": "003_dovetail_keys_4x.stl",
-    "filament": "PLA Orange",
-    "profile": "0.16mm Optimal",
-    "watertight": true,
-    "triangles": 48,
+    "tris": 80,
     "bbox_mm": [
-      103.6,
+      104.0,
       15.6,
       16.0
     ],
-    "fits_p1s_256": true,
-    "safe_240_margin": true,
-    "volume_cm3": 19.57,
-    "est_grams": 13.3,
-    "size_bytes": 6237
+    "volume_cm3": 16.38,
+    "est_grams": 9.7,
+    "bed_flat_mm2": 1024.0,
+    "oh45_mm2": 0.0,
+    "watertight": true,
+    "safe_240_margin": true
   }
 ]

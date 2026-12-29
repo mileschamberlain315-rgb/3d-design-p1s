@@ -1,0 +1,65 @@
+[
+  {
+    "file": "007_hoist_coupon_varABC.stl",
+    "version": "v1.1",
+    "material": "PLA White",
+    "expected_components": 2,
+    "actual_components": 2,
+    "tris": 360,
+    "bbox_mm": [
+      78.0,
+      51.0,
+      18.0
+    ],
+    "volume_cm3": 35.92,
+    "est_grams": 18.7,
+    "bed_flat_mm2": 2541.3,
+    "overhang_gt45_mm2": 0.0,
+    "overhang_gt45_pct": 0.0,
+    "watertight": true,
+    "safe_220_margin": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "007_hoist_frame_and_legs.stl",
+    "version": "v1.1",
+    "material": "PLA Orange",
+    "expected_components": 7,
+    "actual_components": 7,
+    "tris": 3094,
+    "bbox_mm": [
+      195.25,
+      180.8,
+      26.0
+    ],
+    "volume_cm3": 141.45,
+    "est_grams": 73.7,
+    "bed_flat_mm2": 9662.4,
+    "overhang_gt45_mm2": 387.9,
+    "overhang_gt45_pct": 0.79,
+    "watertight": true,
+    "safe_220_margin": true,
+    "safe_240_margin": true
+  },
+  {
+    "file": "007_hoist_boom_and_ram.stl",
+    "version": "v1.1",
+    "material": "PLA Orange + White",
+    "expected_components": 9,
+    "actual_components": 9,
+    "tris": 2640,
+    "bbox_mm": [
+      178.0,
+      69.26,
+      26.0
+    ],
+    "volume_cm3": 48.95,
+    "est_grams": 25.5,
+    "bed_flat_mm2": 4780.6,
+    "overhang_gt45_mm2": 1770.2,
+    "overhang_gt45_pct": 5.82,
+    "watertight": true,
+    "safe_220_margin": true,
+    "safe_240_margin": true
+  }
+]

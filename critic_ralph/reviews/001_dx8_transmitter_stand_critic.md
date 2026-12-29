@@ -33,3 +33,13 @@
     - `001_dx8_accent_rails.stl`: `20.0 × 33.4 × 5.2 mm`, `~1.4 g`
 - **New Catch (Waste Reduction!):** `001_dx8_stand_body.stl` estimates **`~344.7 g`** (over double the initial `145 g` spec!). Add rear/base truss lightening cutouts in `v1.2` to target `~150–180 g`.
 - **Honest Print Cap:** Still **`UNTESTED`** physically + `PENDING CALIPER VERIFICATION` on DX8 lower grip radius.
+
+---
+
+## Round 3 Re-Audit (`v1.3` — `82.0 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified (`clever_acorn_44` catches resolved):**
+  - **`components = 1` (PASS!):** Fixed the 2 sealed accent-rail voids — slots now open cleanly and symmetrically on both outer riser faces (`>=5.6 mm` web below side windows).
+  - **Self-Supporting Angles (`>45°` OH = `2.05%`):** Rear spine arch windows narrowed to `26×28 mm` (`~33°` roof) and rear lanyard hook gusseted at `45°` down to base slab.
+  - **Mass & Bed Contact:** `423.32 cm³` solid (`~157.5 g` body+rails @ `3w+8%` gyroid, `~181.15 cm²` flat base contact, `3/3 watertight`, `3/3 <=240 mm`).
+- **Honest Print Cap (`82.0 / 100`):** Still **`UNTESTED`** physically + `PENDING CALIPER VERIFICATION` on DX8 lower grip width.
+

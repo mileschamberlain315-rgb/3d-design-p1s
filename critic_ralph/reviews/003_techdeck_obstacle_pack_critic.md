@@ -35,3 +35,14 @@
     - `003_dovetail_keys_4x.stl`: `103.6 × 15.6 × 16.0 mm`, `~13.3 g`
 - **New Catch (Waste Reduction!):** Hollow the undersides of `kicker_ramp` & `manual_box` with ribbed walls in `v1.2` to drop combined filament from `~484.6 g` down to `~190–240 g`!
 - **Honest Print Cap:** Still **`UNTESTED`** physically.
+
+---
+
+## Round 3 Re-Audit (`v1.2 Parabolic Feather-Lip & Locking Bowtie Dovetails` — `83.0 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified (`clever_acorn_44` & `bright_compass_53` catches resolved):**
+  - Replaced `4.0 mm` wheel-stopping blunt kicker nose with a **`0.6 mm` smooth feather entry lip + curved parabolic skate transition** (`332.7 → 274.1 cm³`, `~81.6 g` @ `5w+10%` collector heft!).
+  - Replaced `90°` side/base overhang reveals with **`45°` self-supporting shadow chamfers**.
+  - Replaced straight `0°` non-locking blocks with **true `60°` locking bowtie dovetails** (`4×` keys `0.0 mm²` OH, `~9.7 g`) AND added a **matching male bowtie plug directly on `003_techdeck_coupon_varABC.stl`** (`~19.4 g`, `0.0 mm²` OH).
+  - **4 / 4 STLs `watertight=True` · 4 / 4 `<=240 mm` · 4 / 4 `bed >= 1,024 mm²`** (`~223.8 g` combined @ collector-heft `5w+10%`).
+- **Honest Print Cap (`83.0 / 100`):** Still **`UNTESTED`** physically until `003_techdeck_coupon_varABC.stl` is printed and logged.
+

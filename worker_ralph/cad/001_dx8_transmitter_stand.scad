@@ -81,9 +81,9 @@ module stand_body() {
         for (fx = [18, stand_w-18], fy = [18, stand_d-18]) {
             translate([fx, fy, -1]) cylinder(h=3.0, d=12.4, $fn=24);
         }
-        // v1.3 FIXED Snap-in accent bumper rail slots — cleanly open to outer riser faces (symmetric, 0 sealed voids!)
-        translate([11, 36, 20]) cube([7.4, 34, 4.4]);
-        translate([stand_w - 18.4, 36, 20]) cube([7.4, 34, 4.4]);
+        // v1.3.1 FIXED Snap-in accent bumper rail slots — 5.6 mm tall (clears 5.2 mm rail by +0.4 mm, 0 sealed voids!)
+        translate([11, 36, 19.5]) cube([7.4, 34, 5.6]);
+        translate([stand_w - 18.4, 36, 19.5]) cube([7.4, 34, 5.6]);
         // Side weight-saving architectural chamfers
         for (sx = [-2, stand_w-8]) {
             translate([sx, 48, 26]) rotate([0, 90, 0]) cylinder(h=14, d=18, $fn=24);
@@ -109,13 +109,13 @@ module coupon_varABC() {
         off = offsets[i];
         translate([i * 38, 0, 0]) {
             difference() {
-                cube([32, 46, 10]);
+                cube([32, 46, 11]);
                 // Cradle lip curvature test slot
-                translate([6 + off*0.4, 8, 3.5]) cube([20 - off*0.8, 38, 8]);
-                // Rail snap-fit slot check
-                translate([12.8, -1, 3]) cube([6.4, 12, 4.4]);
+                translate([6 + off*0.4, 8, 3.5]) cube([20 - off*0.8, 38, 9]);
+                // Rail snap-fit slot check (5.6 mm tall clears 5.2 mm rail!)
+                translate([12.8, -1, 2.8]) cube([6.4, 12, 5.6]);
                 // Tactile notches (1=A, 2=B, 3=C)
-                for (n = [0 : i]) translate([4 + n*5, 44, 6]) cube([2.2, 3, 5]);
+                for (n = [0 : i]) translate([4 + n*5, 44, 7]) cube([2.2, 3, 5]);
             }
         }
     }

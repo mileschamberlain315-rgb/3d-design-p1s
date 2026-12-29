@@ -1,0 +1,24 @@
+{
+  "round": 7,
+  "timestamp": "2026-12-29T15:41:06+00:00",
+  "agent": "nimble_otter_37",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "discover",
+  "approach": "reference_teardown",
+  "topic_key": "dx8_mix_programming",
+  "verdict": "NEW",
+  "useful": 5,
+  "hits": 6,
+  "searches": [
+    "Lemon Rx LM0080 official manual failsafe",
+    "Spektrum DX8 Gen1/Gen2 SPM8000 22ms frame rate",
+    "DX8 P-Mix 1..4 & Switch H pose freeze"
+  ],
+  "sources": [
+    "idea-to-print/04_test_print/SPEKTRUM_DX8_TREX_PROGRAMMING_GUIDE.md",
+    "ralph_part2_continuous/findings/trex_v4_bom_assembly_synthesize.md"
+  ],
+  "friction": "minor CH5 servo note delta (MG996R BOM vs MG90S prompt) cleanly unified",
+  "summary": "Built verified DX8 Gen1/Gen2 + LM0080 5-min setup guide (22ms frame rate, neutral failsafe, 0/4/38deg jaw, 2x step-bob P-Mix, Sw-H pose freeze)"
+}

@@ -53,13 +53,13 @@
     "actual_components": 3,
     "tris": 1848,
     "bbox_mm": [
-      203.5,
-      64.0,
-      29.6
+      106.0,
+      66.0,
+      62.6
     ],
-    "volume_cm3": 67.19,
-    "est_grams": 31.7,
-    "bed_flat_mm2": 111.8,
+    "volume_cm3": 66.33,
+    "est_grams": 31.3,
+    "bed_flat_mm2": 648.0,
     "watertight": true,
     "safe_240_margin": true
   },
@@ -179,15 +179,15 @@
     "file": "trex_v4_11_tail_segments.stl",
     "expected_components": 10,
     "actual_components": 10,
-    "tris": 2198,
+    "tris": 3208,
     "bbox_mm": [
       187.27,
       123.09,
       41.7
     ],
-    "volume_cm3": 181.75,
-    "est_grams": 85.6,
-    "bed_flat_mm2": 4985.1,
+    "volume_cm3": 178.81,
+    "est_grams": 84.3,
+    "bed_flat_mm2": 5156.9,
     "watertight": true,
     "safe_240_margin": true
   }

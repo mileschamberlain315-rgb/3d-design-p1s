@@ -1,7 +1,7 @@
 {
-  "design_title": "Sandworm Lattice Ring (Classic Signet \u2022 Diamond Arch)",
-  "generated_at": "2026-11-09T16:04:24.816530+00:00",
-  "build_time_ms": 2101,
+  "design_title": "Intricate Walking Mechanical T-Rex v4.1 (Full-Body 12-Plate P1S)",
+  "generated_at": "2026-12-29T05:28:36.748907+00:00",
+  "build_time_ms": 6101,
   "sizing": {
     "size": 9.0,
     "key": "9",
@@ -26,67 +26,67 @@
     "recommended_sprue_diameter_mm": 3.2
   },
   "finish_zones": {
-    "high_polish_collar": "Stepped Bezel Rim & Inner Comfort Bore",
-    "satin_arch_shoulder": "Outer Elliptical Lattice Cage & Arch Borders",
-    "oxidized_patina_recess": "Deep Maw Funnel, Interlocking Spines & Internal Vaulted Gallery"
+    "high_polish_collar": "Top concentric circular bezel rims & inner court comfort-fit bore",
+    "satin_arch_shoulder": "Outer diamond lattice struts & front/back arch border rails",
+    "oxidized_patina_recess": "Deep Sandworm Maw funnel cavity, central abyssal pit, & recessed inner gallery"
   },
-  "dfm_readiness_score_100": 100,
-  "chvorinov_solidification_modulus_mm": 0.427,
+  "dfm_readiness_score_100": 80,
+  "chvorinov_solidification_modulus_mm": 3.06,
   "est_radial_crush_yield_load_n": 464.7,
   "exports": {
-    "stl": "ring_sandworm_lattice_us9.stl",
-    "obj": "ring_sandworm_lattice_us9.obj",
-    "3mf": "ring_sandworm_lattice_us9.3mf",
-    "stp": "ring_sandworm_lattice_us9.stp",
-    "glb": "ring_sandworm_lattice_us9.glb",
+    "stl": "ring_trex_walking_mech_us9.stl",
+    "obj": "ring_trex_walking_mech_us9.obj",
+    "3mf": "ring_trex_walking_mech_us9.3mf",
+    "stp": "ring_trex_walking_mech_us9.stp",
+    "glb": "ring_trex_walking_mech_us9.glb",
     "wax_prescaled_stl": "current_ring_wax_prescaled.stl"
   },
   "material_estimates": {
     "oxidized_dark_silver": {
       "name": "Matte Oxidized Dark Silver (925 Sterling)",
-      "weight_g": 21.82,
-      "weight_troy_oz": 0.702,
-      "est_cost_usd": 100.03,
+      "weight_g": 11410.56,
+      "weight_troy_oz": 366.858,
+      "est_cost_usd": 41873.4,
       "foundry_shrinkage_pct": 1.65,
       "process": "Lost-Wax Investment Casting + Black Rhodium / Oxidized Patina"
     },
     "sterling_silver": {
       "name": "Polished Sterling Silver (925)",
-      "weight_g": 21.82,
-      "weight_troy_oz": 0.702,
-      "est_cost_usd": 91.72,
+      "weight_g": 11410.56,
+      "weight_troy_oz": 366.858,
+      "est_cost_usd": 38567.18,
       "foundry_shrinkage_pct": 1.65,
       "process": "Wax 3D Print + Lost-Wax Casting"
     },
     "antique_bronze": {
       "name": "Antique Cast Bronze / Brass",
-      "weight_g": 18.39,
-      "weight_troy_oz": 0.591,
-      "est_cost_usd": 51.91,
+      "weight_g": 9615.27,
+      "weight_troy_oz": 309.138,
+      "est_cost_usd": 19839.29,
       "foundry_shrinkage_pct": 1.8,
       "process": "Lost-Wax Casting + Dark Antique Finish"
     },
     "steel_316l": {
       "name": "316L Stainless Steel (Direct Metal DMLS / Binder Jet)",
-      "weight_g": 16.83,
-      "weight_troy_oz": 0.541,
-      "est_cost_usd": 41.49,
+      "weight_g": 8800.23,
+      "weight_troy_oz": 282.934,
+      "est_cost_usd": 15431.67,
       "foundry_shrinkage_pct": 0.0,
       "process": "Direct Metal Laser Sintering / Binder Jetting"
     },
     "gold_14k": {
       "name": "14K Solid Gold (Yellow / White / Blackened)",
-      "weight_g": 27.53,
-      "weight_troy_oz": 0.885,
-      "est_cost_usd": 1477.18,
+      "weight_g": 14395.37,
+      "weight_troy_oz": 462.822,
+      "est_cost_usd": 749000.55,
       "foundry_shrinkage_pct": 1.5,
       "process": "High-Resolution Wax Print + Precious Metal Casting"
     },
     "titanium_ti64": {
       "name": "Titanium Ti6Al4V (SLM Printed)",
-      "weight_g": 9.33,
-      "weight_troy_oz": 0.3,
-      "est_cost_usd": 113.46,
+      "weight_g": 4879.23,
+      "weight_troy_oz": 156.871,
+      "est_cost_usd": 46284.02,
       "foundry_shrinkage_pct": 0.0,
       "process": "Selective Laser Melting (SLM)"
     }

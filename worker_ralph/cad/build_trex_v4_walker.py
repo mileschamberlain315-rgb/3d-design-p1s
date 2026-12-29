@@ -628,20 +628,26 @@ def build_v4_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh:
                    center=(0, 0, h_z * 0.5 + 2.0))
     keel = mk_box((seg_len * 0.6, max(4.4, w_y * 0.36), max(3.4, 5.0 * (1.0 - f * 0.55))),
                   center=(0, 0, -h_z * 0.5 - 1.2))
-    # DFM FIX (nimble_beacon_87): Extended tongue & thicker >=3.2 mm tip ears -> >=2.8 mm bore end-wall!
-    tongue = mk_box((12.5, max(5.2, w_y * 0.30), max(6.5, h_z * 0.55)), center=(seg_len * 0.5 + 4.2, 0, 0))
+    # v4.2.1 FIX (brave_acorn_55): Clamp tongue height to <=13.5 mm (fits chassis 14.5 mm yoke gap cleanly!)
+    # AND place rear double-shear ears at +-Z (upper/lower) so the Z-axis M3 yaw bore drills through BOTH ears!
+    t_h = min(13.5, max(5.6, h_z * 0.42))
+    t_w = max(8.0, w_y * 0.48)
+    tongue = mk_box((12.5, t_w, t_h), center=(seg_len * 0.5 + 4.2, 0, 0))
     adds = [body, crest, keel, tongue]
     if idx < n_segs - 1:
-        gap = max(5.8, w_y * 0.32)
-        ear_t = max(3.2, w_y * 0.18)
-        ear_h = max(6.5, h_z * 0.55)
-        adds.append(mk_box((12.5, ear_t, ear_h), center=(-seg_len * 0.5 - 4.2, 0.5 * (gap + ear_t), 0)))
-        adds.append(mk_box((12.5, ear_t, ear_h), center=(-seg_len * 0.5 - 4.2, -0.5 * (gap + ear_t), 0)))
+        # Next segment's tongue height + 0.6 mm axial running clearance
+        f_next = (idx + 1) / max(1, n_segs - 1)
+        h_next = 34.0 * ((1.0 - f_next) ** 0.78) + 8.0
+        gap_z = min(13.5, max(5.6, h_next * 0.42)) + 0.6
+        ear_t = max(3.2, h_z * 0.14)
+        ear_w = max(8.5, w_y * 0.50)
+        adds.append(mk_box((12.5, ear_w, ear_t), center=(-seg_len * 0.5 - 4.2, 0, 0.5 * (gap_z + ear_t))))
+        adds.append(mk_box((12.5, ear_w, ear_t), center=(-seg_len * 0.5 - 4.2, 0, -0.5 * (gap_z + ear_t))))
     cutters = [
-        mk_cyl(1.65, h_z + 18.0, center=(seg_len * 0.5 + 6.0, 0, 0), axis="z", sections=14),
+        mk_cyl(1.65, h_z + 20.0, center=(seg_len * 0.5 + 6.0, 0, 0), axis="z", sections=14),
     ]
     if idx < n_segs - 1:
-        cutters.append(mk_cyl(1.65, h_z + 18.0, center=(-seg_len * 0.5 - 6.0, 0, 0), axis="z", sections=14))
+        cutters.append(mk_cyl(1.65, h_z + 20.0, center=(-seg_len * 0.5 - 6.0, 0, 0), axis="z", sections=14))
     if w_y > 16.0:
         cutters.append(mk_cyl(2.0, seg_len + 12.0, center=(0, w_y * 0.34, 0), axis="x", sections=10))
         cutters.append(mk_cyl(2.0, seg_len + 12.0, center=(0, -w_y * 0.34, 0), axis="x", sections=10))
@@ -825,7 +831,7 @@ def assemble_v4_walker(params: Dict[str, Any] | None = None, export_plates: bool
             ("trex_v4_00_coupon_varABC.stl", 1, place_on_bed(coupon)),
             ("trex_v4_01_skull_upper.stl",   1, place_on_bed(skull.copy().apply_transform(rot_flip))),  # dorsal flat pad DOWN, teeth UP!
             ("trex_v4_02_jaw_lower.stl",     1, place_on_bed(jaw, flat_trim_mm=0.9)),                   # solid flat chin/ramus pad!
-            ("trex_v4_03_neck_pack.stl",     3, pack_row([ns.copy().apply_transform(rot_y_pos) for ns in neck_segs], gap=8.0, cols=3, flat_trim=0.4)),
+            ("trex_v4_03_neck_pack.stl",     3, pack_row([ns.copy().apply_transform(rot_x_pos) for ns in neck_segs], gap=8.0, cols=3, flat_trim=1.4)),
             ("trex_v4_04_chassis_core.stl",  1, place_on_bed(chassis)),
             ("trex_v4_05_torso_ribs_L_R.stl",2, pack_row([rib_l.copy().apply_transform(rot_x_pos), rib_r.copy().apply_transform(rot_x_neg)], gap=10.0, cols=1, flat_trim=0.6)),
             ("trex_v4_06_forearms_pair.stl", 2, pack_row([arm_l.copy().apply_transform(rot_x_neg), arm_r.copy().apply_transform(rot_x_pos)], gap=10.0, cols=2, flat_trim=0.9)),

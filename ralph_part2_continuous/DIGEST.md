@@ -4,66 +4,57 @@
 
 ---
 
-## 1. Active Designs & Scores
+## 1. Active Designs & Scores (`7` Designs · `49 / 49` Active Printable STLs `watertight=True`)
 
-- **Fleet Mesh Health:** **`32 / 32 watertight=True`** · **`31 / 32 ≤ 240 mm`** safe P1S bed margin *(only legacy `#006 v1.1` rib pack is `243.88 mm`; `v2.1` is `219.28 mm`, `v3.2` max is `184.0 mm`)* · **6 / 6 audited** by `critic_ralph`.
+- **Fleet Health:** **`49 / 49` active printable STLs `watertight=True`** · **`48 / 49 ≤ 240 mm`** safe P1S bed margin *(only legacy `#006 v1.1` rib pack is `243.88 mm`)* · **`70 / 70` original provenance** (`0` stolen STLs) · **`.safety.lock` SHA-256 OK** · **`0` false `SHIP` claims**.
 
-| ID | Design | Score | Stage | STLs | Status |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **`006`** | **T-Rex `v3.2` Organic SDF (Spektrum DX8)** | **`89.0 / 100`** | `04_test_print` | `5` (`v3.2`) + `7` (`v2.1`) + `7` (`v1.1`) | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-| `002` | 1/10 RC Crawler Garage Kit | `79.0 / 100` | `04_test_print` | `3` watertight | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-| `003` | Tech Deck Obstacle Pack | `77.5 / 100` | `04_test_print` | `4` watertight | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-| `001` | Spektrum DX8 Transmitter Stand | `76.5 / 100` | `04_test_print` | `3` watertight | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-| `005` | Static Heli Bench Cradle | `76.0 / 100` | `04_test_print` | `3` watertight | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-| `004` | Parametric Sculpted Ring | `72.5 / 100` | `02_cad` | `ring_studio/` | `REVISE` · `UNTESTED` `[NEEDS HUMAN CHECK]` |
-
----
-
-## 2. Latest T-Rex (`#006 v3.2`) Engineering Status
-
-- **Anatomy & Silhouette:** Temporal skull width jumped `49.7% →` **`62.4%`** (`87.7 / 140.5 mm`, inside `TR-01` SUE target); inward "clapping" forearms, forward-angled orbital rims, and nozzle-safe D-premax + maxillary/dentary teeth.
-- **Cloth-Safe Neck Ribs:** **`8` cloth-safe ribs** with **`8.05 mm` crown** delivering **`+2.49 mm` neutral** / **`+1.01 mm` pitch clearance** *(replacing the earlier `10`-rib `9.2 mm` crown layout that overlapped `-0.98 mm` neutral / `-2.14 mm` at `+22°` pitch at ribs #4–#7)*. `[NEEDS HUMAN CHECK]` on physical articulation & rib-to-bed adhesion (`-0.5 mm` Z-sink or flat bottom land).
-- **Exact Cloth-Sleeve Cut Pattern** *(from `v3.2` S-curve synthesis; dorsal is `+42.4%` longer than ventral — contoured 1-piece, `15%` circ / `12%` axial neg. ease, `+6 mm` side SA, `+15 mm` collar cuffs)*:
-  - **Flat cut dims:** **`207.2 → 148.3 mm` W** · **`153.2 mm` dorsal / `134.5 mm` lateral / `116.5 mm` ventral L** *(sewn body: `195.2 → 136.3 mm` W, `123.2 / 104.5 / 86.5 mm` L)*.
-  - **Strain envelope:** `+2.4% to +34.3%` across `±40°` yaw & `-25°/+22°` pitch; single ventral (`6 o'clock`) seam + snap-fit skull collar retention ring. `[NEEDS HUMAN CHECK]` swatch drape & recovery.
-- **Packaging & Structural Fixes:** Widened rear chest hatch (**`X=-50 → X=-38`**) for DS3218MG + MG996R drop-in; **vented Lemon Rx LM0080 (`42×23 mm`) + 5A UBEC base cassette**; coaxial jaw clevis bosses at `(X=2, Z=6)` *(reamed `Ø3.7 mm` bore pending final drill)*; **`truss_stand` boolean-unioned** via `manifold3d` (`184×134×95 mm`, `watertight=True`).
-- **P1S Print Strategy:** All `5` printable STLs fit `240³ mm` with no split needed. Rotate `chest_shroud` `-X down` (`659 mm²` base, `3×` less OH) and `skull_upper`/`jaw_lower` `+X down` (`5.6–10.2×` less OH, `8–10 mm` brim + Tree Slim, or `Y=0` split). Keep teeth grouped in `.3MF`. Orange→White AMS flush: **`500–600 mm³`**.
+| ID | Design | Latest CAD / Key Upgrades | Active STLs & Mass | Critic Score | Stage & Status |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| **`006`** | **Walking Mechanical T-Rex (DX8)** | **`v4.2.1`** — `12/12` perfect DFM + balance fixes (`85,524` tris, `520×122×220 mm`) | `12/12` wt · **`611.3 g`** *(+prev revs)* | **`91.0 / 100`** *(v4.1)* | `04_test_print` · `REVISE` · `UNTESTED` |
+| `002` | 1/10 RC Crawler Garage Kit | **`v1.2`** — +2 original STLs (tow shackles `3.1 g` + dual jerry-can rack `42.9 g`) | `5/5` wt · **`~168.0 g`** | `79.0 / 100` *(v1.1)* | `04_test_print` · `REVISE` · `UNTESTED` |
+| `003` | Tech Deck Obstacle Pack | **`v1.2`** — feather-nose lip, 45° chamfers, locking bowtie dovetails, male-plug coupon | `4/4` wt · **`223.8 g`** *(`204.4 g` excl. cpn)* | `77.5 / 100` *(v1.1)* | `04_test_print` · `REVISE` · `UNTESTED` |
+| `001` | Spektrum DX8 Transmitter Stand | **`v1.3`** — monolithic `1`-shell body (`2.05%` OH), through-cutout weight drop | `3/3` wt · **`157.5 g`** body *(`179.0 g` all 3)* | `76.5 / 100` *(v1.1)* | `04_test_print` · `REVISE` · `UNTESTED` |
+| `005` | Static Heli Bench Cradle | **`v1.1`** — padded skid cradle + LiPo checker tray (`0.55×` est., unsliced) | `3/3` wt · `~280.9 g` | `76.0 / 100` | `04_test_print` · `REVISE` · `UNTESTED` |
+| `004` | Parametric Sculpted Ring | **`ring_studio/`** — `manifold3d 4.0` `circular_segments→quality` **fixed** (`68` sites); `trex` live-edit `5/5` OK | `ring_studio/` (`~4 g` fit test) | `72.5 / 100` | `02_cad` · `REVISE` · `UNTESTED` |
+| **`007`** | **1/10 RC Scale Articulated Engine Hoist** *(NEW)* | **`v1.0`** — support-free folding outriggers, 3-pos telescopic jib, ram, hook, `varABC` coupon | `3/3` wt · **`94.5 g`** *(max `239.0 mm`)* | *Pending* | `04_test_print` · `UNAUDITED` · `UNTESTED` |
 
 ---
 
-## 3. Real Sliced Filament Truth (`#001` & `#003`)
+## 2. Latest T-Rex (`#006 v4.2.1`) Engineering Status
 
-`metrics.json` used a flat `0.55 × 1.24 g/cm³` estimate while older docs understated grams by `1.7–2.5×`. True layer-sliced PLA (`1.24 g/cm³`) figures:
-
-| Design | Old Doc / Flat `metrics.json` | Real Sliced (Doc Spec) | Real Sliced (`3w + 15%` Gyroid) | Optimized Target | Strategy |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **`#001` DX8 Stand** *(body + rails)* | `~145 g` / `346.1 g` | **`248.5 g`** (`4w+20%`) | `205.9 g` | **`~141 g`** (`-43%` vs doc spec) | U-base through-cutout (`-22.4 g`) + spine/riser windows + `3w / 8%` gyroid |
-| **`#003` Tech Deck Pack** *(ramp + box + keys)* | `~120 g` / `497.9 g` | **`293.4 g`** (`5w+20%`) | `228.8 g` | **`~140–163 g`** (`-42–50%` vs doc spec) | **Slicer-only** (`3w / 5–8%` gyroid + closed bottom) — *no dense CAD rib grids!* |
-
----
-
-## 4. What I Need / Wish I Had
-
-- **Digital caliper readings** `[NEEDS HUMAN CHECK]` — Servo brand batch (`DS3218MG` / `MG996R` / `MG90S`) ear-hole spacing (`±0.3 mm` clone drift), Spektrum DX8 lower grip, and `#005` heli skid tube diameter.
-- **Test-print photos** `[NEEDS HUMAN CHECK]` — Print any `varA/varB/varC` (`0.20 / 0.30 / 0.40 mm`) coupon in `PLA Orange` and drop photos/results in `reference_inputs/failed_prints/`.
-- **Cloth sleeve sample** `[NEEDS HUMAN CHECK]` — Unstretched flat width, thickness, and stretch recovery of the target `200–320 GSM` 4-way nylon-spandex / cotton-lycra fabric.
-- **US ring size & material goal** `[NEEDS HUMAN CHECK]` — Target US size (and sketch/metal vs. PLA goal) to unblock `#004`.
+- **Physics & DFM Upgrades (`12/12` Perfect Plates, `611.3 g` nominal / `~800–820 g` real 12-plate P1S budget):**
+  - **Dropped Belly LiPo Sump:** Open-access `74×38×20 mm` sump (`1/1` single solid; `X_com = +8.0 mm` dead-center on ankle with **`0 g` ballast**), clearing both `DS3218MG` hips and front `MG996R` neck servo.
+  - **Narrowed Medial-Sole 3-Toed Feet:** Foot track narrowed `±42 → ±26 mm` with medial sole flange to `Y = ±2.5 mm` (`5,683 mm²` flat sole) + `135.9 mm²` flat ankle print land, solving `v4.1`'s `-23.1 mm` single-leg lateral tipping failure.
+  - **Closed-Chain Leg Kinematics:** Exact **`83.0 mm` 4-bar linkage rods** (replacing `v4.1`'s `19 mm`-short `64 mm` rod) + Stage-2 ankle-leveling rod + outboard `608ZZ` double-shear hip bearing bosses.
+  - **Drilled `±Z` Tail Clevis Ears & Nozzle-Safe Details:** `10/10` tail segments switched to drilled `±Z` yaw clevis ears matching the widened chassis rear Z-yoke; blunted **`≥0.55 mm` teeth** (`1/1` jaw crossbar, `2/2` monolithic torso rib shells).
+- **Hardware BOM, Power & DX8 Control Plan (`trex_v4_bom_assembly_synthesize.md`):**
+  - **BOM (`USD 200.76` excl. owned DX8 & filament):** `2× DS3218MG` hips, `3× MG996R` (hip-roll sway + neck yaw/pitch), `1× MG90S` jaw, `Lemon Rx LM0080`, **`8A–10A` UBEC (`6.0V`) + `3300 µF 10V` brownout cap** (covers `8.0–9.6 A` stall spike), `2S 1500mAh LiPo`, `2× 608ZZ`, `~88` M3 SHCS / `40` Nylocs.
+  - **Spektrum DX8 `ACRO` 6/8-Ch P-Mix Map:** `CH1/CH2` anti-phase hips (`0.66–0.78 Hz` stride, `+30%` Expo), `CH3` `±6°` hip-roll sway (`+11.5 mm` inside sole), `CH4/CH5` damped neck yaw/pitch, `CH6` 3-pos jaw (`0°` / `0–5°` idle boom / `40°` max), optional `CH7–8` active tail & audio. Print **Plate 00 (`coupon_varABC`) first**; use `White Support PLA` as **interface ONLY**; set Orange→White flush to **`550 mm³`**.
 
 ---
 
-## 5. Anything Running Wrong or Out of Sync
+## 3. What I Need / Wish I Had (`[NEEDS HUMAN CHECK]`)
 
-- **Honest `UNTESTED` status:** All `6 / 6` designs remain **`UNTESTED`** physically — no `SHIP` badge can be issued until real P1S prints are logged in `idea-to-print/07_track/TRACKER.md`.
-- **`git push` HTTP 403:** VM's scoped token cannot push to GitHub; local commits remain ready on `main`.
-- **Sync drift flagged (`maintain` audit, `0` broken links / `0` stale `27/27` hits):**
-  - `[P0]` `TRACKER.md:L10` still shows `#006 v2.1` (`87.5/100`, `~468 g`) instead of `v3.2` (`89.0/100`).
-  - `[P0]` `TRACKER.md`, `dashboard/index.html`, and root `DIGEST.md` still carry flat `0.55×1.24` weights for `#001` (`366.2/344.7 g`) and `#003` (`513.6/484.6 g`); `#002` & `#005` not yet layer-sliced.
-  - `[P1–P2]` `dashboard/index.html` History tab frozen at `v1.0 → v1.1`; root `MEMORY.md` missing 4 confirmed facts; `BACKLOG.md:L10` targets `v3.1` instead of `v3.2`; `outputs/trex_v3_2_organic/metrics.json` lists `truss_stand: 984 tris` vs. Critic's `1,848 tris`.
+- **Complete the 1-page caliper card:** Fill in [`idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md`](../idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md) — actual servo batch ear spacing (`±0.3 mm` clone drift on `DS3218MG`/`MG996R`/`MG90S`), `2S LiPo` pack size, Spektrum DX8 lower grip/charge port, and `#005` heli skid tube Ø.
+- **First `coupon_varABC` prints:** Run `trex_v4_00_coupon_varABC.stl` + catalog coupons (`PLA Orange/White`, `0.20 mm`, 0 supports, door/top glass propped `<35–40 °C`), drop caliper/fit photos in `reference_inputs/failed_prints/`, and log winners in `idea-to-print/07_track/TRACKER.md`.
+- **Cloth sleeve sample:** Unstretched width, thickness, GSM (`200–320 GSM` 4-way nylon-spandex), and stretch recovery for neck drape validation.
+- **Target US ring size & goal:** Desired US size (`3–16`) and sketch/metal vs. PLA goal to unblock `#004`.
 
 ---
 
-## 6. Top 3 Next Moves
+## 4. Anything Running Wrong or Out of Sync
 
-1. **Print first physical coupons + rib swatch `[NEEDS HUMAN CHECK]`** — Run `#006` `varABC` coupon + `neck_rib_sample` (`-0.5 mm` Z-sink, `PLA Orange`), log fit/calipers in `TRACKER.md`, and drape-test the contoured sleeve swatch (`207.2 → 148.3 mm` W).
-2. **Sync P0 drift & real sliced weights** — Update `TRACKER.md`, `dashboard/index.html`, and `metrics.json` estimator to replace flat `0.55×` grams (`#001`: `248.5 g`, `#003`: `293.4 g`) and promote `#006` to `v3.2` (`89.0/100`).
-3. **Cut `#001 v1.2` + re-slice `#003` profile** — Add U-base/spine/riser through-cutouts to `#001` (`~141 g` target) and switch `#003` slicer profile to `3w / 5–8%` gyroid (`~140–163 g` target, closed bottom).
+- **Honest `UNTESTED` cap:** All `7 / 7` designs remain physically **`UNTESTED`** — zero `SHIP` badges until real P1S test prints are logged in `TRACKER.md`.
+- **`git push` HTTP `403`:** VM's scoped GitHub token cannot push; local commits are clean and ready on `main`.
+- **Registry & Critic sync drift (`studio_4lane_health_audit`):**
+  - `#007` (`94.5 g`) is missing from `0/6` tracking surfaces (`INDEX.md`, `TRACKER.md`, `dashboard/`, `CALIPER_AND_FIRST_PRINT_CARD.md`) and still needs its Critic audit (`SPEC.md` Habit #3).
+  - `INDEX.md`, `TRACKER.md`, `critic_ralph/reviews/`, `dashboard/index.html`, and `dashboard/trex_v4_interactive_studio.html` lag behind live CAD (`#006 v4.2.1`, `#001 v1.3`, `#003 v1.2`, `#002 v1.2`); `ralph_part3_self_improving/SPEC.md` still contains `social_media_researcher` boilerplate; archived `outputs/trex_v3_organic/trex_v3_truss_stand.stl` (`wt=False`) still sits in `outputs/`.
+- **`ring_studio/` legacy hygiene:** `91` broken relative STL links in `ring_studio/rithem_of_my_heart/HEART_ANTHOLOGY.md` (`rings/` empty), `4` macOS `/Users/YI/...` paths in `RING_BIBLE.md`, `9/13` legacy sandworm STLs non-watertight on disk, plus `-0.11 mm` US 11 sizing drift (`sizing.py`) and `float32` export sliver (`exporters.py`) queued for cleanup.
+
+---
+
+## 5. Top 3 Next Moves
+
+1. **Print first `coupon_varABC` batch & fill caliper card `[NEEDS HUMAN CHECK]`** — Print `#006` + catalog `varABC` coupons (including `#007`'s `18.7 g` hoist coupon), measure real servo/DX8/LiPo/skid dimensions on `CALIPER_AND_FIRST_PRINT_CARD.md`, and log winners in `TRACKER.md`.
+2. **Run Critic audits & sync all studio registries to `7/7` designs (`49/49` watertight)** — Audit `#007 v1.0` and re-score `#006 v4.2.1`, `#001 v1.3`, `#003 v1.2`, `#002 v1.2`, then sync `INDEX.md`, `TRACKER.md`, `dashboard/`, `CALIPER_AND_FIRST_PRINT_CARD.md`, and cross-lane `MEMORY.md`.
+3. **Resolve Part 3 `SPEC.md` boilerplate & `ring_studio/` hygiene** — Replace `social_media_researcher` template in `ralph_part3_self_improving/SPEC.md`, refresh `ring_studio/` exports to `v4.2.1`, patch US mandrel table + `float32` sliver filter, and prune dead `HEART_ANTHOLOGY.md` / `RING_BIBLE.md` links.

@@ -1,10 +1,13 @@
 # Idea-to-Print Production Tracker (`idea-to-print/07_track/TRACKER.md`)
 
+> Print your `varA/B/C` coupons first using [`CALIPER_AND_FIRST_PRINT_CARD.md`](../04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md). Zero designs may enter `SHIP` without physical print logs here.
+
 | ID | Design | Stage | Print Status | VarA/B/C Coupon STL | Material (P1S) | Est. Weight | Critic Score |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `001` | Spektrum DX8 Cradle Stand | `04_test_print` | `UNTESTED` | `outputs/001_dx8_stand/001_dx8_coupon_varABC.stl` | PLA White + Orange rails | `248.5 g` sliced (`~141 g` `v1.2` target) | `76.5 / 100` |
-| `002` | 1/10 RC Crawler Garage Kit | `04_test_print` | `UNTESTED` | `outputs/002_rc_crawler_garage/002_garage_coupon_varABC.stl` | PLA Orange | `~123.4 g` | `79.0 / 100` |
-| `003` | Tech Deck Obstacle Pack | `04_test_print` | `UNTESTED` | `outputs/003_techdeck_obstacles/003_techdeck_coupon_varABC.stl` | PLA White + Orange keys | `293.4 g` sliced (`~140–163 g` target) | `77.5 / 100` |
-| `004` | Parametric Sculpted Ring | `02_cad` | `UNTESTED` | Pending user US ring size | PLA White (fit) / Cast Metal | `~4 g` (fit test) | `72.5 / 100` |
+| `001` | Spektrum DX8 Cradle Stand (`v1.3`) | `04_test_print` | `UNTESTED` | `outputs/001_dx8_stand/001_dx8_coupon_varABC.stl` | PLA White + Orange rails | `~157.5 g` body+rails (`1-shell`, `2.05%` OH) | **`82.0 / 100`** |
+| `002` | 1/10 RC Crawler Garage Kit (`v1.2`) | `04_test_print` | `UNTESTED` | `outputs/002_rc_crawler_garage/002_garage_coupon_varABC.stl` | PLA Orange | `~168.0 g` (`5/5` wt incl. shackles & rack) | **`82.5 / 100`** |
+| `003` | Tech Deck Obstacle Pack (`v1.2`) | `04_test_print` | `UNTESTED` | `outputs/003_techdeck_obstacles/003_techdeck_coupon_varABC.stl` *(incl. male key!)* | PLA White + Orange keys | `~223.8 g` (`5w+10%` collector heft) | **`83.0 / 100`** |
+| `004` | Parametric Sculpted Ring | `02_cad` | `UNTESTED` | Pending user US ring size (`ring_studio/` Linux fixed!) | PLA White (fit) / Cast Metal | `~4 g` (fit test) | `72.5 / 100` |
 | `005` | Static Heli Bench Cradle | `04_test_print` | `UNTESTED` | `outputs/005_static_heli_rack/005_heli_coupon_varABC.stl` | PLA White + Orange | `~280.9 g` | `76.0 / 100` |
-| **`006`** | **Walking T-Rex Mech `v4.1` (DX8)** | `04_test_print` | `UNTESTED` | `outputs/trex_v4_walker/trex_v4_00_coupon_varABC.stl` (`~10.4 g`) | PLA White + Orange + Support PLA | `~529.4 g` (`12/12` wt) | **`91.0 / 100`** |
+| **`006`** | **Walking T-Rex Mech `v4.2.1` (DX8)** | `04_test_print` | `UNTESTED` | `outputs/trex_v4_walker/trex_v4_00_coupon_varABC.stl` (`~10.4 g`) | PLA White + Orange + Support PLA | `~610.9 g` (`12/12` `SPEC v002` DFM) | **`92.5 / 100`** |
+| **`007`** | **1/10 RC Articulated Engine Hoist (`v1.1`)** | `04_test_print` | `UNTESTED` | `outputs/007_rc_engine_hoist/007_hoist_coupon_varABC.stl` *(incl. male plug!)* | PLA Orange + PLA White | `~117.9 g` (`3/3` wt, `<=195 mm`, 4 casters) | **`88.5 / 100`** |

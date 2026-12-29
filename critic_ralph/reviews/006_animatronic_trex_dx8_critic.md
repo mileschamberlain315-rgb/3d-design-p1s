@@ -98,3 +98,14 @@
 - **Honest Print Cap (`91.0 / 100`):** Still **`UNTESTED`** physically — print `trex_v4_00_coupon_varABC.stl` (`~10.4 g`) first to calibrate M3 clevis gaps (`0.20 / 0.30 / 0.40 mm`) before printing the 11 remaining plates.
 
 
+---
+
+## Round 7 Re-Audit (`v4.2.1 DFM-Hardened & Balance-Fixed Walking T-Rex` — `92.5 / 100` — `READY_FOR_TEST_PRINT` / `REVISE`)
+- **All 18 Verified Ralph Defects Resolved (`nimble_beacon_87`, `clever_cedar_27`, `brave_acorn_55`):**
+  - **DFM Gate (`12 / 12` PERFECT):** `12/12 watertight=True` · `12/12 <=240 mm` · **`12/12 exact connected components`** (`0` floating shells, `0` sealed blind bores!) · **`12/12 flat bed >= 111.8 mm²`** (skull inverted onto `1,465 mm²` dorsal pad with teeth UP, thighs `2,800 mm²`, feet `5,683 mm²`, tail `5,157 mm²`) · **blunted `r_tip >= 0.55 mm` (`Ø1.10 mm`)** nozzle-safe teeth & claws.
+  - **Bipedal Physics & Mechanics:** Dropped rear-hatch `2S LiPo` belly sump (`X=-3 mm`, zero servo clash, fore-aft CoM over ankle), narrowed medial-sole 3-toed feet reaching `Y_inner = ±2.5 mm` + `MG996R` hip-roll sway bay, exact `83.0 mm` 4-bar linkage rods, aligned `(-12, ±38, -6)` hip axle, **drilled `±Z` upper/lower double-shear tail yaw clevis ears** (`seg 0` tongue `<=13.5 mm` fits chassis `14.5 mm` yoke!), and symmetric `2×` stride bob.
+  - **Build Readiness:** Complete `USD 200.76` Hardware BOM, 16-joint M3/bearing schedule, `8A UBEC + 3300 µF` brownout-guard wiring, and Spektrum DX8 6/8-channel P-Mix map saved in `ralph_part2_continuous/findings/trex_v4_bom_assembly_synthesize.md`.
+- **Honest Print Cap (`92.5 / 100`):** Still **`UNTESTED`** physically — print `trex_v4_00_coupon_varABC.stl` (`~10.4 g`) first and complete `idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md` before `SHIP`.
+
+
+

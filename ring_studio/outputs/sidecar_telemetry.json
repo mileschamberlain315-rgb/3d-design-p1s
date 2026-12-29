@@ -1,8 +1,8 @@
 {
   "status": "ring_rendered",
-  "revision": 321,
-  "vertices": 657426,
-  "triangles": 219142,
+  "revision": 322,
+  "vertices": 249606,
+  "triangles": 83202,
   "canvas_width": 560,
   "canvas_height": 472,
   "dom_metrics": {
@@ -31,11 +31,11 @@
       472
     ],
     "grid_scroll_top": 0,
-    "hud_faces_text": "187,006",
-    "ds_weight_text": "41.36 g",
+    "hud_faces_text": "83,202",
+    "ds_weight_text": "11410.56 g",
     "visibility_state": "visible",
     "webgl_context_lost": false
   },
-  "stl_url": "/outputs/ring_sandworm_lattice_us9.stl?t=1794357938158",
-  "timestamp": "2026-12-29T04:10:59.226Z"
+  "stl_url": "/outputs/ring_trex_walking_mech_us9.stl?t=1798522116748",
+  "timestamp": "2026-12-29T05:28:50.042Z"
 }

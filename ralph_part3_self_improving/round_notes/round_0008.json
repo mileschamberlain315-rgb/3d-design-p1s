@@ -1,0 +1,25 @@
+{
+  "round": 8,
+  "timestamp": "2026-12-29T15:51:00+00:00",
+  "agent": "curious_owl_61",
+  "spec_version": 2,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "trimesh_dfm",
+  "topic_key": "trex_v421_dfm_reaudit",
+  "verdict": "UPDATED",
+  "useful": 5,
+  "hits": 8,
+  "searches": [
+    "SPEC v002 [GATE:CAD_DFM_ASSERT] across 17 STLs (42 comps)",
+    "Moller-Trumbore raycast 59/59 bores",
+    "coplanar tooth cap cluster check"
+  ],
+  "sources": [
+    "outputs/trex_v4_walker/",
+    "outputs/001_dx8_stand/",
+    "outputs/003_techdeck_obstacles/"
+  ],
+  "friction": "003 metrics.json omits expected_components; local throat ray needed for jaw MG90S horn",
+  "summary": "17/17 STLs (42/42 comps) pass all hard SPEC v002 DFM gates: 59/59 open bores, 28/28 blunted tooth caps, 216mm2/collar neck bed"
+}

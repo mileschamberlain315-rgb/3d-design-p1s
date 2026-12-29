@@ -33,3 +33,13 @@
     - `002_jack_stands_4x_flatpin.stl`: `206.0 × 94.0 × 47.0 mm`, `~72.6 g`
     - `002_recovery_boards_2x.stl`: `132.0 × 86.0 × 7.2 mm`, `~34.7 g`
 - **Honest Print Cap:** Still **`UNTESTED`** physically until `002_garage_coupon_varABC.stl` is printed.
+
+---
+
+## Round 3 Re-Audit (`v1.2 Scale Accessories Expansion` — `82.5 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Upgrades Verified (`brave_owl_22` Round 7):**
+  - Added `002_scale_tow_shackles_pair.stl` (`48.09 × 35.08 × 7.80 mm`, `4/4` watertight bodies, `2.90 mm` M2.5 bore, `~3.1 g` PLA Orange, support-free).
+  - Added `002_scale_jerry_can_rack.stl` (`88.00 × 53.85 × 47.00 mm`, `3/3` watertight bodies, `0.25 mm/side` exact sliding clearance, `2.6–3.0 mm` walls, M3 bulkhead holes, `~42.9 g`, support-free).
+  - **5 / 5 STLs `watertight=True` · 5 / 5 `<=240 mm` · 5 / 5 `bed >= 50 mm²`** (`~168.0 g` combined).
+- **Honest Print Cap (`82.5 / 100`):** Still **`UNTESTED`** physically until `002_garage_coupon_varABC.stl` is printed and logged in `TRACKER.md`.
+
