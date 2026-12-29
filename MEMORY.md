@@ -1,0 +1,32 @@
+# MEMORY.md — Durable Studio Knowledge & Lessons Learned
+
+## Hardware & Material Facts (Verified)
+- **Printer:** Bambu Lab P1S (`256×256×256 mm` enclosed CoreXY, stock `0.4 mm` stainless nozzle, max `300 °C` hotend / `100 °C` bed).
+- **Active Filaments:** `PLA Orange`, `PLA White`, `White Support PLA` (support interface layer ONLY — never structural).
+- **Chamber Rule:** PLA needs top glass propped or door cracked (`<35–40 °C`) to prevent heat creep. ABS/ASA needs closed chamber + preheated bed. TPU goes on external spool, NEVER in AMS.
+- **Orange → White AMS Purge:** Always set flush volume `~500–600 mm³` to prevent peach/salmon bleed on white skull/bone parts.
+
+## Verified Electronics Datasheets (Animatronic T-Rex #006)
+- **Transmitter on hand:** Spektrum DX8 (`DSMX/DSM2`).
+- **Lemon Rx LM0080** (6-ch DSMP/DSMX): `42×23 mm`, `2.3 g`, `3.5–8.5 V`, `~$19.99` *(best value)*.
+- **Spektrum AR620** (6-ch DSMX): `32.1×26.4×17.9 mm`, `8 g`, `3.5–9 V`, internal antenna *(alt upgrade)*.
+- **DS3218MG** (Neck Pitch): `40.0×20.0×40.5 mm`, `~60 g`, `19 kg·cm @ 5V / 21.5 kg·cm @ 6.8V`, 25T spline (`5.9 mm`).
+- **MG996R** (Neck Yaw): `40.7×19.7×42.9 mm`, `55 g`, `9.4 kg·cm @ 4.8V / 11 kg·cm @ 6V`.
+- **MG90S** (Jaw + Forearms): `22.8×12.2×28.5 mm`, `13.4 g`, `1.8 kg·cm @ 4.8V / 2.2 kg·cm @ 6V`, 20T spline (`4.9 mm`).
+- **Power:** Dedicated **5V/6V 5A UBEC** (Hobbywing style) + 2S LiPo or 6V 5A wall adapter. Never run DS3218 + MG996R off bare receiver regulator.
+
+## Reference Video Lessons (`3d prints photos`)
+- Video 1 (`@c07arex`): Walking T-Rex has horizontal crouching stance, heavy tail counterbalance, and subtle rhythmic pitch/bob (`±3–5°`) paired with jaw bounce.
+- Video 2 (`@dino_kimchi`): Animatronic T-Rex head/neck uses sculpted skull + hinged jaw (`~40°`) + S-curved tapered ribbed neck (`9–11` oval ribs) + rounded chest shroud + triangulated truss pedestal on flat weighted base.
+- **Critical Cloth-Sleeve Rule:** Bare thin metal ribs & external pushrods snag and telegraph through thin stretch fabric! **ALWAYS** widen & fillet outer rib crowns (`≥6–8 mm` width, `R ≥ 3.0 mm` rounded edge) and run ALL wires/pushrods internally.
+
+## Rejected / Cooldown Ideas
+- Generic flexi-dragons / Benchy clones (oversaturated — 14-day cooldown).
+- PLA car dash clips / exterior ski mounts (heat warp `~55 °C` — requires PETG/ABS/ASA).
+- High-RPM flight-critical RC rotors (safety hazard — static racks/stands only).
+
+## Open Physical Verification Gaps (Need User Input)
+- Real caliper check on chosen servo brand batch (DS3218/MG996R/MG90S ear hole spacing varies `±0.3 mm` across clones).
+- Exact stretch cloth sleeve thickness & unstretched diameter (e.g., 4-way Lycra/spandex sock).
+- Failed test-print photos in `reference_inputs/failed_prints/` (none uploaded yet).
+- Desired ring-maker template US size & metal vs. PLA test goal.

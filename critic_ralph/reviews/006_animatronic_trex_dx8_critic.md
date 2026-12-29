@@ -1,0 +1,43 @@
+# Critic Audit — #006 Animatronic T-Rex (Spektrum DX8 Rig) — Round 1 (`v1.0`)
+
+- **Agent Lane:** `critic_ralph/` (Independent Critic Agent)
+- **Design Audited:** `designs/006_animatronic_trex_dx8.md` (`v1.0`) + `worker_ralph/cad/trex_animatronic_dx8.scad` + `outputs/trex_plates/metrics.json`
+- **Rubric:** `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200 rules`, `100 pts`)
+- **Hard Gate:** `critic_ralph/HARD_20_DONTS_AND_20_DOS.md`
+- **Print Status:** **`UNTESTED`** *(cannot award `SHIP` without physical print evidence in `TRACKER.md`!)*
+
+## Round 1 Score Breakdown (`79.5 / 100` — Verdict: `REVISE`)
+| Section | Score | Key Evidence |
+| :--- | :--- | :--- |
+| 1. Originality, IP & Category Fit | **9.5 / 10** | 100% original OpenSCAD geometry, `Copy Skeleton` + `Learn CAD Technique` cited, zero logos. |
+| 2. Buyer Appeal & Demographic | **8.0 / 10** | Smooth `R=3.0 mm` cloth-drape ribs excel for 18–45+ collectors; missing sculpted `skull_upper` STL lowers display readiness. |
+| 3. Mesh Integrity & CAD | **9.0 / 10** | **All 6 STLs `watertight=True`** via `trimesh`. Clean parameterized top variables. |
+| 4. P1S Build Volume & Orientation | **7.0 / 10** | **FAIL MARGIN:** `trex_02_neck_rib_pack.stl` bbox is **`253.88 × 211.0 mm`** — only `2.12 mm` from P1S `256 mm` edge! Leaves zero room for brims/purge line. |
+| 5. Structural Strength & Overhangs | **8.5 / 10** | `wall_min = 2.6 mm` (`≥2.0 mm` pass), smooth rounded rib edges, flat bed trim present. |
+| 6. Tolerances, Joints & Fasteners | **8.5 / 10** | `coupon_varABC` (`0.20/0.30/0.40 mm`) built & watertight; servo ear screw-hole spacing still `PENDING CALIPER VERIFICATION`. |
+| 7. Materials, AMS & Slicing | **8.0 / 10** | Leverages on-hand PLA Orange + PLA White + Support PLA interface; `Orange→White` flush `550 mm³` documented. |
+| 8. Electronics & Kinematics | **8.0 / 10** | Verified `DS3218MG` (`40×20×40.5`), `MG996R` (`40.7×19.7×42.9`), `MG90S` (`22.8×12.2×28.5`), `Lemon Rx` (`42×23`), `5A UBEC` all included. |
+| 9. Visual Verification & Docs | **7.0 / 10** | Interactive 3D Viewer built & Drive video keyframes saved; lacks exported `skull_upper` STL preview. |
+| 10. Continuous Tracking & Tests | **6.0 / 10** | Tracked in `TRACKER.md` & `MEMORY.md`, **deducted honestly** because physical `varA`/`varB`/`varC` print is still `UNTESTED`. |
+| **TOTAL** | **`79.5 / 100`** | **Verdict: `REVISE` (Ready for CAD Fix + Coupon Print)** |
+
+## Hard 20 Gate Check
+- Critical Fails: **0** (all meshes watertight, zero copyrighted IP, no unsafe high-RPM rotors).
+- Warnings: **DN-04 margin risk** (`253.88 mm` near `256 mm`), **DN-19** (`UNTESTED` — physical print required before `SHIP`).
+
+## Top 4 Concrete Fixes for `worker_ralph` (Round 2)
+1. **Tighten `neck_rib_pack` plate spacing** so X-extent drops from `253.88 mm` to **`≤230 mm`** (leaves safe `≥13 mm` margin for brim & P1S purge line!).
+2. **Add exportable `skull_upper` module** (hollow sculpted cranium, brow ridges, orbital cavities, nose ridge) to `trex_animatronic_dx8.scad` and export `trex_07_skull_upper.stl`.
+3. **Update `designs/006_animatronic_trex_dx8.md`** with exact `trimesh` volumes, grams, and realistic total plate weight (`~580 g` solid-factor estimate across all 6+ plates).
+4. **Keep `UNTESTED` badge honest** until user prints `trex_01_coupon_varABC.stl`.
+
+
+---
+
+## Round 2 Re-Audit (`v1.1` — `84.0 / 100` — Verdict: `REVISE / READY_FOR_TEST_PRINT`)
+| Upgrade Checked | Result | Verified Metric |
+| :--- | :--- | :--- |
+| `neck_rib_pack` P1S plate margin | **IMPROVED** | `253.88 mm` → **`243.88 × 210.0 mm`** (`12.12 mm` total X margin inside `256 mm` bed) |
+| Exportable hollow `skull_upper` STL | **ADDED & WATERTIGHT** | `trex_07_skull_upper.stl`: `117.0 × 52.0 × 50.5 mm`, `104.6 cm³`, `~71.3 g`, `watertight=True` |
+| Total 7-plate mesh health | **7 / 7 PASS** | Every single exported `.stl` in `outputs/trex_plates/metrics.json` is `watertight=True` & `fits_p1s_256=True` |
+| Physical test-print verification | **STILL PENDING** | Honest cap below `SHIP`: **`84.0 / 100` (`REVISE / READY_FOR_TEST_PRINT`)** until `trex_01_coupon_varABC.stl` is printed & measured |

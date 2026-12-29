@@ -1,0 +1,11 @@
+{
+  "name": "ring-3d-creator",
+  "displayName": "3D Ring Creator Studio",
+  "version": "2.0.0",
+  "description": "Interactive 3D Ring CAD Studio Sidecar & Skill: convert sketches/blueprints into watertight 2-manifold 3D-printable rings (.STL, .3MF, .OBJ, .STP) with live sliders, history & checkpoints, and source image inspection alongside Antigravity chat.",
+  "suggestedPrompts": [
+    "Open the 3D Ring Studio and calibrate my ring to US Men's Size 11",
+    "Make the sandworm teeth sharper with 6 concentric tiers and 1.2mm lattice ribs",
+    "Save a checkpoint for the current 3D ring design and verify dropshipper printability"
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "part": "coupon_varABC",
+    "file": "trex_01_coupon_varABC.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Draft",
+    "watertight": true,
+    "triangles": 840,
+    "bbox_mm": [
+      166.0,
+      56.0,
+      8.0
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 53.22,
+    "est_grams": 36.3,
+    "est_minutes": 76,
+    "size_bytes": 122649
+  },
+  {
+    "part": "neck_rib_pack",
+    "file": "trex_02_neck_rib_pack.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Standard",
+    "watertight": true,
+    "triangles": 9056,
+    "bbox_mm": [
+      243.88,
+      210.0,
+      10.2
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 237.0,
+    "est_grams": 161.6,
+    "est_minutes": 339,
+    "size_bytes": 1659150
+  },
+  {
+    "part": "skull_collar",
+    "file": "trex_03_skull_collar.stl",
+    "filament": "PLA White",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 2416,
+    "bbox_mm": [
+      62.0,
+      62.0,
+      18.7
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 22.82,
+    "est_grams": 15.6,
+    "est_minutes": 33,
+    "size_bytes": 444735
+  },
+  {
+    "part": "jaw_lower",
+    "file": "trex_04_jaw_lower.stl",
+    "filament": "PLA White",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 1728,
+    "bbox_mm": [
+      133.0,
+      68.0,
+      23.0
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 53.14,
+    "est_grams": 36.2,
+    "est_minutes": 76,
+    "size_bytes": 304107
+  },
+  {
+    "part": "servo_tray_dx8",
+    "file": "trex_05_servo_tray_dx8.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Strength",
+    "watertight": true,
+    "triangles": 520,
+    "bbox_mm": [
+      148.0,
+      116.0,
+      12.0
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 161.3,
+    "est_grams": 110.0,
+    "est_minutes": 231,
+    "size_bytes": 76556
+  },
+  {
+    "part": "pedestal_base",
+    "file": "trex_06_pedestal_base.stl",
+    "filament": "PLA White",
+    "profile": "0.20mm Strength",
+    "watertight": true,
+    "triangles": 556,
+    "bbox_mm": [
+      210.0,
+      170.0,
+      10.0
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 322.96,
+    "est_grams": 220.3,
+    "est_minutes": 463,
+    "size_bytes": 84971
+  },
+  {
+    "part": "skull_upper",
+    "file": "trex_07_skull_upper.stl",
+    "filament": "PLA White",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 1736,
+    "bbox_mm": [
+      117.0,
+      52.0,
+      50.5
+    ],
+    "fits_p1s_256": true,
+    "volume_cm3": 104.58,
+    "est_grams": 71.3,
+    "est_minutes": 150,
+    "size_bytes": 301417
+  }
+]
