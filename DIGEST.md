@@ -1,22 +1,25 @@
 # DIGEST.md — Studio Calm 1-Page Executive Brief
 
-- **Date:** 2026-12-29 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s`
-- **Hardware:** Bambu Lab P1S (`256³ mm`, stock `0.4 mm` stainless nozzle) · `PLA Orange` · `PLA White` · `White Support PLA` (interface only) · `Spektrum DX8`
+- **Date:** 2026-12-29 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s` | **Spec:** `v002`
+- **Systems Active:** **Part 1** (`plan_ralph.py`, `5/5` done) · **Part 2** (`continuous_ralph.py` + `CONSTITUTION.md` + `MEMORY.md` + `SEED_BACKLOG.md`) · **Part 3** (`self_improving_ralph.py` + `SAFETY_RULES.md` + `.safety.lock` verified `OK`) · **4 Agent Lanes** (`ref_ralph` / `worker_ralph` / `critic_ralph` / `website_ralph`).
 
-## Active Studio Wins
-- **Part 1 Plan Ralph (`phase 1 3d design/`):** **`5 / 5 (100%)`** dependency-gated plans verified with `--verify-artifact`.
-- **Google Drive Video Tear-Down (`ref_ralph/`):** Inspected both real videos (`@c07arex` walk bob & `@dino_kimchi` animatronic T-Rex head/neck/chest rig) and extracted contact sheets + 80-rule teardown.
-- **Hero #006 Animatronic T-Rex (DX8):** Upgraded in Round 2 with **safe `≤230 mm` plate margin** + **hollow sculpted `skull_upper`** + **9 smooth cloth-drape toroidal-oval neck ribs (`R=3.0 mm`)** + **verified DX8 electronics (`Lemon Rx LM0080` / `DS3218MG` / `MG996R` / `MG90S` / `5A UBEC`)**.
-- **Interactive Studio Artifacts:** `dashboard/index.html` + `dashboard/trex_viewer.html` + pinned sidebar artifacts (`3d_product_studio_hub.html`, `trex_3d_studio_viewer.html`).
+## Full Critic Sweep (6 / 6 Audited — Zero Pending!)
+- **`#006` Animatronic T-Rex (DX8):** **`84.0 / 100`** (`REVISE` / Coupon Ready) — **7/7 watertight STLs**, max X **`243.88 mm`**, `~651.3 g` total (`~36.3 g` coupon).
+- **`#004` Parametric Sculpted Ring:** **`72.5 / 100`** (`REVISE`) — full `ring_studio/` cloned (`17 MB`, portable `sidecar.json`), waiting on target US size.
+- **`#003` Tech Deck Obstacles:** **`56.5 / 100`** (`DRAFT`) — spec ready, needs `.scad`/`.stl` + metal coping slot.
+- **`#001` Spektrum DX8 Stand:** **`56.0 / 100`** (`DRAFT`) — raise wall target `1.6 → ≥2.0 mm` + build `.scad`.
+- **`#005` Static Heli Bench Cradle:** **`55.0 / 100`** (`DRAFT`) — static-only safe, needs skid tube dims & `.scad`.
+- **`#002` 1/10 RC Crawler Garage Kit:** **`54.5 / 100`** (`DRAFT`) — spec ready, needs `.scad` & flat locking pin.
+- **Self-Review on Myself (`reviews/self_review_001_assistant_audit.md`):** **`78.0 / 100`** (`REVISE` → upgraded to `SPEC v002`; 6 mistakes caught & fixed honestly).
 
 ## Mandatory Post-Loop Report
 ### 1. What I Need / Wish I Had
-- **Digital caliper measurements** on your exact servo batch (`DS3218MG`, `MG996R`, `MG90S` ear-hole spacing varies `±0.3 mm` across vendors) and lower rubber grips on your **Spektrum DX8**.
-- **Stretch cloth sleeve specs** (fabric type, thickness, unstretched diameter) so rib tension can be tuned.
-- **First test-print result & photo** of `outputs/trex_plates/trex_01_coupon_varABC.stl` dropped in `reference_inputs/failed_prints/` or logged in `idea-to-print/07_track/TRACKER.md`.
-- **Target US ring size** (e.g., Women's 4 or Men's 11) + sketch if you want to generate your first custom ring via `ring_studio/`.
+- Digital caliper measurements for `DS3218MG`/`MG996R`/`MG90S` ear spacing & Spektrum DX8 lower grip width.
+- Target stretch cloth sleeve specs (fabric type, thickness, unstretched diameter).
+- First physical test print photo & fit delta of `trex_01_coupon_varABC.stl` in `reference_inputs/failed_prints/`.
+- Target US ring size for `#004` + whether you'd like me to build `.scad`/`.stl` files for `#001–#003` & `#005` next.
 
 ### 2. Anything Running Wrong or Out of Sync
-- **Round 1 caught & fixed:** `trex_02_neck_rib_pack.stl` initially measured `253.88 mm` wide (only `2.12 mm` from P1S edge) — tightened in Round 2 (`≤230 mm` safe margin).
-- **Honest print status:** ALL 6 designs are still **`UNTESTED`** physically, so `#006` is honestly capped at **`REVISE / READY_FOR_TEST_PRINT` (`84.0/100`)** — never falsely marked `SHIP`.
-- **Next CAD upgrade:** Add sculpted brow/cheek detail pass in Blender/CadQuery if desired for museum-close-up realism on `skull_upper`.
+- `git push` still returns HTTP `403` from this VM's scoped token (3 commits ready locally on `main` in `/home/antigravity/3d-design-p1s`).
+- Background server `python3 -m app.main` (`task-127`) exited cleanly after startup log; restart on demand when previewing `ring_studio/`.
+- All 6 designs remain honestly tagged **`UNTESTED`** physically until real P1S prints are logged.
