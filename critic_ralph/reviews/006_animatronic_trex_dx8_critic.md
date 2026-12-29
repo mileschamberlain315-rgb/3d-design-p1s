@@ -88,3 +88,13 @@
   2. Rounded `neck_rib_sample` needs `-0.5 mm` Z-sink or flat bottom land in Bambu Studio for bed adhesion.
   3. **`UNTESTED` physically** — **cannot award `SHIP`** until `coupon_varABC` + a test skull/rib print are logged in `idea-to-print/07_track/TRACKER.md`.
 
+
+---
+
+## Round 6 Re-Audit (`v4.1 Full-Body Walking Mechanical T-Rex` — `91.0 / 100` — `READY_FOR_TEST_PRINT` / `REVISE`)
+- **Reference Fidelity (`IMG_5560`–`IMG_5563`):** Directly matches the user's 4-frame walking mechanical T-Rex — free-standing full-body walker (**no pedestal**), short thick hunched 3-collar neck, arched vertical-rib armor torso + dorsal spine plates, stocky crouched thighs/shins/4-bar linkages, digitigrade ankles, massive flat 3-toed clawed feet, inward-facing forearms, and 10-segment counterbalance tail (`0.78 Hz` / `1.28 s` step gait).
+- **Mesh & CAD (`outputs/trex_v4_walker/metrics.json`):** **`12 / 12 watertight=True` · `12 / 12 safe240=True`** (`~529.4 g` total PLA @ `3w + 15% gyroid`; assembled showcase `83,202 tris`, `512.9 × 132.9 × 224.1 mm`).
+- **True Live Editability (`ring_studio`):** Wired as CAD mode `trex_walking_mech` (`tab: walking-t-rex-mech-v4-1`) inside `ring_studio/` exporting `.STL`/`.3MF`/`.OBJ`/`.STP`/`.GLB` + self-contained interactive 3D sidecar (`trex_v4_interactive_studio.html`) with live sliders for Skull Width, Jaw Angle, Rib Count, Tail Segments, Leg Scale, Foot Width, and Gait Speed.
+- **Honest Print Cap (`91.0 / 100`):** Still **`UNTESTED`** physically — print `trex_v4_00_coupon_varABC.stl` (`~10.4 g`) first to calibrate M3 clevis gaps (`0.20 / 0.30 / 0.40 mm`) before printing the 11 remaining plates.
+
+

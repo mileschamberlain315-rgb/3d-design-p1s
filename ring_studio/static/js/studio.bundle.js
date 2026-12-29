@@ -57569,6 +57569,7 @@ function syncUIWithBuild(build, chatHistory, ringHistory = null) {
   if (archEl) {
     const modeLabels = {
       sandworm_lattice: "Sandworm Blueprint",
+      trex_walking_mech: "Walking T-Rex Mech v4.1",
       multi_view_blueprint: "Multi-View Fusion",
       sketch_relief_signet: "Polar SDF Relief",
       sketch_cutout_cage: "Openwork Cutout Cage",

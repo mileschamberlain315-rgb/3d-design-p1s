@@ -481,6 +481,52 @@ def generate_ring_from_image(
                 "gemstone_spec": dec_params.get("gemstone_spec"),
             }
 
+    if mode == "trex_walking_mech":
+        import sys
+        cad_dir = str(Path(__file__).resolve().parents[3] / "worker_ralph" / "cad")
+        if cad_dir not in sys.path:
+            sys.path.insert(0, cad_dir)
+        from build_trex_v4_walker import assemble_v4_walker, DEFAULT_V4_PARAMS
+
+        # Map ring_studio sliders + explicit trex params cleanly so every slider edits the T-Rex live!
+        t_params = dict(DEFAULT_V4_PARAMS)
+        t_params["scale"] = float(p.get("trex_scale", max(0.75, min(1.25, float(p.get("us_size", 9.0)) / 9.0))))
+        t_params["skull_width_ratio"] = float(p.get("skull_width_ratio", max(0.56, min(0.70, 0.63 * float(p.get("maw_diameter_ratio", 1.0))))))
+        t_params["jaw_open_deg"] = float(p.get("jaw_open_deg", max(0.0, min(42.0, float(p.get("crown_height_mm", 5.95)) * 4.0))))
+        t_params["rib_count"] = int(p.get("rib_count", max(6, min(12, int(round(float(p.get("lattice_density", 16)) * 0.56))))))
+        t_params["tail_segments"] = int(p.get("tail_segments", max(6, min(12, int(round(float(p.get("teeth_tiers", 6)) * 1.6))))))
+        t_params["leg_scale"] = float(p.get("leg_scale", max(0.85, min(1.20, float(p.get("tooth_length_scale", 1.35)) / 1.35))))
+        t_params["foot_width_scale"] = float(p.get("foot_width_scale", max(0.85, min(1.25, float(p.get("bottom_width_mm", 6.2)) / 6.2))))
+        t_params["gait_phase"] = float(p.get("gait_phase", 0.12))
+        t_params["neck_pitch_deg"] = float(p.get("neck_pitch_deg", -6.0))
+        t_params["neck_yaw_deg"] = float(p.get("neck_yaw_deg", 0.0))
+
+        # Scale down 0.15x only for Three.js viewport framing compatibility? No — keep REAL mm (513 mm) so STL export is 1:1 P1S ready!
+        t_res = assemble_v4_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+        s_info = get_ring_size_info(float(p.get("us_size", 9.0)))
+        out_params = dict(p)
+        out_params.update(t_params)
+        out_params["inner_diameter_mm"] = s_info["inner_diameter_mm"]
+        out_params["generator_mode"] = "trex_walking_mech"
+        return {
+            "mesh": t_res["mesh"],
+            "generator": "trex_walking_mech_v4",
+            "generator_mode": "trex_walking_mech",
+            "design_title": "Intricate Walking Mechanical T-Rex v4.1 (Full-Body 12-Plate P1S)",
+            "parameters": out_params,
+            "image_analysis": {
+                **(image_analysis or {}),
+                "detected_archetype": "trex_walking_mech",
+                "detected_features": [
+                    "Articulated 3-Toed Clawed Feet + Flat Pads",
+                    "Digitigrade Ankles + 4-Bar Knee/Hip Linkages",
+                    "Layered Vertical Rib Armor + Hunched Spine",
+                    "Short Muscular Neck + 63% Skull + Hinged Jaw",
+                    "10-Segment Articulated Counterbalance Tail",
+                ],
+            },
+        }
+
     if (
         mode in ("sketch_relief_signet", "sketch_cutout_cage", "shank_wrap_360", "multi_view_blueprint")
         and image_path

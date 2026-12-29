@@ -7,4 +7,4 @@
 | `003` | Tech Deck Obstacle Pack | `04_test_print` | `UNTESTED` | `outputs/003_techdeck_obstacles/003_techdeck_coupon_varABC.stl` | PLA White + Orange keys | `293.4 g` sliced (`~140–163 g` target) | `77.5 / 100` |
 | `004` | Parametric Sculpted Ring | `02_cad` | `UNTESTED` | Pending user US ring size | PLA White (fit) / Cast Metal | `~4 g` (fit test) | `72.5 / 100` |
 | `005` | Static Heli Bench Cradle | `04_test_print` | `UNTESTED` | `outputs/005_static_heli_rack/005_heli_coupon_varABC.stl` | PLA White + Orange | `~280.9 g` | `76.0 / 100` |
-| **`006`** | **T-Rex `v3.2` Organic SDF (DX8)** | `04_test_print` | `UNTESTED` | `outputs/trex_v3_2_organic/trex_v3_2_neck_rib_sample.stl` *(+ `v2.1` `varABC`)* | PLA White + Orange + Support PLA | `~414.8 g` (`5/5` wt + 1 rib) | **`89.0 / 100`** |
+| **`006`** | **Walking T-Rex Mech `v4.1` (DX8)** | `04_test_print` | `UNTESTED` | `outputs/trex_v4_walker/trex_v4_00_coupon_varABC.stl` (`~10.4 g`) | PLA White + Orange + Support PLA | `~529.4 g` (`12/12` wt) | **`91.0 / 100`** |
