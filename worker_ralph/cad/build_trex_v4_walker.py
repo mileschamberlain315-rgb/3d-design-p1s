@@ -55,7 +55,7 @@ DEFAULT_V4_PARAMS: Dict[str, Any] = {
     "foot_width_scale": 1.0,
     "neck_pitch_deg": -6.0,
     "neck_yaw_deg": 0.0,
-    "gait_phase": 0.12,
+    "gait_phase": 0.15,
 }
 
 
@@ -549,9 +549,9 @@ def build_v4_linkage_rod(length: float = 83.0) -> trimesh.Trimesh:
 # 9. Reverse-Jointed Digitigrade Ankle / Metatarsus (Inward Offset to Y=+-26 mm!)
 # ---------------------------------------------------------------------------
 def build_v4_ankle(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
-    # PHYSICS FIX (clever_cedar_27): Slight inward medial jog (-side*10 mm) narrows foot center
-    # from Y=+-42 mm -> Y=+-30 mm while medial sole extends to Y_inner=+-2.5 mm for 1-foot stability!
-    Fx, Fy, Fz = 22.0 * leg_scale, -side * 10.0, -32.0 * leg_scale
+    # PHYSICS FIX v4.3 (Wave 1 Physics Auditor): Recenter ankle Fx from 22 -> 4 mm (-18 mm)
+    # so the grounded foot sole centers beneath the true CoM while keeping the 83 mm 4-bar linkage!
+    Fx, Fy, Fz = 4.0 * leg_scale, -side * 10.0, -32.0 * leg_scale
     parts = [
         mk_cyl(8.0, 11.2, center=(0, 0, 0), axis="y", sections=18),
         mk_strut((0, 0, 0), (Fx, Fy, Fz), r1=8.5, r2=9.5, sections=16),
@@ -569,21 +569,22 @@ def build_v4_ankle(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh
 
 
 # ---------------------------------------------------------------------------
-# 10. Wide Medial-Offset 3-Toed Foot (Reaches Y_inner=+-2.5 mm for 1-Leg Balance!)
+# 10. Wide Medial-Offset 3-Toed Foot (v4.3: -10 mm Sole Recenter + 7 mm L-R Clearance!)
 # ---------------------------------------------------------------------------
 def build_v4_foot(side: float = 1.0, foot_width_scale: float = 1.0) -> trimesh.Trimesh:
     fw = float(foot_width_scale)
-    # Medial inner stability flange shifts inner sole edge close to midline (leaving 5 mm L/R gap!)
+    # v4.3 PHYSICS FIX: -10 mm sole/toe X recenter under ankle pin + trimmed 20 mm medial flange
+    # at Y = -side*14.5*fw -> 7.0 mm neutral L/R clearance (zero foot graze under -11 deg sway!)
+    x_off = -10.0
     med_shift = -side * 8.5 * fw
     parts = [
-        mk_box((46, 42 * fw, 10.0), center=(12, med_shift * 0.65, 5.0)),
-        # Medial sole plate extending to within 2.5 mm of center plane (eliminates -23 mm lateral tip!)
-        mk_box((52, 22 * fw, 7.5), center=(10, -side * 16.5 * fw, 3.75)),
+        mk_box((46, 42 * fw, 10.0), center=(12 + x_off, med_shift * 0.65, 5.0)),
+        mk_box((52, 20 * fw, 7.5), center=(10 + x_off, -side * 14.5 * fw, 3.75)),
         mk_box((22, 5.5, 22.0), center=(0, 11.2, 14.0)),
         mk_box((22, 5.5, 22.0), center=(0, -11.2, 14.0)),
         mk_cyl(8.2, 5.5, center=(0, 11.2, 19.0), axis="y", sections=18),
         mk_cyl(8.2, 5.5, center=(0, -11.2, 19.0), axis="y", sections=18),
-        mk_box((26, 28 * fw, 9.0), center=(-14, med_shift * 0.4, 4.5)),
+        mk_box((26, 28 * fw, 9.0), center=(-14 + x_off, med_shift * 0.4, 4.5)),
     ]
     toe_specs = [
         (0.0,        58.0, 13.0, 11.0),
@@ -598,19 +599,19 @@ def build_v4_foot(side: float = 1.0, foot_width_scale: float = 1.0) -> trimesh.T
             dl = (d1 - d0) + 3.0
             parts.append(mk_box(
                 (dl, tw * (1.0 - seg_idx * 0.14), th * h_fac),
-                center=(dm * ca, dm * sa, 0.5 * th * h_fac),
+                center=(x_off + dm * ca, dm * sa, 0.5 * th * h_fac),
                 rot_euler=(0, 0, ang_deg)
             ))
-            parts.append(mk_cyl(th * 0.45 * h_fac, tw * 1.05, center=(d1 * ca, d1 * sa, th * 0.45 * h_fac), axis="y", sections=14)
-                         .apply_transform(trimesh.transformations.rotation_matrix(a, [0, 0, 1], [d1 * ca, d1 * sa, 0])))
-        parts.append(mk_claw_or_tooth([tlen * 0.86 * ca, tlen * 0.86 * sa, 5.5], [ca, sa, -0.22], length=14.0, r_base=3.8, curve_vec=(0.0, 0.0, -3.2)))
+            parts.append(mk_cyl(th * 0.45 * h_fac, tw * 1.05, center=(x_off + d1 * ca, d1 * sa, th * 0.45 * h_fac), axis="y", sections=14)
+                         .apply_transform(trimesh.transformations.rotation_matrix(a, [0, 0, 1], [x_off + d1 * ca, d1 * sa, 0])))
+        parts.append(mk_claw_or_tooth([x_off + tlen * 0.86 * ca, tlen * 0.86 * sa, 5.5], [ca, sa, -0.22], length=14.0, r_base=3.8, curve_vec=(0.0, 0.0, -3.2)))
     # Blunted rear hallux claw
-    parts.append(mk_claw_or_tooth([-18, -side * 9 * fw, 8.5], [-0.85, -side * 0.35, -0.35], length=10.5, r_base=2.6, curve_vec=(0, 0, -2.0)))
+    parts.append(mk_claw_or_tooth([x_off - 18, -side * 9 * fw, 8.5], [-0.85, -side * 0.35, -0.35], length=10.5, r_base=2.6, curve_vec=(0, 0, -2.0)))
 
     body = b_union(parts)
     cutters = [
         mk_cyl(1.75, 36.0, center=(0, 0, 19.0), axis="y", sections=16),
-        mk_box((220, 220, 30), center=(20, 0, -15.0)),  # razor-flat Z=0 sole!
+        mk_box((240, 220, 30), center=(10, 0, -15.0)),  # razor-flat Z=0 sole!
     ]
     return b_diff(body, cutters)
 
@@ -703,11 +704,11 @@ def assemble_v4_walker(params: Dict[str, Any] | None = None, export_plates: bool
     tail_segs = [build_v4_tail_segment(i, tail_n) for i in range(tail_n)]
     coupon = build_v4_coupon_varABC()
 
-    # Symmetric 2x gait bob (fixes 1x stride limp caught by clever_cedar_27!)
+    # Symmetric 2x gait bob + v4.3 PHYSICS FIX: -11 deg sway leaning OVER grounded stance foot at -54 deg lag!
     hip_z = 138.0 * ls
     body_pitch_deg = -4.0 + 3.5 * math.sin(2.0 * phase)
     body_bob_z = 4.5 * math.cos(2.0 * phase)
-    body_roll_deg = 5.5 * math.sin(phase)  # coupled MG996R hip-roll weight shift!
+    body_roll_deg = -11.0 * math.sin(phase - math.radians(54.0))
     body_T = np.eye(4)
     body_T[:3, :3] = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
     body_T[:3, 3] = [0.0, 0.0, hip_z + body_bob_z]
@@ -787,7 +788,7 @@ def assemble_v4_walker(params: Dict[str, Any] | None = None, export_plates: bool
         T_an = T_ank_j @ R_an
         assembled.append(xf(an_m, T_an))
 
-        T_ft_j = T_an @ trimesh.transformations.translation_matrix([22.0 * ls, -side * 10.0, -32.0 * ls])
+        T_ft_j = T_an @ trimesh.transformations.translation_matrix([4.0 * ls, -side * 10.0, -32.0 * ls])
         R_ft = np.eye(4); R_ft[:3, :3] = Rotation.from_euler("xy", [-body_roll_deg, foot_lvl], degrees=True).as_matrix()
         T_ft = T_ft_j @ R_ft @ trimesh.transformations.translation_matrix([0, 0, -19.0])
         assembled.append(xf(ft_m, T_ft))
@@ -795,7 +796,13 @@ def assemble_v4_walker(params: Dict[str, Any] | None = None, export_plates: bool
     full = trimesh.util.concatenate(assembled)
     if abs(sc - 1.0) > 1e-4:
         full.apply_scale(sc)
-    full = place_on_bed(full)
+    b_pre = full.bounds
+    bed_shift_mm = [
+        -0.5 * float(b_pre[0][0] + b_pre[1][0]),
+        -0.5 * float(b_pre[0][1] + b_pre[1][1]),
+        -float(b_pre[0][2]),
+    ]
+    full.apply_translation(bed_shift_mm)
 
     # --- Export DFM-Hardened 12 Printable Plates (ALL grounded, ALL >=150 mm^2 flat bed!) ---
     plate_rows = []
@@ -874,6 +881,9 @@ def assemble_v4_walker(params: Dict[str, Any] | None = None, export_plates: bool
         "plates": plate_rows,
         "bbox_mm": [round(float(v), 1) for v in full.bounding_box.extents],
         "tris": len(full.faces),
+        "body_T": body_T.tolist(),
+        "T_skull": T_skull.tolist(),
+        "bed_shift_mm": [round(float(v), 4) for v in bed_shift_mm],
     }
 
 

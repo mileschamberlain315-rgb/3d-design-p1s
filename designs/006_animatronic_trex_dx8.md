@@ -2,10 +2,10 @@
 
 - **ID:** `006_animatronic_trex_dx8`
 - **Category:** Articulated Animatronic Scale Models & Mechanical Desk Busts (`SHOULD #6`)
-- **Version:** `v1.0` | **Stage:** `04_test_print` *(CAD & STLs Ready — physical coupon pending)* | **Print Status:** `UNTESTED`
-- **Originality:** **`Copy Skeleton` + `Learn CAD Technique`** from Google Drive `3d prints photos` (`ref_ralph/teardowns/001_trex_drive_videos_teardown.md`) — **100% original parametric OpenSCAD geometry** (zero stolen STLs, zero movie logos).
-- **CAD Source:** [`worker_ralph/cad/trex_animatronic_dx8.scad`](../worker_ralph/cad/trex_animatronic_dx8.scad)
-- **Exported STLs:** `outputs/trex_plates/trex_01_coupon_varABC.stl` through `trex_06_pedestal_base.stl` + `metrics.json`
+- **Version:** `v4.3` *(walker; supersedes v1.0–v4.2.1)* | **Stage:** `04_test_print` *(CAD & STLs Ready — physical coupon pending)* | **Print Status:** `UNTESTED`
+- **Originality:** **`Copy Skeleton` + `Learn CAD Technique`** from Google Drive `3d prints photos` (`ref_ralph/teardowns/001_trex_drive_videos_teardown.md`) — **100% original parametric CAD geometry** (zero stolen STLs, zero movie logos).
+- **CAD Source:** [`worker_ralph/cad/build_trex_v4_walker.py`](../worker_ralph/cad/build_trex_v4_walker.py) *(v4.3)* · legacy [`trex_animatronic_dx8.scad`](../worker_ralph/cad/trex_animatronic_dx8.scad)
+- **Exported STLs:** `outputs/trex_v4_walker/trex_v4_00_coupon_varABC.stl` through `trex_v4_11_tail_segments.stl` + `trex_v4_assembled_walker.stl` + `metrics.json`
 
 ## Buyer Hook (`rules/DEMOGRAPHIC.md`)
 Adults & collectors (18–45+) get a **museum-grade, Spektrum DX8-controlled animatronic T-Rex bust/neck rig** with an **S-curved smooth ribbed neck** engineered specifically so a **small 4-way stretch cloth sleeve** drapes seamlessly over it like living reptile musculature — no sharp exposed hardware, no snagging wires, printable cleanly on a **Bambu Lab P1S**.
@@ -65,3 +65,36 @@ Adults & collectors (18–45+) get a **museum-grade, Spektrum DX8-controlled ani
 - **Neck Yaw (×1):** **MG996R** (`11 kg·cm`, metal gear)
 - **Jaw + Forearms + Tail Sway (×4):** **MG90S** (metal gear micro)
 - **Power:** **Hobbywing 5V/6V 5A UBEC** + 2S LiPo (add ballast coins inside hollow tail for ideal CoM balance!)
+
+---
+
+## v4.3 Upgrade — Full Bipedal Mechanical Walking T-Rex (`20/20` Stable Gait, `12/12` P1S DFM PASS)
+- **Status:** `04_test_print` · **`REVISE` (Coupon Ready)** · **`UNTESTED`** *(zero physical prints logged yet — print `trex_v4_00_coupon_varABC.stl` first!)*
+- **CAD Source:** [`worker_ralph/cad/build_trex_v4_walker.py`](../worker_ralph/cad/build_trex_v4_walker.py)
+- **Plates Dir:** `outputs/trex_v4_walker/` (**12 / 12 `watertight=True` · 12 / 12 `safe_240_margin=True`**)
+- **Assembled Envelope:** `521.4 × 118.0 × 220.1 mm` (`trex_v4_assembled_walker.stl`)
+- **Total Est. Filament:** **`~608.9 g`** (`1,291.96 cm³`) · First test coupon: **`~10.4 g`**
+- **4-Angle Verification Render:** [`product_studio/uploads/trex_v4_render.png`](../product_studio/uploads/trex_v4_render.png) *(Front-3/4, Side, Rear-3/4, Top)*
+
+### v4.3 Physics & Kinematic Changelog (Wave 1–2 Upgrades)
+- **20 / 20 Stable Bipedal Walking Gait (`gait_phase = 0.00..0.95`):** Verified across all 20 gait phases in `product_studio/app/physics_engine.py` with hardware-mass coordinate-frame sync (`body_T`/`T_skull` + `bed_shift_mm`) — **`min = +4.32 mm`**, **`max = +36.15 mm` / `+13.6°`** tipping stability at default `gait_phase = 0.15` (double support).
+- **Ankle Fore-Aft Recentering:** Shifted ankle `Fx` **`22 → 4 mm`** (`-18 mm`) to center grounded foot soles under the true combined CoM while preserving the exact **`83.0 mm` 4-bar parallel linkage**.
+- **Foot Sole Recenter & Inter-Foot Clearance:** Applied **`-10 mm` foot sole X-shift** under the ankle pin and trimmed the **medial sole flange to `20 mm`** (`Y = -side × 14.5 mm`), delivering **`7.0 mm` neutral L–R clearance** with zero foot graze during roll sway.
+- **Hip-Roll Sway Sign & Phase Fix:** Corrected inverted roll sign and stance lag to **`-11°` roll at `-54°` phase lag** (`-11.0 * sin(phase - 54°)`), leaning torso mass cleanly *over* the grounded stance foot across single-support phases.
+- **DFM Hardening (`12/12` P1S Bed-Ready):** Every plate is watertight, `<= 240 mm` safe margin, flat-oriented (`BedFlat` verified), single/expected shell count (`0` floating parts), with blunted nozzle-safe claws/teeth and `0.20 / 0.30 / 0.40 mm` `varA/B/C` tolerance coupon.
+
+| Plate STL | Shells | BBox (`mm`) | Safe `≤240` | Est. g | Watertight |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| `trex_v4_00_coupon_varABC.stl` | 1 | `96.0 × 36.0 × 18.0` | ✅ | `10.4 g` | ✅ |
+| `trex_v4_01_skull_upper.stl` | 1 | `115.2 × 68.8 × 46.9` | ✅ | `52.4 g` | ✅ |
+| `trex_v4_02_jaw_lower.stl` | 1 | `98.4 × 67.4 × 25.0` | ✅ | `20.3 g` | ✅ |
+| `trex_v4_03_neck_pack.stl` | 3 | `106.0 × 66.0 × 62.6` | ✅ | `31.3 g` | ✅ |
+| `trex_v4_04_chassis_core.stl` | 1 | `172.0 × 80.0 × 94.0` | ✅ | `189.1 g` | ✅ |
+| `trex_v4_05_torso_ribs_L_R.stl` | 2 | `136.1 × 190.0 × 63.9` | ✅ | `70.7 g` | ✅ |
+| `trex_v4_06_forearms_pair.stl` | 2 | `88.4 × 26.7 × 13.3` | ✅ | `1.7 g` | ✅ |
+| `trex_v4_07_thighs_pair.stl` | 2 | `144.2 × 85.5 × 38.9` | ✅ | `74.9 g` | ✅ |
+| `trex_v4_08_shins_linkages.stl` | 4 | `194.0 × 83.7 × 23.8` | ✅ | `33.0 g` | ✅ |
+| `trex_v4_09_ankles_pair.stl` | 2 | `64.9 × 48.0 × 26.9` | ✅ | `11.2 g` | ✅ |
+| `trex_v4_10_feet_pair.stl` | 2 | `192.7 × 51.0 × 27.1` | ✅ | `29.6 g` | ✅ |
+| `trex_v4_11_tail_segments.stl` | 10 | `187.3 × 123.1 × 41.7` | ✅ | `84.3 g` | ✅ |
+| **Total (`12 / 12` Plates)** | **32** | **All `≤ 194.0 mm` max dim** | **12/12 ✅** | **`608.9 g`** | **12/12 ✅** |

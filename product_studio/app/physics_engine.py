@@ -1,0 +1,416 @@
+"""
+Real 3D Rigid-Body Physics & Stability Engine (`app/physics_engine.py`).
+
+Computes real engineering physics directly on any watertight 3D mesh (Z-up CAD frame, mm units):
+  1. FDM Printed Mass Estimator (`estimate_printed_mass_grams`): shell-perimeter + gyroid infill model
+     calibrated for Bambu Lab P1S (`0.4 mm` nozzle, PLA/PETG/ABS/ASA/TPU densities & spool pricing).
+  2. Exact 3D Center of Mass (CoM) & Moments of Inertia (diagonal + full tensor) combining
+     printed polymer mesh + optional embedded hardware masses (servos, LiPo battery, UBEC, screws).
+  3. Ground Support Polygon via `scipy.spatial.ConvexHull` over vertices contacting the bed
+     (`Z <= z_min + contact_tol_mm`), with automatic degenerate-hull fallback.
+  4. Signed Horizontal Tipping Margin (`mm`) — positive inside support hull, negative outside — plus
+     minimum tipping angle `atan2(margin, com_z)` and directional tipping margins (+X, -X, +Y, -Y).
+  5. Servo Joint Torque Safety Factor (`rated_kg_cm / required_kg_cm`) for articulated/animatronic rigs.
+  6. Three.js 3D Overlay Coordinates (CoM point, ground plumb-line projection, ordered hull loop).
+"""
+from __future__ import annotations
+
+import math
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+import trimesh
+from scipy.spatial import ConvexHull
+
+
+FILAMENT_SPECS: Dict[str, Dict[str, Any]] = {
+    "pla": {
+        "name": "Bambu PLA Basic (Orange / White)",
+        "density_g_cm3": 1.24,
+        "cost_per_kg_usd": 19.99,
+        "nozzle_c": 220,
+        "bed_c": 55,
+        "chamber": "Door / Top Glass OPEN (prevent heat creep)",
+        "yield_mpa": 50.0,
+        "color_hex": "#f97316",
+    },
+    "pla_white": {
+        "name": "Bambu PLA Basic (Jade White)",
+        "density_g_cm3": 1.24,
+        "cost_per_kg_usd": 19.99,
+        "nozzle_c": 220,
+        "bed_c": 55,
+        "chamber": "Door / Top Glass OPEN (prevent heat creep)",
+        "yield_mpa": 50.0,
+        "color_hex": "#f1f5f9",
+    },
+    "petg": {
+        "name": "Bambu PETG HF (Tough / Outdoor)",
+        "density_g_cm3": 1.27,
+        "cost_per_kg_usd": 22.99,
+        "nozzle_c": 245,
+        "bed_c": 70,
+        "chamber": "Door cracked or closed",
+        "yield_mpa": 45.0,
+        "color_hex": "#38bdf8",
+    },
+    "abs": {
+        "name": "Bambu ABS (High-Temp / Car Interior)",
+        "density_g_cm3": 1.05,
+        "cost_per_kg_usd": 24.99,
+        "nozzle_c": 265,
+        "bed_c": 95,
+        "chamber": "Door CLOSED, 15 min preheat",
+        "yield_mpa": 40.0,
+        "color_hex": "#94a3b8",
+    },
+    "asa": {
+        "name": "Bambu ASA (UV / Ski & Outdoor)",
+        "density_g_cm3": 1.07,
+        "cost_per_kg_usd": 29.99,
+        "nozzle_c": 265,
+        "bed_c": 100,
+        "chamber": "Door CLOSED, 15 min preheat",
+        "yield_mpa": 42.0,
+        "color_hex": "#cbd5e1",
+    },
+    "tpu": {
+        "name": "Bambu TPU 95A HF (Flexible Tires / Pads)",
+        "density_g_cm3": 1.21,
+        "cost_per_kg_usd": 35.99,
+        "nozzle_c": 230,
+        "bed_c": 45,
+        "chamber": "External spool (NOT AMS), Door OPEN",
+        "yield_mpa": 26.0,
+        "color_hex": "#334155",
+    },
+}
+
+
+def estimate_printed_mass_grams(
+    mesh_or_volume: Any,
+    surface_area_mm2: Optional[float] = None,
+    material: str = "pla",
+    walls: int = 3,
+    infill_pct: float = 15.0,
+    nozzle_mm: float = 0.4,
+) -> Dict[str, Any]:
+    """
+    Estimate realistic FDM printed mass by partitioning part volume into:
+      - solid perimeter/top/bottom shell volume ≈ min(V, surface_area * shell_thickness * 0.82)
+      - sparse interior infill volume = max(0, V - shell_vol) * (infill_pct / 100)
+    Accepts either a `trimesh.Trimesh` as first arg OR `(volume_mm3, surface_area_mm2)`.
+    """
+    if isinstance(mesh_or_volume, trimesh.Trimesh):
+        vol = abs(float(mesh_or_volume.volume))
+        area = float(mesh_or_volume.area)
+    else:
+        vol = max(0.0, float(mesh_or_volume))
+        area = max(0.0, float(surface_area_mm2 or 0.0))
+
+    mat_key = (material or "pla").lower().strip()
+    if mat_key == "pla_orange":
+        mat_key = "pla"
+    spec = FILAMENT_SPECS.get(mat_key, FILAMENT_SPECS["pla"])
+    w_count = max(1, int(walls))
+    infill_frac = max(0.0, min(1.0, float(infill_pct) / 100.0))
+
+    # Effective shell thickness accounts for wall line width (~0.42 mm) and corner overlap (0.82)
+    shell_t = w_count * (nozzle_mm * 1.05)
+    shell_vol = min(vol, area * shell_t * 0.82)
+    core_vol = max(0.0, vol - shell_vol)
+    effective_vol_mm3 = shell_vol + core_vol * infill_frac
+    effective_vol_cm3 = effective_vol_mm3 / 1000.0
+    solid_vol_cm3 = vol / 1000.0
+
+    density = float(spec["density_g_cm3"])
+    printed_g = effective_vol_cm3 * density
+    solid_g = solid_vol_cm3 * density
+    cost_usd = (printed_g / 1000.0) * float(spec["cost_per_kg_usd"])
+    eff_fill_ratio = (effective_vol_mm3 / vol) if vol > 1e-6 else 1.0
+
+    return {
+        "material_key": mat_key if mat_key in FILAMENT_SPECS else "pla",
+        "material_name": spec["name"],
+        "density_g_cm3": density,
+        "printed_g": round(printed_g, 2),
+        "printed_mass_g": round(printed_g, 2),
+        "printed_volume_cm3": round(effective_vol_cm3, 2),
+        "solid_volume_cm3": round(solid_vol_cm3, 2),
+        "solid_g": round(solid_g, 2),
+        "effective_fill_pct": round(eff_fill_ratio * 100.0, 1),
+        "filament_cost_usd": round(cost_usd, 2),
+        "filament_length_m": round(effective_vol_mm3 / (math.pi * (1.75 / 2.0) ** 2) / 1000.0, 2),
+        "spec": spec,
+    }
+
+
+def _signed_distance_to_convex_polygon_2d(
+    pt: Tuple[float, float],
+    hull_pts: np.ndarray,
+) -> Tuple[float, Dict[str, float]]:
+    """
+    Compute exact signed distance from 2D point `pt = (px, py)` to a CCW convex polygon `hull_pts` (N x 2).
+    Positive = strictly inside hull (stable margin in mm); Negative = outside hull (will tip!).
+    Also computes directional clearance to hull boundary along +X, -X, +Y, -Y.
+    """
+    px, py = float(pt[0]), float(pt[1])
+    n = len(hull_pts)
+    if n < 3:
+        # Degenerate support (line or single point): zero or negative margin
+        dists = np.linalg.norm(hull_pts - np.array([[px, py]]), axis=1)
+        return -float(dists.min()) if len(dists) else -999.0, {
+            "front_plus_x_mm": 0.0,
+            "rear_minus_x_mm": 0.0,
+            "left_plus_y_mm": 0.0,
+            "right_minus_y_mm": 0.0,
+        }
+
+    # Ensure CCW ordering
+    x = hull_pts[:, 0]
+    y = hull_pts[:, 1]
+    area2 = float(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
+    pts = hull_pts if area2 >= 0 else hull_pts[::-1]
+
+    # For CCW polygon, inward normal of edge A->B = (-dy, dx) / len
+    signed_edge_dists = []
+    min_abs_dist_to_seg = float("inf")
+    inside = True
+    p_vec = np.array([px, py], dtype=np.float64)
+
+    for i in range(n):
+        a = pts[i]
+        b = pts[(i + 1) % n]
+        ab = b - a
+        ab_len = float(np.linalg.norm(ab))
+        if ab_len < 1e-9:
+            continue
+        # Left-hand side signed distance (positive inside CCW polygon)
+        ap = p_vec - a
+        cross_z = float(ab[0] * ap[1] - ab[1] * ap[0])
+        sd = cross_z / ab_len
+        signed_edge_dists.append(sd)
+        if sd < -1e-9:
+            inside = False
+
+        # Exact segment distance for outside points
+        t = max(0.0, min(1.0, float(np.dot(ap, ab)) / (ab_len * ab_len)))
+        proj = a + t * ab
+        d_seg = float(np.linalg.norm(p_vec - proj))
+        if d_seg < min_abs_dist_to_seg:
+            min_abs_dist_to_seg = d_seg
+
+    signed_margin = float(min(signed_edge_dists)) if inside else -min_abs_dist_to_seg
+
+    # Ray-polygon distance along +X, -X, +Y, -Y from CoM (px, py)
+    # When CoM is inside hull, t >= 0 is exact clearance to boundary in that direction.
+    # When CoM is outside hull, clamp negative directional projections to the signed margin (no ray-blowup!).
+    dir_margins: Dict[str, float] = {}
+    for name, dx, dy in (
+        ("front_plus_x_mm", 1.0, 0.0),
+        ("rear_minus_x_mm", -1.0, 0.0),
+        ("left_plus_y_mm", 0.0, 1.0),
+        ("right_minus_y_mm", 0.0, -1.0),
+    ):
+        if not inside:
+            # Projected signed slack to hull bounding box along (dx, dy)
+            proj_hull = hull_pts[:, 0] * dx + hull_pts[:, 1] * dy
+            proj_p = px * dx + py * dy
+            dir_margins[name] = round(float(proj_hull.max() - proj_p), 2)
+            continue
+        best_t = float("inf")
+        for i in range(n):
+            a = pts[i]
+            b = pts[(i + 1) % n]
+            ab = b - a
+            ab_len = float(np.linalg.norm(ab))
+            if ab_len < 1e-9:
+                continue
+            nx, ny = ab[1] / ab_len, -ab[0] / ab_len
+            denom = dx * nx + dy * ny
+            if denom > 1e-9:
+                num = (a[0] - px) * nx + (a[1] - py) * ny
+                t_val = num / denom
+                if t_val < best_t:
+                    best_t = t_val
+        dir_margins[name] = round(float(best_t if best_t < 1e6 else 0.0), 2)
+
+    return signed_margin, dir_margins
+
+
+def analyze_mesh_physics(
+    mesh: trimesh.Trimesh,
+    material: str = "pla",
+    walls: int = 3,
+    infill_pct: float = 15.0,
+    hardware_masses: Optional[List[Dict[str, Any]]] = None,
+    servo_specs: Optional[List[Dict[str, Any]]] = None,
+    contact_tol_mm: float = 1.2,
+) -> Dict[str, Any]:
+    """
+    Run full rigid-body physics, Center of Mass, ConvexHull support stability,
+    tipping angles, inertia tensor, and servo torque safety factor analysis on a Z-up mesh.
+    """
+    verts = np.asarray(mesh.vertices, dtype=np.float64)
+    vol_mm3 = abs(float(mesh.volume))
+    area_mm2 = float(mesh.area)
+    z_min = float(verts[:, 2].min())
+    z_max = float(verts[:, 2].max())
+
+    mass_info = estimate_printed_mass_grams(
+        mesh,
+        material=material,
+        walls=walls,
+        infill_pct=infill_pct,
+    )
+    printed_mass_g = float(mass_info["printed_g"])
+
+    # Mesh Center of Mass (fallback to vertex centroid if non-watertight / degenerate)
+    try:
+        mesh_com = np.asarray(mesh.center_mass, dtype=np.float64)
+        if not np.all(np.isfinite(mesh_com)):
+            raise ValueError("non-finite CoM")
+    except Exception:
+        mesh_com = verts.mean(axis=0)
+
+    # Combine printed polymer CoM + discrete hardware masses (servos, LiPo, UBEC, screws)
+    hw_list = list(hardware_masses or [])
+    hw_total_g = 0.0
+    weighted_sum = mesh_com * printed_mass_g
+    hw_breakdown = []
+    for hw in hw_list:
+        m_g = max(0.0, float(hw.get("mass_g", 0.0)))
+        pos = np.asarray(hw.get("pos_mm", [0.0, 0.0, z_min]), dtype=np.float64)
+        hw_total_g += m_g
+        weighted_sum = weighted_sum + pos * m_g
+        hw_breakdown.append({
+            "name": str(hw.get("name", "Hardware")),
+            "mass_g": round(m_g, 2),
+            "pos_mm": [round(float(x), 2) for x in pos],
+        })
+
+    total_mass_g = max(1e-6, printed_mass_g + hw_total_g)
+    total_com = weighted_sum / total_mass_g
+    com_height_mm = max(0.1, float(total_com[2] - z_min))
+
+    # Moments of inertia (g * cm^2) scaled to actual printed mass + parallel-axis shift for hardware
+    try:
+        I_raw = np.asarray(mesh.moment_inertia, dtype=np.float64)
+        if vol_mm3 > 1e-6 and np.all(np.isfinite(I_raw)):
+            # Preserve signs of off-diagonal products of inertia (flip only if mesh volume was inverted)
+            vol_sign = -1.0 if float(mesh.volume) < 0 else 1.0
+            scale_g_cm2 = (printed_mass_g / vol_mm3) / 100.0
+            I_mesh = (I_raw * vol_sign) * scale_g_cm2
+            d = (mesh_com - total_com) / 10.0  # cm
+            I_total = I_mesh + printed_mass_g * (np.dot(d, d) * np.eye(3) - np.outer(d, d))
+        else:
+            I_total = np.zeros((3, 3), dtype=np.float64)
+    except Exception:
+        I_total = np.zeros((3, 3), dtype=np.float64)
+
+    for hw in hw_list:
+        m_g = max(0.0, float(hw.get("mass_g", 0.0)))
+        if m_g <= 0:
+            continue
+        pos = np.asarray(hw.get("pos_mm", [0.0, 0.0, z_min]), dtype=np.float64)
+        d = (pos - total_com) / 10.0  # cm
+        I_total = I_total + m_g * (np.dot(d, d) * np.eye(3) - np.outer(d, d))
+
+    # Ground Support Polygon (ConvexHull of vertices touching bed within contact_tol_mm)
+    contact_mask = verts[:, 2] <= (z_min + float(contact_tol_mm))
+    contact_xy = verts[contact_mask][:, :2]
+    if len(contact_xy) < 3:
+        # Fallback: take lowest 5% of vertices so thin curved bottoms still yield a polygon
+        idx_low = np.argsort(verts[:, 2])[: max(3, min(200, len(verts) // 20))]
+        contact_xy = verts[idx_low][:, :2]
+
+    hull_pts = np.zeros((0, 2), dtype=np.float64)
+    hull_area_mm2 = 0.0
+    try:
+        # Deduplicate rounded points to prevent Qhull coplanar degeneracy
+        uniq_xy = np.unique(np.round(contact_xy, 3), axis=0)
+        if len(uniq_xy) >= 3:
+            hull = ConvexHull(uniq_xy)
+            hull_pts = uniq_xy[hull.vertices]
+            hull_area_mm2 = float(hull.volume)  # In 2D scipy ConvexHull, .volume is polygon area!
+        else:
+            hull_pts = uniq_xy
+    except Exception:
+        hull_pts = contact_xy[: min(len(contact_xy), 16)]
+
+    signed_margin_mm, dir_margins = _signed_distance_to_convex_polygon_2d(
+        (float(total_com[0]), float(total_com[1])),
+        hull_pts,
+    )
+    is_stable = bool(signed_margin_mm > 0.0)
+    tipping_angle_deg = math.degrees(math.atan2(signed_margin_mm, com_height_mm))
+
+    # Servo joint torque safety factors (tau_req = m * g * L -> kg*cm = (mass_g / 1000) * (lever_mm / 10))
+    servo_results = []
+    min_servo_sf: Optional[float] = None
+    for s in (servo_specs or []):
+        rated = max(0.01, float(s.get("rated_kg_cm", 10.0)))
+        load_g = max(0.0, float(s.get("load_mass_g", total_mass_g)))
+        lever_mm = max(0.1, float(s.get("lever_arm_mm", 30.0)))
+        req_kg_cm = (load_g / 1000.0) * (lever_mm / 10.0)
+        sf = rated / max(1e-6, req_kg_cm)
+        if min_servo_sf is None or sf < min_servo_sf:
+            min_servo_sf = sf
+        servo_results.append({
+            "joint": str(s.get("joint", "Joint")),
+            "servo": str(s.get("servo", "Servo")),
+            "rated_kg_cm": round(rated, 2),
+            "required_kg_cm": round(req_kg_cm, 2),
+            "safety_factor": round(sf, 2),
+            "passed": sf >= 2.0,
+        })
+
+    # Physics verdict grade
+    if not is_stable:
+        stability_grade = "UNSTABLE (WILL TIP)"
+    elif tipping_angle_deg < 6.0 or signed_margin_mm < 4.0:
+        stability_grade = "MARGINAL (NARROW STANCE)"
+    elif tipping_angle_deg < 15.0:
+        stability_grade = "STABLE (BALANCED)"
+    else:
+        stability_grade = "ROCK SOLID"
+
+    return {
+        "mass": {
+            "printed_g": round(printed_mass_g, 2),
+            "hardware_g": round(hw_total_g, 2),
+            "total_g": round(total_mass_g, 2),
+            "solid_equivalent_g": mass_info["solid_g"],
+            "effective_fill_pct": mass_info["effective_fill_pct"],
+            "filament_cost_usd": mass_info["filament_cost_usd"],
+            "filament_length_m": mass_info["filament_length_m"],
+            "material_key": mass_info["material_key"],
+            "material_name": mass_info["material_name"],
+            "hardware_breakdown": hw_breakdown,
+        },
+        "center_of_mass_mm": [round(float(x), 2) for x in total_com],
+        "mesh_only_com_mm": [round(float(x), 2) for x in mesh_com],
+        "com_height_above_bed_mm": round(com_height_mm, 2),
+        "inertia_g_cm2": {
+            "Ixx": round(float(I_total[0, 0]), 1),
+            "Iyy": round(float(I_total[1, 1]), 1),
+            "Izz": round(float(I_total[2, 2]), 1),
+        },
+        "stability": {
+            "is_stable": is_stable,
+            "grade": stability_grade,
+            "tipping_margin_mm": round(float(signed_margin_mm), 2),
+            "min_tipping_angle_deg": round(float(tipping_angle_deg), 1),
+            "support_polygon_area_mm2": round(float(hull_area_mm2), 1),
+            "support_vertex_count": int(len(hull_pts)),
+            "directional_margins": dir_margins,
+        },
+        "servos": servo_results,
+        "min_servo_safety_factor": round(min_servo_sf, 2) if min_servo_sf is not None else None,
+        "overlay_3d": {
+            "bed_z_mm": round(z_min, 3),
+            "com_xyz_mm": [round(float(x), 2) for x in total_com],
+            "plumb_ground_xyz_mm": [round(float(total_com[0]), 2), round(float(total_com[1]), 2), round(z_min, 3)],
+            "support_hull_xy_mm": [[round(float(p[0]), 2), round(float(p[1]), 2)] for p in hull_pts],
+        },
+    }

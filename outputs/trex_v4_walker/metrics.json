@@ -147,15 +147,15 @@
     "file": "trex_v4_09_ankles_pair.stl",
     "expected_components": 2,
     "actual_components": 2,
-    "tris": 1196,
+    "tris": 1084,
     "bbox_mm": [
-      98.4,
+      64.85,
       47.95,
-      27.13
+      26.93
     ],
-    "volume_cm3": 27.18,
-    "est_grams": 12.8,
-    "bed_flat_mm2": 135.9,
+    "volume_cm3": 23.69,
+    "est_grams": 11.2,
+    "bed_flat_mm2": 111.1,
     "watertight": true,
     "safe_240_margin": true
   },
@@ -163,15 +163,15 @@
     "file": "trex_v4_10_feet_pair.stl",
     "expected_components": 2,
     "actual_components": 2,
-    "tris": 2682,
+    "tris": 2698,
     "bbox_mm": [
       192.65,
-      51.97,
+      51.0,
       27.08
     ],
-    "volume_cm3": 63.74,
-    "est_grams": 30.0,
-    "bed_flat_mm2": 5682.7,
+    "volume_cm3": 62.79,
+    "est_grams": 29.6,
+    "bed_flat_mm2": 5557.0,
     "watertight": true,
     "safe_240_margin": true
   },

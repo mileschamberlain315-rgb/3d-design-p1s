@@ -1,0 +1,6 @@
+
+# Product Studio runtime DB & caches
+product_studio/outputs/
+product_studio/.pytest_cache/
+**/__pycache__/
+*.pyc

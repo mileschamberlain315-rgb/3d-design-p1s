@@ -164,16 +164,18 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 Animatronic T-Rex (DX8)</option>
+        <option value="006">🦖 #006 Walking T-Rex Mech v4.3 (20/20 Gait)</option>
+        <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.1)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
-        <option value="001">📡 #001 Spektrum DX8 Stand</option>
-        <option value="002">🚙 #002 1/10 RC Crawler Garage Kit</option>
-        <option value="003">🛹 #003 Tech Deck Obstacle Pack</option>
+        <option value="001">📡 #001 Spektrum DX8 Stand (v1.3)</option>
+        <option value="002">🚙 #002 1/10 RC Crawler Garage Kit (v1.2)</option>
+        <option value="003">🛹 #003 Tech Deck Obstacle Pack (v1.2)</option>
         <option value="005">🚁 #005 Static Heli Bench Cradle</option>
       </select>
       <button class="nav-btn" onclick="stepModel(1)">▶</button>
     </div>
     <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+      <a class="btn-exp primary" href="product_studio_replica_live.html" title="Open full interactive 3D Product Studio Replica (WebGL + Live Physics & DFM)">◈ Live Product Studio ↗</a>
       <div class="status-pill"><span class="dot ok"></span>2-Manifold ✓</div>
       <div class="exports">
         <span class="btn-exp primary">.STL</span>
@@ -202,7 +204,7 @@
 
   <nav class="tabs">
     <button class="active" onclick="openTab('controls', this)">◈ Controls &amp; Zones</button>
-    <button onclick="openTab('registry', this)">Designs (6)</button>
+    <button onclick="openTab('registry', this)">Designs (7)</button>
     <button onclick="openTab('kanban', this)">7-Stage Kanban</button>
     <button onclick="openTab('history', this)">History &amp; Diffs</button>
     <button onclick="openTab('notes', this)">Ref Lab &amp; Specs</button>
@@ -237,11 +239,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Walking T-Rex Mech — Parameter Diff (v1.0 → v4.2.1)</h3>
-        <div class="diff-row"><span>Format &amp; Balance</span><span style="color:var(--ok);">Bust → Full-Body Walker (medial feet + dropped LiPo sump)</span></div>
-        <div class="diff-row"><span>DFM Gate (12 Plates)</span><span style="color:var(--ok);">12/12 wt · 12/12 exact shells · 12/12 bed &ge;112 mm²</span></div>
+        <h3>#006 Walking T-Rex Mech — Parameter Diff (v1.0 → v4.3 · SPEC v003)</h3>
+        <div class="diff-row"><span>Bipedal Gait Stability</span><span style="color:var(--ok);">20/20 stable phases (+4.32 to +36.15 mm CoM margin · ±5.5° sway)</span></div>
+        <div class="diff-row"><span>DFM Gate (12 Plates)</span><span style="color:var(--ok);">12/12 wt · 12/12 exact shells · ~608.9 g · 8/8 open ankle/foot bores</span></div>
         <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 92.5/100 (REVISE/TEST)</span></div>
-        <div class="diff-row"><span>Master Watertight STLs</span><span style="color:var(--cyan);">6 / 6 → 49 / 49 PASS (7/7 Designs!)</span></div>
+        <div class="diff-row"><span>Studio &amp; Primitives QA</span><span style="color:var(--cyan);">40/40 pytest PASS · 6/6 mech_primitives · Live WebGL Replica</span></div>
       </div>
     </section>
 
@@ -250,7 +252,7 @@
         <h3>Caliper Measurements &amp; Ref Notes (<code>localStorage</code>)</h3>
         <textarea id="calNotes" rows="3" placeholder="DS3218 / MG996R ear spacing, cloth thickness, US ring size..." oninput="localStorage.setItem('ring_hub_notes', this.value)"></textarea>
         <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:10px; color:var(--text-muted);">Synced in repo: <code>ring_studio/</code> + <code>3d-design-p1s</code></span>
+          <span style="font-size:10px; color:var(--text-muted);">Synced in repo: <code>product_studio/</code> + <code>ring_studio/</code> + <code>3d-design-p1s</code></span>
           <button class="btn-primary" onclick="copyPrompt()">Copy Prompt for AI</button>
         </div>
       </div>
@@ -259,7 +261,7 @@
         <div style="font-size:11px; color:var(--text-muted); line-height:1.5;">
           <strong style="color:var(--text-main);">Printer:</strong> Bambu Lab P1S (256³ mm, stock 0.4 mm nozzle)<br/>
           <strong style="color:var(--text-main);">DX8 Electronics:</strong> Lemon Rx LM0080 (~$19.99) · DS3218MG ×2 · MG996R ×3 · MG90S · 8A UBEC + 3300µF cap<br/>
-          <strong style="color:var(--text-main);">Sidecar Source:</strong> Full <code>breadforthehumans/3d_ring_creator</code> cloned &amp; upgraded inside <code>3d-design-p1s/ring_studio/</code>
+          <strong style="color:var(--text-main);">Interactive WebGL Replica:</strong> <a href="product_studio_replica_live.html" style="color:var(--accent-bright); text-decoration:underline;"><code>product_studio_replica_live.html</code></a> (live 3D physics CoM overlay, DFM audit &amp; <code>product_studio/</code> sidecar)
         </div>
       </div>
     </section>
@@ -280,8 +282,8 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"Walking T-Rex Mech v4.2.1 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"92.5/100", status:"UNTESTED", est:"~610.9 g (12/12 DFM)" },
-  { id:"007", title:"1/10 RC Articulated Engine Hoist v1.1", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"~117.9 g (3 STLs, 4 casters)" },
+  { id:"006", title:"Walking T-Rex Mech v4.3 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"92.5/100", status:"UNTESTED", est:"~608.9 g (20/20 stable gait, 12/12 DFM)" },
+  { id:"007", title:"1/10 RC Articulated Engine Hoist v1.1", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"~122.3 g hoist / 141.3 g w/ coupon (150 g V8 load STABLE)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
   { id:"002", title:"1/10 RC Crawler Garage v1.2", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"~168.0 g (5 STLs)" },
   { id:"001", title:"Spektrum DX8 Stand v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.0/100", status:"UNTESTED", est:"~157.5 g (1-shell, 2% OH)" },

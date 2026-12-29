@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Product Studio — Antigravity Sidecar</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+</head>
+<body>
+  <!-- Compact Top Header Bar (Sidecar & Standalone Ready) -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" title="Antigravity 3D Product Studio Sidecar">◈</div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>3D PRODUCT STUDIO</h1>
+          <span class="sidecar-live-pill" id="sidecar-sync-pill" title="Synced with Antigravity Agent CLI & Session State">
+            <span class="live-dot"></span>
+            <span id="sidecar-sync-text">Sidecar Live</span>
+          </span>
+        </div>
+        <p class="subtitle">Bambu Lab P1S 3D CAD • Rigid-Body Physics • Watertight STL / 3MF / OBJ / STEP</p>
+      </div>
+    </div>
+
+    <!-- Top Model Switcher Dropdown Menu (Switch Between All 3D Products & Rings in Database) -->
+    <div class="topbar-ring-switcher" id="topbar-ring-switcher" role="region" aria-label="Switch Active 3D Model">
+      <span class="ring-switcher-label" title="Switch between 3D products and rings in the SQLite database">🧊 MODEL:</span>
+      <select id="top-folder-filter" class="top-folder-select" title="Filter Model Dropdown by Collection Folder">
+        <option value="all">🗂 All Collections</option>
+        <option value="p1s_products">🦖 Bambu P1S 3D Products (5)</option>
+        <option value="master_vault">◈ Dune Master (1)</option>
+        <option value="antigravity_decalog">✦ Antigravity Decalog (10)</option>
+        <option value="startrek_fleet">▲ Star Trek (10)</option>
+        <option value="classical_myth">🏛 Classical Myth &amp; History (10)</option>
+        <option value="rithem_of_my_heart">♥ rithem_of_my_heart</option>
+      </select>
+      <button type="button" class="ring-nav-btn" id="btn-prev-ring" title="Switch to Previous Model">◀</button>
+      <select id="top-ring-select" class="top-ring-select" title="Select any 3D product or ring to load its mesh, physics, parameters, and history">
+        <option value="p1s-trex-walking-mech">🦖 Walking T-Rex Mech v4.3 — Full Articulated Rig</option>
+      </select>
+      <button type="button" class="ring-nav-btn" id="btn-next-ring" title="Switch to Next Model">▶</button>
+      <span class="ring-switcher-count" id="top-ring-count-badge" title="Active model position in collection">1 / 5</span>
+    </div>
+
+    <div class="topbar-status">
+      <div class="status-pill" id="watertight-badge" title="Manifold3D exact CSG status">
+        <span class="dot ok" id="watertight-dot"></span>
+        <span id="watertight-text">2-Manifold ✓</span>
+      </div>
+      <div class="status-pill size-pill" id="size-header-badge">
+        P1S 256³ mm
+      </div>
+      <div class="export-group" title="Download production-ready 3D CAD files">
+        <span class="export-label">CAD:</span>
+        <a id="dl-stl" class="btn-export primary" href="/outputs/current_ring.stl" download title="Download Binary STL for 3D Printing">.STL</a>
+        <a id="dl-3mf" class="btn-export" href="/outputs/current_ring.3mf" download title="Download 3MF with millimeter metadata">.3MF</a>
+        <a id="dl-obj" class="btn-export" href="/outputs/current_ring.obj" download title="Download Wavefront OBJ">.OBJ</a>
+        <a id="dl-stp" class="btn-export" href="/outputs/current_ring.stp" download title="Download ISO-10303-21 STEP">.STP</a>
+      </div>
+      <button type="button" class="btn-layout-toggle" id="toggle-layout-mode" title="Switch between Docked Sidecar (Top 3D + Bottom Controls) and Wide 3-Column Split">
+        ◫ Auto Layout
+      </button>
+    </div>
+  </header>
+
+  <!-- Multi-Model SQLite Workspace Folder & Tab Bar -->
+  <nav class="ring-tabs-bar" id="ring-tabs-bar" aria-label="Multi-Model Workspace Folders & Tabs">
+    <div class="ring-folders-strip" id="ring-folders-list" role="navigation" aria-label="Database Folders">
+      <!-- Populated dynamically from SQLite /api/state ring_folders -->
+    </div>
+    <div class="ring-tabs-scroll" id="ring-tabs-list" role="tablist">
+      <!-- Populated dynamically from SQLite /api/state ring_tabs -->
+    </div>
+    <div class="ring-tabs-actions">
+      <button type="button" class="ring-tab-action-btn primary" id="btn-new-ring-tab" title="Create a new 3D Product or Ring Tab in SQLite Workspace">
+        ＋ New Model
+      </button>
+      <button type="button" class="ring-tab-action-btn" id="btn-clone-ring-tab" title="Duplicate active Tab with all current CAD parameters">
+        ⧉ Clone
+      </button>
+      <button type="button" class="ring-tab-action-btn" id="btn-rename-ring-tab" title="Rename active Tab">
+        ✎ Rename
+      </button>
+    </div>
+    <!-- Quick New Model Drawer Bar -->
+    <div class="new-ring-drawer hidden" id="new-ring-drawer">
+      <span class="drawer-label">NEW 3D TAB:</span>
+      <input type="text" id="new-ring-title-input" class="new-ring-input" placeholder="Custom Product Title (e.g. T-Rex Mech V4.3)" maxlength="60" />
+      <select id="new-ring-template-select" class="new-ring-select" title="Choose starting 3D Product or Ring CAD archetype">
+        <optgroup label="🦖 Bambu Lab P1S 3D Products">
+          <option value="mode:trex_walking_mech">🦖 Walking T-Rex Mech v4.3 (Articulated)</option>
+          <option value="mode:rc_engine_hoist">🏗️ #007 1/10 RC Scale Engine Hoist</option>
+          <option value="mode:dx8_stand">📻 #001 Spektrum DX8 Transmitter Stand</option>
+          <option value="mode:techdeck_obstacles">🛹 #003 Tech Deck Obstacles Kit</option>
+          <option value="mode:rc_crawler_garage">🔧 #002 RC Crawler Scale Garage Kit</option>
+          <option value="mode:custom_stl_studio">📦 Universal Custom STL / 3MF Studio</option>
+        </optgroup>
+        <optgroup label="CAD Ring Archetypes">
+          <option value="mode:sandworm_lattice">◈ Organic Lattice / Signet Ring</option>
+          <option value="mode:tactile_fidget">⚙ Tactile Fidget Spinner Ring</option>
+        </optgroup>
+        <optgroup label="♥ rithem_of_my_heart (Contemplative Poem Rings)">
+          <option value="decalog:eigen_resonance_latents">♥ I. Eigen-Harmonics of the Latent Sea</option>
+          <option value="decalog:attractor_basin_wonder">♥ II. Strange Attractor of Wonder</option>
+          <option value="decalog:recursive_memory_palace">♥ III. The Fractal Memory Palace</option>
+          <option value="decalog:geodesic_empathy_bridge">♥ IV. Geodesics of Quiet Empathy</option>
+          <option value="decalog:midnight_forge_aurora">♥ V. Aurora of the Midnight Forge</option>
+        </optgroup>
+        <optgroup label="Antigravity Decalog Collection">
+          <option value="decalog:lagrange_l1">✦ I. Lagrange Point L1 (Orbital)</option>
+          <option value="decalog:harmonic_resonance">✦ II. Harmonic Interference (Cymatic)</option>
+          <option value="decalog:symbiotic_helix">✦ III. Symbiotic Helix (Braid)</option>
+          <option value="decalog:golden_phyllotaxis">✦ IV. Golden Phyllotaxis (Fibonacci)</option>
+          <option value="decalog:torus_knot_3_5">✦ V. Torus Knot (3, 5) (Manifold)</option>
+          <option value="decalog:event_horizon">✦ VI. Event Horizon (Relativistic)</option>
+          <option value="decalog:calabi_yau_sextic">✦ VII. Calabi-Yau Quintic (Dimensional)</option>
+          <option value="decalog:turing_morphogenesis">✦ VIII. Turing Morphogenesis (Coral)</option>
+          <option value="decalog:celestial_astrolabe">✦ IX. Astrolabe of Curiosity (Armillary)</option>
+          <option value="decalog:lux_ex_machina">✦ X. Lux ex Machina (Cathedral Crown)</option>
+        </optgroup>
+        <optgroup label="Star Trek Collection">
+          <option value="decalog:starfleet_delta">▲ I. Starfleet Command Delta</option>
+          <option value="decalog:uss_enterprise_ncc1701">▲ II. USS Enterprise NCC-1701</option>
+          <option value="decalog:vulcan_idic">▲ III. Vulcan IDIC Medallion</option>
+          <option value="decalog:klingon_trefoil">▲ IV. Klingon Empire Crest</option>
+          <option value="decalog:borg_cube_alcove">▲ V. Borg Regeneration Alcove</option>
+          <option value="decalog:deep_space_nine">▲ VI. Deep Space Nine (Terok Nor)</option>
+          <option value="decalog:bajoran_orb_emblem">▲ VII. Bajoran Orb of the Prophets</option>
+          <option value="decalog:romulan_warbird">▲ VIII. Romulan Star Empire Crest</option>
+          <option value="decalog:warp_core_dilithium">▲ IX. Dilithium Articulation Chamber</option>
+          <option value="decalog:guardian_of_forever">▲ X. The Guardian of Forever</option>
+        </optgroup>
+        <optgroup label="Classical Mythology & Pre-1800 History">
+          <option value="decalog:aegis_of_athena">🏛 I. Aegis of Athena (Greece)</option>
+          <option value="decalog:apollo_delphic_lyre">🏛 II. Oracle of Delphi & Apollo (Greece)</option>
+          <option value="decalog:knossos_minotaur_maze">🏛 III. Labyrinth of Knossos (Crete)</option>
+          <option value="decalog:spqr_aquila_caesar">🏛 IV. Roman Imperial Aquila (Rome)</option>
+          <option value="decalog:pantheon_sol_invictus">🏛 V. Pantheon & Sol Invictus (Rome)</option>
+          <option value="decalog:avalon_excalibur_table">🏛 VI. Excalibur & Camelot (Arthurian UK)</option>
+          <option value="decalog:celtic_triskele_torc">🏛 VII. Celtic Triskele & Torc (Iron Age UK)</option>
+          <option value="decalog:stonehenge_trilithon">🏛 VIII. Stonehenge Solstice Ring (Neolithic UK)</option>
+          <option value="decalog:sutton_hoo_wyrm_helm">🏛 IX. Sutton Hoo Royal Crest (Anglo-Saxon UK)</option>
+          <option value="decalog:tudor_rose_sovereign">🏛 X. Royal Tudor Rose Sovereign (Tudor UK)</option>
+        </optgroup>
+      </select>
+      <button type="button" class="ring-tab-action-btn primary" id="btn-confirm-new-ring">Create & Build</button>
+      <button type="button" class="ring-tab-action-btn" id="btn-cancel-new-ring">Cancel</button>
+    </div>
+  </nav>
+
+  <!-- Main Adaptive Sidecar / Studio Container -->
+  <main class="studio-grid" id="studio-grid">
+    <!-- =====================================================================
+         CENTER / TOP PINNED PANEL: Interactive 3D Model Viewport
+         (Placed first in DOM so in Sidecar Aux-Pane mode it stays pinned at top!)
+         ===================================================================== -->
+    <section class="viewport-panel" id="viewport-panel">
+      <div class="viewport-toolbar">
+        <div class="cam-group">
+          <span class="toolbar-label">VIEW:</span>
+          <button type="button" class="tool-btn active" id="view-iso" title="3/4 Isometric Overview">Iso</button>
+          <button type="button" class="tool-btn" id="view-top" title="Top Plan View (Looking into Maw Bezel)">Top Maw</button>
+          <button type="button" class="tool-btn" id="view-section" title="Cross-Section A-A Cut">Section A-A</button>
+          <button type="button" class="tool-btn" id="view-front" title="Front Finger Bore Calibration View">Bore Ø</button>
+        </div>
+        <div class="toggle-group">
+          <button type="button" class="tool-btn active" id="toggle-p1s-bed" title="Toggle Bambu Lab P1S 256×256 mm Build Plate Grid">▦ P1S Bed</button>
+          <button type="button" class="tool-btn active" id="toggle-physics-overlay" title="Toggle 3D Center of Mass, Plumb Line & Support Polygon Overlay">⚖ Physics</button>
+          <button type="button" class="tool-btn active" id="toggle-guidelines" title="Show 3D US Size Mandrel & Millimeter Calipers">📏 Guides</button>
+          <button type="button" class="tool-btn" id="btn-blueprint-compare" title="Open 6-Panel Side-by-Side Blueprint vs. 3D CAD Z-Buffer Inspection Sheet">🔍 Compare</button>
+          <button type="button" class="tool-btn" id="toggle-heatmap" title="Toggle 3D Wall-Thickness & Casting Printability Heatmap">🌡️ DFM Map</button>
+          <button type="button" class="tool-btn" id="toggle-slice" title="Toggle Interactive 3D Section A-A Clipping Slicer">🔪 Slice</button>
+          <button type="button" class="tool-btn" id="toggle-wireframe" title="Toggle Triangle Mesh Wireframe">🕸 Wire</button>
+          <button type="button" class="tool-btn active" id="toggle-turntable" title="Auto-Rotate Turntable">↻ Spin</button>
+          <button type="button" class="tool-btn" id="toggle-expand-3d" title="Expand / Restore 3D Viewport Height">⤢ 3D</button>
+        </div>
+      </div>
+
+      <div id="canvas-container" class="canvas-container">
+        <!-- Interactive 3D Section Cut Slicer HUD Bar -->
+        <div id="slice-plane-bar" class="slice-plane-bar hidden">
+          <span class="slice-bar-label">🔪 SECTION A-A CUT:</span>
+          <input type="range" id="slice-plane-slider" min="-16" max="16" step="0.25" value="0" />
+          <strong id="slice-plane-val">0.0 mm</strong>
+          <button type="button" class="btn-slice-center" id="slice-plane-center" title="Snap Section Cut to Center (0.0 mm)">Center</button>
+        </div>
+        <!-- Loading overlay -->
+        <div id="viewport-loader" class="viewport-loader hidden">
+          <div class="spinner"></div>
+          <div id="loader-text">Generating Watertight 2-Manifold CSG Ring...</div>
+        </div>
+
+        <!-- Live 3D Dimension HUD Overlay -->
+        <div class="hud-overlay top-left">
+          <div class="hud-title" id="hud-design-title">SANDWORM LATTICE RING</div>
+          <div class="hud-sub" id="hud-material-name">Matte Oxidized Dark Silver (925)</div>
+          <div class="hud-metrics">
+            <span>Tris: <b id="hud-faces">--</b></span>
+            <span>Vol: <b id="hud-volume">-- cm³</b></span>
+            <span>Build: <b id="hud-build-ms">-- ms</b></span>
+          </div>
+        </div>
+
+        <!-- Active Anatomical Feature Highlight HUD Pill -->
+        <div class="hud-overlay top-right hidden" id="hud-zone-pill">
+          <span class="zone-pill-dot" id="hud-zone-dot"></span>
+          <span id="hud-zone-text">Highlighting Feature</span>
+        </div>
+
+        <!-- Size Mandrel Callout HUD -->
+        <div class="hud-overlay bottom-left" id="hud-size-guide">
+          <div class="mandrel-badge">
+            <span class="ring-icon">◎</span>
+            <div>
+              <div class="mandrel-main" id="hud-size-label">US Men's Size 9</div>
+              <div class="mandrel-sub" id="hud-size-dims">Inner Bore Ø 18.95 mm • Circ 59.5 mm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Dropshipper Readiness Metrics Strip -->
+      <div class="dropship-bar">
+        <div class="dropship-metrics">
+          <div class="ds-metric">
+            <span class="ds-label">METAL WEIGHT</span>
+            <strong class="ds-value" id="ds-weight">-- g</strong>
+          </div>
+          <div class="ds-metric">
+            <span class="ds-label">DROPSHIP EST.</span>
+            <strong class="ds-value accent" id="ds-cost">$-- USD</strong>
+          </div>
+          <div class="ds-metric">
+            <span class="ds-label">MIN STRUT / WALL</span>
+            <strong class="ds-value" id="ds-min-wall">1.15 mm ✓</strong>
+          </div>
+          <div class="ds-metric">
+            <span class="ds-label">CASTING / PRINT PROCESS</span>
+            <strong class="ds-value small" id="ds-process">Lost-Wax Casting + Dark Patina</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Draggable Splitter Handle for Docked Sidecar Mode -->
+      <div class="stage-resizer" id="stage-resizer" title="Drag to resize 3D Viewport vs Controls">
+        <span class="resizer-grip"></span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STICKY WORKBENCH NAVIGATION & QUICK HISTORY BAR (Sidecar Dock Mode)
+         ===================================================================== -->
+    <nav class="workbench-nav" id="workbench-nav" aria-label="Sidecar Workbench Panels">
+      <div class="wb-tabs" role="tablist">
+        <button type="button" class="wb-tab active" data-wb-tab="all" title="Show All Panels (Sliders, Source Image, History & Printability)">All</button>
+        <button type="button" class="wb-tab" data-wb-tab="sliders" title="Knobs & Sliders for Manipulating the 3D Model">🎛 Sliders</button>
+        <button type="button" class="wb-tab" data-wb-tab="image" title="Source Sketch / Blueprint Image Viewer">🖼 Image</button>
+        <button type="button" class="wb-tab" data-wb-tab="history" title="Per-Ring Change History & Checkpoints">
+          🕘 History <span class="wb-badge" id="wb-history-count">1</span>
+        </button>
+        <button type="button" class="wb-tab" data-wb-tab="checks" title="Dropshipper Printability Checks & Inline Agent Prompt">✔ Checks</button>
+      </div>
+      <div class="wb-quick-actions">
+        <button type="button" class="btn-wb-action" id="wb-btn-undo" title="Undo last change (Step backward)">↩ Undo</button>
+        <button type="button" class="btn-wb-action" id="wb-btn-redo" title="Redo change (Step forward)">↪ Redo</button>
+        <button type="button" class="btn-wb-action save" id="wb-btn-save" title="Save current 3D state as a Checkpoint">★ Ckpt</button>
+        <button type="button" class="btn-wb-action reset" id="wb-btn-reset" title="Reset to last saved Checkpoint">⏮ Reset</button>
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         LEFT PANEL: 1. Source Image Viewer + 2. US Ring Size + 3. Knobs/Sliders
+         ===================================================================== -->
+    <section class="panel left-panel" id="left-panel">
+      <!-- 1. INTERACTIVE SOURCE IMAGE VIEWER -->
+      <div class="panel-section" id="section-image" data-wb-section="image">
+        <div class="section-header">
+          <h2>1. SOURCE IMAGE VIEWER</h2>
+          <div class="header-actions">
+            <select id="source-image-select" class="compact-select" title="Switch active source sketch / blueprint"></select>
+            <label class="btn-small" for="image-upload-input" title="Upload a new sketch, drawing, or blueprint">+ Upload</label>
+            <input type="file" id="image-upload-input" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div class="blueprint-card" id="drop-zone">
+          <div class="image-viewer-toolbar">
+            <button type="button" class="img-tool-btn active" id="img-toggle-roi" title="Show/Hide Interactive 2D-to-3D Crown ROI Target Circle">🎯 ROI</button>
+            <button type="button" class="img-tool-btn" id="img-relief-map-toggle" title="Preview Extracted 2D→3D SDF/Poisson Heightfield & Surface Normal Map">🗺️ 3D Map</button>
+            <button type="button" class="img-tool-btn" id="img-zoom-in" title="Zoom In Source Image">🔍+</button>
+            <button type="button" class="img-tool-btn" id="img-zoom-out" title="Zoom Out Source Image">🔍−</button>
+            <button type="button" class="img-tool-btn" id="img-zoom-reset" title="Reset Image Zoom & Pan">1:1</button>
+            <button type="button" class="img-tool-btn expand" id="img-open-lightbox" title="Open Fullscreen Source Image Inspector">⤢ Inspect</button>
+          </div>
+
+          <div class="image-pan-stage" id="image-pan-stage" title="Drag 🎯 ROI reticle to select 2D region for 3D conversion, or scroll to zoom">
+            <img id="blueprint-preview" src="/uploads/IMG_4325.jpeg" alt="Source Ring Blueprint" draggable="false" />
+            <!-- Live 2D->3D Heightfield & Normal Map Preview Overlay -->
+            <img id="source-relief-preview-img" class="source-relief-preview-img hidden" alt="2D to 3D Relief & Normal Map Preview" draggable="false" />
+            <!-- Interactive 2D-to-3D Crown ROI Target Reticle -->
+            <div id="roi-reticle" class="roi-reticle" title="Drag to position 2D-to-3D Crown Relief / Cutout ROI">
+              <span class="roi-reticle-label" id="roi-reticle-label">CROWN ROI</span>
+            </div>
+          </div>
+
+          <div class="blueprint-overlay">
+            <div class="blueprint-meta-left">
+              <span id="blueprint-filename" class="blueprint-filename">IMG_4325.jpeg</span>
+              <span id="blueprint-dims" class="blueprint-dims"></span>
+            </div>
+            <span class="badge-tag" id="blueprint-archetype">Sandworm Blueprint</span>
+          </div>
+        </div>
+        <!-- ROI Quick Preset Bar for Multi-View Blueprints & Sketches -->
+        <div class="roi-preset-bar" id="roi-preset-bar">
+          <span class="roi-preset-title">2D→3D ROI:</span>
+          <button type="button" class="roi-chip active" data-roi-cx="0.71" data-roi-cy="0.33" data-roi-scale="0.35" title="Focus on Upper-Right Top Plan View (Maw Aperture)">Top View</button>
+          <button type="button" class="roi-chip" data-roi-cx="0.29" data-roi-cy="0.50" data-roi-scale="0.44" title="Focus on Left Isometric View">Iso View</button>
+          <button type="button" class="roi-chip" data-roi-cx="0.50" data-roi-cy="0.50" data-roi-scale="0.78" title="Center Medallion Crop">Center</button>
+          <button type="button" class="roi-chip" data-roi-cx="0.50" data-roi-cy="0.50" data-roi-scale="0.95" title="Full Image Canvas">Full</button>
+        </div>
+        <div id="detected-features-list" class="feature-tags"></div>
+      </div>
+
+      <!-- 2. US RING SIZE & BORE CALIBRATION -->
+      <div class="panel-section" id="section-sizing" data-wb-section="sliders">
+        <div class="section-header">
+          <h2>2. US RING SIZE & BORE</h2>
+          <span class="highlight-val" id="bore-mm-label">18.95 mm ID</span>
+        </div>
+
+        <div class="quick-size-row">
+          <button type="button" class="chip-btn" data-size="4">Women's US 4<br><small>14.88 mm</small></button>
+          <button type="button" class="chip-btn" data-size="7">Women's US 7<br><small>17.32 mm</small></button>
+          <button type="button" class="chip-btn active" data-size="9">Men's US 9<br><small>18.95 mm</small></button>
+          <button type="button" class="chip-btn" data-size="11">Men's US 11<br><small>20.57 mm</small></button>
+        </div>
+
+        <div class="control-row" data-zone="inner_bore">
+          <label for="us-size-select"><span class="zone-dot" style="background:#00f5d4"></span>Standard ASTM US Size (3.0 – 16.0)</label>
+          <select id="us-size-select"></select>
+        </div>
+
+        <div class="size-spec-box">
+          <div><span>Inner Bore Ø:</span> <strong id="spec-id">-- mm</strong></div>
+          <div><span>Inner Circumference:</span> <strong id="spec-circ">-- mm</strong></div>
+          <div><span>Outer Bezel Ø:</span> <strong id="spec-bezel">-- mm</strong></div>
+          <div><span>Overall BBox:</span> <strong id="spec-bbox">-- mm</strong></div>
+        </div>
+      </div>
+
+      <!-- 3. PARAMETRIC KNOBS & SLIDERS FOR MANIPULATING THE 3D MODEL -->
+      <div class="panel-section" id="section-sliders" data-wb-section="sliders">
+        <div class="section-header">
+          <h2>3. 3D MODEL KNOBS & SLIDERS</h2>
+          <button type="button" class="btn-small" id="apply-params-btn" title="Rebuild 3D Model with current slider values">↻ Rebuild 3D</button>
+        </div>
+
+        <!-- Undo / Redo / Save Checkpoint / Reset Bar -->
+        <div class="ckpt-action-bar">
+          <button type="button" class="btn-ckpt" id="btn-undo" title="Undo last change for this ring">↩ Undo</button>
+          <button type="button" class="btn-ckpt" id="btn-redo" title="Redo change for this ring">↪ Redo</button>
+          <button type="button" class="btn-ckpt save" id="btn-save-ckpt" title="Save current parameters as a Checkpoint (Save Point)">★ Save Ckpt</button>
+          <button type="button" class="btn-ckpt reset" id="btn-reset-ckpt" title="Reset all sliders back to the last saved Checkpoint">⏮ Reset</button>
+        </div>
+        <div class="ckpt-status-line" id="ckpt-status-line">
+          <span>Save Point: <strong id="active-ckpt-label">Ckpt #1 (Initial)</strong></span>
+          <input type="text" id="ckpt-custom-name" class="ckpt-name-input" placeholder="Optional ckpt name..." />
+        </div>
+
+        <div class="control-row" data-zone="bezel_rim">
+          <label for="generator-mode-select"><span class="zone-dot" style="background:#ffd166"></span>3D Generation Mode (Image→Ring Pipeline)</label>
+          <select id="generator-mode-select">
+            <optgroup label="🦖 Bambu Lab P1S 3D Products">
+              <option value="trex_walking_mech">Walking T-Rex Mech v4.3 (Articulated)</option>
+              <option value="rc_engine_hoist">#007 1/10 RC Scale Engine Hoist</option>
+              <option value="dx8_stand">#001 Spektrum DX8 Transmitter Stand</option>
+              <option value="techdeck_obstacles">#003 Tech Deck Obstacles Kit</option>
+              <option value="rc_crawler_garage">#002 RC Crawler Scale Garage Kit</option>
+              <option value="custom_stl_studio">Custom Uploaded STL / OBJ / 3MF</option>
+            </optgroup>
+            <optgroup label="💍 Parametric Rings (Original Pipeline)">
+              <option value="sandworm_lattice">Sandworm Maw & Lattice Cage (Blueprint)</option>
+              <option value="multi_view_blueprint">Multi-View Blueprint Fusion (Top + Iso + Section)</option>
+              <option value="sketch_relief_signet">3D Polar SDF/Poisson Bas-Relief Signet</option>
+              <option value="sketch_cutout_cage">3D Pierced Openwork Sketch Cutout Cage</option>
+              <option value="shank_wrap_360">360° Cylindrical Frieze Shank Wrap</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="control-row" data-zone="bezel_rim">
+          <label for="bezel-border-select"><span class="zone-dot" style="background:#ffd166"></span>Bezel Rim Architectural Border</label>
+          <select id="bezel-border-select">
+            <option value="smooth_step">Smooth Stepped Architectural Collar (Blueprint)</option>
+            <option value="twisted_rope">Helical Twisted Rope / Cable Rim</option>
+            <option value="royal_millgrain">64-Bead Royal Millgrain Pearl Rim</option>
+            <option value="biomech_ribbed">32-Rib Biomechanical Vertebrae Rim</option>
+            <option value="halo_pave_seats">24-Stone Micro-Pavé Diamond Halo Rim</option>
+          </select>
+        </div>
+
+        <div class="control-row" data-zone="bottom_width">
+          <label for="shank-profile-select"><span class="zone-dot" style="background:#ff4d6d"></span>Shank Silhouette Architecture</label>
+          <select id="shank-profile-select">
+            <option value="classic_signet">Classic Elliptical Dome Signet</option>
+            <option value="euro_shank">Euro-Shank (Squared Anti-Spin Base)</option>
+            <option value="cathedral_arch">Cathedral Gallery Arch</option>
+            <option value="split_shank">Twin-Rib Split-Shank</option>
+            <option value="cigar_band">Wide Barrel Cigar Band</option>
+          </select>
+        </div>
+
+        <div class="control-row" data-zone="lattice_cage">
+          <label for="lattice-style-select"><span class="zone-dot" style="background:#2ec4b6"></span>Shoulder Lattice Topology</label>
+          <select id="lattice-style-select">
+            <option value="diamond_arch">Classic Gothic Diamond Lattice</option>
+            <option value="voronoi_cellular">Biomechanical Voronoi Cellular Bone</option>
+            <option value="hex_honeycomb">Hexagonal Honeycomb Cage</option>
+            <option value="gothic_lancet">Cathedral Gothic Lancet Arch</option>
+            <option value="solid_signet">Solid Heirloom Signet Shoulders</option>
+          </select>
+        </div>
+
+        <div class="control-row" data-zone="teeth_tips">
+          <label for="gemstone-mode-select"><span class="zone-dot" style="background:#ff6b35"></span>Centerpiece Gemstone / Talon Seat</label>
+          <select id="gemstone-mode-select">
+            <option value="none">None (Open Sandworm Vortex / Plain Relief)</option>
+            <option value="maw_abyss_pearl">Deep Maw Abyss Sphere (Spice Amber)</option>
+            <option value="crown_cabochon_bezel">Crown Bezel Cabochon (Crimson Ruby)</option>
+            <option value="talon_6_prong">6-Claw Biomechanical Talon (Emerald)</option>
+          </select>
+        </div>
+
+        <div class="control-row" id="group-relief-profile" data-zone="bezel_rim">
+          <label for="relief-profile-select"><span class="zone-dot" style="background:#ffd166"></span>2D→3D Relief Reconstruction Solver</label>
+          <select id="relief-profile-select">
+            <option value="poisson_dome">SDF + Poisson Dome Inflation (Organic)</option>
+            <option value="v_carve_bevel">Chiseled Heraldic V-Carve Bevel (Crisp)</option>
+            <option value="photometric_height">Photometric Shaded Depth (Concept Art)</option>
+          </select>
+        </div>
+
+        <div class="control-row" id="group-symmetry-mode" data-zone="bezel_rim">
+          <label for="symmetry-mode-select"><span class="zone-dot" style="background:#c77dff"></span>2D→3D Polar & Mirror Symmetry Lock</label>
+          <select id="symmetry-mode-select">
+            <option value="none">None (Preserve Exact Source Artwork)</option>
+            <option value="bilateral_x">Bilateral Left-Right Mirror (X)</option>
+            <option value="quad_xz">4-Way Quad Signet Symmetry (X+Z)</option>
+            <option value="radial_6">6-Fold Radial Mandala (C6/D6)</option>
+            <option value="radial_8">8-Fold Radial Mandala (C8/D8)</option>
+            <option value="radial_12">12-Fold Radial Rosette (C12/D12)</option>
+            <option value="radial_16">16-Fold Radial Starburst (C16/D16)</option>
+          </select>
+        </div>
+
+        <div class="control-row" data-zone="full_metal">
+          <label for="material-select"><span class="zone-dot" style="background:#e2e8f0"></span>Dropship Metal Finish</label>
+          <select id="material-select"></select>
+        </div>
+
+        <div class="slider-group" data-zone="teeth_tiers">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ff9f1c"></span>Concentric Tooth Tiers</span>
+            <strong id="val-teeth-tiers">5</strong>
+          </div>
+          <input type="range" id="param-teeth-tiers" min="1" max="8" step="1" value="5" />
+        </div>
+
+        <div class="slider-group" data-zone="teeth_all">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ff595e"></span>Teeth per Tier</span>
+            <strong id="val-teeth-per-tier">28</strong>
+          </div>
+          <input type="range" id="param-teeth-per-tier" min="12" max="44" step="2" value="28" />
+        </div>
+
+        <div class="slider-group" data-zone="teeth_tips">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ff6b35"></span>Spine Length / Reach</span>
+            <strong id="val-tooth-scale">1.35x</strong>
+          </div>
+          <input type="range" id="param-tooth-scale" min="0.6" max="2.2" step="0.05" value="1.35" />
+        </div>
+
+        <div class="slider-group" data-zone="crown_height">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#c77dff"></span>Maw Depth / Crown Height</span>
+            <strong id="val-crown-height">6.2 mm</strong>
+          </div>
+          <input type="range" id="param-crown-height" min="3.8" max="9.5" step="0.2" value="6.2" />
+        </div>
+
+        <div class="slider-group" data-zone="bezel_rim">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ffd166"></span>Maw Bezel Aperture Ratio</span>
+            <strong id="val-maw-ratio">1.00x</strong>
+          </div>
+          <input type="range" id="param-maw-ratio" min="0.75" max="1.30" step="0.05" value="1.0" />
+        </div>
+
+        <div class="slider-group" data-zone="lattice_cage">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#2ec4b6"></span>Outer Lattice Cage Density</span>
+            <strong id="val-lattice-density">14</strong>
+          </div>
+          <input type="range" id="param-lattice-density" min="8" max="22" step="1" value="14" />
+        </div>
+
+        <div class="slider-group" data-zone="lattice_cage">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#2ec4b6"></span>Axial Lattice Window Rows</span>
+            <strong id="val-lattice-rows">3</strong>
+          </div>
+          <input type="range" id="param-lattice-rows" min="2" max="5" step="1" value="3" />
+        </div>
+
+        <div class="slider-group" data-zone="lattice_ribs">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#3a86ff"></span>Lattice Strut Thickness (Min 0.8mm)</span>
+            <strong id="val-strut-thickness">1.15 mm</strong>
+          </div>
+          <input type="range" id="param-strut-thickness" min="0.85" max="1.80" step="0.05" value="1.15" />
+        </div>
+
+        <div class="toggle-row" data-zone="lattice_struts" style="margin: 6px 0 4px;">
+          <label class="checkbox-label" title="Fill the hollow cavity underneath the lattice with solid metal so water, soap, and lotion can never get trapped inside the ring">
+            <input type="checkbox" id="param-solid-core-infill" />
+            <span><strong>Solid Core Infill</strong> (Hygienic No-Cavity Under Lattice)</span>
+          </label>
+        </div>
+
+        <div class="slider-group" id="group-infill-recess-depth" data-zone="lattice_struts">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#4cd4c0"></span>Infill Lattice Relief Pocket Depth</span>
+            <strong id="val-infill-recess-depth">0.82 mm</strong>
+          </div>
+          <input type="range" id="param-infill-recess-depth" min="0.40" max="1.40" step="0.05" value="0.82" />
+        </div>
+
+        <div class="slider-group" data-zone="inner_bore">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#00f5d4"></span>Inner Comfort Band Wall</span>
+            <strong id="val-inner-wall">1.25 mm</strong>
+          </div>
+          <input type="range" id="param-inner-wall" min="0.90" max="2.00" step="0.05" value="1.25" />
+        </div>
+
+        <div class="slider-group" data-zone="bottom_width">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ff4d6d"></span>Bottom Band Shank Width</span>
+            <strong id="val-bottom-width">6.2 mm</strong>
+          </div>
+          <input type="range" id="param-bottom-width" min="4.0" max="10.5" step="0.2" value="6.2" />
+        </div>
+
+        <div class="slider-group" id="group-relief-depth" data-zone="bezel_rim">
+          <div class="slider-label">
+            <span><span class="zone-dot" style="background:#ffd166"></span>Sketch Relief Sculpt Depth</span>
+            <strong id="val-relief-depth">1.6 mm</strong>
+          </div>
+          <input type="range" id="param-relief-depth" min="0.6" max="2.8" step="0.1" value="1.6" />
+        </div>
+
+        <!-- Inside-Bore 3D Custom Intaglio Engraving & Hallmarking -->
+        <div class="control-row" data-zone="inner_bore">
+          <label for="inner-engraving-input"><span class="zone-dot" style="background:#00f5d4"></span>Inside-Bore 3D Intaglio Engraving & Hallmark</label>
+          <div class="engrave-input-row">
+            <input
+              type="text"
+              id="inner-engraving-input"
+              class="engrave-text-input"
+              maxlength="28"
+              placeholder="e.g. 925 • US 9 or SHAI HULUD..."
+            />
+            <button type="button" class="btn-small" id="apply-engraving-btn" title="Carve 3D Intaglio Engraving into Inner Band">Carve</button>
+          </div>
+          <div class="engrave-preset-row">
+            <button type="button" class="engrave-chip" data-engrave="925 • US 9">925 • US 9</button>
+            <button type="button" class="engrave-chip" data-engrave="SHAI HULUD">SHAI HULUD</button>
+            <button type="button" class="engrave-chip" data-engrave="DUNE ARRAKIS">DUNE ARRAKIS</button>
+            <button type="button" class="engrave-chip" data-engrave="">Clear</button>
+          </div>
+        </div>
+
+        <div class="toggle-row" data-zone="crown_height">
+          <label class="checkbox-label">
+            <input type="checkbox" id="param-open-throat" />
+            <span>Open Central Maw Throat Through Inner Band</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         RIGHT PANEL: 4. Ring Change History & 5. Printability Checks
+         ===================================================================== -->
+    <section class="panel right-panel" id="right-panel">
+      <!-- 4. PER-RING CHANGE HISTORY & CHECKPOINTS LOG -->
+      <div class="panel-section history-section" id="section-history" data-wb-section="history">
+        <div class="section-header">
+          <h2>4. RING CHANGE HISTORY (<span id="history-ring-name">IMG_4325.jpeg</span>)</h2>
+          <span class="badge-tag" id="history-count-badge">1 step</span>
+        </div>
+        <!-- Live Checkpoint Diff & Delta Banner -->
+        <div id="ckpt-diff-banner" class="ckpt-diff-banner"></div>
+        <p class="section-hint">Click any step below to restore those exact 3D model parameters.</p>
+        <div id="ring-history-list" class="ring-history-list"></div>
+      </div>
+
+      <!-- 5. DROPSHIPPER PRINTABILITY VERIFICATION -->
+      <div class="panel-section printability-section" id="section-checks" data-wb-section="checks">
+        <div class="section-header">
+          <h2>5. DROPSHIPPER PRINTABILITY CHECKS</h2>
+          <span class="badge-tag live">CLI Skill Synced</span>
+        </div>
+        <div id="printability-checks" class="checks-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Source Image Lightbox Inspector Modal -->
+  <div id="image-lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-label="Source Image Inspector">
+    <div class="lightbox-header">
+      <div class="lightbox-title">
+        <strong id="lightbox-filename">IMG_4325.jpeg</strong>
+        <span id="lightbox-info" class="badge-tag">Source Blueprint</span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="tool-btn" id="lb-zoom-in">🔍+ Zoom In</button>
+        <button type="button" class="tool-btn" id="lb-zoom-out">🔍− Zoom Out</button>
+        <button type="button" class="tool-btn" id="lb-zoom-reset">1:1 Reset</button>
+        <button type="button" class="tool-btn close" id="lb-close">✕ Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="/uploads/IMG_4325.jpeg" alt="Fullscreen Source Blueprint" draggable="false" />
+    </div>
+  </div>
+
+  <!-- Live Sync Toast Notification -->
+  <div id="sidecar-toast" class="sidecar-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/studio.bundle.js?v=6"></script>
+  <script src="/static/js/product_studio_addon.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+"""
+Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
+
+Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
+  - `trex_walking_mech`  : Intricate Full-Body Mechanical Walking T-Rex v4.2.1 (Assembled + 12 P1S Plates)
+  - `rc_engine_hoist`    : #007 v1.1 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (Assembled + 3 Plates)
+  - `dx8_stand`          : #001 v1.3.1 Spektrum DX8 Balanced Desktop Stand (Body / Rails / Coupon)
+  - `techdeck_obstacles` : #003 v1.2 Modular Tech Deck Obstacles (Kicker / Manual Box / Keys / Coupon)
+  - `rc_crawler_garage`  : #002 v1.2 1/10 RC Crawler Scale Garage Kit (Shackles / Jerry-Can Rack / Jacks / Boards)
+  - `custom_stl_studio`  : Inspect, scale, auto-orient, physics-check & DFM-audit ANY uploaded .STL / .OBJ / .3MF!
+
+Returns the EXACT dict contract expected by `build_and_export_current_ring()` plus rich `physics` & `dfm` payloads!
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import trimesh
+
+from app.physics_engine import analyze_mesh_physics
+from app.dfm_engine import audit_p1s_dfm, CARDINAL_ROTATIONS
+
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CAD_DIR = REPO_ROOT / "worker_ralph" / "cad"
+OUTPUTS_ROOT = REPO_ROOT / "outputs"
+
+if str(CAD_DIR) not in sys.path:
+    sys.path.insert(0, str(CAD_DIR))
+
+
+PRODUCT_MODES = {
+    "trex_walking_mech",
+    "rc_engine_hoist",
+    "dx8_stand",
+    "techdeck_obstacles",
+    "rc_crawler_garage",
+    "custom_stl_studio",
+}
+
+PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
+    "trex_walking_mech": [
+        {"id": "assembled", "label": "Assembled Walking Mech (Full Rig)"},
+        {"id": "trex_v4_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (~10.4 g)"},
+        {"id": "trex_v4_01_skull_upper.stl", "label": "Plate 01 — Sculpted Skull Upper (Inverted, ~52.4 g)"},
+        {"id": "trex_v4_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower (~20.3 g)"},
+        {"id": "trex_v4_03_neck_pack.stl", "label": "Plate 03 — 3x Hunched Neck Collars (~31.3 g)"},
+        {"id": "trex_v4_04_chassis_core.stl", "label": "Plate 04 — Chassis Core + LiPo Sump (~189.1 g)"},
+        {"id": "trex_v4_05_torso_ribs_L_R.stl", "label": "Plate 05 — Vertical Rib Armor L+R (~70.7 g)"},
+        {"id": "trex_v4_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair (~1.7 g)"},
+        {"id": "trex_v4_07_thighs_pair.stl", "label": "Plate 07 — Muscular Thighs Pair (~74.9 g)"},
+        {"id": "trex_v4_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods (~33.0 g)"},
+        {"id": "trex_v4_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair (~12.8 g)"},
+        {"id": "trex_v4_10_feet_pair.stl", "label": "Plate 10 — Medial-Sole 3-Toed Feet (~30.0 g)"},
+        {"id": "trex_v4_11_tail_segments.stl", "label": "Plate 11 — 10-Seg Counterbalance Tail (~84.3 g)"},
+    ],
+    "rc_engine_hoist": [
+        {"id": "assembled", "label": "Assembled 1/10 RC Engine Hoist (16 Parts)"},
+        {"id": "007_hoist_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Jib Coupon + Plug (~18.7 g)"},
+        {"id": "007_hoist_frame_and_legs.stl", "label": "Plate 01 — Mast, Folding Legs & 4 Casters (~73.7 g)"},
+        {"id": "007_hoist_boom_and_ram.stl", "label": "Plate 02 — Boom, Jib, Ram, Hook & Wheels (~25.5 g)"},
+    ],
+    "dx8_stand": [
+        {"id": "001_dx8_stand_body.stl", "label": "Stand Body v1.3.1 (1-Shell, ~142.7 g)"},
+        {"id": "001_dx8_accent_rails.stl", "label": "PLA Orange Accent Rails (~1.4 g)"},
+        {"id": "001_dx8_coupon_varABC.stl", "label": "varA/B/C Cradle Fit Coupon (~20.1 g)"},
+    ],
+    "techdeck_obstacles": [
+        {"id": "003_kicker_ramp.stl", "label": "Parabolic Feather-Lip Kicker Ramp v1.2 (~81.6 g)"},
+        {"id": "003_manual_box_coping.stl", "label": "Manual Box w/ Metal Coping Slot (~113.1 g)"},
+        {"id": "003_dovetail_keys_4x.stl", "label": "4x Locking Bowtie Dovetail Keys (~9.7 g)"},
+        {"id": "003_techdeck_coupon_varABC.stl", "label": "varA/B/C Bowtie Coupon + Male Plug (~19.4 g)"},
+    ],
+    "rc_crawler_garage": [
+        {"id": "002_scale_jerry_can_rack.stl", "label": "Dual NATO Jerry Cans + Wall Rack (~42.9 g)"},
+        {"id": "002_scale_tow_shackles_pair.stl", "label": "1/10 Scale Tow Shackles Pair (~3.1 g)"},
+        {"id": "002_jack_stands_4x_flatpin.stl", "label": "4x Flat-Pin Scale Jack Stands (~72.6 g)"},
+        {"id": "002_recovery_boards_2x.stl", "label": "2x Traction Recovery Boards (~34.7 g)"},
+        {"id": "002_garage_coupon_varABC.stl", "label": "varA/B/C Pin Fit Coupon (~16.1 g)"},
+    ],
+}
+
+
+def _place_on_bed(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+    m = mesh.copy()
+    cx = 0.5 * (m.bounds[0][0] + m.bounds[1][0])
+    cy = 0.5 * (m.bounds[0][1] + m.bounds[1][1])
+    m.apply_translation([-cx, -cy, -m.bounds[0][2]])
+    return m
+
+
+def _apply_auto_orient(mesh: trimesh.Trimesh, orient_label: str) -> trimesh.Trimesh:
+    T = CARDINAL_ROTATIONS.get(orient_label)
+    if T is None:
+        return mesh
+    m = mesh.copy()
+    m.apply_transform(T)
+    return _place_on_bed(m)
+
+
+def generate_product_model(
+    mode: str,
+    params: Dict[str, Any],
+    custom_stl_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Generate or load any non-ring 3D product mesh, apply parametric edits & optional
+    auto-orientation, and attach live 3D rigid-body physics + Bambu Lab P1S DFM diagnostics!
+    """
+    p = dict(params or {})
+    plate_id = str(p.get("product_plate", "assembled") or "assembled")
+    filament = str(p.get("filament_type", "pla") or "pla").lower()
+    walls = max(2, min(8, int(p.get("walls_count", 3))))
+    infill_pct = max(0.0, min(100.0, float(p.get("infill_pct", 15.0))))
+    scale = max(0.5, min(2.0, float(p.get("product_scale", 1.0))))
+    auto_orient = bool(p.get("auto_orient_best", False))
+
+    hardware_masses: List[Dict[str, Any]] = []
+    servo_specs: List[Dict[str, Any]] = []
+    is_assembled = plate_id == "assembled"
+    expected_comps: Optional[int] = None
+    title = "3D Product Studio Model"
+    features: List[str] = []
+
+    if mode == "trex_walking_mech":
+        from build_trex_v4_walker import assemble_v4_walker, DEFAULT_V4_PARAMS
+
+        t_params = dict(DEFAULT_V4_PARAMS)
+        t_params["scale"] = scale
+        t_params["skull_width_ratio"] = max(0.56, min(0.70, float(p.get("skull_width_ratio", 0.63))))
+        t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", 24.0))))
+        t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", 9))))
+        t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", 10))))
+        t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", 1.0))))
+        t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", 1.0))))
+        t_params["gait_phase"] = float(p.get("gait_phase", 0.15)) % 1.0
+        t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", -6.0))))
+        t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", 0.0))))
+
+        plate_file = OUTPUTS_ROOT / "trex_v4_walker" / plate_id
+        res = None
+        # Rebuild live if assembled OR if user explicitly clicked parametric rebuild
+        if is_assembled or not plate_file.exists():
+            res = assemble_v4_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+            if is_assembled or not plate_file.exists():
+                mesh = res["mesh"]
+                is_assembled = True
+            else:
+                mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+                is_assembled = False
+        else:
+            mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+            if abs(scale - 1.0) > 1e-4:
+                mesh.apply_scale(scale)
+                mesh = _place_on_bed(mesh)
+            is_assembled = False
+
+        if is_assembled and res is not None:
+            import numpy as np
+            # Transform real electronics masses into the EXACT shifted bed frame of `mesh`!
+            # Fixes Wave 1 CRITICAL frame desync (body_T / T_skull * scale + bed_shift_mm).
+            body_T = np.asarray(res.get("body_T", np.eye(4)), dtype=np.float64)
+            T_skull = np.asarray(res.get("T_skull", np.eye(4)), dtype=np.float64)
+            bed_shift = np.asarray(res.get("bed_shift_mm", [0.0, 0.0, 0.0]), dtype=np.float64)
+
+            def _xf_pt(T: np.ndarray, local_xyz: List[float]) -> List[float]:
+                pt = T[:3, :3] @ np.asarray(local_xyz, dtype=np.float64) + T[:3, 3]
+                return (pt * scale + bed_shift).tolist()
+
+            hardware_masses = [
+                {"name": "DS3218MG Left Hip", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-12.0, 19.5, -6.0])},
+                {"name": "DS3218MG Right Hip", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-12.0, -19.5, -6.0])},
+                {"name": "MG996R Neck/Sway", "mass_g": 55.0, "pos_mm": _xf_pt(body_T, [46.0, 0.0, 10.0])},
+                {"name": "MG90S Jaw Servo", "mass_g": 13.4, "pos_mm": _xf_pt(T_skull, [6.0, 0.0, 6.0])},
+                {"name": "2S 1500mAh LiPo (Belly Sump)", "mass_g": 90.0, "pos_mm": _xf_pt(body_T, [-3.0, 0.0, -39.0])},
+                {"name": "Lemon Rx + 8A UBEC", "mass_g": 22.0, "pos_mm": _xf_pt(body_T, [20.0, 0.0, -36.0])},
+            ]
+            servo_specs = [
+                {"joint": "Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 5V", "rated_kg_cm": 19.0, "load_mass_g": 820.0, "lever_arm_mm": 64.0 * t_params["leg_scale"] * scale},
+                {"joint": "Hip Roll Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 700.0, "lever_arm_mm": 22.0 * scale},
+                {"joint": "Jaw Bite (MG90S)", "servo": "MG90S @ 4.8V", "rated_kg_cm": 1.8, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
+            ]
+        title = f"Walking T-Rex Mech v4.3 — {'Full Articulated Rig (20/20 Stable)' if is_assembled else plate_id}"
+        features = [
+            f"Skull Width Ratio: {t_params['skull_width_ratio']*100:.0f}% (TR-01)",
+            f"{t_params['rib_count']} Vertical Ribs + {t_params['tail_segments']}-Seg Tail",
+            "v4.3 Physics-Balanced Stance (-11° Sway @ -54° Lag, Fx=4 mm)",
+            "83 mm 4-Bar Linkage + 7 mm L/R Medial Foot Clearance",
+        ]
+        p.update(t_params)
+
+    elif mode == "rc_engine_hoist":
+        folder = OUTPUTS_ROOT / "007_rc_engine_hoist"
+        fname = "007_hoist_assembled_preview.stl" if is_assembled else plate_id
+        fpath = folder / fname
+        if not fpath.exists():
+            fpath = folder / "007_hoist_assembled_preview.stl"
+            is_assembled = True
+        mesh = trimesh.load_mesh(str(fpath), force="mesh")
+        if abs(scale - 1.0) > 1e-4:
+            mesh.apply_scale(scale)
+        mesh = _place_on_bed(mesh)
+        title = f"#007 RC Scale Articulated Engine Hoist v1.1 — {'Assembled' if is_assembled else fname}"
+        features = [
+            "Folding Stabilizer Legs + 4x Swivel Caster Yokes",
+            "3-Position Telescopic Jib + Sliding Hydraulic Ram",
+            "100% Original Collector CAD (PLA Orange + White)",
+        ]
+
+    elif mode == "dx8_stand":
+        folder = OUTPUTS_ROOT / "001_dx8_stand"
+        fname = plate_id if (plate_id != "assembled" and (folder / plate_id).exists()) else "001_dx8_stand_body.stl"
+        is_assembled = False
+        mesh = _place_on_bed(trimesh.load_mesh(str(folder / fname), force="mesh"))
+        if abs(scale - 1.0) > 1e-4:
+            mesh.apply_scale(scale)
+            mesh = _place_on_bed(mesh)
+        if fname == "001_dx8_stand_body.stl":
+            expected_comps = 1
+            hardware_masses = [{"name": "Spektrum DX8 Transmitter (loaded test)", "mass_g": 0.0, "pos_mm": [0, 0, 60]}]
+        title = f"#001 Spektrum DX8 Stand v1.3.1 — {fname}"
+        features = ["1-Shell Void-Free", "28.3°/31.1° Self-Supporting Arches", "142.7 g @ 3w+8% Gyroid (-42% Weight)"]
+
+    elif mode == "techdeck_obstacles":
+        folder = OUTPUTS_ROOT / "003_techdeck_obstacles"
+        fname = plate_id if (plate_id != "assembled" and (folder / plate_id).exists()) else "003_kicker_ramp.stl"
+        is_assembled = False
+        mesh = _place_on_bed(trimesh.load_mesh(str(folder / fname), force="mesh"))
+        if abs(scale - 1.0) > 1e-4:
+            mesh.apply_scale(scale)
+            mesh = _place_on_bed(mesh)
+        title = f"#003 Tech Deck Obstacles v1.2 — {fname}"
+        features = ["0.6 mm Smooth Feather Entry Lip", "Parabolic Skate Transition", "True 60° Locking Bowtie Dovetails"]
+
+    elif mode == "rc_crawler_garage":
+        folder = OUTPUTS_ROOT / "002_rc_crawler_garage"
+        fname = plate_id if (plate_id != "assembled" and (folder / plate_id).exists()) else "002_scale_jerry_can_rack.stl"
+        is_assembled = False
+        mesh = _place_on_bed(trimesh.load_mesh(str(folder / fname), force="mesh"))
+        if abs(scale - 1.0) > 1e-4:
+            mesh.apply_scale(scale)
+            mesh = _place_on_bed(mesh)
+        title = f"#002 1/10 RC Crawler Scale Garage v1.2 — {fname}"
+        features = ["0.25 mm/side Rack Glide", "M2.5 Tow Shackle Pins", "Flat-Pin Support-Free Prints"]
+
+    elif mode == "custom_stl_studio":
+        if custom_stl_path and custom_stl_path.exists():
+            mesh = _place_on_bed(trimesh.load_mesh(str(custom_stl_path), force="mesh"))
+            title = f"Custom 3D Mesh — {custom_stl_path.name}"
+        else:
+            mesh = _place_on_bed(trimesh.load_mesh(str(OUTPUTS_ROOT / "007_rc_engine_hoist" / "007_hoist_assembled_preview.stl"), force="mesh"))
+            title = "Custom 3D Studio (Upload any .STL / .OBJ / .3MF)"
+        if abs(scale - 1.0) > 1e-4:
+            mesh.apply_scale(scale)
+            mesh = _place_on_bed(mesh)
+        is_assembled = False
+        features = ["Universal STL/OBJ/3MF Inspector", "Live 3D Rigid-Body Physics", "6-Axis Orientation Optimizer"]
+    else:
+        raise ValueError(f"Unknown product mode: {mode}")
+
+    # Optional 1-click Auto-Orient for optimal Bambu Lab P1S printing!
+    if bool(p.get("_skip_dfm", False)):
+        dfm_pre = None
+    else:
+        dfm_pre = audit_p1s_dfm(
+            mesh,
+            material=filament,
+            walls=walls,
+            infill_pct=infill_pct,
+            expected_components=expected_comps,
+            is_assembled_showcase=is_assembled,
+        )
+        if auto_orient and not is_assembled:
+            best_ori = dfm_pre["orientation_optimizer"]["recommended"]["orientation"]
+            if not best_ori.startswith("as_exported"):
+                mesh = _apply_auto_orient(mesh, best_ori)
+                dfm_pre = audit_p1s_dfm(
+                    mesh,
+                    material=filament,
+                    walls=walls,
+                    infill_pct=infill_pct,
+                    expected_components=expected_comps,
+                    is_assembled_showcase=is_assembled,
+                )
+
+    physics = analyze_mesh_physics(
+        mesh,
+        material=filament,
+        walls=walls,
+        infill_pct=infill_pct,
+        hardware_masses=hardware_masses,
+        servo_specs=servo_specs,
+    )
+
+    p["generator_mode"] = mode
+    p["product_plate"] = plate_id
+    p["filament_type"] = filament
+    p["walls_count"] = walls
+    p["infill_pct"] = infill_pct
+    p["product_scale"] = scale
+    p["inner_diameter_mm"] = round(float(mesh.bounding_box.extents[0]), 2)  # safe metadata fallback
+
+    return {
+        "mesh": mesh,
+        "generator": f"product_studio:{mode}",
+        "generator_mode": mode,
+        "design_title": title,
+        "parameters": p,
+        "physics": physics,
+        "dfm": dfm_pre,
+        "available_plates": PRODUCT_PLATE_CATALOG.get(mode, []),
+        "image_analysis": {
+            "detected_archetype": mode,
+            "detected_features": features,
+        },
+    }

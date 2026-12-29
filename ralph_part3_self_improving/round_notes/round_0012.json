@@ -1,0 +1,27 @@
+{
+  "round": 12,
+  "timestamp": "2026-12-29T16:46:21+00:00",
+  "agent": "wave4_spec_v003_verifier",
+  "spec_version": 3,
+  "mode": "work",
+  "lens": "verify",
+  "approach": "trimesh_dfm",
+  "topic_key": "hoist_007_dfm_check",
+  "verdict": "UPDATED",
+  "useful": 5,
+  "hits": 9,
+  "searches": [
+    "007_hoist_coupon_varABC.stl",
+    "007_hoist_frame_and_legs.stl",
+    "007_hoist_boom_and_ram.stl",
+    "007_hoist_assembled_preview.stl",
+    "150g_rc_v8_stability"
+  ],
+  "sources": [
+    "product_studio/app/dfm_engine.py",
+    "product_studio/app/physics_engine.py",
+    "worker_ralph/cad/007_rc_engine_hoist.py"
+  ],
+  "friction": "",
+  "summary": "SPEC v003 verified #007 v1.1: 3/3 DFM PASS (100%), 36/36 open bores, ROCK SOLID w/ 150g RC V8 motor (+35.64..+52.04mm, 15.5..23.7deg, max 416-537g @0.5T); caught 4 assembly joint overlaps for v1.2 & metrics.json mass lag (122.3g vs 99.2g)"
+}
