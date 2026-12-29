@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-007_rc_engine_hoist.py — Design #007: 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (v1.1)
+007_rc_engine_hoist.py — Design #007: 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (v1.2)
 100% Original Collector-Grade Scale Garage Accessory for Bambu Lab P1S (<=215 mm, stock 0.4 mm nozzle)
 Filaments on hand: PLA Orange (frame, folding legs, 4 swivel caster yokes, outer boom, hydraulic ram cylinder)
                  + PLA White (chrome-look ram piston, telescopic inner jib, pivoting hook, 4 wheels, varABC coupon)
 
-v1.1 Upgrades (Critic Round 1 fixes):
-  1. Tightened Plate 02 (`007_hoist_boom_and_ram.stl`) X-packing from 239.0 mm -> <=185 mm (<=215 mm P1S brim margin!).
-  2. Added 4x scale swivel caster wheel fork yokes (M3 axle bore + integral offset top swivel kingpin w/ realistic caster trail)
-     plus matching Ø5.6 mm vertical swivel sockets on both outrigger legs and the rear crossbeam (all 4 wheels level at Z=0.00 mm).
-  3. Corrected 3D joint axes (Y-axis boom pitch, Y-axis folding legs, Y-axis coaxial hydraulic ram clevises, twin symmetric 45 deg
-     mast gussets) and generated assembled 3D showcase STL (`007_hoist_assembled_preview.stl`) + 4-angle shaded PNG render
-     (`007_hoist_multi_angle_sheet.png`) via trimesh + PIL painter splat renderer.
-  4. Verified all 3 printable STLs pass: watertight=True, exact component counts, <=215 mm bbox, bed_flat_mm2 >= 500 mm^2,
-     and low >45 deg overhangs (0 supports required).
+v1.2 Upgrades (Wave 4 / SPEC v003 pairwise joint interference fixes):
+  1. Mast <-> Boom (898.91 -> 0.00 mm^3): Shortened mast post top 146->136 mm and yoke shoulder 132..142->128..136 mm
+     with extended double-shear yoke cheeks (132..158 mm), giving >=2.7 mm full-pitch heel clearance.
+  2. Jib <-> Hook (335.32 -> 0.00 mm^3): Converted inner jib tip to a true print-flat double-shear slotted clevis fork
+     (6.2 mm wide slot opening along Z_print, 1.9 mm cheeks, horizontal M3 bore along Y) with coaxial J-hook eye seating.
+  3. Boom <-> Piston (38.52 -> 0.00 mm^3): Shifted boom ram upper clevis bore z_p 21.0->24.5 mm and rounded piston eye
+     (r=5.5 mm cylinder) so eye clears boom underside cleanly across the full articulation range.
+  4. Mast <-> Ram Cyl (13.23 -> 0.00 mm^3): Shifted mast lower ram clevis bore z_p 21.0->23.5 mm for full base lug clearance.
 """
 from __future__ import annotations
 
@@ -122,21 +121,22 @@ def pack_rows(rows: List[List[trimesh.Trimesh]], gap: float = 8.0) -> trimesh.Tr
 #    Print coords: +X = Assembled UP (+Z), Y = LEFT-RIGHT (Y), +Z = FORWARD (+X)
 # =============================================================================
 def build_mast_frame() -> trimesh.Trimesh:
-    # Vertical mast post (146 mm tall, 16 mm wide, 14 mm fore-aft depth)
-    mast = mk_box((146.0, 16.0, 14.0), center=(73.0, 0.0, 7.0))
+    # Vertical mast post (136 mm tall -> >=2.7 mm full-pitch boom heel clearance around x_p=150 pivot!)
+    mast = mk_box((136.0, 16.0, 14.0), center=(68.0, 0.0, 7.0))
     # Base cross-tube (126 mm wide -> twin outrigger bosses + rear swivel caster sockets)
     cross = mk_box((16.0, 126.0, 14.0), center=(8.0, 0.0, 7.0))
     # Twin symmetric 45 deg lateral mast-to-crossbeam gusset struts (flat on Z=0, 0 supports!)
     brace_l = mk_box((62.0, 9.0, 12.0), center=(34.0, 24.0, 6.0), rot_euler=(0, 0, -45))
     brace_r = mk_box((62.0, 9.0, 12.0), center=(34.0, -24.0, 6.0), rot_euler=(0, 0, 45))
     # Top double-shear boom pivot yoke (16.6 mm inner gap for 16.0 mm outer boom -> 0.30 mm/side!)
-    yoke_shoulder = mk_box((10.0, 24.0, 14.0), center=(137.0, 0.0, 7.0))
-    yoke_l = mk_box((20.0, 3.7, 14.0), center=(148.0, 10.15, 7.0))
-    yoke_r = mk_box((20.0, 3.7, 14.0), center=(148.0, -10.15, 7.0))
-    # Mid-mast hydraulic ram lower clevis (grows vertically in +Z -> 0 overhangs! 13.6 mm gap for 13.0 mm lug)
-    ram_pad = mk_box((16.0, 20.4, 14.0), center=(54.0, 0.0, 7.0))
-    ram_ear_l = mk_box((16.0, 3.4, 14.0), center=(54.0, 8.5, 19.0))
-    ram_ear_r = mk_box((16.0, 3.4, 14.0), center=(54.0, -8.5, 19.0))
+    # Shoulder ends at x_p=136.0 so boom heel corner (sweep 11.31 mm) clears at all angles 0..45 deg.
+    yoke_shoulder = mk_box((8.0, 24.0, 14.0), center=(132.0, 0.0, 7.0))
+    yoke_l = mk_box((26.0, 3.7, 14.0), center=(145.0, 10.15, 7.0))
+    yoke_r = mk_box((26.0, 3.7, 14.0), center=(145.0, -10.15, 7.0))
+    # Mid-mast hydraulic ram lower clevis (grows vertically in +Z -> 0 overhangs! 14.8 mm gap clears r=7.0 mm cyl body!)
+    ram_pad = mk_box((16.0, 21.6, 14.0), center=(54.0, 0.0, 7.0))
+    ram_ear_l = mk_box((16.0, 3.4, 16.0), center=(54.0, 9.1, 20.5))
+    ram_ear_r = mk_box((16.0, 3.4, 16.0), center=(54.0, -9.1, 20.5))
     # Twin forward outrigger leg folding pivot bosses at Y=+-44 mm (grows in +Z -> 0 overhangs!)
     leg_boss_l = mk_box((16.0, 12.0, 24.0), center=(8.0, 44.0, 12.0))
     leg_boss_r = mk_box((16.0, 12.0, 24.0), center=(8.0, -44.0, 12.0))
@@ -150,8 +150,8 @@ def build_mast_frame() -> trimesh.Trimesh:
     cutters = [
         # M3 boom pitch pivot (along Y!)
         mk_cyl(1.75, 32.0, center=(150.0, 0.0, 7.0), axis="y", sections=16),
-        # M3 hydraulic ram lower pivot (along Y!)
-        mk_cyl(1.75, 28.0, center=(54.0, 0.0, 21.0), axis="y", sections=16),
+        # M3 hydraulic ram lower pivot (along Y!, shifted forward z_p 21.0->23.5 mm for base lug clearance)
+        mk_cyl(1.75, 28.0, center=(54.0, 0.0, 23.5), axis="y", sections=16),
         # M3 outrigger leg folding pivots at Y=+-44 mm (along Y!)
         mk_cyl(1.75, 20.0, center=(8.0, 44.0, 19.0), axis="y", sections=16),
         mk_cyl(1.75, 20.0, center=(8.0, -44.0, 19.0), axis="y", sections=16),
@@ -219,8 +219,9 @@ def build_outer_boom() -> trimesh.Trimesh:
     # Print coords: +X = forward along boom, Y = left-right (-8..+8), +Z = DOWN (0..16, ears 16..26)
     outer = mk_box((132.0, 16.0, 16.0), center=(66.0, 0.0, 8.0))
     # Hydraulic ram upper double-shear clevis (8.2 mm inner gap for 7.2 mm piston eye -> 0.50 mm/side!)
-    ear_l = mk_box((16.0, 3.3, 12.0), center=(52.0, 5.75, 20.0))
-    ear_r = mk_box((16.0, 3.3, 12.0), center=(52.0, -5.75, 20.0))
+    # Shifted ear height/bore z_p 21.0->24.5 mm so rounded piston eye (r=5.5 mm) clears boom underside by >=3.0 mm!
+    ear_l = mk_box((16.0, 3.3, 16.0), center=(52.0, 5.75, 22.0))
+    ear_r = mk_box((16.0, 3.3, 16.0), center=(52.0, -5.75, 22.0))
     body = b_union([outer, ear_l, ear_r])
     cutters = [
         # Hollow telescopic square channel (10.6 x 10.6 mm for 10.0 mm jib -> 0.30 mm/side glide!)
@@ -228,7 +229,7 @@ def build_outer_boom() -> trimesh.Trimesh:
         # Rear mast pivot bore (along Y!)
         mk_cyl(1.75, 24.0, center=(8.0, 0.0, 8.0), axis="y", sections=16),
         # Hydraulic ram upper pivot bore (along Y!)
-        mk_cyl(1.75, 24.0, center=(52.0, 0.0, 21.0), axis="y", sections=16),
+        mk_cyl(1.75, 24.0, center=(52.0, 0.0, 24.5), axis="y", sections=16),
         # 3 evenly spaced telescopic jib locking-pin bores (16 mm spacing: 0.5T / 1T / 2T scale!)
         mk_cyl(1.75, 24.0, center=(90.0, 0.0, 8.0), axis="y", sections=14),
         mk_cyl(1.75, 24.0, center=(106.0, 0.0, 8.0), axis="y", sections=14),
@@ -238,15 +239,19 @@ def build_outer_boom() -> trimesh.Trimesh:
 
 
 def build_inner_jib() -> trimesh.Trimesh:
-    # 92 mm sliding inner jib (10.0 x 10.0 mm) with front hook shackle boss (PLA White)
-    bar = mk_box((92.0, 10.0, 10.0), center=(46.0, 0.0, 5.0))
-    tip = mk_cyl(7.0, 10.0, center=(92.0, 0.0, 5.0), axis="z", sections=18)
-    body = b_union([bar, tip])
+    # 99 mm sliding inner jib (10.0 x 10.0 mm) with print-flat slotted double-shear clevis fork at x=92.0 (PLA White)
+    # Print coords: +X = forward, Y = left-right (-5..+5, pin bore axis!), Z = vertical (0..10 flat on bed, slot opens in +Z!)
+    bar = mk_box((99.0, 10.0, 10.0), center=(49.5, 0.0, 5.0))
+    body = bar
     cutters = [
-        mk_cyl(1.75, 18.0, center=(18.0, 0.0, 5.0), axis="z", sections=14),
-        mk_cyl(1.75, 18.0, center=(34.0, 0.0, 5.0), axis="z", sections=14),
-        mk_cyl(1.75, 18.0, center=(50.0, 0.0, 5.0), axis="z", sections=14),
-        mk_cyl(2.2, 18.0, center=(92.0, 0.0, 5.0), axis="z", sections=16),  # engine hook shackle bore
+        # 3 telescopic lock bores along Y (horizontal, 0 overhangs!)
+        mk_cyl(1.75, 18.0, center=(18.0, 0.0, 5.0), axis="y", sections=14),
+        mk_cyl(1.75, 18.0, center=(34.0, 0.0, 5.0), axis="y", sections=14),
+        mk_cyl(1.75, 18.0, center=(50.0, 0.0, 5.0), axis="y", sections=14),
+        # Slotted double-shear clevis fork: 6.2 mm wide slot (0.35 mm/side for 5.5 mm J-hook eye), 1.9 mm cheeks!
+        mk_box((16.0, 6.2, 16.0), center=(93.0, 0.0, 5.0)),
+        # Coaxial M3 engine hook shackle bore across both fork cheeks (along Y!)
+        mk_cyl(2.2, 18.0, center=(92.0, 0.0, 5.0), axis="y", sections=16),
     ]
     return b_diff(body, cutters)
 
@@ -268,9 +273,11 @@ def build_hydraulic_ram_cyl() -> trimesh.Trimesh:
 
 def build_hydraulic_piston() -> trimesh.Trimesh:
     # Coaxial sliding chrome piston rod (Z_center = 3.6 mm -> flat Z=0 land, 7.2 mm eye centered!)
+    # Rounded eye (r=5.5 mm cyl) eliminates sharp rectangular corner sweep against boom underside.
     rod = mk_cyl(3.9, 64.0, center=(32.0, 0.0, 3.6), axis="x", sections=18)
-    eye = mk_box((12.0, 11.0, 7.2), center=(66.0, 0.0, 3.6))
-    body = b_union([rod, eye])
+    eye_shank = mk_box((7.0, 11.0, 7.2), center=(63.5, 0.0, 3.6))
+    eye_round = mk_cyl(5.5, 7.2, center=(67.0, 0.0, 3.6), axis="z", sections=20)
+    body = b_union([rod, eye_shank, eye_round])
     cutters = [
         mk_cyl(1.75, 16.0, center=(67.0, 0.0, 3.6), axis="z", sections=14),
         mk_box((100.0, 30.0, 10.0), center=(32.0, 0.0, -5.0)),
@@ -462,20 +469,18 @@ def build_assembled_showcase(
 
     # 5. Telescopic Inner Jib (extended to middle 1T locking hole: jib hole X=34 aligns with boom hole X=106!)
     #    Offset along boom from boom origin = 106 - 34 = 72 mm -> from boom pivot (X=8) = +64.0 mm!
-    #    Jib print coords: X in [0..92], Y in [-5..5], Z in [0..10] (center Z=5.0, holes along Z -> rotate Rx(-90) so holes along Y!)
+    #    v1.2 Jib print coords: X in [0..99], Y in [-5..5] (holes + clevis fork slot along Y!), Z in [0..10] (center Z=5.0)
     jib = jib_m.copy()
-    jib.apply_translation([0.0, 0.0, -5.0])
-    jib.apply_transform(_rot_mat(-90, 0, 0))
-    jib.apply_translation([64.0, 0.0, 0.0])
+    jib.apply_translation([64.0, 0.0, -5.0])
     jib.apply_transform(_rot_mat(0, -boom_deg, 0))
     jib.apply_translation(p_boom_pivot)
     parts.append((jib, WHITE))
 
     # 6. Hydraulic Ram Cylinder + Sliding Chrome Piston (exact pin-to-pin kinematic solve!)
-    p_ram_base = np.array([21.0, 0.0, z_frame_bot + 54.0])  # (21.0, 0.0, 76.5)
-    # Upper ram pivot on boom: local (52-8=44, 0, -(21-8)=-13) rotated by Ry(-boom_deg) + p_boom_pivot
+    p_ram_base = np.array([23.5, 0.0, z_frame_bot + 54.0])  # (23.5, 0.0, 76.5) — matches mast z_p=23.5!
+    # Upper ram pivot on boom: local (52-8=44, 0, -(24.5-8)=-16.5) rotated by Ry(-boom_deg) + p_boom_pivot
     R_boom = Rotation.from_euler("y", -boom_deg, degrees=True).as_matrix()
-    p_ram_top = p_boom_pivot + R_boom @ np.array([44.0, 0.0, -13.0])
+    p_ram_top = p_boom_pivot + R_boom @ np.array([44.0, 0.0, -16.5])
     v_ram = p_ram_top - p_ram_base
     ram_len = float(np.linalg.norm(v_ram))
     ram_pitch_deg = math.degrees(math.atan2(v_ram[2], v_ram[0]))  # angle above +X!
@@ -496,14 +501,14 @@ def build_assembled_showcase(
     ps.apply_translation(p_ram_top)
     parts.append((ps, WHITE))
 
-    # 7. Forged-look J-Hook hanging plumb vertically (-Z) from the extended inner jib tip!
+    # 7. Forged-look J-Hook seated coaxially inside the slotted inner jib clevis fork, hanging plumb (-Z)!
     p_jib_tip = p_boom_pivot + R_boom @ np.array([64.0 + 92.0, 0.0, 0.0])
     hk = hook_m.copy()
     # Hook print coords: eye at (0, 0, 2.75), shank along +X -> rotate Rx(-90) then Ry(+90) so shank hangs straight DOWN (-Z)!
     hk.apply_translation([0.0, 0.0, -2.75])
     hk.apply_transform(_rot_mat(-90, 0, 0))
     hk.apply_transform(_rot_mat(0, 90, 0))
-    hk.apply_translation(p_jib_tip + np.array([0.0, 0.0, -2.0]))
+    hk.apply_translation(p_jib_tip)
     parts.append((hk, WHITE))
 
     combined = trimesh.util.concatenate([p for p, _ in parts])
@@ -626,10 +631,10 @@ def render_multi_angle_sheet(
         return pil
 
     views = [
-        render_view(0, 6, 1.18, title="#007 v1.1 SIDE PROFILE (HYDRAULIC RAM + 16 deg LIFT + 4 LEVEL CASTERS)"),
-        render_view(36, 18, 1.16, title="#007 v1.1 3/4 HERO ISO (PLA ORANGE FRAME + PLA WHITE JIB/PISTON/WHEELS)"),
-        render_view(-58, 16, 1.18, title="#007 v1.1 FRONT 3/4 (TWIN 45 deg GUSSETS + FOLDING LEGS + FORGED HOOK)"),
-        render_view(142, 20, 1.16, title="#007 v1.1 REAR 3/4 (SWIVEL CASTER YOKES + CROSSBEAM + PUMP VALVE)"),
+        render_view(0, 6, 1.18, title="#007 v1.2 SIDE PROFILE (HYDRAULIC RAM + 16 deg LIFT + 4 LEVEL CASTERS)"),
+        render_view(36, 18, 1.16, title="#007 v1.2 3/4 HERO ISO (PLA ORANGE FRAME + PLA WHITE JIB/PISTON/WHEELS)"),
+        render_view(-58, 16, 1.18, title="#007 v1.2 FRONT 3/4 (SLOTTED JIB CLEVIS + GUSSETS + FORGED HOOK)"),
+        render_view(142, 20, 1.16, title="#007 v1.2 REAR 3/4 (SWIVEL CASTER YOKES + CROSSBEAM + PUMP VALVE)"),
     ]
     sheet = Image.new("RGB", (1280, 880), (11, 13, 18))
     sheet.paste(views[0], (0, 0))
@@ -663,7 +668,7 @@ def audit_mesh(mesh_p: trimesh.Trimesh, fname: str, exp_c: int, mat: str) -> dic
 
     return {
         "file": fname,
-        "version": "v1.1",
+        "version": "v1.2",
         "material": mat,
         "expected_components": exp_c,
         "actual_components": len(comps),
@@ -722,7 +727,7 @@ def main():
     render_multi_angle_sheet(colored_parts, sheet_png)
 
     (OUT / "metrics.json").write_text(json.dumps(rows, indent=2))
-    print("=== DONE! #007 1/10 RC SCALE ARTICULATED ENGINE HOIST (v1.1) ===")
+    print("=== DONE! #007 1/10 RC SCALE ARTICULATED ENGINE HOIST (v1.2) ===")
     for r in rows:
         print(
             f"  {r['file']:30s} | comp={r['actual_components']:2d}/{r['expected_components']:2d} "

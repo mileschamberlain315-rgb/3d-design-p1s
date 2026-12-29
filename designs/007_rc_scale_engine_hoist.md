@@ -1,8 +1,8 @@
-# Design #007 — 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (`v1.0`)
+# Design #007 — 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (`v1.1`)
 
 - **ID:** `007_rc_scale_engine_hoist`
 - **Category:** RC Scale Garage Dioramas & Accessories (`SHOULD #7`)
-- **Version:** `v1.0` | **Stage:** `04_test_print` | **Print Status:** `UNTESTED`
+- **Version:** `v1.1` *(4-caster swivel yoke upgrade; `v1.2` joint clearance fix currently in progress by Ralph worker)* | **Stage:** `04_test_print` | **Print Status:** `UNTESTED`
 - **Originality:** 100% original mechanical CAD (`worker_ralph/cad/007_rc_engine_hoist.py`) — zero stolen STLs, zero tool-brand logos
 - **Materials (On Hand):** `PLA Orange` (mast, folding outrigger legs, outer boom, hydraulic cylinder) + `PLA White` (chrome-look sliding ram piston, telescopic 3-position inner jib, forged-look hook, 4 wheels, `varABC` fit coupon)
 - **Target Buyer (`rules/DEMOGRAPHIC.md`):** Adult 1/10 RC crawler & scale garage builders (`18–45+`) pairing `#007` with `#002 RC Crawler Garage Kit` for hyper-realistic desk & workshop photography.

@@ -3,6 +3,18 @@
   "description": "Exact 3d_ring_creator sidecar replica upgraded for Bambu Lab P1S 3D products, rigid-body physics, DFM auditing, and Walking T-Rex Mech v4.3.",
   "command": "python3",
   "args": ["run_sidecar.py"],
+  "arguments": [
+    {
+      "key": "PRODUCT_STUDIO_ROOT",
+      "description": "Absolute path to your local 3d-design-p1s/product_studio directory",
+      "string_arg": {
+        "placeholder": "/path/to/3d-design-p1s/product_studio"
+      }
+    }
+  ],
+  "env": {
+    "PRODUCT_STUDIO_ROOT": "${PRODUCT_STUDIO_ROOT}"
+  },
   "auto_start": true,
   "restart_policy": "on-failure",
   "max_restarts": 5,

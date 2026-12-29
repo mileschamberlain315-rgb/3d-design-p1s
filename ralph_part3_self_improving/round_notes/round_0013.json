@@ -1,0 +1,24 @@
+{
+  "round": 13,
+  "timestamp": "2026-12-29T18:39:30+00:00",
+  "agent": "bold_crane_12",
+  "spec_version": 3,
+  "mode": "replenish",
+  "lens": "-",
+  "approach": "cad_engineering",
+  "topic_key": "replenish",
+  "verdict": "REPLENISHED",
+  "useful": 5,
+  "hits": 3,
+  "searches": [
+    "mcp_apps",
+    "hoist_007_v12",
+    "trex_v43"
+  ],
+  "sources": [
+    "ralph_part2_continuous/findings/mcp_apps_vs_sidecars_blueprint.md",
+    "ralph_part3_self_improving/findings/hoist_007_v12_clearance_fix_verify.md"
+  ],
+  "friction": "",
+  "summary": "Replenished Part 3 backlog with 3 SPEC v003 items (MCP App ui:// POC, T-Rex v4.3 pairwise collision audit, #008 flex ramp) after completing #007 v1.2 0.0000 mm3 fix"
+}

@@ -9,7 +9,7 @@ Edit anytime — your permanent Role reads this on every single round.
 - **started_at:** 2026-12-29T04:20:14+00:00
 - **deadline_at:** 2027-01-05T04:20:14+00:00
 - **duration_hours:** 168.0
-- **total_rounds:** 19
+- **total_rounds:** 20
 - **max_rounds:** 100
 - **daily_round_cap:** 30
 - **min_queue:** 3
