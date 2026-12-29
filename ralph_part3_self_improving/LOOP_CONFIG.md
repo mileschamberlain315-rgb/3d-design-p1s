@@ -1,0 +1,22 @@
+# Part 3 Self-Improving Ralph — Settings
+
+- **role:** social_media_researcher
+- **project_name:** 3D P1S Studio Self-Improving Ralph
+- **owner:** Miles
+- **spec_version:** 1
+- **version_start_round:** 1
+- **next_lens:** discover
+- **started_at:** 2026-12-29T04:20:14+00:00
+- **deadline_at:** 2027-01-05T04:20:14+00:00
+- **duration_hours:** 168.0
+- **total_rounds:** 0
+- **max_rounds:** 100
+- **daily_round_cap:** 12
+- **min_queue:** 3
+- **review_every:** 8
+- **checkup_window:** 6
+- **useful_floor:** 2.0
+- **dry_streak_limit:** 3
+- **dry_rate_limit:** 0.50
+- **default_cooldown_days:** 14
+- **stale_lock_minutes:** 45
