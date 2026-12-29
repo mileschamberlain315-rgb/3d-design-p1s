@@ -5,6 +5,6 @@
 - [x] [challenge] [p1] [topic:filament_waste_audit] Stress-test #001 DX8 Stand (`344.7 g`) and #003 Tech Deck (`484.6 g`) for hollow/ribbed lightening cuts aiming for ~50% filament savings
 - [x] [synthesize] [p1] [topic:trex_cloth_drape_guide] Synthesize exact 4-way stretch cloth-sleeve patterning & skull-collar anchor spec for T-Rex v3.1 smooth ribs
 - [x] [maintain] [p2] [topic:prune_stale_metrics] Audit `designs/INDEX.md`, `TRACKER.md`, `MEMORY.md`, and `dashboard/index.html` for stale weights or outdated version links
-- [ ] [discover] [p1] [topic:rc_crawler_v12_upgrades] Design 2 new original 1/10 RC crawler scale accessories (tow shackles + jerry-can rack) in PLA Orange
+- [x] [discover] [p1] [topic:rc_crawler_v12_upgrades] Design 2 new original 1/10 RC crawler scale accessories (tow shackles + jerry-can rack) in PLA Orange
 - [ ] [verify] [p1] [topic:ring_studio_linux_test] Verify `ring_studio/` STL export & ASTM US size calibration flow for #004
 - [ ] [challenge] [p1] [topic:trex_torque_margin] Verify jaw & neck-pitch lever-arm torque math (`kg·cm`) for organic T-Rex v3.2 skull + teeth weight vs DS3218MG / MG90S

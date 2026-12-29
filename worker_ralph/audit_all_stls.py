@@ -7,6 +7,7 @@ REPO = Path(__file__).resolve().parents[1]
 FOLDERS = [
     ("001 DX8 Stand",          "outputs/001_dx8_stand/metrics.json"),
     ("002 RC Crawler Garage",  "outputs/002_rc_crawler_garage/metrics.json"),
+    ("002 Crawler v1.2 Addon", "outputs/002_rc_crawler_garage/metrics_v12.json"),
     ("003 Tech Deck Obstacles","outputs/003_techdeck_obstacles/metrics.json"),
     ("005 Static Heli Cradle", "outputs/005_static_heli_rack/metrics.json"),
     ("006 T-Rex v1.1 Bust",    "outputs/trex_plates/metrics.json"),
@@ -28,7 +29,7 @@ for label, rel in FOLDERS:
     n = len(rows)
     wt = sum(1 for r in rows if r.get("watertight"))
     safe = sum(1 for r in rows if r.get("safe_240_margin", all(d <= 240.0 for d in r.get("bbox_mm", [999]))))
-    g = round(sum(r.get("est_grams", 0.0) for r in rows), 1)
+    g = round(sum(r.get("est_grams", r.get("est_grams_slicer_55pct_note", 0.0)) for r in rows), 1)
     total_stls += n; total_wt += wt; total_safe += safe; total_g += g
     print(f"  {label:<24} | {wt}/{n} watertight | {safe}/{n} <=240mm | ~{g:6.1f} g")
 print("-" * 72)

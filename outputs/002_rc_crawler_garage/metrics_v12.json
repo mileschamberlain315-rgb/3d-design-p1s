@@ -1,0 +1,42 @@
+[
+  {
+    "part": "scale_tow_shackles_pair",
+    "file": "002_scale_tow_shackles_pair.stl",
+    "filament": "PLA Orange",
+    "profile": "0.16mm Optimal (3w + 25% gyroid, support-free)",
+    "watertight": true,
+    "is_winding_consistent": true,
+    "triangles": 3736,
+    "bbox_mm": [
+      48.09,
+      35.08,
+      7.8
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 2.47,
+    "est_grams_solid_100pct": 3.06,
+    "est_grams_slicer_55pct_note": 1.7,
+    "size_bytes": 186884
+  },
+  {
+    "part": "scale_jerry_can_rack",
+    "file": "002_scale_jerry_can_rack.stl",
+    "filament": "PLA Orange",
+    "profile": "0.16mm Optimal (3w + 15% gyroid, support-free)",
+    "watertight": true,
+    "is_winding_consistent": true,
+    "triangles": 3228,
+    "bbox_mm": [
+      88.0,
+      53.85,
+      47.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 62.86,
+    "est_grams_solid_100pct": 77.95,
+    "est_grams_slicer_55pct_note": 42.9,
+    "size_bytes": 161484
+  }
+]
