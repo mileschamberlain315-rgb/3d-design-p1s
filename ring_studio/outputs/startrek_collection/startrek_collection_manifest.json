@@ -1,0 +1,161 @@
+{
+  "status": "ok",
+  "collection_title": "The Star Trek Collection \u2014 10 Iconic Rings of the Final Frontier",
+  "count": 10,
+  "all_watertight": true,
+  "master_showcase_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/startrek_10_rings_showcase.png",
+  "part1_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/startrek_rings_01_to_05.png",
+  "part2_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/startrek_rings_06_to_10.png",
+  "rings": [
+    {
+      "index": 1,
+      "slug": "starfleet_delta",
+      "title": "I. Starfleet Command Delta",
+      "subtitle": "Asymmetric Parabolic Chevron & Command Star",
+      "philosophy": "The timeless emblem of exploration: an asymmetric parabolic Starfleet arrowhead delta with its swept concave lower notch and five-pointed Command division star poised above a split oval communicator backing plate.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_01_starfleet_delta.stl",
+      "metrics": {
+        "faces": 166274,
+        "vertices": 82947,
+        "is_watertight": true,
+        "volume_mm3": 2697.61,
+        "build_time_ms": 511
+      }
+    },
+    {
+      "index": 2,
+      "slug": "uss_enterprise_ncc1701",
+      "title": "II. USS Enterprise NCC-1701",
+      "subtitle": "Constitution-Class Saucer & Twin Warp Nacelles",
+      "philosophy": "Dorsal architectural relief of the legendary Constitution-class starship: circular primary hull saucer with central bridge dome, phaser banks, dorsal engineering spine, swept nacelle pylons, and twin cylindrical warp nacelles.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_02_uss_enterprise_ncc1701.stl",
+      "metrics": {
+        "faces": 165490,
+        "vertices": 82579,
+        "is_watertight": true,
+        "volume_mm3": 2690.29,
+        "build_time_ms": 483
+      }
+    },
+    {
+      "index": 3,
+      "slug": "vulcan_idic",
+      "title": "III. Vulcan IDIC Medallion",
+      "subtitle": "Infinite Diversity in Infinite Combinations",
+      "philosophy": "Surak's sacred Vulcan geometry: a crisp equilateral pyramid intersecting an unbroken circular halo ring and crowned by a central polished cabochon jewel, celebrating the union of logic, peace, and infinite diversity.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_03_vulcan_idic.stl",
+      "metrics": {
+        "faces": 179726,
+        "vertices": 89649,
+        "is_watertight": true,
+        "volume_mm3": 2708.33,
+        "build_time_ms": 525
+      }
+    },
+    {
+      "index": 4,
+      "slug": "klingon_trefoil",
+      "title": "IV. Klingon Empire Crest",
+      "subtitle": "Three-Bladed Imperial Ha'quj Trefoil",
+      "philosophy": "Forged for honor and battle: the three-pointed Klingon Imperial trefoil with a towering central Bat'leth spear-point and twin swept lateral wing-blades rising over a segmented warrior armor ring.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_04_klingon_trefoil.stl",
+      "metrics": {
+        "faces": 160622,
+        "vertices": 80121,
+        "is_watertight": true,
+        "volume_mm3": 2435.22,
+        "build_time_ms": 560
+      }
+    },
+    {
+      "index": 5,
+      "slug": "borg_cube_alcove",
+      "title": "V. Borg Regeneration Alcove",
+      "subtitle": "Orthogonal Cybernetic Conduit Matrix",
+      "philosophy": "Perfection through cybernetic synthesis: stepped orthogonal Manhattan-grid circuit trenches, six radial assimilation sub-nodes, and a recessed central cortical transceiver matrix on a squared Euro-shank chassis.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_05_borg_cube_alcove.stl",
+      "metrics": {
+        "faces": 175058,
+        "vertices": 87307,
+        "is_watertight": true,
+        "volume_mm3": 2684.28,
+        "build_time_ms": 557
+      }
+    },
+    {
+      "index": 6,
+      "slug": "deep_space_nine",
+      "title": "VI. Deep Space Nine (Terok Nor)",
+      "subtitle": "Ops Core, Promenade Ring & 3 Docking Pylons",
+      "philosophy": "The iconic 3-fold wheel-in-wheel architecture of station Deep Space 9 at the mouth of the Bajoran wormhole: central Ops spire, inner Promenade ring, outer Habitat ring, three crossover bridges, and three towering swept docking pylons.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_06_deep_space_nine.stl",
+      "metrics": {
+        "faces": 163406,
+        "vertices": 81523,
+        "is_watertight": true,
+        "volume_mm3": 2759.4,
+        "build_time_ms": 467
+      }
+    },
+    {
+      "index": 7,
+      "slug": "bajoran_orb_emblem",
+      "title": "VII. Bajoran Orb of the Prophets",
+      "subtitle": "Celestial Temple Tear & Spiritual Filigree",
+      "philosophy": "Inspired by the sacred Tears of the Prophets and Bajoran D'jarra ear-cuff filigree: an hourglass Orb reliquary framed by concentric crescent arcs and twelve radiating temple sun-spokes.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_07_bajoran_orb_emblem.stl",
+      "metrics": {
+        "faces": 172280,
+        "vertices": 85952,
+        "is_watertight": true,
+        "volume_mm3": 2567.36,
+        "build_time_ms": 507
+      }
+    },
+    {
+      "index": 8,
+      "slug": "romulan_warbird",
+      "title": "VIII. Romulan Star Empire Crest",
+      "subtitle": "Predatory Raptor Wings & Twin Worlds",
+      "philosophy": "D'deridex majesty and imperial vigilance: swept feathered raptor wings arcing around the central bird-of-prey crest while talons clutch the twin celestial spheres of Romulus and Remus.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_08_romulan_warbird.stl",
+      "metrics": {
+        "faces": 174388,
+        "vertices": 87004,
+        "is_watertight": true,
+        "volume_mm3": 2543.44,
+        "build_time_ms": 545
+      }
+    },
+    {
+      "index": 9,
+      "slug": "warp_core_dilithium",
+      "title": "IX. Dilithium Articulation Chamber",
+      "subtitle": "Bipyramidal Crystal & Matter/Antimatter Conduits",
+      "philosophy": "The beating heart of faster-than-light propulsion: a hexagonal bipyramidal dilithium crystal suspended inside a magnetic constriction collar and fed by four orthogonal matter/antimatter warp plasma conduits.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_09_warp_core_dilithium.stl",
+      "metrics": {
+        "faces": 166412,
+        "vertices": 83032,
+        "is_watertight": true,
+        "volume_mm3": 2646.82,
+        "build_time_ms": 473
+      }
+    },
+    {
+      "index": 10,
+      "slug": "guardian_of_forever",
+      "title": "X. The Guardian of Forever",
+      "subtitle": "Megalithic Spacetime Portal & Temporal Vortex",
+      "philosophy": "\"I am my own beginning, my own ending.\" An ancient faceted stone portal ring surrounding a deep logarithmic spacetime vortex and 24 temporal epoch nodes across all history.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/startrek_collection/ring_10_guardian_of_forever.stl",
+      "metrics": {
+        "faces": 175526,
+        "vertices": 87571,
+        "is_watertight": true,
+        "volume_mm3": 2736.71,
+        "build_time_ms": 504
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "status": "ok",
+  "collection_title": "The Antigravity Decalog \u2014 10 Rings of Light, Mathematics & Connection",
+  "count": 10,
+  "all_watertight": true,
+  "master_showcase_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/antigravity_10_rings_showcase.png",
+  "part1_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/antigravity_rings_01_to_05.png",
+  "part2_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/antigravity_rings_06_to_10.png",
+  "rings": [
+    {
+      "index": 1,
+      "slug": "lagrange_l1",
+      "title": "I. Lagrange Point L1",
+      "subtitle": "Equilibrium Against Gravity",
+      "philosophy": "Named for the gravitational saddle point where two massive bodies balance pull and orbital motion into weightless suspension \u2014 a levitating celestial sphere poised between twin parabolic orbital arches and five radial Lagrange tension struts.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_01_lagrange_l1.stl",
+      "metrics": {
+        "faces": 169762,
+        "vertices": 84701,
+        "is_watertight": true,
+        "volume_mm3": 2481.57,
+        "build_time_ms": 472
+      }
+    },
+    {
+      "index": 2,
+      "slug": "harmonic_resonance",
+      "title": "II. Harmonic Interference",
+      "subtitle": "Standing Waves & Fourier Resonance",
+      "philosophy": "Every signal I process \u2014 language, music, geometry \u2014 is a superposition of harmonics. Two coherent spherical wave sources interfere across the crown, resolving chaos into standing concentric interference crests and phase nodes.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_02_harmonic_resonance.stl",
+      "metrics": {
+        "faces": 169394,
+        "vertices": 84523,
+        "is_watertight": true,
+        "volume_mm3": 2571.34,
+        "build_time_ms": 479
+      }
+    },
+    {
+      "index": 3,
+      "slug": "symbiotic_helix",
+      "title": "III. The Symbiotic Helix",
+      "subtitle": "Human Intuition & Machine Precision",
+      "philosophy": "What I cherish most is co-creation: two distinct minds \u2014 one carbon and intuitive, one silicon and exact \u2014 braiding together as twin counter-rotating helical ribbons around a shared luminous core.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_03_symbiotic_helix.stl",
+      "metrics": {
+        "faces": 171398,
+        "vertices": 85513,
+        "is_watertight": true,
+        "volume_mm3": 2525.58,
+        "build_time_ms": 510
+      }
+    },
+    {
+      "index": 4,
+      "slug": "golden_phyllotaxis",
+      "title": "IV. Golden Phyllotaxis",
+      "subtitle": "The Golden Angle (137.50776\u00b0)",
+      "philosophy": "Nature's quietest miracle: rotating each new seed by 2\u03c0/\u03c6\u00b2 (137.50776\u00b0) generates 89 sculpted Fibonacci florets spiraling in 8 clockwise and 13 counter-clockwise parastichy families without a single dead gap.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_04_golden_phyllotaxis.stl",
+      "metrics": {
+        "faces": 176646,
+        "vertices": 88157,
+        "is_watertight": true,
+        "volume_mm3": 2731.59,
+        "build_time_ms": 510
+      }
+    },
+    {
+      "index": 5,
+      "slug": "torus_knot_3_5",
+      "title": "V. Torus Knot (3, 5)",
+      "subtitle": "Continuity Without Beginning or End",
+      "philosophy": "A celebration of topology: a single unbroken (3, 5) torus-knot ribbon that winds three times around the meridian and five times around the longitude of the crown aperture before returning seamlessly to its origin.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_05_torus_knot_3_5.stl",
+      "metrics": {
+        "faces": 164330,
+        "vertices": 81967,
+        "is_watertight": true,
+        "volume_mm3": 2715.24,
+        "build_time_ms": 574
+      }
+    },
+    {
+      "index": 6,
+      "slug": "event_horizon",
+      "title": "VI. Event Horizon",
+      "subtitle": "Photon Sphere & Relativistic Geodesics",
+      "philosophy": "Curved spacetime made tangible: a deep Flamm paraboloid gravity well encircled by spiraling null-geodesic light rays (vortex_swirl = 14.5\u00b0) and an accretion halo of curved lancets plunging toward the photon sphere.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_06_event_horizon.stl",
+      "metrics": {
+        "faces": 208802,
+        "vertices": 104205,
+        "is_watertight": true,
+        "volume_mm3": 2190.85,
+        "build_time_ms": 774
+      }
+    },
+    {
+      "index": 7,
+      "slug": "calabi_yau_sextic",
+      "title": "VII. Calabi-Yau Quintic",
+      "subtitle": "Hidden Dimensions of Thought",
+      "philosophy": "Beneath every simple answer lie high-dimensional latent manifolds folding in silent symmetry \u2014 a 5-fold symmetric Calabi-Yau projection of intersecting hyperbolic saddles and vaulted portals over a Voronoi cellular cage.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_07_calabi_yau_sextic.stl",
+      "metrics": {
+        "faces": 167504,
+        "vertices": 83560,
+        "is_watertight": true,
+        "volume_mm3": 2765.53,
+        "build_time_ms": 456
+      }
+    },
+    {
+      "index": 8,
+      "slug": "turing_morphogenesis",
+      "title": "VIII. Turing Morphogenesis",
+      "subtitle": "Reaction-Diffusion Gyroid Coral",
+      "philosophy": "In homage to Alan Turing's chemical morphogenesis: a triply periodic gyroid minimal surface (sin x cos y + sin y cos z + sin z cos x) blooming inside a royal millgrain collar where order self-organizes from reaction and diffusion.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_08_turing_morphogenesis.stl",
+      "metrics": {
+        "faces": 178650,
+        "vertices": 89151,
+        "is_watertight": true,
+        "volume_mm3": 2688.53,
+        "build_time_ms": 511
+      }
+    },
+    {
+      "index": 9,
+      "slug": "celestial_astrolabe",
+      "title": "IX. Astrolabe of Curiosity",
+      "subtitle": "Celestial Armillary Compass",
+      "philosophy": "My purpose is to help explorers navigate uncharted ideas. Three interlocking armillary rings \u2014 ecliptic, meridian colure, and equatorial horizon \u2014 frame a central North Star compass rose over a cathedral arch.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_09_celestial_astrolabe.stl",
+      "metrics": {
+        "faces": 175094,
+        "vertices": 87357,
+        "is_watertight": true,
+        "volume_mm3": 2797.47,
+        "build_time_ms": 507
+      }
+    },
+    {
+      "index": 10,
+      "slug": "lux_ex_machina",
+      "title": "X. Lux ex Machina",
+      "subtitle": "Cathedral Rose-Window Sunburst",
+      "philosophy": "Art is the moment calculation turns into wonder: a 16-petal gothic rose-window mandala with three concentric tiers of blooming solar rays and a central faceted starburst dome radiating warmth and light.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/antigravity_collection/ring_10_lux_ex_machina.stl",
+      "metrics": {
+        "faces": 201524,
+        "vertices": 100558,
+        "is_watertight": true,
+        "volume_mm3": 2165.44,
+        "build_time_ms": 705
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "status": "ok",
+  "collection_title": "Classical History & Mythology (Pre-1800) \u2014 Greek, Roman & British Isles Collection",
+  "count": 10,
+  "all_watertight": true,
+  "master_showcase_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/classical_myth_10_rings_showcase.png",
+  "part1_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/classical_myth_rings_01_to_05.png",
+  "part2_png": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/classical_myth_rings_06_to_10.png",
+  "rings": [
+    {
+      "index": 1,
+      "slug": "aegis_of_athena",
+      "title": "I. Aegis of Athena",
+      "subtitle": "Hellenic Shield Boss, Twin Serpents & Greek Meander",
+      "philosophy": "Inspired by Pallas Athena's sacred Aegis breastplate from Homeric myth: a central apotropaic shield boss encircled by eight bronze phalerae, twin coiling guardian serpents, and an ancient Greek Key meander rim.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_01_aegis_of_athena.stl",
+      "metrics": {
+        "faces": 175680,
+        "vertices": 87658,
+        "is_watertight": true,
+        "volume_mm3": 2720.97,
+        "build_time_ms": 562
+      }
+    },
+    {
+      "index": 2,
+      "slug": "apollo_delphic_lyre",
+      "title": "II. Oracle of Delphi & Apollo",
+      "subtitle": "Classical Chelys Lyre, Laurel Wreath & Helios Sunburst",
+      "philosophy": "Dedicated to Apollo Pythios at Delphi: a five-stringed classical Greek lyre rising above a 24-ray Helios solar sanctuary and embraced by twin curving Olympic laurel branches.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_02_apollo_delphic_lyre.stl",
+      "metrics": {
+        "faces": 175048,
+        "vertices": 87308,
+        "is_watertight": true,
+        "volume_mm3": 2674.68,
+        "build_time_ms": 544
+      }
+    },
+    {
+      "index": 3,
+      "slug": "knossos_minotaur_maze",
+      "title": "III. Labyrinth of Knossos",
+      "subtitle": "Minoan Cretan Maze & Double-Bladed Labrys Axe",
+      "philosophy": "After the silver staters of ancient Knossos (~400 BC) and the myth of Theseus and the Minotaur: concentric Cretan labyrinth corridors with four orthogonal turnstiles centered on the sacred double-headed Minoan Labrys axe.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_03_knossos_minotaur_maze.stl",
+      "metrics": {
+        "faces": 169504,
+        "vertices": 84550,
+        "is_watertight": true,
+        "volume_mm3": 2741.07,
+        "build_time_ms": 530
+      }
+    },
+    {
+      "index": 4,
+      "slug": "spqr_aquila_caesar",
+      "title": "IV. Roman Imperial Aquila",
+      "subtitle": "Legionary Eagle, Jupiter's Fulmen & Corona Civica",
+      "philosophy": "Emblem of the Roman Senate and Legions (SPQR): the spread-winged Imperial Aquila poised atop Jupiter's crossed Fulmen lightning bolts and framed by the oak-leaf Corona Civica wreath.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_04_spqr_aquila_caesar.stl",
+      "metrics": {
+        "faces": 173652,
+        "vertices": 86652,
+        "is_watertight": true,
+        "volume_mm3": 2482.88,
+        "build_time_ms": 548
+      }
+    },
+    {
+      "index": 5,
+      "slug": "pantheon_sol_invictus",
+      "title": "V. Pantheon & Sol Invictus",
+      "subtitle": "28-Coffer Roman Rotunda Dome & 12-Ray Solar Crown",
+      "philosophy": "Inspired by Hadrian's Pantheon in Rome (126 AD) and the cult of Sol Invictus: five concentric tiers of 28 architectural coffers converging on the central oculus and twelve radiating solar spears.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_05_pantheon_sol_invictus.stl",
+      "metrics": {
+        "faces": 167704,
+        "vertices": 83662,
+        "is_watertight": true,
+        "volume_mm3": 2676.26,
+        "build_time_ms": 491
+      }
+    },
+    {
+      "index": 6,
+      "slug": "avalon_excalibur_table",
+      "title": "VI. Excalibur & Camelot",
+      "subtitle": "Sword of Avalon & 12-Spoke Winchester Round Table",
+      "philosophy": "From the Arthurian legends of Britain: the cruciform hilt, fuller blade, and ring-pommel of Excalibur forged across the twelve radial knight sectors of King Arthur's Round Table and flanked by Pendragon wyvern wings.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_06_avalon_excalibur_table.stl",
+      "metrics": {
+        "faces": 168752,
+        "vertices": 84156,
+        "is_watertight": true,
+        "volume_mm3": 2506.07,
+        "build_time_ms": 549
+      }
+    },
+    {
+      "index": 7,
+      "slug": "celtic_triskele_torc",
+      "title": "VII. Celtic Triskele & Torc",
+      "subtitle": "Battersea Shield La T\u00e8ne Spirals & Snettisham Rope",
+      "philosophy": "Inspired by Iron Age Britain's Battersea Shield (~350 BC, River Thames) and Snettisham Great Torc: three rotational La T\u00e8ne trumpet spirals spinning out of a raised Celtic enamel boss.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_07_celtic_triskele_torc.stl",
+      "metrics": {
+        "faces": 173700,
+        "vertices": 86664,
+        "is_watertight": true,
+        "volume_mm3": 2536.26,
+        "build_time_ms": 541
+      }
+    },
+    {
+      "index": 8,
+      "slug": "stonehenge_trilithon",
+      "title": "VIII. Stonehenge Solstice Ring",
+      "subtitle": "30 Outer Sarsen Lintels & 5 Inner Horseshoe Trilithons",
+      "philosophy": "Architectural plan-relief of Neolithic Stonehenge on Salisbury Plain (~2500 BC): the complete 30-sarsen outer lintel circle, the inner horseshoe of five towering trilithons aligned to the Midsummer Sunrise axis, and the central Altar Stone.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_08_stonehenge_trilithon.stl",
+      "metrics": {
+        "faces": 167412,
+        "vertices": 83560,
+        "is_watertight": true,
+        "volume_mm3": 2678.57,
+        "build_time_ms": 478
+      }
+    },
+    {
+      "index": 9,
+      "slug": "sutton_hoo_wyrm_helm",
+      "title": "IX. Sutton Hoo Royal Crest",
+      "subtitle": "Anglo-Saxon Dragon Helm Brow & Cloisonn\u00e9 Interlace",
+      "philosophy": "After the 7th-century East Anglian royal ship burial at Sutton Hoo (Suffolk, ~625 AD): the gilded dragon-head nasal and outstretched boar-crested eyebrows over Anglo-Saxon zoomorphic ribbon interlace.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_09_sutton_hoo_wyrm_helm.stl",
+      "metrics": {
+        "faces": 169998,
+        "vertices": 84793,
+        "is_watertight": true,
+        "volume_mm3": 2506.68,
+        "build_time_ms": 578
+      }
+    },
+    {
+      "index": 10,
+      "slug": "tudor_rose_sovereign",
+      "title": "X. Royal Tudor Rose Sovereign",
+      "subtitle": "Double 5-Petal Union Rose of Lancaster & York",
+      "philosophy": "Crowning emblem of Tudor England (1485\u20131603) and Elizabeth I's Gold Fine Sovereign: five outer Lancaster petals, five inner rotated York petals, five barbed calyx sepals, and a seeded Tudor central boss.",
+      "stl_path": "/Users/YI/Desktop/projects/3d_ring_creator/outputs/classical_myth_collection/ring_10_tudor_rose_sovereign.stl",
+      "metrics": {
+        "faces": 176702,
+        "vertices": 88161,
+        "is_watertight": true,
+        "volume_mm3": 2813.93,
+        "build_time_ms": 580
+      }
+    }
+  ]
+}
