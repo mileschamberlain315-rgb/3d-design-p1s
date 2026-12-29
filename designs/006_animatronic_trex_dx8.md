@@ -38,3 +38,30 @@ Adults & collectors (18–45+) get a **museum-grade, Spektrum DX8-controlled ani
 - Upper sculpted cranium shell (`skull_upper`) is currently stylized via `skull_collar` + `jaw_lower` in OpenSCAD v1.0; next revision (`v1.1` / Blender/CadQuery loft) will add a full hollow sculpted upper cranium STL with brow ridges and orbital sockets.
 - Servo clone ear-hole spacing varies `±0.3 mm` across vendors — **print `trex_01_coupon_varABC.stl` and verify with calipers before printing full tray!**
 - Stretch cloth sleeve material thickness & recovery tension untested until physical drape test.
+
+
+---
+
+## v2.0 Upgrade — Full Bipedal Anatomically Accurate T-Rex (1:24 Desk Scale, ~515 mm)
+- **CAD Source:** [`worker_ralph/cad/trex_full_bipedal_v2.scad`](../worker_ralph/cad/trex_full_bipedal_v2.scad)
+- **Plates Dir:** `outputs/trex_v2_full_plates/` (**7 / 7 `watertight=True` · 7 / 7 `safe240=True`!**)
+- **Total Est. Filament:** **`~468.8 g`** *(less than half a spool!)* · First test coupon: **`~40.6 g`**
+- **3-View Studio Viewer:** [`dashboard/trex_viewer.html`](../dashboard/trex_viewer.html) (**1. Exploded Parts · 2. Walk & Physics · 3. Still Anatomy**)
+
+| Plate STL | Contents | BBox (`mm`) | Safe `≤240` | Est. g | Watertight |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `trex_v2_00_coupon_varABC.stl` | `varA/B/C` (`0.20/0.30/0.40 mm`) MG90S, DS3218, spine & M3 test | `180.0 × 62.0 × 9.0` | ✅ | `40.6 g` | ✅ |
+| `trex_v2_01_skull_jaw.stl` | Hollow skull (brow crests, orbits, antorbital & nasal fenestrae) + hinged jaw + teeth | `107.0 × 101.5 × 41.0` | ✅ | `55.8 g` | ✅ |
+| `trex_v2_02_pelvis_torso.stl` | Pelvis/torso housing 2× DS3218 hip pitch + MG996R neck yaw + Lemon Rx + 5A UBEC | `118.0 × 68.0 × 48.0` | ✅ | `140.9 g` | ✅ |
+| `trex_v2_03_neck_ribs.stl` | 7× smooth filleted toroidal-oval cloth-drape neck ribs (`R=3.0 mm`, `Ø16 mm` bore) | `219.28 × 182.33 × 9.7` | ✅ | `84.9 g` | ✅ |
+| `trex_v2_04_leg_pair.stl` | 2× Femur, Tibia, Metatarsus & wide 3-toed foot + hallux | `186.25 × 132.51 × 14.0` | ✅ | `59.6 g` | ✅ |
+| `trex_v2_05_tail_pack.stl` | 6× hollow counterbalance tail segments (`~210 mm` assembled) | `185.0 × 94.0 × 46.0` | ✅ | `84.4 g` | ✅ |
+| `trex_v2_06_forearms.stl` | 2× iconic two-clawed forelimbs | `57.5 × 50.45 × 6.0` | ✅ | `2.6 g` | ✅ |
+
+### Recommended Full Walking + Animatronic Electronics BOM
+- **Tx:** Spektrum DX8 (on hand) or any 6–8 ch DSMX/EdgeTX radio
+- **Rx:** **Lemon Rx LM0080** (`~$19.99`, 6-ch DSMP/DSMX) *or* **Spektrum AR620**
+- **Hips (×2) + Neck Pitch (×1):** **DS3218MG** (`20 kg·cm`, 25T metal horn)
+- **Neck Yaw (×1):** **MG996R** (`11 kg·cm`, metal gear)
+- **Jaw + Forearms + Tail Sway (×4):** **MG90S** (metal gear micro)
+- **Power:** **Hobbywing 5V/6V 5A UBEC** + 2S LiPo (add ballast coins inside hollow tail for ideal CoM balance!)

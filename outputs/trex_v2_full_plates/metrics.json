@@ -1,0 +1,128 @@
+[
+  {
+    "part": "coupon_varABC",
+    "file": "trex_v2_00_coupon_varABC.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Draft",
+    "watertight": true,
+    "triangles": 812,
+    "bbox_mm": [
+      180.0,
+      62.0,
+      9.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 59.49,
+    "est_grams": 40.6,
+    "size_bytes": 117279
+  },
+  {
+    "part": "skull_jaw",
+    "file": "trex_v2_01_skull_jaw.stl",
+    "filament": "PLA White",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 2984,
+    "bbox_mm": [
+      107.0,
+      101.5,
+      41.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 81.83,
+    "est_grams": 55.8,
+    "size_bytes": 506840
+  },
+  {
+    "part": "pelvis_torso",
+    "file": "trex_v2_02_pelvis_torso.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Strength",
+    "watertight": true,
+    "triangles": 636,
+    "bbox_mm": [
+      118.0,
+      68.0,
+      48.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 206.54,
+    "est_grams": 140.9,
+    "size_bytes": 97562
+  },
+  {
+    "part": "neck_ribs",
+    "file": "trex_v2_03_neck_ribs.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Standard",
+    "watertight": true,
+    "triangles": 5910,
+    "bbox_mm": [
+      219.28,
+      182.33,
+      9.7
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 124.43,
+    "est_grams": 84.9,
+    "size_bytes": 1061115
+  },
+  {
+    "part": "leg_pair",
+    "file": "trex_v2_04_leg_pair.stl",
+    "filament": "PLA White",
+    "profile": "0.20mm Strength",
+    "watertight": true,
+    "triangles": 2832,
+    "bbox_mm": [
+      186.25,
+      132.51,
+      14.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 87.34,
+    "est_grams": 59.6,
+    "size_bytes": 445899
+  },
+  {
+    "part": "tail_pack",
+    "file": "trex_v2_05_tail_pack.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Standard",
+    "watertight": true,
+    "triangles": 1152,
+    "bbox_mm": [
+      185.0,
+      94.0,
+      46.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 123.75,
+    "est_grams": 84.4,
+    "size_bytes": 186783
+  },
+  {
+    "part": "forearms",
+    "file": "trex_v2_06_forearms.stl",
+    "filament": "PLA White",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 1620,
+    "bbox_mm": [
+      57.5,
+      50.45,
+      6.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 3.88,
+    "est_grams": 2.6,
+    "size_bytes": 260507
+  }
+]

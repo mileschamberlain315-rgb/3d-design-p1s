@@ -41,3 +41,12 @@
 | Exportable hollow `skull_upper` STL | **ADDED & WATERTIGHT** | `trex_07_skull_upper.stl`: `117.0 × 52.0 × 50.5 mm`, `104.6 cm³`, `~71.3 g`, `watertight=True` |
 | Total 7-plate mesh health | **7 / 7 PASS** | Every single exported `.stl` in `outputs/trex_plates/metrics.json` is `watertight=True` & `fits_p1s_256=True` |
 | Physical test-print verification | **STILL PENDING** | Honest cap below `SHIP`: **`84.0 / 100` (`REVISE / READY_FOR_TEST_PRINT`)** until `trex_01_coupon_varABC.stl` is printed & measured |
+
+
+---
+
+## Round 3 Re-Audit (`v2.0 Full Bipedal T-Rex` — `86.5 / 100` — `READY_FOR_TEST_PRINT` / `REVISE`)
+- **Mesh & CAD:** **7 / 7 `watertight=True`** (`trex_v2_00` through `trex_v2_06`).
+- **P1S Bed Margin:** **7 / 7 `safe240=True`** (largest plate is `219.28 × 182.33 mm` — **36.7 mm** margin inside `256 mm`!).
+- **Anatomy & Physics:** Full bipedal *T. rex* proportions (~1:24, ~515 mm nose-to-tail), antorbital fenestrae weight relief, digitigrade hind legs, wide 3-toed foot pads + rear hallux, counterbalance hollow tail, and live CoM/support-polygon viewer.
+- **Honest Print Cap:** Still **`UNTESTED`** physically — cannot award `SHIP` until `trex_v2_00_coupon_varABC.stl` is printed and measured in `TRACKER.md`.

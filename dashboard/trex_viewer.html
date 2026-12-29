@@ -1,154 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3D T-Rex Animatronic Viewer — #006 DX8 Studio</title>
+<title>🦖 Full Bipedal T-Rex v2.0 — 3-View Studio (Parts · Walk Physics · Still)</title>
 <style>
   :root {
-    --bg: #0f1115;
-    --panel: #171a21;
-    --border: #262b36;
-    --text: #e8ecf3;
-    --muted: #8b95a7;
-    --orange: #f97316;
-    --white: #e8e8e6;
-    --accent: #38bdf8;
-    --ok: #22c55e;
+    --bg: #0d0f13; --panel: #151921; --card: #1c222d; --border: #2a3241;
+    --text: #eef2f7; --muted: #94a1b5; --gold: #d4a853; --orange: #f97316;
+    --cyan: #4cd4c0; --ok: #34d399; --warn: #fbbf24; --red: #ef4444;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden;
   }
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 14px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    background: #11141b; border-bottom: 1px solid var(--border); padding: 8px 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
-  header .title { font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .badge {
-    font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
-    background: rgba(249,115,22,0.18); color: var(--orange); border: 1px solid rgba(249,115,22,0.4);
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; }
+  .pill {
+    font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 700; font-family: var(--mono);
+    border: 1px solid var(--border); color: var(--muted);
   }
-  .badge.ok { background: rgba(34,197,94,0.15); color: var(--ok); border-color: rgba(34,197,94,0.35); }
-  .layout { flex: 1; display: grid; grid-template-columns: 1fr 290px; min-height: 0; }
-  .viewport { position: relative; background: radial-gradient(circle at 50% 42%, #1d2230 0%, #0b0d12 72%); overflow: hidden; }
+  .pill.gold { color: var(--gold); border-color: rgba(212,168,83,0.45); background: rgba(212,168,83,0.12); }
+  .pill.ok { color: var(--ok); border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.12); }
+  .modes { display: flex; gap: 4px; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+  .modes button {
+    background: transparent; color: var(--muted); border: none; padding: 5px 11px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+  }
+  .modes button.active { background: var(--gold); color: #0d0f13; }
+  .main { flex: 1; display: grid; grid-template-columns: 1fr 275px; min-height: 0; }
+  .vp { position: relative; background: radial-gradient(circle at 50% 42%, #1b2230 0%, #0a0c10 76%); overflow: hidden; }
   canvas { width: 100%; height: 100%; display: block; cursor: grab; }
   canvas:active { cursor: grabbing; }
-  .hud {
-    position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap;
-    pointer-events: auto;
+  .hud { position: absolute; top: 9px; left: 9px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .hud button {
+    background: rgba(21,25,33,0.9); color: var(--text); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 8px; font-size: 10.5px; font-weight: 600; cursor: pointer;
   }
-  .hud button, .seg button {
-    background: rgba(23,26,33,0.88); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 5px 9px; font-size: 11px; cursor: pointer; font-weight: 500;
-    transition: 0.15s;
+  .hud button.active { background: var(--gold); color: #0d0f13; border-color: var(--gold); }
+  .tele {
+    position: absolute; bottom: 9px; left: 9px; right: 9px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    pointer-events: none;
   }
-  .hud button:hover, .seg button:hover { border-color: var(--orange); }
-  .hud button.active, .seg button.active { background: var(--orange); color: #0f1115; border-color: var(--orange); font-weight: 700; }
-  .hint {
-    position: absolute; bottom: 10px; left: 12px; font-size: 11px; color: var(--muted);
-    background: rgba(15,17,21,0.72); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);
+  .tele-box {
+    background: rgba(13,15,19,0.85); border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 9px; font-size: 10.5px; font-family: var(--mono); color: var(--muted);
   }
-  .telemetry {
-    position: absolute; bottom: 10px; right: 12px; font-size: 11px; color: var(--muted);
-    background: rgba(15,17,21,0.78); padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
+  .tele-box strong { color: var(--cyan); }
+  .tele-box .bal-ok { color: var(--ok); font-weight: 800; }
+  .tele-box .bal-warn { color: var(--red); font-weight: 800; }
   aside {
-    background: var(--panel); border-left: 1px solid var(--border); padding: 12px;
-    overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 12px;
+    background: var(--panel); border-left: 1px solid var(--border); padding: 11px;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 11.5px;
   }
-  .group { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: rgba(15,17,21,0.45); }
-  .group h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
-  .slider-row { margin-bottom: 8px; }
-  .slider-row:last-child { margin-bottom: 0; }
-  .slider-head { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 11.5px; }
-  .slider-head span.val { font-family: ui-monospace, Menlo, monospace; color: var(--orange); font-weight: 600; }
-  input[type=range] { width: 100%; accent-color: var(--orange); cursor: pointer; }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-  .toggle-row:last-child { margin-bottom: 0; }
+  .group { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px; }
+  .group h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 7px; }
+  .sr { margin-bottom: 7px; }
+  .sr:last-child { margin-bottom: 0; }
+  .sh { display: flex; justify-content: space-between; margin-bottom: 2px; font-size: 11px; }
+  .sh .v { color: var(--cyan); font-family: var(--mono); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+  .plist { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; }
+  .prow { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; background: var(--panel); border-radius: 5px; border: 1px solid var(--border); }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
-  .bom { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .seg button { background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 4px 3px; font-size: 10px; font-weight: 700; cursor: pointer; }
+  .seg button.active { background: var(--gold); color: #0d0f13; border-color: var(--gold); }
+  .bom { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
   .bom strong { color: var(--text); }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
 <header>
-  <div class="title">
-    <span>🦖 #006 Animatronic T-Rex — 3D Studio Viewer</span>
-    <span class="badge">DX8 DSMX</span>
-    <span class="badge ok">P1S 256³ mm</span>
+  <div class="brand">
+    <span>🦖 T-Rex v2.0 — 1:24 Full Bipedal Anatomy</span>
+    <span class="pill gold">~515 mm</span>
+    <span class="pill ok">P1S 256³ mm</span>
   </div>
-  <div style="color:var(--muted); font-size:11px;">Smooth Cloth-Drape Ribs · v1.0</div>
+  <div class="modes">
+    <button id="tabParts" onclick="setMode('parts')">1. Exploded Parts</button>
+    <button id="tabWalk" class="active" onclick="setMode('walk')">2. Walk &amp; Physics</button>
+    <button id="tabStill" onclick="setMode('still')">3. Still Anatomy</button>
+  </div>
 </header>
-<div class="layout">
-  <div class="viewport">
+
+<div class="main">
+  <div class="vp">
     <canvas id="c"></canvas>
     <div class="hud">
-      <button onclick="setView(0.65,0.28,1.0)">Iso</button>
-      <button onclick="setView(0.0,0.08,1.05)">Side</button>
-      <button onclick="setView(1.57,0.12,1.1)">Front</button>
-      <button onclick="setView(0.6,1.15,0.95)">Top</button>
-      <button onclick="setView(0.35,0.14,1.65)">Skull</button>
-      <button id="btnWalk" onclick="toggleWalk()">Walk Bob: OFF</button>
-      <button id="btnCloth" class="active" onclick="toggleCloth()">Cloth Sleeve: ON</button>
-      <button id="btnBox" onclick="toggleBox()">P1S 256³ Box</button>
+      <button onclick="setCam(0.0,0.06,1.0)">Side</button>
+      <button onclick="setCam(0.55,0.22,0.95)">Iso</button>
+      <button onclick="setCam(1.57,0.10,1.15)">Front</button>
+      <button onclick="setCam(0.25,1.15,0.85)">Top</button>
+      <button id="bCloth" class="active" onclick="toggleCloth()">Cloth Sleeve</button>
+      <button id="bPhys" class="active" onclick="togglePhys()">CoM &amp; Forces</button>
+      <button id="bBox" onclick="toggleBox()">P1S 256³</button>
     </div>
-    <div class="hint">Drag to orbit · Scroll to zoom · Zero external CDN</div>
-    <div class="telemetry" id="tele">CH1 Pitch 0° · CH2 Yaw 0° · CH3 Jaw 12°</div>
+    <div class="tele">
+      <div class="tele-box" id="tLeft">CoM: <strong>(0, 148, 0) mm</strong> · Support Margin: <span class="bal-ok">BALANCED ✓</span></div>
+      <div class="tele-box" id="tRight">Hip Pitch Torque: <strong>6.4 / 21.5 kg·cm</strong> (DS3218MG)</div>
+    </div>
   </div>
+
   <aside>
-    <div class="group">
-      <h3>Spektrum DX8 Channels</h3>
-      <div class="slider-row">
-        <div class="slider-head"><span>CH1 Pitch (DS3218MG)</span><span class="val" id="vPitch">0°</span></div>
-        <input id="sPitch" type="range" min="-25" max="22" value="0" oninput="syncSliders()" />
+    <!-- PARTS MODE PANEL -->
+    <div id="pParts" class="group hidden">
+      <h3>Exploded Printable Plates (7)</h3>
+      <div class="sr">
+        <div class="sh"><span>Explode Separation</span><span class="v" id="vExp">75%</span></div>
+        <input id="sExp" type="range" min="0" max="100" value="75" oninput="sync()" />
       </div>
-      <div class="slider-row">
-        <div class="slider-head"><span>CH2 Yaw (MG996R)</span><span class="val" id="vYaw">0°</span></div>
-        <input id="sYaw" type="range" min="-40" max="40" value="0" oninput="syncSliders()" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-head"><span>CH3 Jaw Roar (MG90S)</span><span class="val" id="vJaw">12°</span></div>
-        <input id="sJaw" type="range" min="0" max="40" value="12" oninput="syncSliders()" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-head"><span>CH4/5 Arm Sway (MG90S×2)</span><span class="val" id="vArm">0°</span></div>
-        <input id="sArm" type="range" min="-20" max="20" value="0" oninput="syncSliders()" />
+      <div class="plist" style="margin-top:8px;">
+        <div class="prow"><span><span class="sw" style="background:#e8e8e4;"></span>Skull Upper + Jaw</span><span>PLA White</span></div>
+        <div class="prow"><span><span class="sw" style="background:#f97316;"></span>7× Smooth Neck Ribs</span><span>PLA Orange</span></div>
+        <div class="prow"><span><span class="sw" style="background:#ea580c;"></span>Pelvis &amp; Servo Core</span><span>PLA Orange</span></div>
+        <div class="prow"><span><span class="sw" style="background:#e8e8e4;"></span>2× Femur / Tibia / Foot</span><span>PLA White</span></div>
+        <div class="prow"><span><span class="sw" style="background:#f97316;"></span>6× Counterbalance Tail</span><span>PLA Orange</span></div>
+        <div class="prow"><span><span class="sw" style="background:#e8e8e4;"></span>2× Two-Claw Forearms</span><span>PLA White</span></div>
+        <div class="prow"><span><span class="sw" style="background:#38bdf8;"></span>Servos / Rx / 5A UBEC</span><span>Hardware</span></div>
       </div>
     </div>
 
+    <!-- WALK PHYSICS PANEL -->
+    <div id="pWalk" class="group">
+      <h3>Walk Cycle &amp; Physics Controls</h3>
+      <div class="sr">
+        <div class="sh"><span>Stride Speed</span><span class="v" id="vSpd">1.0×</span></div>
+        <input id="sSpd" type="range" min="0" max="22" value="10" oninput="sync()" />
+      </div>
+      <div class="sr">
+        <div class="sh"><span>Tail Counterweight</span><span class="v" id="vTailW">100%</span></div>
+        <input id="sTailW" type="range" min="20" max="160" value="100" oninput="sync()" />
+      </div>
+      <div class="sr">
+        <div class="sh"><span>Crouch / Hip Height</span><span class="v" id="vHipH">168 mm</span></div>
+        <input id="sHipH" type="range" min="132" max="192" value="168" oninput="sync()" />
+      </div>
+      <div class="sr">
+        <div class="sh"><span>Cloth Sleeve Opacity</span><span class="v" id="vClothOp">38%</span></div>
+        <input id="sClothOp" type="range" min="0" max="90" value="38" oninput="sync()" />
+      </div>
+    </div>
+
+    <!-- STILL DX8 SLIDERS -->
+    <div id="pStill" class="group hidden">
+      <h3>Still Pose — DX8 Channels</h3>
+      <div class="sr"><div class="sh"><span>Neck Pitch (DS3218)</span><span class="v" id="vNP">0°</span></div><input id="sNP" type="range" min="-25" max="22" value="0" oninput="sync()" /></div>
+      <div class="sr"><div class="sh"><span>Neck Yaw (MG996R)</span><span class="v" id="vNY">0°</span></div><input id="sNY" type="range" min="-38" max="38" value="0" oninput="sync()" /></div>
+      <div class="sr"><div class="sh"><span>Jaw Roar (MG90S)</span><span class="v" id="vJR">16°</span></div><input id="sJR" type="range" min="0" max="40" value="16" oninput="sync()" /></div>
+      <div class="sr"><div class="sh"><span>Tail Sway Balance</span><span class="v" id="vTS">0°</span></div><input id="sTS" type="range" min="-25" max="25" value="0" oninput="sync()" /></div>
+      <div class="sr"><div class="sh"><span>Forearm Sway</span><span class="v" id="vAS">0°</span></div><input id="sAS" type="range" min="-20" max="20" value="0" oninput="sync()" /></div>
+    </div>
+
     <div class="group">
-      <h3>Filament Preview (On-Hand P1S)</h3>
+      <h3>Filament Preview (P1S)</h3>
       <div class="seg">
         <button id="mCombo" class="active" onclick="setMat('combo')">Orange+White</button>
         <button id="mWhite" onclick="setMat('white')">PLA White</button>
-        <button id="mDark" onclick="setMat('dark')">Showcase</button>
-      </div>
-      <div class="slider-row" style="margin-top:9px;">
-        <div class="slider-head"><span>Cloth Sleeve Opacity</span><span class="val" id="vClothOp">42%</span></div>
-        <input id="sClothOp" type="range" min="0" max="92" value="42" oninput="syncSliders()" />
+        <button id="mBone" onclick="setMat('bone')">Bone Dark</button>
       </div>
     </div>
 
     <div class="group">
-      <h3>Hardware & Cloth Upgrades</h3>
+      <h3>Recommended Full-Dino BOM</h3>
       <div class="bom">
-        <strong>Ribs:</strong> 9× tapered oval toroidal rings (R=3.0 mm smooth edge, zero fabric snags)<br/>
-        <strong>Rx:</strong> Lemon Rx LM0080 (6-ch DSMP/DSMX, ~$19.99) <em>alt: Spektrum AR620</em><br/>
-        <strong>Power:</strong> Hobbywing 5V/6V 5A UBEC + 2S LiPo<br/>
-        <strong>Print Status:</strong> <span style="color:#f59e0b;font-weight:700;">UNTESTED</span> (run <code>trex_01_coupon_varABC.stl</code> first!)
+        <strong>Tx:</strong> Spektrum DX8 (on hand) or any 6–8 ch DSMX/EdgeTX<br/>
+        <strong>Rx:</strong> Lemon Rx LM0080 (~$19.99) <em>alt: AR620</em><br/>
+        <strong>Hips + Neck Pitch:</strong> 3× <strong>DS3218MG</strong> (20 kg·cm, 25T)<br/>
+        <strong>Neck Yaw:</strong> 1× <strong>MG996R</strong> (11 kg·cm)<br/>
+        <strong>Jaw + Arms + Tail:</strong> 4× <strong>MG90S</strong> (metal gear)<br/>
+        <strong>Power:</strong> 5V/6V <strong>5A UBEC</strong> + 2S LiPo (add coins in tail!)<br/>
+        <strong>First Print:</strong> <code>trex_v2_00_coupon_varABC.stl</code>
       </div>
     </div>
   </aside>
@@ -157,294 +185,300 @@
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-
-let yawCam = 0.58, pitchCam = 0.24, zoom = 1.0;
-let dragging = false, lastX = 0, lastY = 0;
-let walkOn = false, clothOn = true, showBox = false;
-let matMode = 'combo';
-let tPhase = 0;
-
-let state = { pitch: 0, yaw: 0, jaw: 12, arm: 0, clothOp: 0.42 };
+let mode = 'walk';
+let yawCam = 0.28, pitchCam = 0.16, zoom = 0.96;
+let dragging = false, lx = 0, ly = 0;
+let clothOn = true, physOn = true, showBox = false, matMode = 'combo';
+let t = 0;
+let S = { exp: 0.75, spd: 1.0, tailW: 1.0, hipH: 168, clothOp: 0.38, np: 0, ny: 0, jr: 16, ts: 0, as: 0 };
 
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = r.width * dpr;
-  canvas.height = r.height * dpr;
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-window.addEventListener('resize', resize);
-resize();
-
-canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointerup', e => { dragging = false; });
+window.addEventListener('resize', resize); resize();
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => dragging = false);
 canvas.addEventListener('pointermove', e => {
   if (!dragging) return;
-  yawCam -= (e.clientX - lastX) * 0.008;
-  pitchCam = Math.max(-0.5, Math.min(1.45, pitchCam + (e.clientY - lastY) * 0.008));
-  lastX = e.clientX; lastY = e.clientY;
+  yawCam -= (e.clientX - lx) * 0.008;
+  pitchCam = Math.max(-0.4, Math.min(1.45, pitchCam + (e.clientY - ly) * 0.008));
+  lx = e.clientX; ly = e.clientY;
 });
-canvas.addEventListener('wheel', e => {
-  e.preventDefault();
-  zoom = Math.max(0.55, Math.min(2.4, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
-}, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.45, Math.min(2.2, zoom * (e.deltaY > 0 ? 0.92 : 1.08))); }, { passive: false });
 
-function setView(y, p, z) { yawCam = y; pitchCam = p; zoom = z; }
-function toggleWalk() {
-  walkOn = !walkOn;
-  const b = document.getElementById('btnWalk');
-  b.textContent = 'Walk Bob: ' + (walkOn ? 'ON' : 'OFF');
-  b.classList.toggle('active', walkOn);
+function setMode(m) {
+  mode = m;
+  ['tabParts','tabWalk','tabStill'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(m==='parts'?'tabParts':m==='walk'?'tabWalk':'tabStill').classList.add('active');
+  document.getElementById('pParts').classList.toggle('hidden', m !== 'parts');
+  document.getElementById('pWalk').classList.toggle('hidden', m !== 'walk');
+  document.getElementById('pStill').classList.toggle('hidden', m !== 'still');
+  if (m === 'parts') setCam(0.48, 0.24, 0.78);
+  else if (m === 'still') setCam(0.0, 0.06, 0.96);
+  else setCam(0.28, 0.16, 0.94);
 }
-function toggleCloth() {
-  clothOn = !clothOn;
-  const b = document.getElementById('btnCloth');
-  b.textContent = 'Cloth Sleeve: ' + (clothOn ? 'ON' : 'OFF');
-  b.classList.toggle('active', clothOn);
-}
-function toggleBox() {
-  showBox = !showBox;
-  document.getElementById('btnBox').classList.toggle('active', showBox);
-}
+function setCam(y, p, z) { yawCam = y; pitchCam = p; zoom = z; }
+function toggleCloth() { clothOn = !clothOn; document.getElementById('bCloth').classList.toggle('active', clothOn); }
+function togglePhys() { physOn = !physOn; document.getElementById('bPhys').classList.toggle('active', physOn); }
+function toggleBox() { showBox = !showBox; document.getElementById('bBox').classList.toggle('active', showBox); }
 function setMat(m) {
   matMode = m;
-  ['mCombo','mWhite','mDark'].forEach(id => document.getElementById(id).classList.remove('active'));
-  document.getElementById(m==='combo'?'mCombo':m==='white'?'mWhite':'mDark').classList.add('active');
+  ['mCombo','mWhite','mBone'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(m==='combo'?'mCombo':m==='white'?'mWhite':'mBone').classList.add('active');
 }
-function syncSliders() {
-  state.pitch = +document.getElementById('sPitch').value;
-  state.yaw = +document.getElementById('sYaw').value;
-  state.jaw = +document.getElementById('sJaw').value;
-  state.arm = +document.getElementById('sArm').value;
-  state.clothOp = +document.getElementById('sClothOp').value / 100;
-  document.getElementById('vPitch').textContent = state.pitch + '°';
-  document.getElementById('vYaw').textContent = state.yaw + '°';
-  document.getElementById('vJaw').textContent = state.jaw + '°';
-  document.getElementById('vArm').textContent = state.arm + '°';
-  document.getElementById('vClothOp').textContent = Math.round(state.clothOp*100) + '%';
-}
-
-// --- 3D Math Helpers ---
-function rotX(v, a) { const c=Math.cos(a), s=Math.sin(a); return [v[0], v[1]*c - v[2]*s, v[1]*s + v[2]*c]; }
-function rotY(v, a) { const c=Math.cos(a), s=Math.sin(a); return [v[0]*c + v[2]*s, v[1], -v[0]*s + v[2]*c]; }
-function rotZ(v, a) { const c=Math.cos(a), s=Math.sin(a); return [v[0]*c - v[1]*s, v[0]*s + v[1]*c, v[2]]; }
-function add(a,b){ return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
-function sub(a,b){ return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
-function cross(a,b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
-function norm(a){ const l=Math.hypot(a[0],a[1],a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; }
-function dot(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
-
-function palette() {
-  if (matMode === 'white') return { skull: [232,232,230], rib: [215,217,220], base: [195,198,204], cloth: [120,130,145] };
-  if (matMode === 'dark')  return { skull: [130,136,145], rib: [75,82,94],    base: [58,63,74],    cloth: [46,64,52] };
-  return { skull: [235,235,232], rib: [249,115,22], base: [210,213,218], cloth: [74,98,84] };
+function sync() {
+  S.exp = +document.getElementById('sExp').value / 100;
+  S.spd = +document.getElementById('sSpd').value / 10;
+  S.tailW = +document.getElementById('sTailW').value / 100;
+  S.hipH = +document.getElementById('sHipH').value;
+  S.clothOp = +document.getElementById('sClothOp').value / 100;
+  S.np = +document.getElementById('sNP').value;
+  S.ny = +document.getElementById('sNY').value;
+  S.jr = +document.getElementById('sJR').value;
+  S.ts = +document.getElementById('sTS').value;
+  S.as = +document.getElementById('sAS').value;
+  document.getElementById('vExp').textContent = Math.round(S.exp*100)+'%';
+  document.getElementById('vSpd').textContent = S.spd.toFixed(1)+'×';
+  document.getElementById('vTailW').textContent = Math.round(S.tailW*100)+'%';
+  document.getElementById('vHipH').textContent = S.hipH+' mm';
+  document.getElementById('vClothOp').textContent = Math.round(S.clothOp*100)+'%';
+  document.getElementById('vNP').textContent = S.np+'°';
+  document.getElementById('vNY').textContent = S.ny+'°';
+  document.getElementById('vJR').textContent = S.jr+'°';
+  document.getElementById('vTS').textContent = S.ts+'°';
+  document.getElementById('vAS').textContent = S.as+'°';
 }
 
-function makeBox(cx,cy,cz,sx,sy,sz,color,alpha=1,xform=v=>v) {
-  const hx=sx/2, hy=sy/2, hz=sz/2;
-  const pts = [
-    [-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],
-    [-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]
-  ].map(p => xform([p[0]+cx, p[1]+cy, p[2]+cz]));
-  const faces = [
-    [0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,4,7,3],[1,2,6,5]
-  ];
-  return faces.map(f => ({ verts: f.map(i=>pts[i]), color, alpha }));
+// 3D math
+function rotX(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c];}
+function rotY(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
+function rotZ(v,a){const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
+function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function norm(a){const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+
+function pal() {
+  if (matMode==='white') return { bone:[234,234,232], core:[208,212,218], hw:[56,189,248], skin:[110,122,138] };
+  if (matMode==='bone')  return { bone:[214,204,182], core:[110,98,82],   hw:[56,189,248], skin:[44,62,52] };
+  return                        { bone:[234,234,232], core:[249,115,22],  hw:[56,189,248], skin:[68,94,80] };
 }
 
-function makeTorusRing(rx, ry, tube, segs, xform, color, alpha=1) {
-  const polys = [];
-  const tSegs = 6;
-  const ring = [];
-  for (let i=0; i<segs; i++) {
-    const a = (i/segs)*Math.PI*2;
-    const ca = Math.cos(a), sa = Math.sin(a);
-    const loop = [];
-    for (let j=0; j<tSegs; j++) {
-      const b = (j/tSegs)*Math.PI*2;
-      const cb = Math.cos(b), sb = Math.sin(b);
-      const px = (rx + tube*cb)*ca;
-      const py = (ry + tube*cb)*sa;
-      const pz = tube*sb*1.25;
-      loop.push(xform([pz, py, px]));
-    }
-    ring.push(loop);
-  }
-  for (let i=0; i<segs; i++) {
-    const n = (i+1)%segs;
-    for (let j=0; j<tSegs; j++) {
-      const m = (j+1)%tSegs;
-      polys.push({ verts: [ring[i][j], ring[n][j], ring[n][m], ring[i][m]], color, alpha });
-    }
-  }
+function box(cx,cy,cz,sx,sy,sz,color,alpha=1,xf=v=>v){
+  const hx=sx/2,hy=sy/2,hz=sz/2;
+  const pts=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]].map(p=>xf([p[0]+cx,p[1]+cy,p[2]+cz]));
+  return[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,4,7,3],[1,2,6,5]].map(f=>({verts:f.map(i=>pts[i]),color,alpha}));
+}
+function beam(p0,p1,w,d,color,alpha=1){
+  const dx=p1[0]-p0[0],dy=p1[1]-p0[1],dz=p1[2]-p0[2];
+  const len=Math.hypot(dx,dy,dz)||1;
+  const ang=Math.atan2(dy,dx);
+  const cx=(p0[0]+p1[0])/2, cy=(p0[1]+p1[1])/2, cz=(p0[2]+p1[2])/2;
+  return box(0,0,0,len,w,d,color,alpha,v=>add([cx,cy,cz],rotZ(v,ang)));
+}
+function torus(rx,ry,tube,segs,xf,color,alpha=1){
+  const polys=[],ts=6,ring=[];
+  for(let i=0;i<segs;i++){const a=(i/segs)*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),loop=[];for(let j=0;j<ts;j++){const b=(j/ts)*Math.PI*2;loop.push(xf([tube*Math.sin(b)*1.15,(ry+tube*Math.cos(b))*sa,(rx+tube*Math.cos(b))*ca]));}ring.push(loop);}
+  for(let i=0;i<segs;i++){const n=(i+1)%segs;for(let j=0;j<ts;j++){const m=(j+1)%ts;polys.push({verts:[ring[i][j],ring[n][j],ring[n][m],ring[i][m]],color,alpha});}}
   return polys;
 }
-
-function project(p, w, h) {
-  let v = rotY(p, yawCam);
-  v = rotX(v, pitchCam);
-  const dist = 520;
-  const scale = (Math.min(w, h) * 0.92 * zoom) / (dist - v[2]);
-  return { x: w/2 + v[0]*scale, y: h/2 - (v[1]-58)*scale, z: v[2] };
+function proj(p,w,h){
+  let v=rotY(p,yawCam); v=rotX(v,pitchCam);
+  const s=(Math.min(w,h)*0.86*zoom)/(680-v[2]);
+  return { x: w/2 + v[0]*s, y: h/2 - (v[1]-110)*s, z: v[2] };
 }
 
-function drawFrame() {
+function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   ctx.clearRect(0, 0, w, h);
 
-  tPhase += walkOn ? 0.045 : 0.0;
-  const bobY = walkOn ? Math.sin(tPhase*2) * 5.5 : 0;
-  const walkPitch = walkOn ? Math.sin(tPhase*2 + 0.6) * 4.5 : 0;
-  const walkYaw = walkOn ? Math.sin(tPhase) * 9.0 : 0;
-  const walkJaw = walkOn ? (Math.sin(tPhase*2 + 1.1)*0.5+0.5)*5.5 : 0;
-
-  const pDeg = state.pitch + walkPitch;
-  const yDeg = state.yaw + walkYaw;
-  const jDeg = Math.min(42, state.jaw + walkJaw);
-  const aDeg = state.arm + (walkOn ? Math.sin(tPhase)*7 : 0);
-
-  document.getElementById('tele').textContent =
-    `CH1 Pitch ${pDeg.toFixed(1)}° · CH2 Yaw ${yDeg.toFixed(1)}° · CH3 Jaw ${jDeg.toFixed(1)}°` + (walkOn?' · WALK':'');
-
-  const pal = palette();
+  if (mode === 'walk') t += 0.048 * S.spd;
+  const ex = mode === 'parts' ? S.exp : 0;
+  const P = pal();
   const polys = [];
 
-  // Subtle floor grid
-  ctx.strokeStyle = 'rgba(139,149,167,0.12)';
-  ctx.lineWidth = 1;
-  for (let g=-160; g<=160; g+=40) {
-    let a = project([g, 0, -160], w, h), b = project([g, 0, 160], w, h);
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-    a = project([-160, 0, g], w, h); b = project([160, 0, g], w, h);
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  // Floor grid
+  ctx.strokeStyle = 'rgba(148,161,181,0.11)'; ctx.lineWidth = 1;
+  for (let g=-260; g<=260; g+=52) {
+    let a=proj([g,0,-260],w,h), b=proj([g,0,260],w,h); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    a=proj([-260,0,g],w,h); b=proj([260,0,g],w,h); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
   }
 
-  // Optional P1S 256^3 mm build volume wireframe
+  // Optional P1S 256^3 mm wireframe cube
   if (showBox) {
-    const hs = 128;
-    const pts = [[-hs,0,-hs],[hs,0,-hs],[hs,0,hs],[-hs,0,hs],[-hs,256,-hs],[hs,256,-hs],[hs,256,hs],[-hs,256,hs]].map(p=>project(p,w,h));
-    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-    ctx.strokeStyle = 'rgba(56,189,248,0.45)';
-    ctx.setLineDash([4,4]);
-    edges.forEach(([i,j]) => { ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke(); });
+    const hs=128;
+    const pts=[[-hs,0,-hs],[hs,0,-hs],[hs,0,hs],[-hs,0,hs],[-hs,256,-hs],[hs,256,-hs],[hs,256,hs],[-hs,256,hs]].map(p=>proj(p,w,h));
+    ctx.strokeStyle='rgba(76,212,192,0.5)'; ctx.setLineDash([4,4]);
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();});
     ctx.setLineDash([]);
   }
 
-  // Weighted base plate & truss pedestal
-  polys.push(...makeBox(-20, 5, 0, 150, 10, 118, pal.base));
-  polys.push(...makeBox(-38, 42, -16, 10, 68, 10, pal.base));
-  polys.push(...makeBox(-38, 42,  16, 10, 68, 10, pal.base));
-  polys.push(...makeBox(-12, 42, 0, 12, 68, 42, [105,112,124]));
+  // Kinematics (walk vs still vs exploded)
+  const bob = mode==='walk' ? Math.sin(t*2)*6.5 : 0;
+  const hipY = (mode==='walk'?S.hipH:166) + bob + ex*20;
+  const torsoPitch = mode==='walk' ? Math.sin(t*2+0.5)*0.05 : 0;
+  const nPitch = (mode==='still'?S.np:(mode==='walk'?Math.sin(t*2+0.9)*6:0))*Math.PI/180;
+  const nYaw   = (mode==='still'?S.ny:(mode==='walk'?Math.sin(t)*8:0))*Math.PI/180;
+  const jawDeg = mode==='still'?S.jr:(mode==='walk'?10+(Math.sin(t*2+1.2)*0.5+0.5)*14:14);
+  const tSway  = (mode==='still'?S.ts:(mode==='walk'?Math.sin(t)*14:0))*Math.PI/180;
+  const aSway  = (mode==='still'?S.as:(mode==='walk'?Math.sin(t)*12:0))*Math.PI/180;
 
-  // Chest shroud (DS3218 / MG996R / Lemon Rx / UBEC housing)
-  const chestOrigin = [-18, 76 + bobY*0.4, 0];
-  const chestXf = v => add(chestOrigin, rotY(v, (yDeg*0.25)*Math.PI/180));
-  polys.push(...makeBox(0, 0, 0, 68, 56, 70, pal.skull, 1, chestXf));
-  polys.push(...makeBox(-8, -4, 0, 48, 36, 48, pal.rib, 1, chestXf)); // inner core highlight
-
-  // Forearms (MG90S x2)
-  [-1, 1].forEach(side => {
-    const armXf = v => chestXf(add([24, -18, side*32], rotZ(v, (-35 + aDeg*side)*Math.PI/180)));
-    polys.push(...makeBox(14, -4, 0, 28, 7, 6, pal.skull, 1, armXf));
-    polys.push(...makeBox(26, -12, 0, 16, 5, 5, pal.rib, 1, armXf));
-  });
-
-  // S-curved Smooth Cloth-Drape Neck Ribs (9 tapered rounded toroidal rings)
-  const pRad = pDeg * Math.PI / 180;
-  const yRad = yDeg * Math.PI / 180;
-  const ribCenters = [];
-  const neckBase = add(chestOrigin, [20, 14, 0]);
-  for (let i=0; i<9; i++) {
-    const f = i / 8;
-    const localP = pRad * (0.25 + 0.75*f);
-    const localY = yRad * (0.20 + 0.80*f);
-    const sCurveX = f * 78;
-    const sCurveY = Math.sin(f * Math.PI * 0.82) * 34 + f * 32;
-    const pos = add(neckBase, rotY(rotZ([sCurveX, sCurveY, 0], localP), localY));
-    const tilt = (0.38 - f*0.42) + localP*0.6;
-    const rx = 31 - f*10;
-    const ry = 26 - f*7;
-    const ribXf = v => add(pos, rotY(rotZ(v, tilt), localY));
-    polys.push(...makeTorusRing(rx, ry, 4.2, 16, ribXf, pal.rib, 1.0));
-    ribCenters.push({ pos, rx, ry, tilt, localY });
+  // Pelvis / Torso Core
+  const pelvisPos = [0, hipY, 0];
+  const pelvisXf = v => add(pelvisPos, rotZ(v, torsoPitch));
+  polys.push(...box(0, 0, 0, 108, 48, 62, P.core, 1, pelvisXf));
+  // Exposed servo hardware blocks inside pelvis (visible in Exploded Parts!)
+  if (mode === 'parts') {
+    polys.push(...box(-10, 26+ex*36, 0, 46, 16, 30, P.hw, 1, pelvisXf)); // Lemon Rx + UBEC
+    polys.push(...box(-8, -8, -32-ex*20, 38, 36, 18, P.hw, 1, pelvisXf)); // L DS3218
+    polys.push(...box(-8, -8,  32+ex*20, 38, 36, 18, P.hw, 1, pelvisXf)); // R DS3218
   }
 
-  // Translucent Cloth Sleeve Drape Skin across smooth ribs
-  if (clothOn && state.clothOp > 0.02) {
-    const segs = 14;
-    const ringsPts = ribCenters.map(rc => {
-      const rxf = v => add(rc.pos, rotY(rotZ(v, rc.tilt), rc.localY));
-      const pts = [];
-      for (let j=0; j<segs; j++) {
-        const a = (j/segs)*Math.PI*2;
-        pts.push(rxf([0, (rc.ry+5.2)*Math.sin(a), (rc.rx+5.2)*Math.cos(a)]));
-      }
-      return pts;
+  // Barrel Ribcage forward of pelvis
+  const chestPos = add(pelvisXf([68 + ex*42, 8 + ex*8, 0]), [0,0,0]);
+  const chestXf = v => add(chestPos, rotZ(v, torsoPitch + 0.08));
+  for (let i=0; i<4; i++) {
+    polys.push(...torus(34 - i*3, 30 - i*2, 4.2, 12, v=>chestXf(add([i*16-24, 0, 0], v)), P.core, 1));
+  }
+
+  // Tiny iconic 2-clawed Forearms
+  [-1, 1].forEach(side => {
+    const sh = chestXf([14, -22 - ex*18, side*(32 + ex*26)]);
+    const el = add(sh, rotZ([22, -16, 0], aSway*side));
+    const hd = add(el, rotZ([15, -4, 0], aSway*side - 0.35));
+    polys.push(...beam(sh, el, 7, 6, P.bone), ...beam(el, hd, 5.5, 5, P.bone));
+    polys.push(...box(hd[0]+6, hd[1]-3, hd[2], 7, 3, 2, P.bone));
+  });
+
+  // S-curved Smooth Cloth-Drape Neck Ribs (7 tapered toroidal rings)
+  const neckBase = chestXf([36 + ex*38, 12 + ex*14, 0]);
+  const rCenters = [];
+  for (let i=0; i<7; i++) {
+    const f = i / 6;
+    const lP = nPitch * (0.25 + 0.75*f);
+    const lY = nYaw * (0.2 + 0.8*f);
+    const pos = add(neckBase, rotY(rotZ([f*(78 + ex*26), Math.sin(f*Math.PI*0.8)*28 + f*34, 0], lP), lY));
+    const tilt = (0.32 - f*0.36) + lP*0.5;
+    const rx = 28 - f*9, ry = 24 - f*7;
+    polys.push(...torus(rx, ry, 3.8, 12, v=>add(pos, rotY(rotZ(v, tilt), lY)), P.core, 1));
+    rCenters.push({ pos, rx, ry, tilt, lY });
+  }
+  if (clothOn && mode !== 'parts' && S.clothOp > 0.02) {
+    const sg = 12;
+    const rp = rCenters.map(rc => {
+      const f = v => add(rc.pos, rotY(rotZ(v, rc.tilt), rc.lY));
+      return Array.from({length:sg}, (_,j) => { const a=(j/sg)*Math.PI*2; return f([0,(rc.ry+4.5)*Math.sin(a),(rc.rx+4.5)*Math.cos(a)]); });
     });
-    for (let i=0; i<ringsPts.length-1; i++) {
-      for (let j=0; j<segs; j++) {
-        const n = (j+1)%segs;
-        polys.push({ verts: [ringsPts[i][j], ringsPts[i+1][j], ringsPts[i+1][n], ringsPts[i][n]], color: pal.cloth, alpha: state.clothOp });
-      }
+    for (let i=0; i<rp.length-1; i++) for (let j=0; j<sg; j++) {
+      const n=(j+1)%sg;
+      polys.push({ verts:[rp[i][j],rp[i+1][j],rp[i+1][n],rp[i][n]], color:P.skin, alpha:S.clothOp });
     }
   }
 
-  // Skull Upper + Hinged Lower Jaw
-  const headTip = ribCenters[ribCenters.length-1];
-  const headXf = v => add(headTip.pos, rotY(rotZ(v, pRad), yRad));
-  // Cranium rear + brow crests + snout
-  polys.push(...makeBox(22, 14, 0, 48, 32, 42, pal.skull, 1, headXf));
-  polys.push(...makeBox(56, 10, 0, 46, 22, 28, pal.skull, 1, headXf));
-  polys.push(...makeBox(30, 26, -16, 26, 7, 9, pal.skull, 1, headXf));
-  polys.push(...makeBox(30, 26,  16, 26, 7, 9, pal.skull, 1, headXf));
-  // Dark eye sockets
-  polys.push(...makeBox(32, 18, -20, 12, 10, 4, [20,24,32], 1, headXf));
-  polys.push(...makeBox(32, 18,  20, 12, 10, 4, [20,24,32], 1, headXf));
-  // Upper teeth accents
-  for (let t=0; t<5; t++) {
-    polys.push(...makeBox(42+t*9, -3, -11, 3, 7, 2.5, [245,245,240], 1, headXf));
-    polys.push(...makeBox(42+t*9, -3,  11, 3, 7, 2.5, [245,245,240], 1, headXf));
+  // Anatomical Skull Upper + Hinged Lower Jaw
+  const tip = rCenters[rCenters.length-1];
+  const hPos = add(tip.pos, [ex*38, ex*16, 0]);
+  const hXf = v => add(hPos, rotY(rotZ(v, nPitch), nYaw));
+  polys.push(...box(22, 13, 0, 44, 30, 38, P.bone, 1, hXf));
+  polys.push(...box(54, 9, 0, 44, 20, 26, P.bone, 1, hXf));
+  polys.push(...box(30, 24, -15, 22, 6, 8, P.bone, 1, hXf)); // brow R
+  polys.push(...box(30, 24,  15, 22, 6, 8, P.bone, 1, hXf)); // brow L
+  polys.push(...box(31, 16, -18, 11, 9, 3, [18,22,30], 1, hXf));
+  polys.push(...box(31, 16,  18, 11, 9, 3, [18,22,30], 1, hXf));
+  // Teeth
+  for (let i=0; i<5; i++) {
+    polys.push(...box(40+i*8.5, -2.5, -10, 2.5, 6, 2.2, [248,248,242], 1, hXf));
+    polys.push(...box(40+i*8.5, -2.5,  10, 2.5, 6, 2.2, [248,248,242], 1, hXf));
   }
-  // Hinged Lower Jaw (CH3 MG90S)
-  const jawXf = v => headXf(add([16, -4, 0], rotZ(v, -jDeg * Math.PI / 180)));
-  polys.push(...makeBox(30, -6, 0, 62, 11, 26, pal.skull, 1, jawXf));
-  for (let t=0; t<5; t++) {
-    polys.push(...makeBox(22+t*8.5, 2, -10, 2.8, 6.5, 2.2, [245,245,240], 1, jawXf));
-    polys.push(...makeBox(22+t*8.5, 2,  10, 2.8, 6.5, 2.2, [245,245,240], 1, jawXf));
+  const jXf = v => hXf(add([14, -4 - ex*18, 0], rotZ(v, -jawDeg*Math.PI/180)));
+  polys.push(...box(28, -5, 0, 56, 10, 22, P.bone, 1, jXf));
+
+  // Long Counterbalance Tail (6 articulated tapering segments!)
+  let tp = pelvisXf([-56 - ex*32, 4, 0]);
+  const tailSegs = [46, 42, 38, 34, 28, 24];
+  let tailAng = 0;
+  for (let i=0; i<tailSegs.length; i++) {
+    const f = i / tailSegs.length;
+    tailAng += tSway * (0.28 + f*0.2);
+    const segL = tailSegs[i];
+    const np = add(tp, rotY([-segL, -2, 0], tailAng));
+    const mid = [(tp[0]+np[0])/2 - ex*i*10, (tp[1]+np[1])/2, (tp[2]+np[2])/2];
+    polys.push(...box(mid[0], mid[1], mid[2], segL*0.95, 34-i*4.4, 30-i*3.8, P.core, 1, v=>add(mid, rotY(sub(v,mid), tailAng))));
+    tp = np;
   }
 
-  // Sort & shade polygons (painter's algorithm with directional studio light)
-  const lightDir = norm([0.45, 0.72, 0.52]);
-  const projected = polys.map(poly => {
-    const pv = poly.verts.map(v => project(v, w, h));
-    const avgZ = pv.reduce((s,p)=>s+p.z, 0) / pv.length;
-    const e1 = sub(poly.verts[1], poly.verts[0]);
-    const e2 = sub(poly.verts[2], poly.verts[0]);
-    const n = norm(cross(e1, e2));
-    const diff = Math.max(0.18, Math.abs(dot(n, lightDir)));
-    return { pv, avgZ, diff, color: poly.color, alpha: poly.alpha };
-  }).sort((a,b) => a.avgZ - b.avgZ);
+  // Digitigrade Bipedal Hind Legs (alternating IK-like stride!)
+  const footGroundX = [];
+  [-1, 1].forEach((side, idx) => {
+    const ph = mode==='walk' ? (t + idx*Math.PI) : (idx*0.0);
+    const stride = mode==='walk' ? Math.sin(ph)*36 : 0;
+    const lift   = mode==='walk' ? Math.max(0, Math.cos(ph))*22 : 0;
+    const hip = pelvisXf([-6, -12, side*(36 + ex*38)]);
+    const foot = [stride, lift + (ex?0:0), side*(36 + ex*38)];
+    if (lift < 4) footGroundX.push(foot[0]);
+    const ankle = [foot[0]-10, foot[1]+10, foot[2]];
+    const knee  = [hip[0]+28 + stride*0.42, hip[1]-62 + lift*0.45, foot[2]];
+    const mtJ   = [knee[0]-36, foot[1]+56 + lift*0.35, foot[2]];
+    polys.push(...beam(hip, knee, 19, 13, P.bone));
+    polys.push(...beam(knee, mtJ, 15, 11, P.bone));
+    polys.push(...beam(mtJ, ankle, 11, 9, P.bone));
+    // Wide 3-toed foot pad
+    polys.push(...box(foot[0]+14, foot[1]+4, foot[2], 50, 8, 22, P.bone));
+    polys.push(...box(foot[0]+34, foot[1]+3, foot[2]-14, 24, 6, 8, P.bone));
+    polys.push(...box(foot[0]+34, foot[1]+3, foot[2]+14, 24, 6, 8, P.bone));
+    polys.push(...box(foot[0]-14, foot[1]+3, foot[2], 14, 6, 8, P.bone));
+  });
 
-  projected.forEach(p => {
-    ctx.beginPath();
-    ctx.moveTo(p.pv[0].x, p.pv[0].y);
+  // Painter's sort + shading
+  const ld = norm([0.45, 0.72, 0.5]);
+  polys.map(p => {
+    const pv = p.verts.map(v => proj(v, w, h));
+    const z = pv.reduce((s,q)=>s+q.z, 0) / pv.length;
+    const n = norm(cross(sub(p.verts[1],p.verts[0]), sub(p.verts[2],p.verts[0])));
+    return { pv, z, d: Math.max(0.2, Math.abs(dot(n, ld))), c: p.color, a: p.alpha };
+  }).sort((a,b)=>a.z-b.z).forEach(p => {
+    ctx.beginPath(); ctx.moveTo(p.pv[0].x, p.pv[0].y);
     for (let i=1; i<p.pv.length; i++) ctx.lineTo(p.pv[i].x, p.pv[i].y);
     ctx.closePath();
-    const r = Math.min(255, Math.round(p.color[0] * (0.35 + p.diff*0.75)));
-    const g = Math.min(255, Math.round(p.color[1] * (0.35 + p.diff*0.75)));
-    const b = Math.min(255, Math.round(p.color[2] * (0.35 + p.diff*0.75)));
-    ctx.fillStyle = `rgba(${r},${g},${b},${p.alpha})`;
+    ctx.fillStyle = `rgba(${Math.min(255,Math.round(p.c[0]*(0.35+p.d*0.75)))},${Math.min(255,Math.round(p.c[1]*(0.35+p.d*0.75)))},${Math.min(255,Math.round(p.c[2]*(0.35+p.d*0.75)))},${p.a})`;
     ctx.fill();
-    if (p.alpha >= 0.99) {
-      ctx.strokeStyle = 'rgba(0,0,0,0.16)';
-      ctx.lineWidth = 0.6;
-      ctx.stroke();
-    }
+    if (p.a >= 0.99) { ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 0.6; ctx.stroke(); }
   });
 
-  requestAnimationFrame(drawFrame);
+  // Live Physics Overlay: Center of Mass (CoM) + Ground Plumb Line + Support Polygon
+  const comX = 32 - 36 * S.tailW + (mode==='walk'?Math.sin(t*2)*6:0);
+  const comY = hipY + 10;
+  const comZ = mode==='walk' ? Math.sin(t)*5 : 0;
+  const balanced = Math.abs(comX) < 34;
+  if (physOn && mode !== 'parts') {
+    const cPt = proj([comX, comY, comZ], w, h);
+    const gPt = proj([comX, 0, comZ], w, h);
+    // Support footprint zone
+    const sPts = [[-22,0,-48],[46,0,-48],[46,0,48],[-22,0,48]].map(p=>proj(p,w,h));
+    ctx.fillStyle = balanced ? 'rgba(52,211,153,0.14)' : 'rgba(239,68,68,0.18)';
+    ctx.strokeStyle = balanced ? 'rgba(52,211,153,0.75)' : 'rgba(239,68,68,0.85)';
+    ctx.beginPath(); ctx.moveTo(sPts[0].x, sPts[0].y); sPts.slice(1).forEach(q=>ctx.lineTo(q.x,q.y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Plumb line
+    ctx.strokeStyle = '#4cd4c0'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(cPt.x,cPt.y); ctx.lineTo(gPt.x,gPt.y); ctx.stroke(); ctx.setLineDash([]);
+    // CoM sphere
+    ctx.fillStyle = balanced ? '#34d399' : '#ef4444'; ctx.beginPath(); ctx.arc(cPt.x,cPt.y,6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#4cd4c0'; ctx.beginPath(); ctx.arc(gPt.x,gPt.y,3.5,0,Math.PI*2); ctx.fill();
+  }
+
+  // Telemetry readout
+  const estTorque = (Math.abs(comX) * 0.14 + 4.8).toFixed(1);
+  document.getElementById('tLeft').innerHTML = `CoM: <strong>(${comX.toFixed(0)}, ${comY.toFixed(0)}, ${comZ.toFixed(0)}) mm</strong> · ` +
+    (balanced ? `<span class="bal-ok">BALANCED ✓</span>` : `<span class="bal-warn">TIP RISK — ADD TAIL WEIGHT!</span>`);
+  document.getElementById('tRight').innerHTML = `Hip Pitch Torque: <strong>${estTorque} / 21.5 kg·cm</strong> (DS3218MG)`;
+
+  requestAnimationFrame(draw);
 }
-drawFrame();
+draw();
 </script>
 </body>
 </html>
