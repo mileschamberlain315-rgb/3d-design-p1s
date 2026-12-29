@@ -32,4 +32,5 @@
 - Desired ring-maker template US size & metal vs. PLA test goal.
 
 ## Confirmed Facts
+- (2026-12-29) T-Rex science rules saved to rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md: rear skull width ~65% of length, 0.66 Hz walk cycle (1.28 m/s PWS), inward clapping palms, barrel chest w/ gastralia, scaly skin & optional lips.
 - (2026-12-29) T-Rex v3.0 SDF audit: widen chest rear hatch X=-50->-38, put Lemon Rx + 5A UBEC in vented base cassette, coaxial jaw clevis at X=2 Z=6.
