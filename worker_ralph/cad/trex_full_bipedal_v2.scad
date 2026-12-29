@@ -155,6 +155,11 @@ module pelvis_torso() {
         for (y = [-12, 12], z = [10, 26]) {
             translate([-2, y, z]) rotate([0, 90, 0]) cylinder(h=14, d=4.3, $fn=20);
         }
+        // v2.1 Rounded wire-routing exit grommets & zip-tie relief loops (zero sharp chafing!)
+        for (s = [-1, 1]) {
+            translate([62, s*26, 20]) rotate([90, 0, 0]) cylinder(h=16, d=8.5, center=true, $fn=20);
+            translate([62, s*26, 11]) rotate([90, 0, 0]) cylinder(h=16, d=3.6, center=true, $fn=16);
+        }
     }
 }
 
@@ -231,7 +236,7 @@ module leg_pair() {
     }
 }
 
-// PLATE 5: Counterbalance Tail Kit (6 tapered hollow segments ~210 mm assembled!)
+// PLATE 5: Counterbalance Tail Kit v2.1 (6 tapered hollow segments w/ anti-twist alignment pin holes!)
 module tail_pack() {
     lens = [46, 42, 38, 34, 28, 24];
     d1s  = [44, 38, 32, 26, 20, 14];
@@ -244,6 +249,15 @@ module tail_pack() {
             cylinder(h=lens[i], d1=d1s[i], d2=d2s[i], $fn=28);
             // Hollow core for ballast/weight reduction & central cord/rod
             translate([0, 0, -1]) cylinder(h=lens[i]+2, d=max(4.5, d2s[i]*0.45), $fn=20);
+            // v2.1 Anti-twist M2.5/filament alignment pin holes (top & bottom faces)
+            if (i < len(lens)-1) {
+                translate([d2s[i]*0.34, 0, lens[i]-5.5]) cylinder(h=7, d=2.1, $fn=12);
+                translate([-d2s[i]*0.34, 0, lens[i]-5.5]) cylinder(h=7, d=2.1, $fn=12);
+            }
+            if (i > 0) {
+                translate([d1s[i]*0.34, 0, -1]) cylinder(h=7, d=2.1, $fn=12);
+                translate([-d1s[i]*0.34, 0, -1]) cylinder(h=7, d=2.1, $fn=12);
+            }
         }
     }
 }

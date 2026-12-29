@@ -20,3 +20,16 @@
 1. Model parametric jack-stand + recovery board `.scad` & verify `watertight=True`.
 2. Print locking pins **flat** on the PEI bed (or switch to `M2`/`M3` steel pin).
 3. Add explicit `0.15 mm` elephant-foot chamfer on recovery board undersides.
+
+
+---
+
+## Round 2 Re-Audit (`v1.1` — `79.0 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified:**
+  - Locking pins oriented **FLAT on PEI bed** (continuous XY layer strength, zero vertical snap risk!).
+  - Recovery boards include explicit **`0.25 mm` elephant-foot chamfer** + unbranded diamond lugs.
+  - **3 / 3 STLs verified `watertight=True` & `safe240=True`:**
+    - `002_garage_coupon_varABC.stl`: `96.0 × 28.0 × 12.0 mm`, `~16.1 g`
+    - `002_jack_stands_4x_flatpin.stl`: `206.0 × 94.0 × 47.0 mm`, `~72.6 g`
+    - `002_recovery_boards_2x.stl`: `132.0 × 86.0 × 7.2 mm`, `~34.7 g`
+- **Honest Print Cap:** Still **`UNTESTED`** physically until `002_garage_coupon_varABC.stl` is printed.

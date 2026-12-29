@@ -1,0 +1,56 @@
+[
+  {
+    "part": "coupon_varABC",
+    "file": "002_garage_coupon_varABC.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Draft",
+    "watertight": true,
+    "triangles": 600,
+    "bbox_mm": [
+      96.0,
+      28.0,
+      12.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 23.57,
+    "est_grams": 16.1,
+    "size_bytes": 86443
+  },
+  {
+    "part": "jack_stand_pack",
+    "file": "002_jack_stands_4x_flatpin.stl",
+    "filament": "PLA Orange",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 2416,
+    "bbox_mm": [
+      206.0,
+      94.0,
+      47.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 106.42,
+    "est_grams": 72.6,
+    "size_bytes": 369307
+  },
+  {
+    "part": "recovery_boards",
+    "file": "002_recovery_boards_2x.stl",
+    "filament": "PLA Orange",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 1976,
+    "bbox_mm": [
+      132.0,
+      86.0,
+      7.2
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 50.92,
+    "est_grams": 34.7,
+    "size_bytes": 303626
+  }
+]

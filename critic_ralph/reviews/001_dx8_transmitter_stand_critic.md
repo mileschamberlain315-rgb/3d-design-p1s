@@ -20,3 +20,16 @@
 1. Raise base wall target from `1.6 mm` to **`≥2.0 mm`** (5 walls @ `0.4 mm`).
 2. Get caliper width/angle of the user's Spektrum DX8 base.
 3. Build parametric `.scad` + `varA`/`varB`/`varC` cradle-fit coupon + `trimesh` check.
+
+
+---
+
+## Round 2 Re-Audit (`v1.1` — `76.5 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified:**
+  - `wall_t` raised `1.6 mm → 2.8 mm` (passes Hard 20 **DO-02**!).
+  - **3 / 3 STLs verified `watertight=True` & `safe240=True`:**
+    - `001_dx8_coupon_varABC.stl`: `108.0 × 46.0 × 10.0 mm`, `~20.1 g`
+    - `001_dx8_stand_body.stl`: `178.0 × 148.0 × 92.0 mm`, `~344.7 g`
+    - `001_dx8_accent_rails.stl`: `20.0 × 33.4 × 5.2 mm`, `~1.4 g`
+- **New Catch (Waste Reduction!):** `001_dx8_stand_body.stl` estimates **`~344.7 g`** (over double the initial `145 g` spec!). Add rear/base truss lightening cutouts in `v1.2` to target `~150–180 g`.
+- **Honest Print Cap:** Still **`UNTESTED`** physically + `PENDING CALIPER VERIFICATION` on DX8 lower grip radius.

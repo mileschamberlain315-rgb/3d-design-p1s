@@ -1,12 +1,10 @@
 # Idea-to-Print Production Tracker (`idea-to-print/07_track/TRACKER.md`)
 
-> Tracks every design through the 7 stages: `01_idea` → `02_cad` → `03_slice` → `04_test_print` → `05_check_revise` → `06_final_print` → `07_track`.
-
-| ID | Design | Stage | Print Status | VarA/B/C Coupon | Material (P1S) | Est. Time / g | Notes |
+| ID | Design | Stage | Print Status | VarA/B/C Coupon STL | Material (P1S) | Est. Weight | Critic Score |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `001` | Spektrum DX8 Cradle Stand | `02_cad` | `UNTESTED` | Pending | PLA White + Orange accent | ~4.2 h / 145 g | Balanced desktop stand w/ charging notch & neck-strap hook |
-| `002` | 1/10 RC Crawler Scale Jack Stands & Recovery Tracks | `01_idea` | `UNTESTED` | Pending | PLA Orange | ~2.8 h / 78 g | High-contrast recovery boards + ratchet-style display stands |
-| `003` | Tech Deck Modular Kicker & Grind Rail Kit | `01_idea` | `UNTESTED` | Pending | PLA White | ~3.5 h / 120 g | Interlocking dovetail tabs, architectural concrete look |
-| `004` | Parametric Sculpted Ring (ASTM US Sizes 3–16) | `02_cad` | `UNTESTED` | Pending | PLA White (fit) / Cast Metal | ~0.4 h / 4 g (fit) | Built on `ring_studio/` (`3d_ring_creator`) template |
-| `005` | Static RC Aircraft / Heli Bench Cradle & Checker Dock | `01_idea` | `UNTESTED` | Pending | PLA Orange + White | ~3.1 h / 105 g | Static bench support ONLY — zero flight-critical rotors |
-| `006` | **Hyper-Realistic Articulated Animatronic T-Rex (DX8)** | `04_test_print` (CAD Ready) | `UNTESTED` | **READY (`.stl` built)** | PLA White (skull) + PLA Orange (ribs/core) + Support PLA interface | ~11.5 h / 385 g (full) · ~0.6 h / 18 g (coupon) | Smooth filleted cloth-drape neck ribs, DS3218/MG996R/MG90S, Lemon Rx + 5A UBEC |
+| `001` | Spektrum DX8 Cradle Stand | `04_test_print` | `UNTESTED` | `outputs/001_dx8_stand/001_dx8_coupon_varABC.stl` | PLA White + Orange rails | `~366.2 g` (lighten in v1.2!) | `76.5 / 100` |
+| `002` | 1/10 RC Crawler Garage Kit | `04_test_print` | `UNTESTED` | `outputs/002_rc_crawler_garage/002_garage_coupon_varABC.stl` | PLA Orange | `~123.4 g` | `79.0 / 100` |
+| `003` | Tech Deck Obstacle Pack | `04_test_print` | `UNTESTED` | `outputs/003_techdeck_obstacles/003_techdeck_coupon_varABC.stl` | PLA White + Orange keys | `~513.6 g` (hollow in v1.2!) | `77.5 / 100` |
+| `004` | Parametric Sculpted Ring | `02_cad` | `UNTESTED` | Pending user US ring size | PLA White (fit) / Cast Metal | `~4 g` (fit test) | `72.5 / 100` |
+| `005` | Static Heli Bench Cradle | `04_test_print` | `UNTESTED` | `outputs/005_static_heli_rack/005_heli_coupon_varABC.stl` | PLA White + Orange | `~280.9 g` | `76.0 / 100` |
+| **`006`** | **Full Bipedal T-Rex `v2.1` (DX8)** | `04_test_print` | `UNTESTED` | `outputs/trex_v2_full_plates/trex_v2_00_coupon_varABC.stl` | PLA White + Orange + Support PLA | `~468 g` (`v2.1` full) | **`87.5 / 100`** |

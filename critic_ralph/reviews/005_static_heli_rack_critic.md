@@ -20,3 +20,17 @@
 1. Gather target RC heli/plane skid diameter & stance width.
 2. Build parametric `.scad` cradle + `varA`/`varB`/`varC` notch coupon.
 3. Add soft felt/TPU liner pocket to avoid scratching anodized skids.
+
+
+---
+
+## Round 2 Re-Audit (`v1.1` — `76.0 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified:**
+  - Strictly **static bench display only** — zero high-RPM flight-critical rotors!
+  - Added **`1.2 mm` TPU/felt liner margin** inside skid saddles to protect anodized skids.
+  - Added companion LiPo voltage checker & 3-slot hex-driver dock (`005_lipo_checker_dock.stl`).
+  - **3 / 3 STLs verified `watertight=True` & `safe240=True`:**
+    - `005_heli_coupon_varABC.stl`: `96.0 × 22.0 × 22.0 mm`, `~25.2 g`
+    - `005_heli_cradle_pair.stl`: `132.0 × 70.0 × 56.0 mm`, `~185.6 g`
+    - `005_lipo_checker_dock.stl`: `96.0 × 56.0 × 24.0 mm`, `~70.1 g`
+- **Honest Print Cap:** Still **`UNTESTED`** physically + `PENDING CALIPER VERIFICATION` on heli skid diameter & LiPo checker pocket.

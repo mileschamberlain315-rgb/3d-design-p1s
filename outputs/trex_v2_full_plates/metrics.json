@@ -41,7 +41,7 @@
     "filament": "PLA Orange",
     "profile": "0.20mm Strength",
     "watertight": true,
-    "triangles": 636,
+    "triangles": 980,
     "bbox_mm": [
       118.0,
       68.0,
@@ -49,9 +49,9 @@
     ],
     "fits_p1s_256": true,
     "safe_240_margin": true,
-    "volume_cm3": 206.54,
-    "est_grams": 140.9,
-    "size_bytes": 97562
+    "volume_cm3": 206.12,
+    "est_grams": 140.6,
+    "size_bytes": 151968
   },
   {
     "part": "neck_ribs",
@@ -95,7 +95,7 @@
     "filament": "PLA Orange",
     "profile": "0.20mm Standard",
     "watertight": true,
-    "triangles": 1152,
+    "triangles": 2112,
     "bbox_mm": [
       185.0,
       94.0,
@@ -103,9 +103,9 @@
     ],
     "fits_p1s_256": true,
     "safe_240_margin": true,
-    "volume_cm3": 123.75,
-    "est_grams": 84.4,
-    "size_bytes": 186783
+    "volume_cm3": 123.37,
+    "est_grams": 84.1,
+    "size_bytes": 338600
   },
   {
     "part": "forearms",

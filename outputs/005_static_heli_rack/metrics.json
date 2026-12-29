@@ -1,0 +1,56 @@
+[
+  {
+    "part": "coupon_varABC",
+    "file": "005_heli_coupon_varABC.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Draft",
+    "watertight": true,
+    "triangles": 376,
+    "bbox_mm": [
+      96.0,
+      22.0,
+      22.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 36.93,
+    "est_grams": 25.2,
+    "size_bytes": 53104
+  },
+  {
+    "part": "cradle_pair",
+    "file": "005_heli_cradle_pair.stl",
+    "filament": "PLA White",
+    "profile": "0.20mm Strength",
+    "watertight": true,
+    "triangles": 688,
+    "bbox_mm": [
+      132.0,
+      70.0,
+      56.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 272.11,
+    "est_grams": 185.6,
+    "size_bytes": 108595
+  },
+  {
+    "part": "checker_dock",
+    "file": "005_lipo_checker_dock.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Standard",
+    "watertight": true,
+    "triangles": 268,
+    "bbox_mm": [
+      96.0,
+      56.0,
+      24.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 102.72,
+    "est_grams": 70.1,
+    "size_bytes": 40532
+  }
+]

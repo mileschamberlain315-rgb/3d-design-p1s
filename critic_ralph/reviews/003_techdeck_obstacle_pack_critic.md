@@ -20,3 +20,18 @@
 1. Generate parametric `.scad` + watertight STLs (`kicker`, `manual_box`, `dovetail_coupon_varABC`).
 2. Add optional drop-in recess for **aluminum/steel grind coping edge** (PLA wears under metal trucks).
 3. Render slope curve cross-section to verify smooth `0.12 mm` stair-stepping.
+
+
+---
+
+## Round 2 Re-Audit (`v1.1` — `77.5 / 100` — Verdict: `REVISE / READY_FOR_COUPON`)
+- **Fixes Verified:**
+  - Added recessed **1/8" (`3.2 mm`) aluminum coping bar slots** on `manual_box` for real metal grind durability!
+  - Underside `Ø12.2 mm` silicone anti-slip pad pockets included on both obstacles.
+  - **4 / 4 STLs verified `watertight=True` & `safe240=True`:**
+    - `003_techdeck_coupon_varABC.stl`: `102.0 × 30.0 × 12.0 mm`, `~15.7 g`
+    - `003_kicker_ramp.stl`: `145.0 × 82.0 × 44.0 mm`, `~226.9 g`
+    - `003_manual_box_coping.stl`: `165.0 × 70.0 × 34.0 mm`, `~257.7 g`
+    - `003_dovetail_keys_4x.stl`: `103.6 × 15.6 × 16.0 mm`, `~13.3 g`
+- **New Catch (Waste Reduction!):** Hollow the undersides of `kicker_ramp` & `manual_box` with ribbed walls in `v1.2` to drop combined filament from `~484.6 g` down to `~190–240 g`!
+- **Honest Print Cap:** Still **`UNTESTED`** physically.

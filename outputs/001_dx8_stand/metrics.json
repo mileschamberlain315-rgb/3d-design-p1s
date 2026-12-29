@@ -1,0 +1,56 @@
+[
+  {
+    "part": "coupon_varABC",
+    "file": "001_dx8_coupon_varABC.stl",
+    "filament": "PLA Orange",
+    "profile": "0.20mm Draft",
+    "watertight": true,
+    "triangles": 212,
+    "bbox_mm": [
+      108.0,
+      46.0,
+      10.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 29.47,
+    "est_grams": 20.1,
+    "size_bytes": 27088
+  },
+  {
+    "part": "stand_body",
+    "file": "001_dx8_stand_body.stl",
+    "filament": "PLA White",
+    "profile": "0.20mm Standard",
+    "watertight": true,
+    "triangles": 728,
+    "bbox_mm": [
+      178.0,
+      148.0,
+      92.0
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 505.38,
+    "est_grams": 344.7,
+    "size_bytes": 105893
+  },
+  {
+    "part": "accent_rail",
+    "file": "001_dx8_accent_rails.stl",
+    "filament": "PLA Orange",
+    "profile": "0.16mm Optimal",
+    "watertight": true,
+    "triangles": 40,
+    "bbox_mm": [
+      20.0,
+      33.4,
+      5.2
+    ],
+    "fits_p1s_256": true,
+    "safe_240_margin": true,
+    "volume_cm3": 2.03,
+    "est_grams": 1.4,
+    "size_bytes": 5492
+  }
+]

@@ -50,3 +50,13 @@
 - **P1S Bed Margin:** **7 / 7 `safe240=True`** (largest plate is `219.28 × 182.33 mm` — **36.7 mm** margin inside `256 mm`!).
 - **Anatomy & Physics:** Full bipedal *T. rex* proportions (~1:24, ~515 mm nose-to-tail), antorbital fenestrae weight relief, digitigrade hind legs, wide 3-toed foot pads + rear hallux, counterbalance hollow tail, and live CoM/support-polygon viewer.
 - **Honest Print Cap:** Still **`UNTESTED`** physically — cannot award `SHIP` until `trex_v2_00_coupon_varABC.stl` is printed and measured in `TRACKER.md`.
+
+
+---
+
+## Round 4 Re-Audit (`v2.1 Full Bipedal T-Rex` — `87.5 / 100` — `READY_FOR_TEST_PRINT` / `REVISE`)
+- **Upgrades Verified:**
+  - `pelvis_torso` now includes **rounded wire-routing exit grommets (`Ø8.5 mm`) & zip-tie relief loops (`Ø3.6 mm`)** — zero sharp cable chafing.
+  - `tail_pack` now includes **paired anti-twist alignment pin holes (`Ø2.1 mm` for M2.5/filament pegs)** on every interlocking vertebra face.
+  - **7 / 7 `watertight=True` · 7 / 7 `safe240=True`** (`~468.2 g` total across all 7 plates!).
+- **Honest Print Cap:** Still **`UNTESTED`** physically until `trex_v2_00_coupon_varABC.stl` is printed and logged.
