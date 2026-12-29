@@ -13,7 +13,7 @@
 - [x] [challenge] [p0] [approach:trimesh_dfm] [topic:product_studio_api_fuzz] Fuzz-test `product_studio/` FastAPI sidecar replica (`25+` tests across tabs, `/api/upload_mesh`, `/api/generate`, `/api/chat`, undo/redo/checkpoint, `/api/physics_sweep`) and verify 0 regressions
 - [x] [verify] [p0] [approach:cad_engineering] [topic:trex_v43_20phase_gate] Re-verify T-Rex v4.3 12 plates (`watertight`, `<=240 mm`, `bed>=100 mm²`) + 20/20 stable bipedal gait physics + `mech_primitives.py` 6-part DFM suite to graduate `SPEC v003`
 
-- [ ] [discover] [p1] [approach:cad_engineering] [topic:hoist_007_v12_clearance_fix] Patch #007 RC Engine Hoist to v1.2 eliminating the 4 SPEC v003 assembled joint interferences (mast-boom 898.9 mm3, jib-hook 335.3 mm3, boom-piston 38.5 mm3, mast-ram 13.2 mm3)
+- [x] [discover] [p1] [approach:cad_engineering] [topic:hoist_007_v12_clearance_fix] Patch #007 RC Engine Hoist to v1.2 eliminating the 4 SPEC v003 assembled joint interferences (mast-boom 898.9 mm3, jib-hook 335.3 mm3, boom-piston 38.5 mm3, mast-ram 13.2 mm3)
 - [ ] [discover] [p0] [approach:cad_engineering] [topic:mcp_apps_product_studio_poc] Prototype a minimal MCP App server exposing ui:// (text/html;profile=mcp-app) interactive 3D Product Studio viewer for Remote Agents + Desktop compatibility
 - [ ] [verify] [p1] [approach:trimesh_dfm] [topic:trex_v43_pairwise_collision_check] Run pairwise manifold3d intersection audit across all 30 T-Rex v4.3 assembled shells at 5 gait phases to match #007 v1.2 0.0000 mm3 standard
 - [ ] [challenge] [p1] [approach:critic_200_rules] [topic:design_008_crawler_flex_ramp] Engineer & SPEC v003 audit #008 — 1/10 RC Crawler Modular Articulation Flex Ramp & Suspension Scale Bridge (PLA Orange + White, <=240 mm, varA/B/C coupon)

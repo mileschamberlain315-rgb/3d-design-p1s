@@ -17,6 +17,7 @@ Uses true Elliptical-Arch Dome Parameterization (alpha in [-pi/2, +pi/2]) so tha
      `OUTER LATTICEWORK CAGE`, and terraced parabolic `DEEP MAW APERTURE`.
 """
 
+from __future__ import annotations
 from typing import Dict, Any, List
 import math
 import numpy as np

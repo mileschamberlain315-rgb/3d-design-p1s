@@ -8,6 +8,7 @@ Allows any uploaded sketch, blueprint, line drawing, or photo to be converted in
 4. `shank_wrap_360`: 360° Cylindrical Frieze / Band Relief Wrap around the entire ring shank + crown medallion
 """
 
+from __future__ import annotations
 from pathlib import Path
 from typing import Dict, Any
 import math

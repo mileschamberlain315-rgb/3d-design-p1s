@@ -8,6 +8,7 @@ Supports:
 - .glb (Binary glTF 2.0 for interactive 3D WebGL viewer)
 """
 
+from __future__ import annotations
 from pathlib import Path
 from typing import Dict, Any
 import datetime

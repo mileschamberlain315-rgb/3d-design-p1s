@@ -10,6 +10,7 @@ Implements:
 6. Seamless 360° Cylindrical Shank Displacement Unwrapping (`extract_cylindrical_shank_strip`)
 """
 
+from __future__ import annotations
 from pathlib import Path
 from typing import Dict, Any, Tuple
 import math

@@ -6,6 +6,7 @@ US Ring Size Standards, Metal 3D Printing Guidelines, and Dimension Calculators.
 - Step per full US size: 0.8128 mm (0.032 inches)
 """
 
+from __future__ import annotations
 from typing import Dict, Any, List
 import math
 
