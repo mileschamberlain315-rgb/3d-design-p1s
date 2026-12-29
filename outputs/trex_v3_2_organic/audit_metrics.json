@@ -55,12 +55,12 @@
     "file": "trex_v3_2_neck_rib_sample.stl",
     "tris": 1528,
     "bbox_mm": [
-      9.2,
-      78.0,
-      68.0
+      8.05,
+      77.0,
+      67.0
     ],
-    "volume_cm3": 16.25,
-    "est_grams": 11.1,
+    "volume_cm3": 12.96,
+    "est_grams": 8.8,
     "watertight": true,
     "safe_240_margin": true
   }

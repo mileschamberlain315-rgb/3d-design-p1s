@@ -21,6 +21,6 @@
 - Stretch cloth sleeve thickness/diameter + target US ring size for `#004`.
 
 ### 2. Anything Running Wrong or Out of Sync
-- Real Critic catches queued for `v1.2`: **`#001` `stand_body` (`~344.7 g`)** and **`#003` `kicker`+`manual_box` (`~484.6 g`)** need hollowing/lightening ribs to cut filament waste ~50%.
+- Real Critic catches queued for `v1.2`: **`#001` `stand_body` (`246.5 g` real sliced @ `4w+20%` → `~141 g` w/ U-base/spine cutouts + `3w+8%`)** and **`#003` `kicker`+`manual_box` (`279.0 g` real sliced @ `5w+20%` → `~140–163 g` via slicer `3w+5–8%` gyroid)**.
 - `git push` still returns HTTP `403` from this VM's scoped token — all commits wait cleanly on `main`.
 - All 6 designs remain honestly tagged **`UNTESTED`** physically until real P1S prints are logged in `TRACKER.md`.

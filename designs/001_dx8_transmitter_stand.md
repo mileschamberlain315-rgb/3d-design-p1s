@@ -9,8 +9,8 @@
 
 ## Key Dimensions (`mm`) & P1S Print Plan
 - **Envelope:** `178 × 148 × 92 mm` (fits single P1S `256³ mm` plate)
-- **Slicer Settings:** `0.20 mm` Standard, 4 walls (`1.6 mm` + `2.4 mm` structural ribs), `20% Gyroid`, **0 supports**, lid vented
-- **Est. Time / Filament:** `~4.2 h` / `~145 g`
+- **Slicer Settings (Current → Recommended `v1.2`):** Current `4w + 20%` (`248.5 g` real sliced) → **Recommended `3w + 8% Gyroid` (`169.4 g`) + U-base/spine/riser through-cutouts (`~141 g` total, `-43%` vs doc spec!)**, **0 supports**, lid vented
+- **Est. Time / Filament:** `~4.2 h` / **`248.5 g` real sliced (`4w+20%`)** · **`~141 g` (`v1.2` target w/ cutouts)** *(corrected from earlier `~145 g` guess)*
 - **Hardware:** Optional stick-on silicone feet; felt cradle strips (`1.5 mm`)
 - **3-Variation Coupon (`varA`/`varB`/`varC`):** Side-grip cradle width offset (`0.5 / 1.5 / 2.5 mm`)
 

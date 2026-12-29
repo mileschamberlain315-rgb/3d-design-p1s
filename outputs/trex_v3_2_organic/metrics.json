@@ -26,7 +26,7 @@
     ]
   },
   "truss_stand": {
-    "tris": 984,
+    "tris": 1848,
     "bbox_mm": [
       184.0,
       134.0,
@@ -35,14 +35,15 @@
   },
   "neck_rib_sample": {
     "tris": 1528,
-    "crown_width_mm": 9.2
+    "crown_width_mm": 8.05,
+    "n_ribs": 8
   },
   "assembled": {
-    "tris": 149408,
+    "tris": 146960,
     "bbox_mm": [
       361.1,
       134.0,
-      208.4
+      208.0
     ]
   }
 }

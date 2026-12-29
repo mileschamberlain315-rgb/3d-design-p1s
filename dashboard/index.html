@@ -237,11 +237,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Animatronic T-Rex — Parameter Diff (v1.0 → v1.1)</h3>
-        <div class="diff-row"><span>neck_rib_pack X-bbox</span><span style="color:var(--ok);">253.88 mm → 243.88 mm ✓</span></div>
-        <div class="diff-row"><span>skull_upper.stl</span><span style="color:var(--ok);">MISSING → 117×52×50.5 mm (watertight)</span></div>
-        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 84.0/100 (REVISE/TEST)</span></div>
-        <div class="diff-row"><span>Total Watertight STLs</span><span style="color:var(--cyan);">6 / 6 → 7 / 7 PASS</span></div>
+        <h3>#006 Animatronic T-Rex — Parameter Diff (v1.0 → v3.2)</h3>
+        <div class="diff-row"><span>Skull Width Ratio (TR-01)</span><span style="color:var(--ok);">49.7% → 62.4% (87.7/140.5 mm ✓)</span></div>
+        <div class="diff-row"><span>Neck Ribs (Cloth-Safe)</span><span style="color:var(--ok);">10 ribs (overlap) → 8 ribs (8.05 mm crown, +1.01 mm pitch clr)</span></div>
+        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 89.0/100 (REVISE/TEST)</span></div>
+        <div class="diff-row"><span>Master Watertight STLs</span><span style="color:var(--cyan);">6 / 6 → 32 / 32 PASS (5/5 v3.2)</span></div>
       </div>
     </section>
 
@@ -280,10 +280,10 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"T-Rex v3.2 Organic SDF (DX8)", stage:"04_test_print", verdict:"REVISE", score:"89.0/100", status:"UNTESTED", est:"~417 g (5/5 wt)" },
+  { id:"006", title:"T-Rex v3.2 Organic SDF (DX8)", stage:"04_test_print", verdict:"REVISE", score:"89.0/100", status:"UNTESTED", est:"~414.8 g (5/5 wt)" },
   { id:"002", title:"1/10 RC Crawler Garage", stage:"04_test_print", verdict:"REVISE", score:"79.0/100", status:"UNTESTED", est:"~123.4 g (3 STLs)" },
-  { id:"003", title:"Tech Deck Obstacles", stage:"04_test_print", verdict:"REVISE", score:"77.5/100", status:"UNTESTED", est:"~513.6 g (4 STLs)" },
-  { id:"001", title:"Spektrum DX8 Stand", stage:"04_test_print", verdict:"REVISE", score:"76.5/100", status:"UNTESTED", est:"~366.2 g (3 STLs)" },
+  { id:"003", title:"Tech Deck Obstacles", stage:"04_test_print", verdict:"REVISE", score:"77.5/100", status:"UNTESTED", est:"293.4 g sliced (4 STLs)" },
+  { id:"001", title:"Spektrum DX8 Stand", stage:"04_test_print", verdict:"REVISE", score:"76.5/100", status:"UNTESTED", est:"248.5 g sliced (3 STLs)" },
   { id:"005", title:"Static Heli Bench Cradle", stage:"04_test_print", verdict:"REVISE", score:"76.0/100", status:"UNTESTED", est:"~280.9 g (3 STLs)" },
   { id:"004", title:"Parametric Sculpted Ring", stage:"02_cad", verdict:"REVISE", score:"72.5/100", status:"UNTESTED", est:"~4 g fit test" }
 ];

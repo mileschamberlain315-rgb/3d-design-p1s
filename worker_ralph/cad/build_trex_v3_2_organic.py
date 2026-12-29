@@ -410,12 +410,12 @@ def main():
     stand.export(str(OUT / "trex_v3_2_truss_stand.stl"))
 
     assembled_parts = [chest, stand]
-    n_ribs = 10
+    n_ribs = 8
     for i in range(n_ribs):
         f = i / (n_ribs - 1)
         ry = 35.0 - f * 12.0
         rz = 30.0 - f * 10.0
-        rib = build_smooth_neck_rib(ry=ry, rz=rz, tube=4.0)  # cloth-safe 9.2 mm crown!
+        rib = build_smooth_neck_rib(ry=ry, rz=rz, tube=3.5)  # cloth-safe 8.05 mm crown, zero ventral overlap!
         if i == 0:
             rib.export(str(OUT / "trex_v3_2_neck_rib_sample.stl"))
         px = 28.0 + f * 96.0
@@ -470,7 +470,7 @@ def main():
         "jaw_lower": {"tris": len(jaw.faces), "bbox_mm": [round(v, 1) for v in jaw.bounding_box.extents]},
         "chest_shroud": {"tris": len(chest.faces), "bbox_mm": [round(v, 1) for v in chest.bounding_box.extents]},
         "truss_stand": {"tris": len(stand.faces), "bbox_mm": [round(v, 1) for v in stand.bounding_box.extents]},
-        "neck_rib_sample": {"tris": len(build_smooth_neck_rib(ry=35.0, rz=30.0, tube=4.0).faces), "crown_width_mm": 9.2},
+        "neck_rib_sample": {"tris": len(build_smooth_neck_rib(ry=35.0, rz=30.0, tube=3.5).faces), "crown_width_mm": 8.05, "n_ribs": 8},
         "assembled": {"tris": len(full.faces), "bbox_mm": [round(v, 1) for v in full.bounding_box.extents]},
     }
     (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2))
