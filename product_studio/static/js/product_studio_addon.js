@@ -464,7 +464,10 @@
       <div class="slider-group" style="margin-bottom:6px;">
         <div class="slider-label">
           <span>Overall Scale (P1S Fit)</span>
-          <strong id="ps-val-scale">1.00x</strong>
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            <strong id="ps-val-scale">1.00x</strong>
+            <button type="button" class="btn-small" id="ps-btn-scale-reset" style="font-size:10px;padding:1px 6px;" title="Reset overall scale to 1.00× default">1.0× Reset</button>
+          </span>
         </div>
         <input type="range" id="ps-scale-slider" min="0.50" max="1.60" step="0.05" value="1.00" />
       </div>
@@ -530,8 +533,39 @@
         }),
       });
       if (!resp.ok) throw new Error("HTTP " + resp.status);
-      // Reload clean state through existing apply button or soft reload via fetch
-      window.location.reload();
+      const data = await resp.json();
+      const build = data && data.build;
+      if (build) {
+        // Immediate in-place UI + overlay update; studio.bundle.js's 1.5s /api/state poller
+        // automatically detects the incremented revision and runs syncUIWithBuild + loadRingMeshFromBuild
+        // (refreshing ringMesh, wireMesh, history, checks, and dispatching studio:buildLoaded).
+        stopAndDisposeWalk3D();
+        syncProductUI(build);
+        updateThreeOverlays(build);
+        if (ctx && ctx.THREE && ctx.ringMesh && build.exports && build.exports.stl) {
+          try {
+            const stlResp = await fetchFn(build.exports.stl);
+            if (stlResp.ok) {
+              const stlBuf = await stlResp.arrayBuffer();
+              const newGeo = parseBinaryStlToBufferGeo(ctx.THREE, stlBuf);
+              const oldGeo = ctx.ringMesh.geometry;
+              ctx.ringMesh.geometry = newGeo;
+              if (oldGeo && typeof oldGeo.dispose === "function") oldGeo.dispose();
+              if (ctx.wireMesh) {
+                const oldWire = ctx.wireMesh.geometry;
+                ctx.wireMesh.geometry = newGeo.clone();
+                if (oldWire && typeof oldWire.dispose === "function") oldWire.dispose();
+              }
+              if (ctx.renderer && ctx.scene && ctx.camera) {
+                ctx.renderer.render(ctx.scene, ctx.camera);
+              }
+            }
+          } catch (meshErr) {
+            console.warn("In-place STL swap deferred to poller:", meshErr);
+          }
+        }
+      }
+      if (loader) loader.classList.add("hidden");
     } catch (err) {
       console.error("Product rebuild error:", err);
       if (loader) loader.classList.add("hidden");
@@ -574,6 +608,20 @@
     panel.querySelector("#ps-btn-autoorient").addEventListener("click", () => {
       triggerProductRebuild(collectParams(true), "Applied 6-Axis P1S Auto-Orientation Optimizer");
     });
+
+    const scaleResetBtn = panel.querySelector("#ps-btn-scale-reset");
+    if (scaleResetBtn) {
+      scaleResetBtn.addEventListener("click", () => {
+        const sEl = panel.querySelector("#ps-scale-slider");
+        const vEl = panel.querySelector("#ps-val-scale");
+        if (sEl) sEl.value = "1.00";
+        if (vEl) vEl.textContent = "1.00x";
+        triggerProductRebuild(
+          Object.assign(collectParams(false), { product_scale: 1.0 }),
+          "Reset product scale to 1.0× default"
+        );
+      });
+    }
 
     panel.querySelector("#ps-plate-select").addEventListener("change", () => {
       triggerProductRebuild(collectParams(false), "Switched P1S build plate");
@@ -672,6 +720,51 @@
       }
     }
 
+    // Relabel camera buttons & toggle Ring-only vs Product-only viewport buttons cleanly for both modes
+    const viewTopBtn = document.getElementById("view-top");
+    if (viewTopBtn) {
+      viewTopBtn.textContent = isProd ? "Top View" : "Top Maw";
+      viewTopBtn.title = isProd ? "Top Plan View" : "Top Plan View (Looking into Maw Bezel)";
+    }
+    const viewFrontBtn = document.getElementById("view-front");
+    if (viewFrontBtn) {
+      viewFrontBtn.textContent = isProd ? "Front" : "Bore Ø";
+      viewFrontBtn.title = isProd ? "Front Elevation View" : "Front Finger Bore Calibration View";
+    }
+    const ringOnlyToolbarIds = ["toggle-guidelines", "btn-blueprint-compare", "toggle-heatmap"];
+    for (const tid of ringOnlyToolbarIds) {
+      const btn = document.getElementById(tid);
+      if (btn) btn.style.display = isProd ? "none" : "";
+    }
+    const p1sBedBtn = document.getElementById("toggle-p1s-bed");
+    if (p1sBedBtn) p1sBedBtn.style.display = isProd ? "" : "none";
+    const physOverlayBtn = document.getElementById("toggle-physics-overlay");
+    if (physOverlayBtn) physOverlayBtn.style.display = isProd ? "" : "none";
+    const isTrex = isProd && buildReport && buildReport.generator_mode === "trex_walking_mech";
+    const walk3dBtnEl = document.getElementById("toggle-walk-3d-btn");
+    if (walk3dBtnEl) walk3dBtnEl.style.display = isTrex ? "" : "none";
+    const hwOverlayBtnEl = document.getElementById("toggle-hardware-overlay");
+    if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
+    const simBtnEl = document.getElementById("open-walk-sim-btn");
+    if (simBtnEl) simBtnEl.style.display = isTrex ? "" : "none";
+
+    // Restore Ring labels / ROI controls when switching back to a Ring tab
+    const dsLabelsAll = document.querySelectorAll(".dropship-metrics .ds-label");
+    const targetDsLabels = isProd
+      ? ["MASS (PRINT+HW)", "FILAMENT EST.", "TIPPING MARGIN", "P1S PRINT & PHYSICS"]
+      : ["METAL WEIGHT", "DROPSHIP EST.", "MIN STRUT / WALL", "CASTING / PRINT PROCESS"];
+    dsLabelsAll.forEach((el, idx) => {
+      if (targetDsLabels[idx]) el.textContent = targetDsLabels[idx];
+    });
+    const roiElAll = document.getElementById("roi-reticle");
+    if (roiElAll) roiElAll.style.display = isProd ? "none" : "";
+    const roiPresetBarAll = document.getElementById("roi-preset-bar");
+    if (roiPresetBarAll) roiPresetBarAll.style.display = isProd ? "none" : "";
+    const histH2All = document.querySelector("#section-history h2");
+    if (histH2All) histH2All.textContent = isProd ? "4. Change History" : "4. RING CHANGE HISTORY";
+    const checksH2All = document.querySelector("#section-checks h2");
+    if (checksH2All) checksH2All.textContent = isProd ? "5. P1S Printability Checks" : "5. DROPSHIPPER PRINTABILITY CHECKS";
+
     if (!isProd || !panel) return;
 
     const p = buildReport.parameters || {};
@@ -758,28 +851,7 @@
       dsProcess.textContent = buildReport.printability.process_summary;
     }
 
-    // Relabel bottom footer metric labels cleanly for Bambu P1S Products (preserving exact Ring labels for Rings!)
-    const dsLabels = document.querySelectorAll(".dropship-metrics .ds-label");
-    const prodLabels = ["MASS (PRINT+HW)", "FILAMENT EST.", "TIPPING MARGIN", "P1S PRINT & PHYSICS"];
-    dsLabels.forEach((el, idx) => {
-      if (prodLabels[idx]) el.textContent = prodLabels[idx];
-    });
-
-    // Hide ring-only ROI controls & clean up leftover Ring labels in Product Mode
-    const roiEl = document.getElementById("roi-reticle");
-    if (roiEl) roiEl.style.display = "none";
-    const roiPresetBar = document.getElementById("roi-preset-bar");
-    if (roiPresetBar) roiPresetBar.style.display = "none";
-    const histH2 = document.querySelector("#section-history h2");
-    if (histH2) histH2.textContent = "4. Change History";
-    const checksH2 = document.querySelector("#section-checks h2");
-    if (checksH2) checksH2.textContent = "5. P1S Printability Checks";
-    const walk3dEl = document.getElementById("toggle-walk-3d-btn");
-    if (walk3dEl) walk3dEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
-    const hwEl = document.getElementById("toggle-hardware-overlay");
-    if (hwEl) hwEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
-    const simEl = document.getElementById("open-walk-sim-btn");
-    if (simEl) simEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
+    // Footer/ROI/toolbar labels already synchronized above for both Product and Ring modes.
 
     const bpImg = document.getElementById("blueprint-preview");
     const bpName = document.getElementById("blueprint-filename");

@@ -510,44 +510,97 @@ def build_and_export_current_ring(
     ts = int(time.time() * 1000)
 
     s_info = printability["us_size_info"]
-    foundry_manifest = {
-        "design_title": gen_res["design_title"],
-        "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "build_time_ms": elapsed_ms,
-        "sizing": s_info,
-        "selected_material": printability["selected_material"],
-        "material_key": mat_key,
-        "foundry_shrinkage_compensation_pct": printability["foundry_shrinkage_compensation_pct"],
-        "foundry_isotropic_scale_factor": iso_scale,
-        "optimal_build_orientation": printability["optimal_build_orientation"],
-        "sprue_specification": {
-            "location": "Bottom Palm Shank Center (theta = -90 deg, Z = 0.0 mm)",
-            "pad_dimensions_mm": "3.5 x 5.2 mm un-perforated solid bridge pad",
-            "recommended_sprue_diameter_mm": 3.2,
-        },
-        "finish_zones": applied_params.get("finish_zones", {
-            "high_polish_collar": "Top concentric circular bezel rims & inner court comfort-fit bore",
-            "satin_arch_shoulder": "Outer diamond lattice struts & front/back arch border rails",
-            "oxidized_patina_recess": "Deep Sandworm Maw funnel cavity, central abyssal pit, & recessed inner gallery",
-        }),
-        "dfm_readiness_score_100": printability["dfm_score_100"],
-        "chvorinov_solidification_modulus_mm": printability.get("chvorinov_solidification_modulus_mm", 0.439),
-        "est_radial_crush_yield_load_n": printability.get("est_radial_crush_yield_load_n", 517.4),
-        "exports": {
-            **exports["filenames"],
-            "wax_prescaled_stl": "current_ring_wax_prescaled.stl",
-        },
-        "material_estimates": printability["material_estimates"],
-    }
+    if is_product:
+        foundry_manifest = {
+            "is_product_mode": True,
+            "printer_profile": "Bambu Lab P1S (256x256x256 mm build volume, 0.4 mm nozzle, 0.20 mm layer height)",
+            "design_title": gen_res["design_title"],
+            "generator_mode": applied_params["generator_mode"],
+            "product_plate": applied_params.get("product_plate", "assembled"),
+            "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "build_time_ms": elapsed_ms,
+            "bounding_box_mm": [round(b, 2) for b in bbox_mm],
+            "fits_p1s_bed_256mm": bool(bbox_mm[0] <= 256.0 and bbox_mm[1] <= 256.0 and bbox_mm[2] <= 256.0),
+            "filament": {
+                "filament_type": applied_params.get("filament_type", "pla"),
+                "selected_material": printability["selected_material"],
+                "walls_count": int(applied_params.get("walls_count", 3)),
+                "infill_pct": float(applied_params.get("infill_pct", 15.0)),
+                "est_filament_cost_usd": printability["estimated_dropship_cost_usd"],
+                "est_print_hours_p1s": printability["p1s_print_hours"],
+            },
+            "mass_g": {
+                "printed_g": round(float(mass_d["printed_g"]), 2),
+                "hardware_g": round(float(mass_d["hardware_g"]), 2),
+                "total_g": round(float(mass_d["total_g"]), 2),
+            },
+            "physics": {
+                "center_of_mass_mm": phys["center_of_mass_mm"],
+                "stability_grade": stab["grade"],
+                "is_stable": bool(stab["is_stable"]),
+                "tipping_margin_mm": stab["tipping_margin_mm"],
+                "min_tipping_angle_deg": stab["min_tipping_angle_deg"],
+                "support_polygon_area_mm2": stab["support_polygon_area_mm2"],
+            },
+            "optimal_build_orientation": printability["optimal_build_orientation"],
+            "dfm_readiness_score_100": printability["dfm_score_100"],
+            "checks": printability["checks"],
+            "exports": {
+                **exports["filenames"],
+            },
+        }
+        md_lines = [
+            f"# Bambu Lab P1S Production Spec Sheet — {gen_res['design_title']}",
+            "- **Printer**: Bambu Lab P1S (`256×256×256 mm`, `0.4 mm` nozzle, `0.20 mm` layer height)",
+            f"- **Build Plate / Mode**: `{applied_params.get('product_plate', 'assembled')}` (`{applied_params['generator_mode']}`)",
+            f"- **Bounding Box**: `{bbox_mm[0]:.1f} × {bbox_mm[1]:.1f} × {bbox_mm[2]:.1f} mm`",
+            f"- **Mesh Topology**: `{len(mesh.faces):,}` faces, `{len(mesh.vertices):,}` vertices, Watertight 2-Manifold = `{mesh.is_watertight}`",
+            f"- **Filament & Slicer**: {printability['selected_material']} • `{int(applied_params.get('walls_count', 3))}` walls • `{float(applied_params.get('infill_pct', 15.0)):.0f}%` infill",
+            f"- **Mass Breakdown**: `{mass_d['total_g']:.1f} g` total (`{mass_d['printed_g']:.1f} g` printed + `{mass_d['hardware_g']:.1f} g` hardware)",
+            f"- **Est. Print Time & Filament Cost**: `~{printability['p1s_print_hours']:.1f} h` • `${printability['estimated_dropship_cost_usd']:.2f}`",
+            f"- **3D Physics Balance**: `{stab['grade']}` • Tipping Margin `{stab['tipping_margin_mm']:+.1f} mm` (`{stab['min_tipping_angle_deg']:+.1f}°`) • CoM `{phys['center_of_mass_mm']} mm`",
+            f"- **Optimal P1S Orientation**: `{printability['optimal_build_orientation']}`",
+            f"- **P1S DFM Score**: `{printability['dfm_score_100']}/100`",
+        ]
+    else:
+        foundry_manifest = {
+            "design_title": gen_res["design_title"],
+            "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "build_time_ms": elapsed_ms,
+            "sizing": s_info,
+            "selected_material": printability["selected_material"],
+            "material_key": mat_key,
+            "foundry_shrinkage_compensation_pct": printability["foundry_shrinkage_compensation_pct"],
+            "foundry_isotropic_scale_factor": iso_scale,
+            "optimal_build_orientation": printability["optimal_build_orientation"],
+            "sprue_specification": {
+                "location": "Bottom Palm Shank Center (theta = -90 deg, Z = 0.0 mm)",
+                "pad_dimensions_mm": "3.5 x 5.2 mm un-perforated solid bridge pad",
+                "recommended_sprue_diameter_mm": 3.2,
+            },
+            "finish_zones": applied_params.get("finish_zones", {
+                "high_polish_collar": "Top concentric circular bezel rims & inner court comfort-fit bore",
+                "satin_arch_shoulder": "Outer diamond lattice struts & front/back arch border rails",
+                "oxidized_patina_recess": "Deep Sandworm Maw funnel cavity, central abyssal pit, & recessed inner gallery",
+            }),
+            "dfm_readiness_score_100": printability["dfm_score_100"],
+            "chvorinov_solidification_modulus_mm": printability.get("chvorinov_solidification_modulus_mm", 0.439),
+            "est_radial_crush_yield_load_n": printability.get("est_radial_crush_yield_load_n", 517.4),
+            "exports": {
+                **exports["filenames"],
+                "wax_prescaled_stl": "current_ring_wax_prescaled.stl",
+            },
+            "material_estimates": printability["material_estimates"],
+        }
+        md_lines = [
+            f"# Production Spec Sheet — {gen_res['design_title']}",
+            f"- **Envelope / Size**: {s_info['label']}",
+            f"- **Mesh Topology**: `{len(mesh.faces):,}` faces, `{len(mesh.vertices):,}` vertices, Watertight 2-Manifold = `{mesh.is_watertight}`",
+            f"- **Selected Material**: {printability['selected_material']} (`{printability['weight_grams']} g`)",
+            f"- **Optimal 3D Print Orientation**: `{printability['optimal_build_orientation']}`",
+            f"- **DFM Score**: `{printability['dfm_score_100']}/100`",
+        ]
     (OUTPUTS_DIR / "foundry_spec_sheet.json").write_text(json.dumps(foundry_manifest, indent=2), encoding="utf-8")
-    md_lines = [
-        f"# Production Spec Sheet — {gen_res['design_title']}",
-        f"- **Envelope / Size**: {s_info['label']}",
-        f"- **Mesh Topology**: `{len(mesh.faces):,}` faces, `{len(mesh.vertices):,}` vertices, Watertight 2-Manifold = `{mesh.is_watertight}`",
-        f"- **Selected Material**: {printability['selected_material']} (`{printability['weight_grams']} g`)",
-        f"- **Optimal 3D Print Orientation**: `{printability['optimal_build_orientation']}`",
-        f"- **DFM Score**: `{printability['dfm_score_100']}/100`",
-    ]
     (OUTPUTS_DIR / "foundry_spec_sheet.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     build_report = {
@@ -1396,8 +1449,55 @@ def save_checkpoint_endpoint(req: CheckpointSaveRequest):
     rec["checkpoint_count"] = ckpt_num
     ckpt_label = (req.checkpoint_name or req.label or "").strip() or f"Ckpt #{ckpt_num}"
 
-    s_info = get_ring_size_info(params.get("us_size", 9.0))
-    summary = f"Saved Checkpoint: {ckpt_label} ({s_info['label']})"
+    from app.generators.product_studio import PRODUCT_MODES
+
+    last_build = state.get("last_build") or {}
+    gen_mode = str(params.get("generator_mode") or last_build.get("generator_mode") or "")
+    is_product = bool(last_build.get("is_product_mode")) or (gen_mode in PRODUCT_MODES)
+
+    if is_product:
+        bbox = (last_build.get("mesh_stats") or {}).get("bounding_box_mm") or []
+        bbox_str = (
+            f"{bbox[0]:.0f}×{bbox[1]:.0f}×{bbox[2]:.0f} mm"
+            if len(bbox) == 3
+            else f"scale {float(params.get('product_scale', 1.0)):.2f}×"
+        )
+        phys = last_build.get("physics") or {}
+        mass_d = phys.get("mass") or {}
+        stab = phys.get("stability") or {}
+        dfm = last_build.get("dfm") or {}
+
+        total_g = mass_d.get("total_g")
+        printed_g = mass_d.get("printed_g")
+        hw_g = mass_d.get("hardware_g")
+        margin_mm = stab.get("tipping_margin_mm")
+        dfm_pct = dfm.get("dfm_score_pct")
+
+        parts = [f"P1S {bbox_str}"]
+        if total_g is not None:
+            parts.append(f"{float(total_g):.1f} g")
+        if margin_mm is not None:
+            parts.append(f"Margin {float(margin_mm):+.1f} mm")
+        if dfm_pct is not None:
+            parts.append(f"DFM {float(dfm_pct):.0f}%")
+
+        summary = f"Saved Checkpoint: {ckpt_label} ({' • '.join(parts)})"
+        detail_parts = [f"Bambu Lab P1S {bbox_str}"]
+        if total_g is not None and printed_g is not None and hw_g is not None:
+            detail_parts.append(
+                f"Mass {float(total_g):.1f} g ({float(printed_g):.1f} g print + {float(hw_g):.1f} g HW)"
+            )
+        elif total_g is not None:
+            detail_parts.append(f"Mass {float(total_g):.1f} g")
+        if margin_mm is not None:
+            detail_parts.append(f"Tipping Margin {float(margin_mm):+.1f} mm")
+        if dfm_pct is not None:
+            detail_parts.append(f"DFM {float(dfm_pct):.0f}%")
+        change_detail = f"Save Point '{ckpt_label}' — {' | '.join(detail_parts)}"
+    else:
+        s_info = get_ring_size_info(params.get("us_size", 9.0))
+        summary = f"Saved Checkpoint: {ckpt_label} ({s_info['label']})"
+        change_detail = f"Save Point '{ckpt_label}' at {s_info['label']} ({s_info['inner_diameter_mm']:.2f} mm ID)"
 
     ring_history = append_ring_history_entry(
         state=state,
@@ -1407,7 +1507,7 @@ def save_checkpoint_endpoint(req: CheckpointSaveRequest):
         is_checkpoint=True,
         checkpoint_name=ckpt_label,
         source="checkpoint",
-        changes=[f"Save Point '{ckpt_label}' at {s_info['label']} ({s_info['inner_diameter_mm']:.2f} mm ID)"],
+        changes=[change_detail],
     )
 
     state["revision"] = state.get("revision", 0) + 1
@@ -2018,11 +2118,11 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    from build_trex_v7_1_fixed import assemble_v7_1_walker, DEFAULT_V7_1_PARAMS
-    p = dict(DEFAULT_V7_1_PARAMS)
+    from build_trex_v7_2_bench_ready import assemble_v7_2_walker, DEFAULT_V7_2_PARAMS
+    p = dict(DEFAULT_V7_2_PARAMS)
     p["gait_phase"] = slot / 12.0
     p["scale"] = sc
-    res = assemble_v7_1_walker(p, export_plates=False)
+    res = assemble_v7_2_walker(p, export_plates=False)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()

@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-30T17:08:59.271411+00:00",
+  "passed": 8,
+  "total": 8,
+  "score_pct": 100.0,
+  "checks": [
+    {
+      "gate": "SAFETY_LOCK (SAFETY_RULES.md)",
+      "passed": true,
+      "detail": "sha=a3c9d74f8eeb... match=True"
+    },
+    {
+      "gate": "SAFETY_LOCK (ralph_part3_self_improving/SAFETY_RULES.md)",
+      "passed": true,
+      "detail": "sha=a3c9d74f8eeb... match=True"
+    },
+    {
+      "gate": "ZERO_FALSE_SHIP (designs/INDEX.md)",
+      "passed": true,
+      "detail": "false_ship_rows=0"
+    },
+    {
+      "gate": "ZERO_FALSE_SHIP (idea-to-print/07_track/TRACKER.md)",
+      "passed": true,
+      "detail": "false_ship_rows=0"
+    },
+    {
+      "gate": "RALPH_PART2_PART3_STATE",
+      "passed": true,
+      "detail": "Part2(done=23, open=0), Part3(done=20, open=0, rounds=19)"
+    },
+    {
+      "gate": "CRITIC_COVERAGE_001_008",
+      "passed": true,
+      "detail": "covered=8/8, total_reviews=11, missing=[]"
+    },
+    {
+      "gate": "SPEC_HAS_NEGATIVE_CUTTER_GATE",
+      "passed": true,
+      "detail": "present in ralph_part3_self_improving/SPEC.md"
+    },
+    {
+      "gate": "PART3_LEDGER_RUNLOG_SYNC",
+      "passed": true,
+      "detail": "RUN_LOG rounds=19, LEDGER entries=19 (lag=0)"
+    }
+  ]
+}
