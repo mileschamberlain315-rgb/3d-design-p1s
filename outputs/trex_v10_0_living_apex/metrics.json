@@ -1,0 +1,536 @@
+{
+  "version": "v10.0_living_apex",
+  "mass_source": "product_studio/app/dfm_engine.py (PLA, 3 walls, 15% infill, reloaded STLs)",
+  "total_dfm_printed_grams": 794.37,
+  "mass_drift_g": 0.0,
+  "assembled_bbox_mm": [
+    699.0,
+    190.6,
+    259.8
+  ],
+  "assembled_tris": 108416,
+  "plates": [
+    {
+      "file": "trex_v10_0_00_coupon_varABC.stl",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 692,
+      "bbox_mm": [
+        96.0,
+        36.0,
+        18.0
+      ],
+      "volume_cm3": 22.02,
+      "dfm_printed_grams": 17.26,
+      "dfm_print_hours_p1s": 1.03,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.76,
+      "oh60_pct": 0.45,
+      "bed_flat_mm2": 3456.0,
+      "min_component_bed_mm2": 3456.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_01_skull_upper.stl",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 41702,
+      "bbox_mm": [
+        52.59,
+        84.11,
+        126.66
+      ],
+      "volume_cm3": 160.46,
+      "dfm_printed_grams": 67.69,
+      "dfm_print_hours_p1s": 4.27,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 7.41,
+      "oh60_pct": 5.24,
+      "bed_flat_mm2": 681.4,
+      "min_component_bed_mm2": 681.4,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_02_jaw_lower.stl",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 18544,
+      "bbox_mm": [
+        105.59,
+        63.62,
+        23.89
+      ],
+      "volume_cm3": 46.48,
+      "dfm_printed_grams": 23.35,
+      "dfm_print_hours_p1s": 1.39,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 7.76,
+      "oh60_pct": 4.4,
+      "bed_flat_mm2": 2342.7,
+      "min_component_bed_mm2": 2342.7,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_03_neck_pack.stl",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 7428,
+      "bbox_mm": [
+        60.0,
+        133.33,
+        69.39
+      ],
+      "volume_cm3": 70.03,
+      "dfm_printed_grams": 62.17,
+      "dfm_print_hours_p1s": 3.74,
+      "dfm_score_pct": 83.3,
+      "dfm_overall_pass": false,
+      "oh45_pct": 19.15,
+      "oh60_pct": 15.26,
+      "bed_flat_mm2": 891.5,
+      "min_component_bed_mm2": 204.1,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_04_chassis_core.stl",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 3112,
+      "bbox_mm": [
+        170.0,
+        84.0,
+        88.0
+      ],
+      "volume_cm3": 530.31,
+      "dfm_printed_grams": 212.16,
+      "dfm_print_hours_p1s": 12.15,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 9.98,
+      "oh60_pct": 8.01,
+      "bed_flat_mm2": 1728.5,
+      "min_component_bed_mm2": 1728.5,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_05_torso_clamshells_L_R.stl",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 2882,
+      "bbox_mm": [
+        131.0,
+        117.98,
+        78.0
+      ],
+      "volume_cm3": 178.48,
+      "dfm_printed_grams": 99.42,
+      "dfm_print_hours_p1s": 5.84,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 6.09,
+      "oh60_pct": 5.91,
+      "bed_flat_mm2": 9604.5,
+      "min_component_bed_mm2": 4802.2,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_06_forearms_pair.stl",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 1590,
+      "bbox_mm": [
+        90.78,
+        28.4,
+        13.5
+      ],
+      "volume_cm3": 4.81,
+      "dfm_printed_grams": 4.27,
+      "dfm_print_hours_p1s": 0.29,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 5.28,
+      "oh60_pct": 3.79,
+      "bed_flat_mm2": 517.3,
+      "min_component_bed_mm2": 258.6,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_07_thighs_pair.stl",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 1960,
+      "bbox_mm": [
+        124.4,
+        88.3,
+        15.0
+      ],
+      "volume_cm3": 74.19,
+      "dfm_printed_grams": 36.75,
+      "dfm_print_hours_p1s": 2.1,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 2.69,
+      "oh60_pct": 2.69,
+      "bed_flat_mm2": 5538.5,
+      "min_component_bed_mm2": 2769.3,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_08_tibia_metatarsus_pair.stl",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 1820,
+      "bbox_mm": [
+        109.2,
+        136.18,
+        6.4
+      ],
+      "volume_cm3": 19.01,
+      "dfm_printed_grams": 14.92,
+      "dfm_print_hours_p1s": 0.86,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 3182.5,
+      "min_component_bed_mm2": 485.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_09_c07arex_linkages_plate.stl",
+      "expected_components": 13,
+      "actual_components": 13,
+      "tris": 7036,
+      "bbox_mm": [
+        185.26,
+        141.06,
+        5.0
+      ],
+      "volume_cm3": 19.49,
+      "dfm_printed_grams": 23.66,
+      "dfm_print_hours_p1s": 1.34,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 5434.7,
+      "min_component_bed_mm2": 174.6,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_10_feet_pair.stl",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5872,
+      "bbox_mm": [
+        134.35,
+        115.0,
+        34.8
+      ],
+      "volume_cm3": 66.71,
+      "dfm_printed_grams": 43.25,
+      "dfm_print_hours_p1s": 2.54,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 5.04,
+      "oh60_pct": 3.98,
+      "bed_flat_mm2": 5380.4,
+      "min_component_bed_mm2": 821.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_11_tail_segments.stl",
+      "expected_components": 11,
+      "actual_components": 11,
+      "tris": 7142,
+      "bbox_mm": [
+        198.04,
+        136.35,
+        39.16
+      ],
+      "volume_cm3": 179.55,
+      "dfm_printed_grams": 94.46,
+      "dfm_print_hours_p1s": 5.41,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 10.36,
+      "oh60_pct": 7.98,
+      "bed_flat_mm2": 4674.8,
+      "min_component_bed_mm2": 177.7,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_12_belly_tray.stl",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 460,
+      "bbox_mm": [
+        122.0,
+        58.0,
+        18.2
+      ],
+      "volume_cm3": 27.19,
+      "dfm_printed_grams": 30.53,
+      "dfm_print_hours_p1s": 1.77,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 2.14,
+      "oh60_pct": 2.14,
+      "bed_flat_mm2": 5980.9,
+      "min_component_bed_mm2": 5980.9,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_13_hip_gears.stl",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 6304,
+      "bbox_mm": [
+        78.56,
+        63.3,
+        11.0
+      ],
+      "volume_cm3": 13.22,
+      "dfm_printed_grams": 12.89,
+      "dfm_print_hours_p1s": 0.76,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 1695.4,
+      "min_component_bed_mm2": 175.3,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_v10_0_14_pelvic_haunch_shrouds.stl",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 3738,
+      "bbox_mm": [
+        194.04,
+        52.04,
+        59.6
+      ],
+      "volume_cm3": 91.4,
+      "dfm_printed_grams": 51.59,
+      "dfm_print_hours_p1s": 3.11,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 6315.4,
+      "min_component_bed_mm2": 3157.7,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    }
+  ],
+  "drivetrain_status": {
+    "bench_ready_with_steel_shafts": true,
+    "status_label": "BENCH_READY_WITH_STEEL_SHAFTS",
+    "hip_axle_bore_standardized_mm": 8.2,
+    "bull_gear_bolt_circle": "4x M3 on \u00d814.0 mm PCD (matches thigh_l/r horn circle)",
+    "pinion_gear_hub": "\u00d86.2 mm bore + \u00d811.4 mm raised 3.5 mm hub boss oriented inboard (|Y|=[77.25, 80.75])",
+    "ds3218mg_spline_offset_mm": 10.0,
+    "ds3218mg_body_center_x_mm": -46.3,
+    "outboard_gearbox_cheek_plate": {
+      "plate_file": "trex_v10_0_14_pelvic_haunch_shrouds.stl",
+      "inner_y_mm": 89.0,
+      "outer_y_mm": 94.0,
+      "thickness_mm": 5.0,
+      "hip_bore_mm": 8.2,
+      "hip_608zz_counterbore_mm": [
+        22.25,
+        3.2
+      ],
+      "pinion_bore_mm": 6.2,
+      "center_distance_mm": 24.3,
+      "rear_standoff_x_mm": -71.5,
+      "rear_standoff_z_mm": [
+        -18.0,
+        6.0
+      ],
+      "rear_standoff_tie_web_x_mm": 9.2,
+      "m3_through_bore_mm": 3.4,
+      "m3_tie_rod_path": "full-width L-to-R through-bore (Y=-94..+94 mm) for 2x M3 x 200 mm threaded rods + external nyloc nuts",
+      "axial_shaft_retention": "M8 shaft collars / E-clips on \u00d88 x 195 mm hip axle + \u00d86 mm collars / 25T coupler on pinion shaft",
+      "style": "Pleo-organic 3D-domed iliac muscle haunch shroud (<=41 deg bevel) + 9.0 mm gear skirt",
+      "skirt_inner_y_mm": 80.0
+    },
+    "honest_note": "Living Apex Edition (v10.0): Replaces bare skeleton ribs & open tail trusses with sculpted living-flesh monocoque torso clamshells (Plate 05), overlapping shingled living-flesh neck (Plate 03) & caudofemoralis muscular tail (Plate 11), fleshed-out pterygoideus predator head (Plates 01-02), and anatomical dewclaw feet (Plate 10). Preserves 100% of the proven @c07arex parallel-linkage leg & concealed 2:1 spur-gear drivetrain while adding a Dual-Gait Biomechanical Engine (Walk 1.5 Hz + Run 2.4 Hz) with drop-in 7.4V HV brushless servo compatibility.",
+    "gear_module_mm": 1.35,
+    "gear_face_width_mm": 7.5,
+    "pinion_teeth": 12,
+    "bull_teeth": 24,
+    "pinion_profile_shift_x": 0.25,
+    "bull_profile_shift_x": -0.25,
+    "gear_ratio": "2:1",
+    "gear_center_distance_mm": 24.3,
+    "pinion_od_mm": 19.04,
+    "bull_od_mm": 34.29,
+    "m3_spacer_sleeves_plate": {
+      "plate_file": "trex_v10_0_09_c07arex_linkages_plate.stl",
+      "counts": {
+        "5.0mm": 4,
+        "4.0mm": 2
+      },
+      "od_mm": 6.2,
+      "id_mm": 3.4,
+      "bridges_joints": [
+        "K_lug (5.1mm gap)",
+        "Heel A (5.1mm gap)",
+        "F_rear (4.1mm gap)"
+      ]
+    },
+    "hip_crank_grounding": {
+      "method": "Stationary anti-rotation anchor tab to chassis link_boss (-28.0, +14.0)",
+      "rotating_pcd_removed": true
+    },
+    "hv_brushless_servo_upgrade": {
+      "drop_in_footprint_mm": [
+        40.0,
+        20.0,
+        40.5
+      ],
+      "compatible_servos": [
+        "DS3218MG (20 kg-cm @ 0.14s/60deg)",
+        "7.4V HV Brushless 35 kg-cm @ 0.08s/60deg"
+      ],
+      "imu_stabilization": "6-axis IMU (BNO085 / MPU6050) in front wire bay for 2.4 Hz Run mode"
+    }
+  },
+  "spec_v004_audit": {
+    "all_spec_v004_gates_pass": true,
+    "gate1_dfm": {
+      "plate_count": 15,
+      "plates_at_100_pct_dfm": 14,
+      "all_watertight": true,
+      "all_safe_240mm": true,
+      "sealed_voids": 0,
+      "floating_components": 0,
+      "exact_component_counts": true,
+      "min_component_bed_mm2": 174.6,
+      "plate01_skull_oh45_pct": 7.41,
+      "plate02_jaw_oh45_pct": 7.76,
+      "plate04_chassis_oh45_pct": 9.98,
+      "plate05_clamshells_oh45_pct": 6.09,
+      "plate05_clamshells_min_bed_mm2": 4802.2,
+      "plate10_feet_oh45_pct": 5.04,
+      "plate11_tail_oh45_pct": 10.36,
+      "plate11_tail_min_bed_mm2": 177.7
+    },
+    "gate2_negative_cutter_collision": {
+      "max_vol_mm3": 0.0,
+      "collisions": []
+    },
+    "gate3_positive_assembled_collision": {
+      "phases_audited": [
+        0.0,
+        0.14,
+        0.28,
+        0.42,
+        0.57,
+        0.71,
+        0.85
+      ],
+      "walk_max_vol_mm3": 0.0,
+      "run_max_vol_mm3": 0.0,
+      "walk_collisions": [],
+      "run_collisions": [],
+      "max_linkage_closure_err_mm": 0.0
+    },
+    "gate4_raycast_through_bores": {
+      "open_count": 47,
+      "total_checked": 47,
+      "pct_open": 100.0,
+      "blocked": []
+    },
+    "gate5_bipedal_gait_stability_and_fluidity": {
+      "walk_polymer_only_stable": "20/20",
+      "walk_polymer_min_margin_mm": 4.93,
+      "walk_rc_loaded_320_4g_stable": "20/20",
+      "walk_rc_min_margin_mm": 6.46,
+      "walk_rc_mean_margin_mm": 24.49,
+      "walk_max_swing_lift_mm": 25.46,
+      "walk_forward_verified": true,
+      "walk_stance_dx_mm_per_f": [
+        -3.0,
+        -3.0
+      ],
+      "walk_double_support_of_24": 10,
+      "walk_skull_pitch_p2p_deg": 0.54,
+      "walk_skull_yaw_p2p_deg": 6.0,
+      "walk_skull_z_bob_mm": 3.3,
+      "run_rc_loaded_320_4g_stable": "18/20",
+      "run_rc_min_margin_mm": -0.58,
+      "run_rc_mean_margin_mm": 13.96,
+      "run_max_swing_lift_mm": 32.44,
+      "run_forward_verified": true,
+      "run_stance_dx_mm_per_f": [
+        -4.17,
+        -4.16
+      ],
+      "run_forearm_sway_p2p_deg": 22.0,
+      "run_skull_yaw_p2p_deg": 2.54
+    },
+    "gate6_metrics_mass_sync": {
+      "total_polymer_mass_g": 794.37,
+      "rc_hardware_mass_g": 320.4,
+      "total_loaded_mass_g": 1114.77,
+      "drift_g": 0.0
+    }
+  },
+  "highlights": [
+    "Living-Flesh Monocoque Torso Clamshells (Plate 05: 6.09% OH45, 100% DFM)",
+    "Overlapping Shingled Living-Flesh Neck (Plate 03) + Massive Caudofemoralis Muscular Tail (Plate 11, zero square truss cutouts!)",
+    "Fleshed-Out Living Predator Head (Skull 7.41% OH, Jaw 7.76% OH) + Anatomical Dewclaw Foot (Plate 10)",
+    "Dual-Gait Biomechanical Engine: Walk (1.5 Hz, 20/20 STABLE) + Run (2.4 Hz, -10 deg pitch, 32.4 mm lift, 18/20 STABLE)",
+    "14/15 P1S plates @ 100.0% DFM, 0.0000 mm^3 collision in BOTH Walk & Run, 47/47 raycast-OPEN bores, 0.0000 g drift"
+  ]
+}

@@ -611,25 +611,30 @@ def test_10e_fuzz_chat_infill_word_order(client: TestClient):
 
 
 # ---------------------------------------------------------------------------
-# 11. T-Rex v9.2 / v9.1 / v9.0 / v8.3 24-Slot Walk 3D Pose STL Endpoint Regression
+# 11. T-Rex v10.0 / v9.2 / v9.1 / v9.0 / v8.3 24-Slot Dual-Gait (Walk + Run) Pose STL Regression
 # ---------------------------------------------------------------------------
 def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     """
-    Verify GET /api/trex_pose_stl?phase=0.125&scale=1.0 returns 200 OK with a
-    valid non-empty binary STL (len > 84) and that app/main.py prefers
-    `build_trex_v9_2_assembled_at_phase` (falling back to v9.1/v9.0/v8.3/v8.2) with 24 pose slots.
+    Verify GET /api/trex_pose_stl?phase=0.125&scale=1.0&mode=walk AND mode=run
+    both return 200 OK with valid non-empty binary STLs (len > 84), and that
+    app/main.py prefers `build_trex_v10_0_assembled_at_phase` (falling back to
+    v9.2/v9.1/v9.0/v8.3/v8.2) with 24 pose slots and cache >= 72.
     """
     import inspect
     from app import main as app_main
 
     assert app_main._TREX_POSE_SLOTS == 24
+    assert app_main._TREX_POSE_CACHE_MAX >= 72
     src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v100 = src.find("build_trex_v10_0_assembled_at_phase")
     idx_v92 = src.find("build_trex_v9_2_assembled_at_phase")
     idx_v91 = src.find("build_trex_v9_1_assembled_at_phase")
     idx_v90 = src.find("build_trex_v9_0_assembled_at_phase")
     idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
     idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
-    assert idx_v92 != -1, "get_trex_pose_stl must reference v9.2 pose builder"
+    assert idx_v100 != -1, "get_trex_pose_stl must reference v10.0 pose builder"
+    if idx_v100 != -1 and idx_v92 != -1:
+        assert idx_v100 < idx_v92, "get_trex_pose_stl must prefer v10.0 over v9.2"
     if idx_v92 != -1 and idx_v91 != -1:
         assert idx_v92 < idx_v91, "get_trex_pose_stl must prefer v9.2 over v9.1"
     if idx_v91 != -1 and idx_v90 != -1:
@@ -639,13 +644,11 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     if idx_v83 != -1 and idx_v82 != -1:
         assert idx_v83 < idx_v82, "get_trex_pose_stl must prefer v8.3 over v8.2"
 
-    resp = _timed(
-        "GET /api/trex_pose_stl?phase=0.125&scale=1.0",
-        client.get,
-        "/api/trex_pose_stl?phase=0.125&scale=1.0",
-    )
-    assert resp.status_code == 200, resp.text
-    assert len(resp.content) > 84, f"Expected valid binary STL (>84 bytes), got {len(resp.content)} bytes"
-    mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
-    assert len(mesh.faces) > 0
+    for gait_mode in ("walk", "run"):
+        url = f"/api/trex_pose_stl?phase=0.125&scale=1.0&mode={gait_mode}"
+        resp = _timed(f"GET {url}", client.get, url)
+        assert resp.status_code == 200, f"mode={gait_mode}: {resp.text}"
+        assert len(resp.content) > 84, f"mode={gait_mode}: expected binary STL (>84 bytes), got {len(resp.content)}"
+        mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+        assert len(mesh.faces) > 0, f"mode={gait_mode}: loaded STL has 0 faces"
 

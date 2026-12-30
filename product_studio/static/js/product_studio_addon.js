@@ -22,7 +22,7 @@
   ]);
 
   const WALK_FRAME_COUNT = 24;
-  const WALK_BASE_FPS = 24;
+  const WALK_MODE_HZ = { walk: 1.5, run: 2.4 };
   const WALK_SPEED_STEPS = [0.5, 1.0, 1.5];
 
   const addonState = {
@@ -30,6 +30,8 @@
     showPhysicsOverlay: true,
     showHardwareOverlay: true,
     walking3D: false,
+    walkMode: "walk",
+    walkFrameMode: null,
     walkFrames: [],
     walkFrameScale: null,
     origGeometry: null,
@@ -101,10 +103,11 @@
     });
     addonState.walkFrames = [];
     addonState.walkFrameScale = null;
+    addonState.walkFrameMode = null;
     addonState.walkIdx = 0;
     const btn = document.getElementById("toggle-walk-3d-btn");
     if (btn) {
-      btn.textContent = "🚶 Walk 3D";
+      btn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
       btn.classList.remove("active");
     }
   }
@@ -121,7 +124,7 @@
         addonState.walkRafId = null;
       }
       addonState.walkLastFrameTs = 0;
-      btn.textContent = "🚶 Walk 3D";
+      btn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
       btn.classList.remove("active");
       return;
     }
@@ -129,14 +132,18 @@
     const activeScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
-    if (addonState.walkFrameScale !== null && Math.abs(addonState.walkFrameScale - activeScale) > 0.01) {
+    const activeMode = addonState.walkMode === "run" ? "run" : "walk";
+    if (
+      (addonState.walkFrameScale !== null && Math.abs(addonState.walkFrameScale - activeScale) > 0.01) ||
+      (addonState.walkFrameMode !== null && addonState.walkFrameMode !== activeMode)
+    ) {
       stopAndDisposeWalk3D();
     }
 
     addonState.walking3D = true;
     btn.classList.add("active");
     const mainMesh = findMainProductMesh(scene);
-    if (!mainMesh) { btn.textContent = "🚶 Walk 3D"; btn.classList.remove("active"); addonState.walking3D = false; return; }
+    if (!mainMesh) { btn.textContent = activeMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D"; btn.classList.remove("active"); addonState.walking3D = false; return; }
     if (!addonState.origGeometry) {
       addonState.origGeometry = mainMesh.geometry;
       addonState.walkMesh = mainMesh;
@@ -145,17 +152,19 @@
     if (addonState.walkFrames.length < WALK_FRAME_COUNT) {
       const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
       for (let k = addonState.walkFrames.length; k < WALK_FRAME_COUNT; k++) {
-        if (!addonState.walking3D) return;
-        btn.textContent = `Loading ${k + 1}/${WALK_FRAME_COUNT}…`;
-        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}`);
+        if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
+        btn.textContent = `${activeMode === "run" ? "Run" : "Walk"} ${k + 1}/${WALK_FRAME_COUNT}…`;
+        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}&mode=${activeMode}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const buf = await resp.arrayBuffer();
+        if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
         addonState.walkFrames[k] = parseBinaryStlToBufferGeo(THREE, buf);
       }
       addonState.walkFrameScale = activeScale;
+      addonState.walkFrameMode = activeMode;
     }
 
-    if (!addonState.walking3D) return;
+    if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
     btn.textContent = "⏸ Pause 3D";
     if (addonState.walkRafId !== null) {
       cancelAnimationFrame(addonState.walkRafId);
@@ -168,7 +177,8 @@
         addonState.walkRafId = null;
         return;
       }
-      const frameIntervalMs = 1000.0 / (WALK_BASE_FPS * addonState.walkSpeed);
+      const modeHz = WALK_MODE_HZ[addonState.walkMode] || 1.5;
+      const frameIntervalMs = 1000.0 / (WALK_FRAME_COUNT * modeHz * addonState.walkSpeed);
       if (addonState.walkLastFrameTs === 0 || (now - addonState.walkLastFrameTs) >= frameIntervalMs) {
         if (addonState.walkLastFrameTs === 0 || (now - addonState.walkLastFrameTs) > frameIntervalMs * 4) {
           addonState.walkLastFrameTs = now;
@@ -774,6 +784,8 @@
     if (walk3dBtnEl) walk3dBtnEl.style.display = isTrex ? "" : "none";
     const walkSpeedBtnEl = document.getElementById("toggle-walk-speed-btn");
     if (walkSpeedBtnEl) walkSpeedBtnEl.style.display = isTrex ? "" : "none";
+    const walkModeBtnEl = document.getElementById("toggle-walk-mode-btn");
+    if (walkModeBtnEl) walkModeBtnEl.style.display = isTrex ? "" : "none";
     const hwOverlayBtnEl = document.getElementById("toggle-hardware-overlay");
     if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
 
@@ -887,12 +899,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v9_2_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v9.2 Preview";
-      if (bpName) bpName.textContent = "trex_v9_2_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v9.2 (Pleo Apex — 14/15 100% DFM)";
+      bpImg.src = "/uploads/trex_v10_0_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v10.0 Preview";
+      if (bpName) bpName.textContent = "trex_v10_0_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v10.0 (Living Apex — Walk + Run)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -959,13 +971,38 @@
         speedBtn.type = "button";
         speedBtn.className = physBtn.className;
         speedBtn.textContent = `${addonState.walkSpeed.toFixed(1)}×`;
-        speedBtn.title = "Cycle Walk 3D playback speed (0.5× slow-mo → 1.0× normal → 1.5× fast stride)";
+        speedBtn.title = "Cycle Walk/Run 3D playback speed (0.5× slow-mo → 1.0× normal → 1.5× fast stride)";
         speedBtn.addEventListener("click", () => {
           const curIdx = WALK_SPEED_STEPS.indexOf(addonState.walkSpeed);
           addonState.walkSpeed = WALK_SPEED_STEPS[(curIdx + 1) % WALK_SPEED_STEPS.length];
           speedBtn.textContent = `${addonState.walkSpeed.toFixed(1)}×`;
         });
         walk3dBtn.insertAdjacentElement("afterend", speedBtn);
+
+        if (!document.getElementById("toggle-walk-mode-btn")) {
+          const modeBtn = document.createElement("button");
+          modeBtn.id = "toggle-walk-mode-btn";
+          modeBtn.type = "button";
+          modeBtn.className = physBtn.className;
+          modeBtn.textContent = "🚶 Walk";
+          modeBtn.title = "Toggle T-Rex v10.0 Dual-Gait mode: 🚶 Walk (1.5 Hz upright stride) ↔ 🏃 Run (2.4 Hz predator sprint)";
+          modeBtn.addEventListener("click", () => {
+            const wasPlaying = addonState.walking3D;
+            addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";
+            modeBtn.textContent = addonState.walkMode === "run" ? "🏃 Run" : "🚶 Walk";
+            modeBtn.classList.toggle("active", addonState.walkMode === "run");
+            stopAndDisposeWalk3D();
+            if (wasPlaying) {
+              toggleWalk3D(walk3dBtn).catch((err) => {
+                console.error("Walk/Run 3D reload error:", err);
+                walk3dBtn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
+                walk3dBtn.classList.remove("active");
+                addonState.walking3D = false;
+              });
+            }
+          });
+          speedBtn.insertAdjacentElement("afterend", modeBtn);
+        }
       }
     }
 
