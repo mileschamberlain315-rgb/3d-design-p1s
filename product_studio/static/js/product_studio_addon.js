@@ -590,6 +590,19 @@
     ].join("\n");
     document.head.appendChild(st);
 
+    // Inject "▶ Walk Sim" button into the 3D viewport toolbar for instant in-app modal preview
+    const physBtn = document.getElementById("toggle-physics-overlay");
+    if (physBtn && !document.getElementById("open-walk-sim-btn")) {
+      const simBtn = document.createElement("a");
+      simBtn.id = "open-walk-sim-btn";
+      simBtn.href = "/static/walk_sim.html";
+      simBtn.className = physBtn.className;
+      simBtn.textContent = "▶ Walk Sim";
+      simBtn.title = "Open live Walking T-Rex v7.0 Servo, Gear & Gait Simulator";
+      simBtn.style.textDecoration = "none";
+      physBtn.insertAdjacentElement("afterend", simBtn);
+    }
+
     const bedBtn = document.getElementById("toggle-p1s-bed");
     if (bedBtn) {
       bedBtn.addEventListener("click", () => {

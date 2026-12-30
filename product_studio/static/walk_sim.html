@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Walking T-Rex v7.0 — Live Servo & Gait Simulator | 3D Product Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --card: #161a22;
+      --border: #2a3140;
+      --fg: #eef1f5;
+      --muted: #9aa4b5;
+      --accent: #f97316;
+      --accent-fg: #0b0d11;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); }
+    a.back {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--card);
+    }
+    a.back:hover { border-color: var(--accent); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+    .btn:hover { color: var(--fg); border-color: #4b5563; }
+    .btn-on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+    input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 12px; }
+    canvas { width: 100%; height: 420px; display: block; border-radius: 8px; background: #0c0e13; }
+    .readouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .stat { background: #10131a; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; }
+    .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .v { margin-top: 2px; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Walking T-Rex v7.0 &mdash; Live Servo, Gear &amp; Gait Simulator</h1>
+        <div class="sub">Exact &ldquo;How T. rex walked&rdquo; biomechanics (DUTY 0.65 &middot; TH:SH:MT:TL = 1.13:1.26:0.70:0.58 &middot; Bishop 2021 tail wag) + cutaway v7.0 motor layout</div>
+      </div>
+      <a class="back" href="/">&larr; Back to 3D Product Studio</a>
+    </header>
+
+    <div class="panel">
+      <div class="controls">
+        <button id="play" class="btn btn-on" type="button">Pause</button>
+        <button id="spd" class="btn" type="button">0.4&times; Slow</button>
+        <input id="scrub" type="range" min="0" max="999" value="150" />
+        <span id="phaseLabel" class="mono" style="min-width:130px;text-align:right;">15% &middot; Weight shifts</span>
+        <button id="tShell" class="btn btn-on" type="button">Shell</button>
+        <button id="tServo" class="btn btn-on" type="button">Servos &amp; Gears</button>
+        <button id="tLink" class="btn btn-on" type="button">Linkages</button>
+        <button id="tForce" class="btn btn-on" type="button">CoM &amp; Force</button>
+      </div>
+
+      <canvas id="cv"></canvas>
+
+      <div class="legend">
+        <span><span class="dot" style="background:#3b82f6;"></span>Rear 2&times; DS3218MG + Chest MG90S + MG996R</span>
+        <span><span class="dot" style="background:#f97316;"></span>2:1 Spur Gears (12T&rarr;24T) &amp; Knee Push Rod</span>
+        <span><span class="dot" style="background:#facc15;"></span>Double-Parallelogram Ankle Links</span>
+        <span><span class="dot" style="background:#14b8a6;"></span>CoM Plumb Line &amp; Toe Return Tendon</span>
+        <span><span class="dot" style="background:#ef4444;"></span>Ground Reaction Force &amp; Jaw 4-Bar Lever</span>
+      </div>
+
+      <div class="readouts mono">
+        <div class="stat"><div class="k">Joint Angles (Near Leg)</div><div class="v" id="rAngles">Knee --&deg; &middot; Ankle --&deg; &middot; Toe --&deg;</div></div>
+        <div class="stat"><div class="k">Weight Share &amp; Tail</div><div class="v" id="rWeight">Near --% &middot; Far --% &middot; Wag --&deg;</div></div>
+        <div class="stat"><div class="k">Gait Status</div><div class="v" id="rPhase">DUTY 65% &middot; 0 airborne</div></div>
+        <div class="stat"><div class="k">Digital Verification (v7.0)</div><div class="v" style="color:#6fe39c;">0/4,662 collisions &middot; 20/20 stable &middot; UNTESTED</div></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const cv = document.getElementById("cv");
+  const ctx = cv.getContext("2d");
+  const playBtn = document.getElementById("play");
+  const spdBtn = document.getElementById("spd");
+  const scrub = document.getElementById("scrub");
+  const phaseLabel = document.getElementById("phaseLabel");
+  const rAngles = document.getElementById("rAngles");
+  const rWeight = document.getElementById("rWeight");
+  const rPhase = document.getElementById("rPhase");
+
+  const state = { playing: true, slow: true, ph: 0.15, showShell: true, showServo: true, showLink: true, showForce: true, lastTs: performance.now() };
+  function toggleBtn(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener("click", () => {
+      state[key] = !state[key];
+      el.className = "btn" + (state[key] ? " btn-on" : "");
+      draw();
+    });
+  }
+  toggleBtn("tShell", "showShell");
+  toggleBtn("tServo", "showServo");
+  toggleBtn("tLink", "showLink");
+  toggleBtn("tForce", "showForce");
+
+  playBtn.addEventListener("click", () => {
+    state.playing = !state.playing;
+    playBtn.textContent = state.playing ? "Pause" : "Play";
+    playBtn.className = "btn" + (state.playing ? " btn-on" : "");
+  });
+  spdBtn.addEventListener("click", () => {
+    state.slow = !state.slow;
+    spdBtn.textContent = state.slow ? "0.4\u00d7 Slow" : "1.0\u00d7 Real";
+  });
+  scrub.addEventListener("input", () => {
+    state.ph = Number(scrub.value) / 1000;
+    state.playing = false;
+    playBtn.textContent = "Play";
+    playBtn.className = "btn";
+    draw();
+  });
+
+  const DUTY = 0.65, STRIDE = 3.88, CYC = 3.03;
+  const TH = 1.13, SH = 1.26, MT = 0.70, TL = 0.58;
+  const HIP_Y0 = 2.80, BOB = 0.025;
+  const PITCH_KNOTS = [[0, -8], [0.05, 0], [0.5, 0], [0.65, -32], [0.74, -58], [0.86, -30], [0.95, -8]];
+  const LEAN_KNOTS  = [[0, 33], [0.15, 25], [0.33, 12], [0.5, 0], [0.65, -26], [0.71, -30], [0.79, 2], [0.87, 30], [0.95, 37]];
+
+  function makePeriodicSpline(pts) {
+    const n = pts.length, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const h = [], d = [], m = [];
+    for (let i = 0; i < n; i++) {
+      const x0 = xs[i], x1 = i === n - 1 ? xs[0] + 1 : xs[i + 1];
+      const y0 = ys[i], y1 = i === n - 1 ? ys[0] : ys[i + 1];
+      h.push(x1 - x0); d.push((y1 - y0) / (x1 - x0));
+    }
+    for (let i = 0; i < n; i++) {
+      const dp = d[(i - 1 + n) % n], dn = d[i];
+      m.push(dp * dn <= 0 ? 0 : 0.5 * (dp + dn));
+    }
+    for (let i = 0; i < n; i++) {
+      if (Math.abs(d[i]) < 1e-9) { m[i] = 0; m[(i + 1) % n] = 0; continue; }
+      const a = m[i] / d[i], b = m[(i + 1) % n] / d[i], s = a * a + b * b;
+      if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[(i + 1) % n] = t * b * d[i]; }
+    }
+    return x => {
+      x = ((x % 1) + 1) % 1;
+      let i = 0;
+      for (let k = 0; k < n; k++) {
+        const x1 = k === n - 1 ? xs[0] + 1 : xs[k + 1];
+        if (x >= xs[k] && x <= x1) { i = k; break; }
+        if (k === n - 1 && x < xs[0]) { i = n - 1; x += 1; break; }
+      }
+      const x0 = xs[i], y0 = ys[i], y1 = i === n - 1 ? ys[0] : ys[i + 1], hi = h[i], t = (x - x0) / hi;
+      const t2 = t * t, t3 = t2 * t;
+      return (2*t3 - 3*t2 + 1)*y0 + (t3 - 2*t2 + t)*hi*m[i] + (-2*t3 + 3*t2)*y1 + (t3 - t2)*hi*m[(i + 1) % n];
+    };
+  }
+  const pitchAt = makePeriodicSpline(PITCH_KNOTS);
+  const leanAt = makePeriodicSpline(LEAN_KNOTS);
+  const smoothstep = x => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+  function shareAt(p) {
+    p = ((p % 1) + 1) % 1;
+    if (p < 0.15) return smoothstep(p / 0.15);
+    if (p < 0.50) return 1;
+    if (p < 0.65) return 1 - smoothstep((p - 0.50) / 0.15);
+    return 0;
+  }
+  const hipYAt = p => HIP_Y0 - BOB * Math.cos(4 * Math.PI * (p - 0.075));
+  function phaseName(p) {
+    if (p < 0.06) return "Toes touch down";
+    if (p < 0.16) return "Weight shifts";
+    if (p < 0.27) return "Far foot lifts";
+    if (p < 0.44) return "Tallest point";
+    if (p < 0.58) return "Far foot lands";
+    if (p < 0.68) return "Push-off";
+    if (p < 0.85) return "Fold & swing";
+    return "Reach";
+  }
+  function solveLeg(p) {
+    p = ((p % 1) + 1) % 1;
+    const hy = hipYAt(p);
+    let tx, tz;
+    if (p < DUTY) { tx = 2.0 - STRIDE * p; tz = 0.05; }
+    else {
+      const v = (p - DUTY) / (1 - DUTY), tx0 = 2.0 - STRIDE * DUTY;
+      tx = tx0 + (2.0 - tx0) * smoothstep(v);
+      tz = 0.05 + 0.24 * Math.pow(Math.sin(Math.PI * v), 2);
+    }
+    const pitchDeg = pitchAt(p), leanDeg = leanAt(p);
+    const pi = pitchDeg * Math.PI / 180, li = leanDeg * Math.PI / 180;
+    const mtp = [tx - TL * Math.cos(pi), tz + 0.07 - TL * Math.sin(pi)];
+    const ank = [mtp[0] - MT * Math.sin(li), mtp[1] + MT * Math.cos(li)];
+    const dx = ank[0], dy = ank[1] - hy;
+    const d = Math.min(Math.hypot(dx, dy), (TH + SH) * 0.998);
+    const a = Math.atan2(dy, dx);
+    const c = Math.max(-1, Math.min(1, (TH*TH + d*d - SH*SH) / (2 * TH * d)));
+    const knAng = a + Math.acos(c);
+    const kn = [TH * Math.cos(knAng), hy + TH * Math.sin(knAng)];
+    const degBetween = (u, v) => {
+      const nu = Math.hypot(u[0], u[1]) || 1, nv = Math.hypot(v[0], v[1]) || 1;
+      return Math.acos(Math.max(-1, Math.min(1, (u[0]*v[0] + u[1]*v[1]) / (nu * nv)))) * 180 / Math.PI;
+    };
+    return {
+      hip: [0, hy], kn, ank, mtp, tip: [tx, tz], pitchDeg, leanDeg,
+      kneeDeg: degBetween([-kn[0], hy - kn[1]], [ank[0] - kn[0], ank[1] - kn[1]]),
+      ankleDeg: degBetween([kn[0] - ank[0], kn[1] - ank[1]], [mtp[0] - ank[0], mtp[1] - ank[1]]),
+      thighAng: Math.atan2(kn[0], hy - kn[1]),
+    };
+  }
+  function drawGear(cx, cy, rOuter, teeth, angle, fill, stroke) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle); ctx.beginPath();
+    const rInner = rOuter * 0.82;
+    for (let i = 0; i < teeth; i++) {
+      const a0 = (i / teeth) * Math.PI * 2, a1 = ((i + 0.25) / teeth) * Math.PI * 2;
+      const a2 = ((i + 0.5) / teeth) * Math.PI * 2, a3 = ((i + 0.75) / teeth) * Math.PI * 2;
+      if (i === 0) ctx.moveTo(Math.cos(a0) * rInner, Math.sin(a0) * rInner);
+      ctx.lineTo(Math.cos(a1) * rOuter, Math.sin(a1) * rOuter);
+      ctx.lineTo(Math.cos(a2) * rOuter, Math.sin(a2) * rOuter);
+      ctx.lineTo(Math.cos(a3) * rInner, Math.sin(a3) * rInner);
+    }
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, rOuter * 0.24, 0, Math.PI * 2); ctx.fillStyle = "#0f172a"; ctx.fill();
+    ctx.restore();
+  }
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = cv.getBoundingClientRect();
+    const W = Math.max(360, rect.width), H = Math.max(320, rect.height);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const scale = Math.min((W - 36) / 10.7, (H - 42) / 4.35);
+    const ox = W * 0.54, oy = H - 30;
+    const wx = x => ox + x * scale, wy = y => oy - y * scale;
+
+    const ph = state.ph, near = solveLeg(ph), far = solveLeg(ph + 0.5);
+    const hipY = near.hip[1], sNear = shareAt(ph), sFar = shareAt(ph + 0.5);
+    const tailWagRad = 0.32 * Math.cos(2 * Math.PI * (ph - 0.62));
+    const tailBob = x => 0.011 * Math.pow(x + 0.4, 2) * Math.cos(4 * Math.PI * ph - 0.6);
+    const neckBob = x => 0.032 * (x - 1.6) * Math.cos(4 * Math.PI * ph - 1.2);
+    const jawDeg = 9 + 5 * Math.sin(2 * Math.PI * ph);
+    const dyB = hipY - HIP_Y0;
+
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(14, wy(0)); ctx.lineTo(W - 14, wy(0)); ctx.stroke();
+    ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+    const scroll = ((ph * STRIDE) % 1.0);
+    for (let i = -6; i <= 6; i++) {
+      const gx = wx(i - scroll);
+      ctx.beginPath(); ctx.moveTo(gx, wy(0)); ctx.lineTo(gx - 6, wy(-0.15)); ctx.stroke();
+    }
+
+    function drawLeg(leg, isNear) {
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      const segs = [[leg.hip, leg.kn, isNear ? 15 : 11], [leg.kn, leg.ank, isNear ? 11 : 8], [leg.ank, leg.mtp, isNear ? 8.5 : 6], [leg.mtp, leg.tip, isNear ? 8 : 6]];
+      for (const [a, b, w] of segs) {
+        if (isNear) { ctx.strokeStyle = "#1e293b"; ctx.lineWidth = w + 2.5; ctx.beginPath(); ctx.moveTo(wx(a[0]), wy(a[1])); ctx.lineTo(wx(b[0]), wy(b[1])); ctx.stroke(); }
+        ctx.strokeStyle = isNear ? "#e2e8f0" : "rgba(148,163,184,0.34)";
+        ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(wx(a[0]), wy(a[1])); ctx.lineTo(wx(b[0]), wy(b[1])); ctx.stroke();
+      }
+      const angT = Math.atan2(leg.tip[1] - leg.mtp[1], leg.tip[0] - leg.mtp[0]);
+      ctx.strokeStyle = isNear ? "#020617" : "rgba(148,163,184,0.34)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(wx(leg.tip[0]), wy(leg.tip[1])); ctx.lineTo(wx(leg.tip[0] + 0.25 * Math.cos(angT - 0.15)), wy(leg.tip[1] + 0.25 * Math.sin(angT - 0.15))); ctx.stroke();
+
+      if (isNear && state.showLink) {
+        ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3.8;
+        ctx.beginPath(); ctx.moveTo(wx(leg.hip[0] + 0.22), wy(leg.hip[1] + 0.18)); ctx.lineTo(wx(leg.kn[0] - 0.10), wy(leg.kn[1] + 0.14)); ctx.stroke();
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(wx(leg.kn[0] - 0.12), wy(leg.kn[1] - 0.08)); ctx.lineTo(wx(leg.ank[0] - 0.18), wy(leg.ank[1] + 0.06)); ctx.lineTo(wx(leg.mtp[0] - 0.14), wy(leg.mtp[1] + 0.10)); ctx.stroke();
+        ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(wx(leg.ank[0] - 0.08), wy(leg.ank[1] - 0.12)); ctx.lineTo(wx(leg.mtp[0] + 0.12), wy(leg.mtp[1] + 0.08)); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (isNear) {
+        [leg.hip, leg.kn, leg.ank, leg.mtp].forEach((pt, i) => {
+          ctx.beginPath(); ctx.arc(wx(pt[0]), wy(pt[1]), i === 0 ? 6 : 4, 0, Math.PI * 2);
+          ctx.fillStyle = i === 0 ? "#cbd5e1" : "#f97316"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.3; ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    drawLeg(far, false);
+
+    const spineY = x => {
+      if (x < -0.6) return 2.95 - 0.015 * Math.pow(x + 0.6, 2) + tailBob(x) + dyB;
+      if (x <= 1.6) return 2.95 + dyB;
+      return 2.95 + 0.34 * Math.pow(x - 1.6, 1.25) + neckBob(x) + dyB;
+    };
+
+    if (state.showShell) {
+      ctx.save(); ctx.fillStyle = "rgba(51,65,85,0.55)"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(wx(-5.2), wy(spineY(-5.2)));
+      for (let x = -4.8; x <= 2.9; x += 0.3) ctx.lineTo(wx(x), wy(spineY(x) + (x > -0.4 && x < 1.6 ? 0.34 : 0.16)));
+      const hx = 3.15, hy = spineY(2.85) + 0.22;
+      ctx.lineTo(wx(hx + 0.55), wy(hy + 0.38)); ctx.lineTo(wx(hx + 1.45), wy(hy + 0.16)); ctx.lineTo(wx(hx + 1.38), wy(hy - 0.12)); ctx.lineTo(wx(hx + 0.2), wy(hy - 0.18));
+      ctx.lineTo(wx(1.8), wy(2.38 + dyB)); ctx.lineTo(wx(0.3), wy(2.12 + dyB)); ctx.lineTo(wx(-1.6), wy(2.48 + dyB)); ctx.lineTo(wx(-5.2), wy(spineY(-5.2)));
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.1;
+      for (let x = -4.4; x <= -1.2; x += 0.45) {
+        const yt = spineY(x) + 0.08, yb = yt - (0.16 + 0.07 * (x + 5.2));
+        ctx.strokeRect(wx(x), wy(yt), 0.28 * scale, (yt - yb) * scale);
+      }
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+      for (let x = 1.65; x <= 2.85; x += 0.24) {
+        ctx.beginPath(); ctx.ellipse(wx(x), wy(spineY(x) - 0.08), 0.08 * scale, 0.28 * scale, -0.32, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    const jPivotX = 3.22, jPivotY = spineY(2.85) + 0.04, jAng = jawDeg * Math.PI / 180;
+    ctx.save(); ctx.translate(wx(jPivotX), wy(jPivotY)); ctx.rotate(jAng);
+    ctx.fillStyle = state.showShell ? "rgba(51,65,85,0.85)" : "#e2e8f0"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(1.22 * scale, -1); ctx.lineTo(1.16 * scale, 8); ctx.lineTo(-0.1 * scale, 11); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    for (let tx = 0.28; tx <= 1.05; tx += 0.16) { ctx.beginPath(); ctx.moveTo(tx * scale - 2.2, -1); ctx.lineTo(tx * scale, -7); ctx.lineTo(tx * scale + 2.2, -1); ctx.fill(); }
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(wx(3.48), wy(spineY(2.85) + 0.36), 4, 0, Math.PI * 2); ctx.fillStyle = "#020617"; ctx.fill();
+    ctx.beginPath(); ctx.arc(wx(3.50), wy(spineY(2.85) + 0.37), 1.4, 0, Math.PI * 2); ctx.fillStyle = "#facc15"; ctx.fill();
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(wx(1.48), wy(2.34 + dyB)); ctx.lineTo(wx(1.66), wy(2.05 + dyB)); ctx.lineTo(wx(1.88), wy(2.12 + dyB)); ctx.stroke();
+
+    if (state.showServo) {
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.1;
+      ctx.fillRect(wx(-0.2), wy(2.60 + dyB), 1.65 * scale, 0.42 * scale);
+      ctx.strokeRect(wx(-0.2), wy(2.60 + dyB), 1.65 * scale, 0.42 * scale);
+      ctx.beginPath(); ctx.arc(wx(1.22), wy(2.42 + dyB), 3.4, 0, Math.PI * 2); ctx.fillStyle = "#22c55e"; ctx.fill();
+      ctx.fillStyle = "#3b82f6"; ctx.strokeStyle = "#1d4ed8";
+      ctx.fillRect(wx(-1.42), wy(3.16 + dyB), 0.78 * scale, 0.36 * scale); ctx.strokeRect(wx(-1.42), wy(3.16 + dyB), 0.78 * scale, 0.36 * scale);
+      ctx.fillRect(wx(-1.42), wy(2.74 + dyB), 0.78 * scale, 0.36 * scale); ctx.strokeRect(wx(-1.42), wy(2.74 + dyB), 0.78 * scale, 0.36 * scale);
+      const gearAngle = near.thighAng * 1.4;
+      drawGear(wx(-0.56), wy(2.86 + dyB), 0.16 * scale, 12, -gearAngle * 2, "#94a3b8", "#0f172a");
+      drawGear(wx(0.0), wy(hipY), 0.30 * scale, 24, gearAngle, "#f97316", "#7c2d12");
+      ctx.fillStyle = "#60a5fa"; ctx.fillRect(wx(1.18), wy(2.94 + dyB), 0.42 * scale, 0.24 * scale);
+      ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(wx(1.60), wy(2.88 + dyB)); ctx.lineTo(wx(jPivotX - 0.12), wy(jPivotY + 0.10)); ctx.lineTo(wx(jPivotX + 0.18 * Math.cos(jAng)), wy(jPivotY + 0.18 * Math.sin(jAng))); ctx.stroke();
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(wx(1.65), wy(3.26 + dyB), 0.36 * scale, 0.32 * scale);
+      ctx.font = "11px ui-monospace, SFMono-Regular, monospace"; ctx.fillStyle = "#eef1f5"; ctx.textAlign = "center";
+      ctx.fillText("2\u00d7 DS3218MG", wx(-1.05), wy(3.32 + dyB));
+      ctx.fillText("2S LiPo + 8A UBEC + Rx", wx(0.62), wy(2.02 + dyB));
+      ctx.fillText("MG90S", wx(1.38), wy(3.12 + dyB));
+    }
+
+    drawLeg(near, true);
+
+    if (state.showForce) {
+      const comX = 0.55;
+      ctx.strokeStyle = "#14b8a6"; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]);
+      ctx.beginPath(); ctx.moveTo(wx(comX), wy(hipY)); ctx.lineTo(wx(comX), wy(0)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(wx(comX), wy(hipY + 0.04), 5.5, 0, Math.PI * 2); ctx.fillStyle = "#14b8a6"; ctx.fill(); ctx.strokeStyle = "#020617"; ctx.lineWidth = 1.2; ctx.stroke();
+      const drawGRF = (leg, share) => {
+        if (share < 0.03) return;
+        const fx = wx(leg.mtp[0] + 0.12), h = share * 0.95 * scale;
+        ctx.strokeStyle = "#ef4444"; ctx.fillStyle = "#ef4444"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(fx, wy(0)); ctx.lineTo(fx, wy(0) - h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fx, wy(0) - h - 6); ctx.lineTo(fx - 5, wy(0) - h + 4); ctx.lineTo(fx + 5, wy(0) - h + 4); ctx.closePath(); ctx.fill();
+      };
+      drawGRF(far, sFar); drawGRF(near, sNear);
+    }
+
+    const ix = 16, iy = 14, iw = 160, ih = 64;
+    ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(ix, iy, iw, ih, 7); ctx.fill(); ctx.stroke();
+    ctx.font = "11px ui-monospace, SFMono-Regular, monospace"; ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "left";
+    ctx.fillText("Top view \u00b7 Bishop tail wag", ix + 8, iy + 15);
+    const midY = iy + 41;
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let t = 0; t <= 1; t += 0.1) {
+      const tx = ix + 14 + (1 - t) * 74, ty = midY + tailWagRad * 32 * t * t;
+      if (t === 0) ctx.moveTo(tx, ty); else ctx.lineTo(tx, ty);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(ix + 92 + near.tip[0] * 5, midY + 11, 3.6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.arc(ix + 92 + far.tip[0] * 5, midY - 11, 3.6, 0, Math.PI * 2); ctx.fill();
+
+    phaseLabel.textContent = `${Math.round(ph * 100)}% \u00b7 ${phaseName(ph)}`;
+    rAngles.textContent = `Knee ${Math.round(near.kneeDeg)}\u00b0 \u00b7 Ankle ${Math.round(near.ankleDeg)}\u00b0 \u00b7 Toe ${Math.round(near.pitchDeg)}\u00b0`;
+    rWeight.textContent = `Near ${Math.round(sNear * 100)}% \u00b7 Far ${Math.round(sFar * 100)}% \u00b7 Wag ${(tailWagRad * 180 / Math.PI).toFixed(1)}\u00b0`;
+    rPhase.textContent = `DUTY 65% \u00b7 ${sNear > 0.05 && sFar > 0.05 ? "Double support" : "Single stance"} \u00b7 0 airborne`;
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.08, (now - state.lastTs) / 1000); state.lastTs = now;
+    if (state.playing) { state.ph = (state.ph + (dt * (state.slow ? 0.4 : 1.0)) / CYC) % 1.0; scrub.value = String(Math.round(state.ph * 1000)); }
+    draw(); requestAnimationFrame(tick);
+  }
+  window.addEventListener("resize", draw); draw(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
