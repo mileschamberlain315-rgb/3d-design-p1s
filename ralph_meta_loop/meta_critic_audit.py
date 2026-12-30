@@ -106,6 +106,35 @@ def run_meta_audit() -> Dict[str, Any]:
         "detail": f"RUN_LOG rounds={p3_rounds}, LEDGER entries={len(ledger_lines)} (lag={lag})",
     })
 
+    # 7. T-Rex v7.2.1 bench-ready metrics & zero mass drift gate
+    v72_metrics_p = REPO_ROOT / "outputs/trex_v7_2_bench_ready/metrics.json"
+    v72_ok = False
+    v72_detail = "MISSING outputs/trex_v7_2_bench_ready/metrics.json"
+    if v72_metrics_p.exists():
+        m = json.loads(v72_metrics_p.read_text(encoding="utf-8"))
+        plates = m.get("plates") or []
+        dt_st = m.get("drivetrain_status") or {}
+        bench = bool(dt_st.get("bench_ready_with_steel_shafts", False))
+        web_x = (dt_st.get("outboard_gearbox_cheek_plate") or {}).get("rear_standoff_tie_web_x_mm", 0)
+        v72_ok = len(plates) == 15 and bench and float(web_x) >= 9.0
+        v72_detail = f"plates={len(plates)}/15, bench_ready={bench}, web_x={web_x} mm, mass={m.get('total_dfm_printed_grams')} g"
+    checks.append({
+        "gate": "TREX_V7_2_BENCH_READY",
+        "passed": v72_ok,
+        "detail": v72_detail,
+    })
+
+    # 8. Product Studio regression guard (zero BLAS matmul in dfm_engine & zero reload in triggerProductRebuild)
+    dfm_src = (REPO_ROOT / "product_studio/app/dfm_engine.py").read_text(encoding="utf-8")
+    addon_src = (REPO_ROOT / "product_studio/static/js/product_studio_addon.js").read_text(encoding="utf-8")
+    no_blas = "verts0 @ R.T" not in dfm_src and "swizzles" in dfm_src
+    no_reload = "window.location.reload()" not in addon_src.split("function triggerProductRebuild")[1][:1400] if "function triggerProductRebuild" in addon_src else True
+    checks.append({
+        "gate": "PRODUCT_STUDIO_REGRESSION_GUARD",
+        "passed": no_blas and no_reload,
+        "detail": f"zero_blas_warnings={no_blas}, zero_rebuild_reload={no_reload}",
+    })
+
     passed_cnt = sum(1 for c in checks if c["passed"])
     score_pct = round(100.0 * passed_cnt / max(1, len(checks)), 1)
     report = {

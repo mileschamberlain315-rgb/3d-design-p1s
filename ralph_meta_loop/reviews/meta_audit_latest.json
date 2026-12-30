@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-30T17:26:16.461678+00:00",
-  "passed": 8,
-  "total": 8,
+  "timestamp": "2026-12-30T17:36:18.756121+00:00",
+  "passed": 10,
+  "total": 10,
   "score_pct": 100.0,
   "checks": [
     {
@@ -43,6 +43,16 @@
       "gate": "PART3_LEDGER_RUNLOG_SYNC",
       "passed": true,
       "detail": "RUN_LOG rounds=20, LEDGER entries=20 (lag=0)"
+    },
+    {
+      "gate": "TREX_V7_2_BENCH_READY",
+      "passed": true,
+      "detail": "plates=15/15, bench_ready=True, web_x=9.2 mm, mass=757.73 g"
+    },
+    {
+      "gate": "PRODUCT_STUDIO_REGRESSION_GUARD",
+      "passed": true,
+      "detail": "zero_blas_warnings=True, zero_rebuild_reload=True"
     }
   ]
 }
