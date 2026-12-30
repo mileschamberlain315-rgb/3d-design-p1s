@@ -129,3 +129,38 @@ Independent Möller–Trumbore raycasting along `Y = [-50, +50]` at `(X = -71.5,
 - **Anything Running Wrong or Out of Sync:**
   - `chassis_core` rear `M3` cheek-mount bores (`L433`) stop at `|Y| = 8.5 mm`, blocking continuous `M3` tie-rods (`80.8–83.2 mm³`), while inboard `M3` nuts collide with `main_frame` (`29.8–43.6 mm³`) and `M3 × 65 mm` bolts stop `18.0 mm` short — **must fix before printing `chassis_core`**.
   - `designs/INDEX.md`, `idea-to-print/07_track/TRACKER.md`, and `product_studio/app/generators/product_studio.py` still point to `v7.1` (outside Critic lane — leave to Website/Registry lane after `v7.3` fix).
+
+---
+
+## `v7.2.1` Re-Audit Addendum (2026-12-30) — P1 Bench Fixes Independently Verified
+
+- **Re-Audit Scope:** Independent re-verification of the 2 P1 bench fixes applied to `outputs/trex_v7_2_bench_ready/trex_v7_2_04_chassis_core.stl` and `outputs/trex_v7_2_bench_ready/trex_v7_2_14_gearbox_cheeks.stl`, plus full 15-plate `dfm_engine.py` & `metrics.json` drift audit.
+- **Updated Score:** **`94.0 / 100`** (`+0.5 pt` vs `v7.2`, `+1.0 pt` vs `v7.0`)
+- **Updated Verdict:** **`REVISE` (Coupon Ready — `UNTESTED`)** *(NEVER `SHIP` without physical prints logged in `idea-to-print/07_track/TRACKER.md`)*
+- **`bench_ready_with_steel_shafts = True`:** **VERIFIED (CAD Geometry)** — both P1 bench-assembly blockers are cleanly closed; `04_chassis_core` is now unblocked for bench printing after fast calibration coupons.
+
+### 1. Independently Verified P1 Fix Results
+
+| Verification Check | `v7.2` (Before) | `v7.2.1` (Verified Now) | Status |
+| :--- | :---: | :---: | :---: |
+| **`raycast_through_bore` Upper `M3` (`X=-71.5, Z=+6.0`, `Y=-95..+95`)** | Blocked (`Y_hits=[-8.5, 8.5]`) | **`0` hits (`OPEN`)** — center + 16-ray `r=1.50 mm` ring | ✅ **PASS** |
+| **`raycast_through_bore` Lower `M3` (`X=-71.5, Z=-18.0`, `Y=-95..+95`)** | Blocked (`Y_hits=[-8.5, 8.5]`) | **`0` hits (`OPEN`)** — center + 16-ray `r=1.50 mm` ring | ✅ **PASS** |
+| **`manifold3d` `Ø3.0 × 200 mm` Rod Overlap (Upper `Z=+6.0`)** | `83.21 mm³` collision | **`0.000000 mm³`** (`chassis` + `cheek_l` + `cheek_r`) | ✅ **PASS** |
+| **`manifold3d` `Ø3.0 × 200 mm` Rod Overlap (Lower `Z=-18.0`)** | `80.76 mm³` collision | **`0.000000 mm³`** (`chassis` + `cheek_l` + `cheek_r`) | ✅ **PASS** |
+| **`st_tie_web` X-Thickness (`cheek_l` & Plate 14 STL slice)** | `5.00 mm` (`I_x ≈ 800 mm⁴`) | **`9.2000 mm`** (`>= 9.0 mm`, `I_x = 1,895.9 mm⁴`, `2.37×` stiffer) | ✅ **PASS** |
+| **Cheek Pylon Stall Mechanics (`109 N`, `L=59.6 mm`, `E_z=2.5 GPa`)** | `3.85 mm` defl · `37.4 MPa` | **`1.62 mm` defl · `15.8 MPa`** (`<` PLA Z-yield `~18–25 MPa`; walk `25 N`: `0.37 mm` / `3.6 MPa`) | ✅ **PASS** |
+| **`14_gearbox_cheeks.stl` DFM / Overhangs / Mass** | `0.00%` OH · `100.0%` DFM · `30.56 g` | **`0.00%` `oh45` · `0.00%` `oh60` · `100.0%` DFM · `31.81 g` · `2.01 h`** | ✅ **PASS** |
+| **`04_chassis_core.stl` DFM / Overhangs / Mass** | `14.88%` OH · `83.3%` DFM · `229.84 g` | **`14.95%` `oh45` · `13.80%` `oh60` · `83.3%` DFM · `229.89 g` · `13.18 h`** | ✅ **PASS** |
+| **15-Plate Total Mass & `metrics.json` Drift (`dfm_engine.py`)** | `756.43 g` · `0.0000 g` drift | **`757.73 g` · `44.40 h` · `$15.16` · `0.000000 g` drift** (`max plate drift = 0.000000 g`) | ✅ **PASS** |
+| **Mesh Integrity (All 15 Plates + Assembled Showcase)** | `15/15` WT · `0` voids/float | **`15/15` `WT=True`, `WC=True`, `safe_240=True`, `0` voids, `0` float** · `8/15` @ `100.0%` DFM (`assembled`: `96,504` tris, `39` comps, `WT=True`) | ✅ **PASS** |
+
+- **CAD-to-STL Parity Confirmed:** `04_chassis_core` volume diff `0.0006 mm³` (`565,549.66 mm³`), `14_gearbox_cheeks` volume diff `0.0003 mm³` (`45,936.31 mm³`).
+
+### 2. Updated Score Delta (`93.5 → 94.0 / 100`)
+- **Section 6 (Tolerances, Joints & Fasteners):** **`9.0 → 9.5 / 10`** (`+0.5 pt`) — Full-width coaxial `M3` tie-rod bores (`0` hits, `0.0000 mm³` overlap) and `9.20 mm` `st_tie_web` pylon stiffening cleanly resolve Bench Catch #1 and Bench Caveat #2. Remaining `-0.5` reflects unmodeled axial shaft retention collars/E-clips and unverified `25T` coupler caliper fit.
+- **Section 5 (Structural Strength, Walls & Overhangs):** Held at **`9.0 / 10`** (`7/15` plates still `>12%` `>45°` OH, requiring Tree Auto supports + Support PLA interface).
+- **Section 10 (Continuous Improvement & Test Evidence):** Held at **`8.5 / 10`** (`UNTESTED` physically — `SHIP` remains strictly blocked until physical prints are logged in `idea-to-print/07_track/TRACKER.md`).
+
+### 3. `v7.2.1` Mandatory Post-Loop Report
+- **What I Need / Wish I Had:** Physical print & caliper feedback from `trex_v7_2_00_coupon_varABC.stl` (`1.03 h`), `trex_v7_2_13_hip_gears.stl` (`0.79 h`), and `trex_v7_2_14_gearbox_cheeks.stl` (`2.01 h`, recommended 5-wall PETG/PLA+), plus caliper measurements of the `DS3218MG` spline offset and `25T`-to-`Ø6 mm` coupler before committing to `04_chassis_core.stl` (`13.18 h`).
+- **Anything Running Wrong or Out of Sync:** None in `outputs/trex_v7_2_bench_ready/` (`0.0000 g` drift, both P1 bench blockers closed). Downstream studio registry/viewer sync (`designs/INDEX.md`, `TRACKER.md`, `product_studio/`) remains in the Website/Registry lane.

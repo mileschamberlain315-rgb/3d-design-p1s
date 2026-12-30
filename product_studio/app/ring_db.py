@@ -438,7 +438,7 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Lifelike Skeletal T-Rex v7.0",
+            "Bench-Ready Skeletal T-Rex v7.2",
             "20/20 Stable Bipedal Rig + 12 P1S Plates",
             "trex_walking_mech",
             "assembled",

@@ -1,6 +1,6 @@
 {
   "display_name": "3D Product Studio",
-  "description": "Exact 3d_ring_creator sidecar replica upgraded for Bambu Lab P1S 3D products, rigid-body physics, DFM auditing, and Lifelike Skeletal T-Rex v7.0.",
+  "description": "Exact 3d_ring_creator sidecar replica upgraded for Bambu Lab P1S 3D products, rigid-body physics, DFM auditing, and Bench-Ready Skeletal T-Rex v7.2.",
   "command": "python3",
   "args": ["app/main.py"],
   "auto_start": true,

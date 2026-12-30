@@ -30,7 +30,7 @@ def _load_catalog() -> List[Dict[str, Any]]:
         {"id": "003", "name": "Tech Deck Obstacle Pack v1.2", "score": 83.0, "plates": 4, "mass_g": 223.8, "status": "UNTESTED"},
         {"id": "004", "name": "Master Sandworm Sculpted Ring", "score": 72.5, "plates": 1, "mass_g": 4.0, "status": "UNTESTED"},
         {"id": "005", "name": "Static Heli Bench Cradle", "score": 76.0, "plates": 3, "mass_g": 280.9, "status": "UNTESTED"},
-        {"id": "006", "name": "Lifelike Skeletal T-Rex v7.0 (Rear-Motor)", "score": 93.0, "plates": 14, "mass_g": 700.2, "status": "UNTESTED"},
+        {"id": "006", "name": "Bench-Ready Skeletal T-Rex v7.2.1 (15 Plates)", "score": 94.0, "plates": 15, "mass_g": 757.7, "status": "UNTESTED"},
         {"id": "007", "name": "1/10 RC Articulated Engine Hoist v1.2", "score": 88.5, "plates": 3, "mass_g": 122.2, "status": "UNTESTED"},
     ]
 
