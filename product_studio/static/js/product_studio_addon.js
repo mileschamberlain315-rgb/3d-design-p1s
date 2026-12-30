@@ -25,11 +25,97 @@
     showP1SBed: true,
     showPhysicsOverlay: true,
     showHardwareOverlay: true,
+    walking3D: false,
+    walkFrames: [],
+    walkTimer: null,
+    walkIdx: 0,
     p1sBedGroup: null,
     physicsGroup: null,
     hardwareGroup: null,
     lastBuild: null,
   };
+
+  function parseBinaryStlToBufferGeo(THREE, arrayBuffer) {
+    const dv = new DataView(arrayBuffer);
+    const triCount = dv.getUint32(80, true);
+    const positions = new Float32Array(triCount * 9);
+    let off = 84;
+    for (let i = 0; i < triCount; i++) {
+      // Skip 12-byte normal, read 3 vertices (CAD x,y,z -> Three x,z,-y)
+      off += 12;
+      for (let v = 0; v < 3; v++) {
+        const x = dv.getFloat32(off, true);
+        const y = dv.getFloat32(off + 4, true);
+        const z = dv.getFloat32(off + 8, true);
+        off += 12;
+        const j = i * 9 + v * 3;
+        positions[j] = x;
+        positions[j + 1] = z;
+        positions[j + 2] = -y;
+      }
+      off += 2; // attribute byte count
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function findMainProductMesh(scene) {
+    let best = null;
+    let bestCount = 0;
+    scene.traverse((obj) => {
+      if (!obj.isMesh || !obj.geometry || !obj.geometry.attributes || !obj.geometry.attributes.position) return;
+      if (obj.parent && String(obj.parent.name || "").endsWith("_overlay")) return;
+      const cnt = obj.geometry.attributes.position.count;
+      if (cnt > bestCount) { bestCount = cnt; best = obj; }
+    });
+    return best;
+  }
+
+  async function toggleWalk3D(btn) {
+    const ctx = window.__STUDIO_THREE__;
+    if (!ctx || !ctx.THREE || !ctx.scene) return;
+    const { THREE, scene, renderer, camera } = ctx;
+
+    if (addonState.walking3D) {
+      addonState.walking3D = false;
+      if (addonState.walkTimer) { clearInterval(addonState.walkTimer); addonState.walkTimer = null; }
+      btn.textContent = "🚶 Walk 3D";
+      btn.classList.remove("active");
+      return;
+    }
+
+    addonState.walking3D = true;
+    btn.classList.add("active");
+    const mainMesh = findMainProductMesh(scene);
+    if (!mainMesh) { btn.textContent = "🚶 Walk 3D"; addonState.walking3D = false; return; }
+
+    if (addonState.walkFrames.length < 12) {
+      const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
+      for (let i = 0; i < 12; i++) {
+        if (!addonState.walking3D) return;
+        btn.textContent = `Loading ${i + 1}/12…`;
+        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(i / 12).toFixed(4)}&scale=1.0`);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const buf = await resp.arrayBuffer();
+        addonState.walkFrames[i] = parseBinaryStlToBufferGeo(THREE, buf);
+      }
+    }
+
+    if (!addonState.walking3D) return;
+    btn.textContent = "⏸ Pause 3D";
+    if (addonState.walkTimer) clearInterval(addonState.walkTimer);
+    addonState.walkTimer = setInterval(() => {
+      if (!addonState.walking3D) return;
+      const geo = addonState.walkFrames[addonState.walkIdx % addonState.walkFrames.length];
+      addonState.walkIdx = (addonState.walkIdx + 1) % addonState.walkFrames.length;
+      if (geo && mainMesh) {
+        mainMesh.geometry = geo;
+        if (renderer && scene && camera) renderer.render(scene, camera);
+      }
+    }, 150);
+  }
 
   function disposeGroup(group, scene) {
     if (!group) return;
@@ -694,6 +780,24 @@
       });
       physBtn.insertAdjacentElement("afterend", hwBtn);
     }
+    if (physBtn && !document.getElementById("toggle-walk-3d-btn")) {
+      const walk3dBtn = document.createElement("button");
+      walk3dBtn.id = "toggle-walk-3d-btn";
+      walk3dBtn.type = "button";
+      walk3dBtn.className = physBtn.className;
+      walk3dBtn.textContent = "🚶 Walk 3D";
+      walk3dBtn.title = "Animate the actual 3D T-Rex v7.0 STL walking right inside this viewport (12 real posed frames)";
+      walk3dBtn.addEventListener("click", () => {
+        toggleWalk3D(walk3dBtn).catch((err) => {
+          console.error("Walk 3D error:", err);
+          walk3dBtn.textContent = "🚶 Walk 3D";
+          walk3dBtn.classList.remove("active");
+          addonState.walking3D = false;
+        });
+      });
+      const anchor3d = document.getElementById("toggle-hardware-overlay") || physBtn;
+      anchor3d.insertAdjacentElement("afterend", walk3dBtn);
+    }
     if (physBtn && !document.getElementById("open-walk-sim-btn")) {
       const simBtn = document.createElement("a");
       simBtn.id = "open-walk-sim-btn";
@@ -702,7 +806,7 @@
       simBtn.textContent = "▶ Walk Sim";
       simBtn.title = "Open live Walking T-Rex v7.0 Servo, Gear & Gait Simulator";
       simBtn.style.textDecoration = "none";
-      const anchor = document.getElementById("toggle-hardware-overlay") || physBtn;
+      const anchor = document.getElementById("toggle-walk-3d-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
       anchor.insertAdjacentElement("afterend", simBtn);
     }
 
