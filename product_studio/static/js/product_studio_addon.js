@@ -745,8 +745,6 @@
     if (walk3dBtnEl) walk3dBtnEl.style.display = isTrex ? "" : "none";
     const hwOverlayBtnEl = document.getElementById("toggle-hardware-overlay");
     if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
-    const simBtnEl = document.getElementById("open-walk-sim-btn");
-    if (simBtnEl) simBtnEl.style.display = isTrex ? "" : "none";
 
     // Restore Ring labels / ROI controls when switching back to a Ring tab
     const dsLabelsAll = document.querySelectorAll(".dropship-metrics .ds-label");
@@ -888,7 +886,7 @@
     ].join("\n");
     document.head.appendChild(st);
 
-    // Inject "🔩 3D Servos" & "▶ Walk Sim" buttons into the 3D viewport toolbar
+    // Inject "🔩 3D Servos" & "🚶 Walk 3D" buttons into the 3D viewport toolbar
     const physBtn = document.getElementById("toggle-physics-overlay");
     if (physBtn && !document.getElementById("toggle-hardware-overlay")) {
       const hwBtn = document.createElement("button");
@@ -912,7 +910,7 @@
       walk3dBtn.type = "button";
       walk3dBtn.className = physBtn.className;
       walk3dBtn.textContent = "🚶 Walk 3D";
-      walk3dBtn.title = "Animate the actual 3D T-Rex v7.0 STL walking right inside this viewport (12 real posed frames)";
+      walk3dBtn.title = "Animate the actual 3D T-Rex v8.0 STL walking right inside this viewport (12 real posed frames)";
       walk3dBtn.addEventListener("click", () => {
         toggleWalk3D(walk3dBtn).catch((err) => {
           console.error("Walk 3D error:", err);
@@ -923,17 +921,6 @@
       });
       const anchor3d = document.getElementById("toggle-hardware-overlay") || physBtn;
       anchor3d.insertAdjacentElement("afterend", walk3dBtn);
-    }
-    if (physBtn && !document.getElementById("open-walk-sim-btn")) {
-      const simBtn = document.createElement("a");
-      simBtn.id = "open-walk-sim-btn";
-      simBtn.href = "/static/walk_sim.html";
-      simBtn.className = physBtn.className;
-      simBtn.textContent = "▶ Walk Sim";
-      simBtn.title = "Open live Walking T-Rex v7.0 Servo, Gear & Gait Simulator";
-      simBtn.style.textDecoration = "none";
-      const anchor = document.getElementById("toggle-walk-3d-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
-      anchor.insertAdjacentElement("afterend", simBtn);
     }
 
     const bedBtn = document.getElementById("toggle-p1s-bed");
