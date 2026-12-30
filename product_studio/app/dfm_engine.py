@@ -101,10 +101,24 @@ def find_best_print_orientation(mesh: trimesh.Trimesh) -> Dict[str, Any]:
     areas = np.asarray(mesh.area_faces, dtype=np.float64)
 
     candidates = []
-    for label, T in CARDINAL_ROTATIONS.items():
-        R = T[:3, :3]
-        v = verts0 @ R.T
-        n = norms0 @ R.T
+    # Exact signed axis permutations matching CARDINAL_ROTATIONS (avoids Apple Accelerate BLAS FPU warnings)
+    swizzles = {
+        "as_exported (+Z up)": (0, 1, 2, 1.0, 1.0, 1.0),
+        "flipped (-Z up)": (0, 1, 2, 1.0, -1.0, -1.0),
+        "+X down": (2, 1, 0, -1.0, 1.0, 1.0),
+        "-X down": (2, 1, 0, 1.0, 1.0, -1.0),
+        "+Y down": (0, 2, 1, 1.0, -1.0, 1.0),
+        "-Y down": (0, 2, 1, 1.0, 1.0, -1.0),
+    }
+    for label, (ix, iy, iz, sx, sy, sz) in swizzles.items():
+        v = np.empty_like(verts0)
+        v[:, 0] = verts0[:, ix] * sx
+        v[:, 1] = verts0[:, iy] * sy
+        v[:, 2] = verts0[:, iz] * sz
+        n = np.empty_like(norms0)
+        n[:, 0] = norms0[:, ix] * sx
+        n[:, 1] = norms0[:, iy] * sy
+        n[:, 2] = norms0[:, iz] * sz
         m = _eval_orientation_metrics(v, faces, n, areas)
         # Composite printability score (higher = better: low overhangs + strong bed contact + compact Z height)
         bed_bonus = min(30.0, math.log10(max(1.0, m["bed_flat_mm2"])) * 9.0)

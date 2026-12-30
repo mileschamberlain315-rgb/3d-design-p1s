@@ -1997,12 +1997,13 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     }
 
 
-_TREX_POSE_CACHE: Dict[int, bytes] = {}
+_TREX_POSE_CACHE: Dict[str, bytes] = {}
+_TREX_POSE_CACHE_MAX = 24
 
 
 @app.get("/api/trex_pose_stl")
 def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
-    """Return binary STL bytes for an exact posed Lifelike Skeletal T-Rex v7.0 frame (cached)."""
+    """Return binary STL bytes for an exact posed Lifelike Skeletal T-Rex v7.0 frame (LRU-cached)."""
     from fastapi.responses import Response
     import io, sys
     from pathlib import Path
@@ -2012,20 +2013,22 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
         sys.path.insert(0, cad_dir)
 
     slot = int(round((float(phase) % 1.0) * 12)) % 12
-    cache_key = slot
-    if abs(scale - 1.0) < 1e-3 and cache_key in _TREX_POSE_CACHE:
+    sc = round(max(0.3, min(2.0, float(scale))), 3)
+    cache_key = f"{slot}:{sc}"
+    if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    from build_trex_v7_skeletal import assemble_v7_walker, DEFAULT_V7_PARAMS
-    p = dict(DEFAULT_V7_PARAMS)
+    from build_trex_v7_1_fixed import assemble_v7_1_walker, DEFAULT_V7_1_PARAMS
+    p = dict(DEFAULT_V7_1_PARAMS)
     p["gait_phase"] = slot / 12.0
-    p["scale"] = max(0.3, min(2.0, float(scale)))
-    res = assemble_v7_walker(p, export_plates=False)
+    p["scale"] = sc
+    res = assemble_v7_1_walker(p, export_plates=False)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
-    if abs(scale - 1.0) < 1e-3:
-        _TREX_POSE_CACHE[cache_key] = raw
+    if len(_TREX_POSE_CACHE) >= _TREX_POSE_CACHE_MAX:
+        _TREX_POSE_CACHE.pop(next(iter(_TREX_POSE_CACHE)))
+    _TREX_POSE_CACHE[cache_key] = raw
     return Response(content=raw, media_type="application/octet-stream")
 
 

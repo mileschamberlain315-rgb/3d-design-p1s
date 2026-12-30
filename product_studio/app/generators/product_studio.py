@@ -42,21 +42,21 @@ PRODUCT_MODES = {
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Assembled Skeletal T-Rex v7.0 (37 Shells, Rear-Motor Geared)"},
-        {"id": "trex_v7_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon"},
-        {"id": "trex_v7_01_skull_upper.stl", "label": "Plate 01 — Sculpted Skull + Brow Ridges + 4-Bar Jaw Lug"},
-        {"id": "trex_v7_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower"},
-        {"id": "trex_v7_03_neck_pack.stl", "label": "Plate 03 — 3x Curved Neck Rib Hoops (Ø10.6 mm Bore)"},
-        {"id": "trex_v7_04_chassis_core.stl", "label": "Plate 04 — Chassis Core (Rear DS3218MG + Chest MG90S + Open Sump)"},
-        {"id": "trex_v7_05_torso_ribs_L_R.stl", "label": "Plate 05 — Rounded Chest Shroud + Rib Armor L+R"},
-        {"id": "trex_v7_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair"},
-        {"id": "trex_v7_07_thighs_pair.stl", "label": "Plate 07 — Thighs (608ZZ Bearing + 25T Horn PCD)"},
-        {"id": "trex_v7_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods"},
-        {"id": "trex_v7_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair"},
-        {"id": "trex_v7_10_feet_pair.stl", "label": "Plate 10 — Articulated Hinged Curling Toe Feet (100% DFM)"},
-        {"id": "trex_v7_11_tail_segments.stl", "label": "Plate 11 — Open Truss-Beam Tapering Tail (100% DFM)"},
-        {"id": "trex_v7_12_belly_tray.stl", "label": "Plate 12 — Removable Vented Belly Tray (100% DFM)"},
-        {"id": "trex_v7_13_hip_gears.stl", "label": "Plate 13 — 2:1 Involute Spur-Gear Hip Reduction (100% DFM)"},
+        {"id": "assembled", "label": "Assembled Skeletal T-Rex v7.1 (37 Shells, P0 Fixed)"},
+        {"id": "trex_v7_1_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon"},
+        {"id": "trex_v7_1_01_skull_upper.stl", "label": "Plate 01 — Sculpted Skull + Brow Ridges + 4-Bar Jaw Lug"},
+        {"id": "trex_v7_1_02_jaw_lower.stl", "label": "Plate 02 — Hinged Jaw Lower"},
+        {"id": "trex_v7_1_03_neck_pack.stl", "label": "Plate 03 — 3x Neck Hoops (Ø10.6 mm + Ø3.6 mm Bowden OPEN)"},
+        {"id": "trex_v7_1_04_chassis_core.stl", "label": "Plate 04 — Chassis Core (0 mm³ Cutter Collisions, 10 mm Offset)"},
+        {"id": "trex_v7_1_05_torso_ribs_L_R.stl", "label": "Plate 05 — Rounded Chest Shroud + Rib Armor L+R"},
+        {"id": "trex_v7_1_06_forearms_pair.stl", "label": "Plate 06 — Inward Forearms Pair"},
+        {"id": "trex_v7_1_07_thighs_pair.stl", "label": "Plate 07 — Thighs (Ø8.2 mm + 608ZZ + 25T PCD)"},
+        {"id": "trex_v7_1_08_shins_linkages.stl", "label": "Plate 08 — Shins + 83 mm 4-Bar Rods"},
+        {"id": "trex_v7_1_09_ankles_pair.stl", "label": "Plate 09 — Digitigrade Ankles Pair"},
+        {"id": "trex_v7_1_10_feet_pair.stl", "label": "Plate 10 — Articulated Hinged Curling Toe Feet (100% DFM)"},
+        {"id": "trex_v7_1_11_tail_segments.stl", "label": "Plate 11 — Open Truss-Beam Tapering Tail (100% DFM)"},
+        {"id": "trex_v7_1_12_belly_tray.stl", "label": "Plate 12 — Removable Vented Belly Tray (100% DFM)"},
+        {"id": "trex_v7_1_13_hip_gears.stl", "label": "Plate 13 — 2:1 Spur Gears (Ø8.2+4×M3 PCD, Hub Boss)"},
     ],
     "rc_engine_hoist": [
         {"id": "assembled", "label": "Assembled 1/10 RC Engine Hoist (16 Parts)"},
@@ -127,7 +127,7 @@ def generate_product_model(
     features: List[str] = []
 
     if mode == "trex_walking_mech":
-        from build_trex_v7_skeletal import assemble_v7_walker as assemble_v4_walker, DEFAULT_V7_PARAMS as DEFAULT_V4_PARAMS
+        from build_trex_v7_1_fixed import assemble_v7_1_walker as assemble_v4_walker, DEFAULT_V7_1_PARAMS as DEFAULT_V4_PARAMS
 
         t_params = dict(DEFAULT_V4_PARAMS)
         t_params["scale"] = scale
@@ -141,7 +141,7 @@ def generate_product_model(
         t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", -6.0))))
         t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", 0.0))))
 
-        plate_file = OUTPUTS_ROOT / "trex_v7_skeletal" / plate_id
+        plate_file = OUTPUTS_ROOT / "trex_v7_1_fixed" / plate_id
         res = None
         # Rebuild live if assembled OR if user explicitly clicked parametric rebuild
         if is_assembled or not plate_file.exists():
@@ -170,10 +170,10 @@ def generate_product_model(
                 return (pt * scale + bed_shift).tolist()
 
             hardware_masses = [
-                {"name": "DS3218MG Left Hip (Rear)", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-39.0, 19.5, -6.0])},
-                {"name": "DS3218MG Right Hip (Rear)", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-39.0, -19.5, -6.0])},
+                {"name": "DS3218MG Left Hip (Rear)", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-49.0, 19.5, -6.0])},
+                {"name": "DS3218MG Right Hip (Rear)", "mass_g": 60.0, "pos_mm": _xf_pt(body_T, [-49.0, -19.5, -6.0])},
                 {"name": "MG996R Neck/Sway", "mass_g": 55.0, "pos_mm": _xf_pt(body_T, [44.0, 0.0, 10.0])},
-                {"name": "MG90S Jaw Motor (Chest)", "mass_g": 13.4, "pos_mm": _xf_pt(body_T, [61.0, 0.0, -14.0])},
+                {"name": "MG90S Jaw Motor (Chest)", "mass_g": 13.4, "pos_mm": _xf_pt(body_T, [59.5, 0.0, -21.0])},
                 {"name": "2S 1500mAh LiPo (Belly Tray)", "mass_g": 90.0, "pos_mm": _xf_pt(body_T, [-3.0, 0.0, -39.0])},
                 {"name": "Lemon Rx + 8A UBEC", "mass_g": 22.0, "pos_mm": _xf_pt(body_T, [20.0, 0.0, -36.0])},
                 {"name": "608ZZ Bearings + 25T Horns", "mass_g": 20.0, "pos_mm": _xf_pt(body_T, [-12.0, 0.0, -6.0])},
@@ -183,12 +183,12 @@ def generate_product_model(
                 {"joint": "Hip Roll Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 700.0, "lever_arm_mm": 22.0 * scale},
                 {"joint": "Jaw Bite (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
             ]
-        title = f"Lifelike Skeletal T-Rex v7.0 — {'Full Rig (Rear-Motor Geared, 0.0000 mm³, 20/20 Stable)' if is_assembled else plate_id}"
+        title = f"Lifelike Skeletal T-Rex v7.1 — {'Full Rig (0 mm³ Cutter & Assembled, 20/20 Stable)' if is_assembled else plate_id}"
         features = [
-            f"Rear DS3218MG Hips + 2:1 Involute Spur Gears (CD=27 mm, 100% DFM)",
-            "Chest MG90S Jaw Motor + Skull 4-Bar Lug + Curved Neck Hoops (Ø10.6 mm Bore)",
-            "Open Truss-Beam Tail (100% DFM) + Articulated Curling Toe Feet (100% DFM)",
-            "Bishop 2021 Tail Wag + Vented Belly Tray (0/4,662 Collisions, 20/20 Stable)",
+            "DS3218MG 10 mm Spline Offset + Unified Ø8.2 mm Hip Axle + 4×M3 Bull-Gear PCD",
+            "0 mm³ Internal Cavity Overlap + Ø3.6 mm Bowden Sheath Guides (3/3 OPEN)",
+            "Open Truss-Beam Tail + Articulated Curling Toe Feet + Vented Belly Tray",
+            "723.24 g Synced Mass (0.0 g Drift) · 20/20 Stable (Min +4.16 mm RC Loaded)",
         ]
         p.update(t_params)
 

@@ -27,6 +27,9 @@
     showHardwareOverlay: true,
     walking3D: false,
     walkFrames: [],
+    walkFrameScale: null,
+    origGeometry: null,
+    walkMesh: null,
     walkTimer: null,
     walkIdx: 0,
     p1sBedGroup: null,
@@ -73,6 +76,32 @@
     return best;
   }
 
+  function stopAndDisposeWalk3D() {
+    addonState.walking3D = false;
+    if (addonState.walkTimer) {
+      clearInterval(addonState.walkTimer);
+      addonState.walkTimer = null;
+    }
+    const ctx = window.__STUDIO_THREE__;
+    if (addonState.origGeometry && addonState.walkMesh) {
+      addonState.walkMesh.geometry = addonState.origGeometry;
+      if (ctx && ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
+    }
+    addonState.origGeometry = null;
+    addonState.walkMesh = null;
+    addonState.walkFrames.forEach((g) => {
+      if (g && typeof g.dispose === "function") g.dispose();
+    });
+    addonState.walkFrames = [];
+    addonState.walkFrameScale = null;
+    addonState.walkIdx = 0;
+    const btn = document.getElementById("toggle-walk-3d-btn");
+    if (btn) {
+      btn.textContent = "🚶 Walk 3D";
+      btn.classList.remove("active");
+    }
+  }
+
   async function toggleWalk3D(btn) {
     const ctx = window.__STUDIO_THREE__;
     if (!ctx || !ctx.THREE || !ctx.scene) return;
@@ -86,21 +115,33 @@
       return;
     }
 
+    const activeScale = Number(
+      (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
+    );
+    if (addonState.walkFrameScale !== null && Math.abs(addonState.walkFrameScale - activeScale) > 0.01) {
+      stopAndDisposeWalk3D();
+    }
+
     addonState.walking3D = true;
     btn.classList.add("active");
     const mainMesh = findMainProductMesh(scene);
     if (!mainMesh) { btn.textContent = "🚶 Walk 3D"; addonState.walking3D = false; return; }
+    if (!addonState.origGeometry) {
+      addonState.origGeometry = mainMesh.geometry;
+      addonState.walkMesh = mainMesh;
+    }
 
     if (addonState.walkFrames.length < 12) {
       const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
       for (let i = 0; i < 12; i++) {
         if (!addonState.walking3D) return;
         btn.textContent = `Loading ${i + 1}/12…`;
-        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(i / 12).toFixed(4)}&scale=1.0`);
+        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(i / 12).toFixed(4)}&scale=${activeScale.toFixed(3)}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const buf = await resp.arrayBuffer();
         addonState.walkFrames[i] = parseBinaryStlToBufferGeo(THREE, buf);
       }
+      addonState.walkFrameScale = activeScale;
     }
 
     if (!addonState.walking3D) return;
@@ -724,9 +765,22 @@
       if (prodLabels[idx]) el.textContent = prodLabels[idx];
     });
 
-    // Hide ring-only CROWN ROI reticle & swap Panel 1 preview image to real product render if available
+    // Hide ring-only ROI controls & clean up leftover Ring labels in Product Mode
     const roiEl = document.getElementById("roi-reticle");
     if (roiEl) roiEl.style.display = "none";
+    const roiPresetBar = document.getElementById("roi-preset-bar");
+    if (roiPresetBar) roiPresetBar.style.display = "none";
+    const histH2 = document.querySelector("#section-history h2");
+    if (histH2) histH2.textContent = "4. Change History";
+    const checksH2 = document.querySelector("#section-checks h2");
+    if (checksH2) checksH2.textContent = "5. P1S Printability Checks";
+    const walk3dEl = document.getElementById("toggle-walk-3d-btn");
+    if (walk3dEl) walk3dEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
+    const hwEl = document.getElementById("toggle-hardware-overlay");
+    if (hwEl) hwEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
+    const simEl = document.getElementById("open-walk-sim-btn");
+    if (simEl) simEl.style.display = buildReport.generator_mode === "trex_walking_mech" ? "" : "none";
+
     const bpImg = document.getElementById("blueprint-preview");
     const bpName = document.getElementById("blueprint-filename");
     const bpArch = document.getElementById("blueprint-archetype");
@@ -830,6 +884,7 @@
   window.addEventListener("studio:buildLoaded", (ev) => {
     const buildReport = ev && ev.detail ? ev.detail.buildReport : null;
     if (!buildReport) return;
+    stopAndDisposeWalk3D();
     syncProductUI(buildReport);
     updateThreeOverlays(buildReport);
   });
