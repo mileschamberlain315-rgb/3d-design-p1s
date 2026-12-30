@@ -887,12 +887,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v8_1_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v8.1 Preview";
-      if (bpName) bpName.textContent = "trex_v8_1_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v8.1 (@c07arex Fluid Gait)";
+      bpImg.src = "/uploads/trex_v8_2_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v8.2 Preview";
+      if (bpName) bpName.textContent = "trex_v8_2_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v8.2 (Sculpted + Zero-Skate Fluid Gait)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
