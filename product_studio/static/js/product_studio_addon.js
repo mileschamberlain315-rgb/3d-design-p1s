@@ -611,7 +611,6 @@
         if (addonState.p1sBedGroup) addonState.p1sBedGroup.visible = addonState.showP1SBed;
       });
     }
-    const physBtn = document.getElementById("toggle-physics-overlay");
     if (physBtn) {
       physBtn.addEventListener("click", () => {
         addonState.showPhysicsOverlay = !addonState.showPhysicsOverlay;
