@@ -2107,12 +2107,13 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
 
 
 _TREX_POSE_CACHE: Dict[str, bytes] = {}
-_TREX_POSE_CACHE_MAX = 24
+_TREX_POSE_CACHE_MAX = 48
+_TREX_POSE_SLOTS = 24
 
 
 @app.get("/api/trex_pose_stl")
 def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
-    """Return binary STL bytes for an exact posed Walking T-Rex Mech v8.0 (@c07arex Parallel-Linkage Legs) frame (LRU-cached)."""
+    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (24-slot LRU-cached)."""
     from fastapi.responses import Response
     import io, sys
     from pathlib import Path
@@ -2123,14 +2124,24 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
         if p_str not in sys.path:
             sys.path.insert(0, p_str)
 
-    slot = int(round((float(phase) % 1.0) * 12)) % 12
+    try:
+        from worker_ralph.cad.build_trex_v8_1_proportions_fluid import (
+            build_trex_v8_1_assembled_at_phase as _pose_builder,
+        )
+        ver_tag = "v8.1"
+    except Exception:
+        from worker_ralph.cad.build_trex_v8_c07arex_leg import (
+            build_trex_v8_assembled_at_phase as _pose_builder,
+        )
+        ver_tag = "v8.0"
+
+    slot = int(round((float(phase) % 1.0) * float(_TREX_POSE_SLOTS))) % _TREX_POSE_SLOTS
     sc = round(max(0.3, min(2.0, float(scale))), 3)
-    cache_key = f"v8:{slot}:{sc}"
+    cache_key = f"{ver_tag}:{slot}:{sc}"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    from worker_ralph.cad.build_trex_v8_c07arex_leg import build_trex_v8_assembled_at_phase
-    res = build_trex_v8_assembled_at_phase(phase=slot / 12.0, scale=sc)
+    res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()

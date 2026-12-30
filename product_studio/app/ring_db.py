@@ -438,8 +438,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Bench-Ready Skeletal T-Rex v7.2",
-            "20/20 Stable Bipedal Rig + 12 P1S Plates",
+            "Walking T-Rex Mech v8.1",
+            "True Proportions + Fluid Gait · 15 P1S Plates",
             "trex_walking_mech",
             "assembled",
             -5,
@@ -483,8 +483,15 @@ def _ensure_p1s_product_tabs_seeded(
         ),
     ]
     for tab_id, title, subtitle, mode, plate, sort_ord, pinned in p1s_specs:
-        exists = conn.execute("SELECT 1 FROM ring_tabs WHERE tab_id = ?", (tab_id,)).fetchone()
-        if exists:
+        existing = conn.execute("SELECT title FROM ring_tabs WHERE tab_id = ?", (tab_id,)).fetchone()
+        if existing:
+            if tab_id == "p1s-trex-walking-mech" and (
+                "v7." in str(existing["title"]) or "v8.0" in str(existing["title"])
+            ):
+                conn.execute(
+                    "UPDATE ring_tabs SET title = ?, subtitle = ?, updated_at = ? WHERE tab_id = ?",
+                    (title, subtitle, now, tab_id),
+                )
             continue
         tab_params = dict(default_params)
         tab_params["generator_mode"] = mode
