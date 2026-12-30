@@ -24,8 +24,10 @@
   const addonState = {
     showP1SBed: true,
     showPhysicsOverlay: true,
+    showHardwareOverlay: true,
     p1sBedGroup: null,
     physicsGroup: null,
+    hardwareGroup: null,
     lastBuild: null,
   };
 
@@ -153,6 +155,82 @@
     return group;
   }
 
+  function buildHardwareOverlay(THREE, physics) {
+    const group = new THREE.Group();
+    group.name = "trex_3d_hardware_overlay";
+    const items = (physics && Array.isArray(physics.hardware_masses)) ? physics.hardware_masses : [];
+    if (!items.length) return group;
+
+    const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
+
+    items.forEach((hw) => {
+      const name = String(hw.name || "");
+      const pos = Array.isArray(hw.pos_mm) ? hw.pos_mm : [0, 0, 20];
+      const p = toThree(pos[0], pos[1], pos[2]);
+
+      let mesh;
+      if (name.includes("DS3218MG")) {
+        // 40.0 x 20.5 x 40.5 mm (CAD X, Y, Z -> Three X, Z, Y)
+        mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(40.0, 40.5, 20.5),
+          new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.88 })
+        );
+      } else if (name.includes("MG996R")) {
+        mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(40.7, 42.9, 19.7),
+          new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.88 })
+        );
+      } else if (name.includes("MG90S")) {
+        mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(22.8, 28.5, 12.2),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4, transparent: true, opacity: 0.90 })
+        );
+      } else if (name.includes("LiPo")) {
+        mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(72.0, 18.0, 35.0),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.25, roughness: 0.6, transparent: true, opacity: 0.90 })
+        );
+      } else if (name.includes("UBEC") || name.includes("Rx")) {
+        const g = new THREE.Group();
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(34.0, 12.0, 24.0),
+          new THREE.MeshStandardMaterial({ color: 0x15803d, metalness: 0.2, roughness: 0.55, transparent: true, opacity: 0.92 })
+        );
+        g.add(box);
+        const led = new THREE.Mesh(
+          new THREE.SphereGeometry(2.6, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0x4ade80 })
+        );
+        led.position.set(12, 7, 8);
+        g.add(led);
+        g.position.copy(p);
+        group.add(g);
+        return;
+      } else if (name.includes("608ZZ") || name.includes("Bearing")) {
+        const g = new THREE.Group();
+        [-38, 38].forEach((sideY) => {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(9.0, 3.0, 12, 24),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 })
+          );
+          ring.position.set(0, 0, -sideY);
+          g.add(ring);
+        });
+        g.position.copy(p);
+        group.add(g);
+        return;
+      } else {
+        mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(16, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.8 })
+        );
+      }
+      mesh.position.copy(p);
+      group.add(mesh);
+    });
+    return group;
+  }
+
   function updateThreeOverlays(buildReport) {
     const ctx = window.__STUDIO_THREE__;
     if (!ctx || !ctx.scene || !ctx.THREE) return;
@@ -160,8 +238,10 @@
 
     disposeGroup(addonState.p1sBedGroup, scene);
     disposeGroup(addonState.physicsGroup, scene);
+    disposeGroup(addonState.hardwareGroup, scene);
     addonState.p1sBedGroup = null;
     addonState.physicsGroup = null;
+    addonState.hardwareGroup = null;
 
     const isProd = Boolean(buildReport && (buildReport.is_product_mode || buildReport.physics));
     if (!isProd) {
@@ -177,6 +257,10 @@
     addonState.physicsGroup = buildPhysicsOverlay(THREE, buildReport.physics);
     addonState.physicsGroup.visible = addonState.showPhysicsOverlay;
     scene.add(addonState.physicsGroup);
+
+    addonState.hardwareGroup = buildHardwareOverlay(THREE, buildReport.physics);
+    addonState.hardwareGroup.visible = addonState.showHardwareOverlay;
+    scene.add(addonState.hardwareGroup);
 
     if (renderer && scene && camera) renderer.render(scene, camera);
   }
@@ -590,8 +674,24 @@
     ].join("\n");
     document.head.appendChild(st);
 
-    // Inject "▶ Walk Sim" button into the 3D viewport toolbar for instant in-app modal preview
+    // Inject "🔩 3D Servos" & "▶ Walk Sim" buttons into the 3D viewport toolbar
     const physBtn = document.getElementById("toggle-physics-overlay");
+    if (physBtn && !document.getElementById("toggle-hardware-overlay")) {
+      const hwBtn = document.createElement("button");
+      hwBtn.id = "toggle-hardware-overlay";
+      hwBtn.type = "button";
+      hwBtn.className = physBtn.className + " active";
+      hwBtn.textContent = "🔩 3D Servos";
+      hwBtn.title = "Show/hide real 3D DS3218MG, MG996R, MG90S, 2S LiPo, 8A UBEC/Rx & 608ZZ bearings on the model (display-only; STL exports stay clean)";
+      hwBtn.addEventListener("click", () => {
+        addonState.showHardwareOverlay = !addonState.showHardwareOverlay;
+        hwBtn.classList.toggle("active", addonState.showHardwareOverlay);
+        if (addonState.hardwareGroup) addonState.hardwareGroup.visible = addonState.showHardwareOverlay;
+        const ctx = window.__STUDIO_THREE__;
+        if (ctx && ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
+      });
+      physBtn.insertAdjacentElement("afterend", hwBtn);
+    }
     if (physBtn && !document.getElementById("open-walk-sim-btn")) {
       const simBtn = document.createElement("a");
       simBtn.id = "open-walk-sim-btn";
@@ -600,7 +700,8 @@
       simBtn.textContent = "▶ Walk Sim";
       simBtn.title = "Open live Walking T-Rex v7.0 Servo, Gear & Gait Simulator";
       simBtn.style.textDecoration = "none";
-      physBtn.insertAdjacentElement("afterend", simBtn);
+      const anchor = document.getElementById("toggle-hardware-overlay") || physBtn;
+      anchor.insertAdjacentElement("afterend", simBtn);
     }
 
     const bedBtn = document.getElementById("toggle-p1s-bed");
