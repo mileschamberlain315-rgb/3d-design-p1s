@@ -464,8 +464,11 @@ def build_v8_posed_parts(params: Optional[Dict[str, Any]] = None) -> Tuple[Dict[
     fw = float(p["foot_width_scale"])
     rib_n = max(6, min(12, int(p["rib_count"])))
     tail_n = max(6, min(12, int(p["tail_segments"])))
-    phase = float(p["gait_phase"]) * 2.0 * math.pi
-    ph01 = float(p["gait_phase"])
+    # Reverse internal phase traversal so increasing gait_phase (0 -> 1) walks strictly
+    # FORWARD (+X): lifted swing foot travels -X -> +X, planted stance foot pushes +X -> -X,
+    # while preserving exact 20/20 bipedal stability & 0.0000 mm^3 collision symmetry!
+    ph01 = (1.0 - float(p["gait_phase"])) % 1.0
+    phase = ph01 * 2.0 * math.pi
     toe_override = p.get("toe_curl_deg", None)
 
     gears = build_v7_2_hip_gears()

@@ -4,9 +4,9 @@
   "total_dfm_printed_grams": 717.05,
   "mass_drift_g": 0.0,
   "assembled_bbox_mm": [
-    628.4,
+    639.7,
     190.9,
-    262.5
+    259.8
   ],
   "assembled_tris": 98222,
   "c07arex_leg_specs": {
