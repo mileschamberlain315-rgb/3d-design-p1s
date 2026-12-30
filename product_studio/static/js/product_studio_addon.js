@@ -558,14 +558,25 @@
     const bpImg = document.getElementById("blueprint-preview");
     const bpName = document.getElementById("blueprint-filename");
     const bpArch = document.getElementById("blueprint-archetype");
+    const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v4_render.png";
-      if (bpName) bpName.textContent = "trex_v4_render.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v4.3";
+      bpImg.src = "/uploads/trex_cutaway_body_ref.jpg";
+      bpImg.alt = "T-Rex Cutaway Engineering Reference";
+      if (bpName) bpName.textContent = "trex_cutaway_body_ref.jpg";
+      if (bpArch) bpArch.textContent = "Lifelike Skeletal T-Rex v7.0";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        if (match) imgSelect.value = match.value;
+      }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
       bpImg.src = "/uploads/hoist_007_v1_1_render.png";
+      bpImg.alt = "RC Engine Hoist Reference";
       if (bpName) bpName.textContent = "hoist_007_v1_1_render.png";
-      if (bpArch) bpArch.textContent = "#007 RC Engine Hoist v1.1";
+      if (bpArch) bpArch.textContent = "#007 RC Engine Hoist v1.2";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("hoist_007"));
+        if (match) imgSelect.value = match.value;
+      }
     }
   }
 
