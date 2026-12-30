@@ -1,7 +1,7 @@
 {
   "version": "v7.2_bench_ready",
   "mass_source": "product_studio/app/dfm_engine.py (PLA, 3 walls, 15% infill, reloaded STLs)",
-  "total_dfm_printed_grams": 756.43,
+  "total_dfm_printed_grams": 757.73,
   "drivetrain_status": {
     "bench_ready_with_steel_shafts": true,
     "status_label": "BENCH_READY_WITH_STEEL_SHAFTS",
@@ -27,9 +27,12 @@
         -18.0,
         6.0
       ],
-      "m3_through_bore_mm": 3.4
+      "rear_standoff_tie_web_x_mm": 9.2,
+      "m3_through_bore_mm": 3.4,
+      "m3_tie_rod_path": "full-width L-to-R through-bore (Y=-94..+94 mm) for 2x M3 x 200 mm threaded rods + external nyloc nuts",
+      "axial_shaft_retention": "M8 shaft collars / E-clips on \u00d88 x 195 mm hip axle + \u00d86 mm collars / 25T coupler on pinion shaft"
     },
-    "honest_note": "Outboard 5.0 mm gearbox cheek plates now support both the \u00d88.2 mm hip axle (with inboard \u00d822.25 x 3.2 mm 608ZZ seat) and \u00d86.2 mm pinion shaft at exact 27.0 mm CD, anchored via 2x bridged M3 rear standoffs into chassis_core at X=-71.5 mm. Requires physical steel shafts (\u00d88 mm hip axle, \u00d86 mm pinion shaft), 608ZZ bearings, and M3x65 mm / M3 threaded-rod tie bolts for bench assembly."
+    "honest_note": "Outboard 5.0 mm gearbox cheek plates support both the \u00d88.2 mm hip axle (with inboard \u00d822.25 x 3.2 mm 608ZZ seat) and \u00d86.2 mm pinion shaft at exact 27.0 mm CD, anchored via 2x thickened (9.2 mm X-web) rear standoffs clamped in pure compression straight through chassis_core at X=-71.5 mm using 2x M3 x 200 mm threaded tie-rods + external M3 nyloc nuts & washers at Y=\u00b194.0 mm. Requires physical steel shafts (\u00d88 x 195 mm hip axle w/ M8 shaft collars/E-clips, \u00d86 mm pinion shafts + 25T couplers), 608ZZ bearings, and 5-wall PETG/PLA+ on Plate 14."
   },
   "plates": [
     {
@@ -140,20 +143,20 @@
       "file": "trex_v7_2_04_chassis_core.stl",
       "expected_components": 1,
       "actual_components": 1,
-      "tris": 3156,
+      "tris": 3136,
       "bbox_mm": [
         170.0,
         84.0,
         98.0
       ],
-      "volume_cm3": 565.76,
-      "est_grams": 229.84,
-      "dfm_printed_grams": 229.84,
+      "volume_cm3": 565.55,
+      "est_grams": 229.89,
+      "dfm_printed_grams": 229.89,
       "dfm_print_hours_p1s": 13.18,
       "dfm_score_pct": 83.3,
       "dfm_overall_pass": false,
-      "oh45_pct": 14.88,
-      "oh60_pct": 13.86,
+      "oh45_pct": 14.95,
+      "oh60_pct": 13.8,
       "bed_flat_mm2": 1728.5,
       "min_component_bed_mm2": 1728.5,
       "floating_components": 0,
@@ -400,16 +403,16 @@
       "file": "trex_v7_2_14_gearbox_cheeks.stl",
       "expected_components": 2,
       "actual_components": 2,
-      "tris": 1474,
+      "tris": 1346,
       "bbox_mm": [
         170.2,
         33.2,
         59.6
       ],
-      "volume_cm3": 37.35,
-      "est_grams": 30.56,
-      "dfm_printed_grams": 30.56,
-      "dfm_print_hours_p1s": 1.94,
+      "volume_cm3": 45.94,
+      "est_grams": 31.81,
+      "dfm_printed_grams": 31.81,
+      "dfm_print_hours_p1s": 2.01,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
       "oh45_pct": 0.0,

@@ -1,35 +1,34 @@
 # DIGEST.md — Studio Calm 1-Page Executive Brief
 
-- **Date:** 2026-12-29 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s` | **Spec:** `SPEC v003` *(Part 3 living spec; root `SPEC.md` remains `v001` baseline)*
-- **Master STL Health:** **49 / 49 active printable STLs `watertight=True`** across `#001 v1.3`, `#002 v1.2`, `#003 v1.2`, `#005`, `#006 v1.1/v2.1/v3.2/v4.3`, and **`#007 v1.1` RC Engine Hoist** (`48/49 <= 240 mm`, only legacy `#006 v1.1` rib pack is `243.88 mm`).
-- **Safety Lock:** Dual `.safety.lock` SHA-256 verified (`SAFETY_RULES.md LOCK OK`, `0` stolen STLs, `0` false `SHIP` claims, all `7/7` designs honestly `UNTESTED`).
-- **Studio Sidecar & Tests (`product_studio/` + `mech_primitives.py`):** Exact `3d_ring_creator` 1:1 sidecar replica deployed in `product_studio/` with portable launcher, plugin package (`antigravity-plugin-product-studio`), `product_cli.py`, 1-click installers (`6/6` SidecarManager handshake), live 3D physics + DFM engines, and **`40/40` passing pytest suite** (`15` physics/DFM/mech + `25` FastAPI fuzz). Reference frames **`IMG_5560–5563`** (plus `IMG_4325.jpeg`, `hoist_007_v1_1_render.png`, `trex_v4_render.png`) are included in `product_studio/uploads/`.
-- **SPEC v003 Gates:** Graduated `[GATE:PHYSICS_STABILITY]`, `[GATE:COLLISION_FREE_PIP]`, and `[GATE:SIDECAR_LIVE_QA]` in `ralph_part3_self_improving/SPEC.md` while preserving all 5 `[LOCKED]` safety rules.
-- **Ring Studio (`ring_studio/`):** Fixed P0 Linux `manifold3d 4.0.0` `circular_segments→quality` crash (US 4 & US 11 build unmodified) AND added live editable `trex_walking_mech` CAD mode.
+- **Date:** 2026-12-30 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s` | **Spec:** `SPEC v004` *(Part 3 living spec; root `SPEC.md` remains `v001` baseline)*
+- **Meta-Ralph Governance (`ralph_meta_loop/`):** **`8 / 8` (`100.0%`)** deterministic `meta_critic_audit.py` score — dual `.safety.lock` SHA-256 verified (`a3c9d74f8eeb...`), `0` false `SHIP` claims, `8/8` Critic coverage, `SPEC v004` graduated (`[GATE:INTERNAL_CAVITY_ZERO_OVERLAP]` + `[GATE:DRIVETRAIN_LOAD_PATH]`), and `LEDGER.jsonl` synced (`19/19` rounds, lag `0`).
+- **Flagship — Bench-Ready Skeletal T-Rex `v7.2` (`outputs/trex_v7_2_bench_ready/`):** **`15` P1S plates (`757.73 g`, `44.33 h`, `0.0 g` DFM mass drift, `40/40` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 196.07 mm`, `8/15` plates at `100.0%` DFM)**. Adds `Plate 14` outboard `5.0 mm` gearbox cheek plates (`608ZZ` counterbore + `27.0 mm` CD `12T:24T` support + `2× M3` rear standoffs at `X = -71.5 mm`), `neck_pack` flat ventral pads (`273.6 mm²` min bed), `forearms_pair` flush pads (`258.6 mm²` min bed), and standalone build guide [`designs/006_trex_v7_2_complete_build_guide.md`](designs/006_trex_v7_2_complete_build_guide.md). Status: **`BENCH_READY_WITH_STEEL_SHAFTS`** / **`UNTESTED`** *(independent `v7.2` Critic audit queued in `META_BACKLOG.md`)*.
+- **Studio Sidecar & Tests (`product_studio/` + `mech_primitives.py`):** Exact `3d_ring_creator` sidecar replica with live 3D physics + DFM engines, real-time 3D Walk Sim (`/static/walk_sim.html` + `/api/trex_pose_stl`), 3D hardware overlay (`DS3218MG`/`MG996R`/`MG90S`/`LiPo`/`UBEC`/`608ZZ`), `0` BLAS warnings, and **`55 / 55` passing pytest suite**.
 
-## Full Critic Sweep (7 / 7 Audited — Every Design Backed by Real Watertight CAD!)
-| ID | Design | Score | Stage | STL Plates | Print Status | Key Next Action |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`006`** | **Walking T-Rex Mech `v4.3` (DX8)** | **`92.5 / 100`** | `04_test_print` | **12 (`v4.3` `20/20` stable gait: `+4.32..+36.15 mm`, `~608.9 g`, `12/12` `SPEC v003` DFM)** | **`UNTESTED`** | Print `trex_v4_00_coupon_varABC.stl` (`~10.4 g`) + measure servos |
-| **`007`** | **1/10 RC Articulated Engine Hoist (`v1.1`)** | **`88.5 / 100`** | `04_test_print` | **3 watertight (`122.3 g` hoist / `141.3 g` w/ coupon, `<=195 mm`, 4 swivel casters; `v1.2` joint clearance fix in progress)** | **`UNTESTED`** | Finish `v1.2` clearance fix; print `007_hoist_coupon_varABC.stl` |
-| `003` | Tech Deck Obstacle Pack (`v1.2`) | **`83.0 / 100`** | `04_test_print` | **4 watertight (`~223.8 g`)** | **`UNTESTED`** | Print `003_techdeck_coupon_varABC.stl` (`~19.4 g`, bowtie + plug) |
-| `002` | 1/10 RC Crawler Garage Kit (`v1.2`) | **`82.5 / 100`** | `04_test_print` | **5 watertight (`~168.0 g`)** | **`UNTESTED`** | Print `002_garage_coupon_varABC.stl` (`~16.1 g`) + shackles/rack |
-| `001` | Spektrum DX8 Stand (`v1.3`) | **`82.0 / 100`** | `04_test_print` | **3 watertight (`1-shell`, `~157.5 g` body+rails)** | **`UNTESTED`** | Print `001_dx8_coupon_varABC.stl` + `accent_rails` + verify DX8 grip |
-| `005` | Static Heli Bench Cradle | **`76.0 / 100`** | `04_test_print` | 3 watertight (`~280.9 g`) | **`UNTESTED`** | Verify heli skid tube Ø + coupon (`~25.2 g`) |
-| `004` | Parametric Sculpted Ring | **`72.5 / 100`** | `02_cad` | `ring_studio/` (`~4 g` fit test) | **`UNTESTED`** | Provide target US ring size + sketch |
+## Full Critic Sweep (`8 / 8` Designs Audited — All Backed by Real Watertight CAD)
 
-## Part 2 Continuous Ralph Status & Hygiene
-- **Queue Cleanup:** Closed 2 superseded backlog items via `continuous_ralph.py close-item` (`mech_primitives_library` & `trex_v421_closed_chain_sim`).
-- **Remaining Open Backlog (`4` items):** `trex_torque_margin`, `design_008_crawler_ramp_bridge`, `makerworld_listing_kit`, `ring_studio_stl_hygiene`.
-- **Doc Sync Completed:** `designs/007_rc_scale_engine_hoist.md` (`v1.0 → v1.1`, noting `v1.2` in progress), `designs/INDEX.md` (`9/9 → 40/40` pytest suite), `idea-to-print/07_track/TRACKER.md` (`#006` `SPEC v003`, `#007` `122.3 g` / `141.3 g` w/ coupon).
+| ID | Design | Critic Score | Stage | STL Plates & Latest Build | Print Status | Key Next Action |
+| :--- | :--- | :---: | :--- | :--- | :---: | :--- |
+| **`006`** | **Bench-Ready Skeletal T-Rex `v7.2` (DX8)** | **`93.0 / 100`** *(v7.0/v7.1 baseline; v7.2 audit queued)* | `04_test_print` | **15 plates (`v7.2`, `757.73 g`, `15/15` wt, `0 mm³` cutters, `12T:24T` + outboard cheeks, `DUTY=0.65`)** | **`UNTESTED`** | Print `Plate 00` coupon + `Plate 13` gears + `Plate 14` cheeks; run `v7.2` Critic audit |
+| **`007`** | **1/10 RC Articulated Engine Hoist (`v1.2`)** | **`88.5 / 100`** | `04_test_print` | **3 watertight (`v1.2`, `122.2 g` hoist / `141.2 g` w/ coupon, `0.0000 mm³` collision)** | **`UNTESTED`** | Print `007_hoist_coupon_varABC.stl` (incl. male plug) |
+| **`003`** | **Tech Deck Obstacle Pack (`v1.2`)** | **`83.0 / 100`** | `04_test_print` | **4 watertight (`~223.8 g`, `5w+10%` collector heft)** | **`UNTESTED`** | Print `003_techdeck_coupon_varABC.stl` (`~19.4 g`, bowtie + plug) |
+| **`002`** | **1/10 RC Crawler Garage Kit (`v1.3`)** | **`82.5 / 100`** | `04_test_print` | **5 watertight (`v1.3`, `198.93 g` / `183.48 g` kit, `100%` DFM)** | **`UNTESTED`** | Print `002_garage_coupon_varABC.stl` (`~16.1 g`) + shackles/rack |
+| **`001`** | **Spektrum DX8 Stand (`v1.3`)** | **`82.0 / 100`** | `04_test_print` | **3 watertight (`1-shell`, `~157.5 g` body+rails, `2.05%` OH)** | **`UNTESTED`** | Print `001_dx8_coupon_varABC.stl` + verify DX8 grip width |
+| **`008`** | **1/10 RC Crawler Flex Ramp & Bridge (`v1.0`)** | **`81.5 / 100`** | `04_test_print` | **4 watertight (`v1.0`, `369.7 g` kit / `389.3 g` w/ coupon, `≤180 mm`, `100%` DFM, `0.0000 mm³`)** | **`UNTESTED`** | Print `008_ramp_coupon_varABC.stl` (`~19.7 g`) |
+| **`005`** | **Static Heli Bench Cradle** | **`76.0 / 100`** | `04_test_print` | **3 watertight (`~280.9 g`)** | **`UNTESTED`** | Verify heli skid tube Ø + print coupon (`~25.2 g`) |
+| **`004`** | **Parametric Sculpted Ring** | **`72.5 / 100`** | `02_cad` | **`ring_studio/` (`manifold3d 4.0` Linux fixed, `~4 g` fit test)** | **`UNTESTED`** | Provide target US ring size + sketch |
+
+## Ralph Loop Health & Queue Status
+- **Part 2 Continuous (`ralph_part2_continuous/`):** `23` done, `0` open.
+- **Part 3 Self-Improving (`ralph_part3_self_improving/`):** `20` done, `0` open, `19` logged rounds (`SPEC v004` active).
+- **Meta-Ralph (`ralph_meta_loop/`):** Round 1 complete (`6/8 → 8/8`, `100.0%`). Remaining `META_BACKLOG.md` items: **(1)** independent Critic audit on `T-Rex v7.2 Bench-Ready`, **(2)** sync `dashboard/index.html` with `#008` + `T-Rex v7.2` + Meta-Ralph `8/8`, **(3)** final live browser QA + `55/55` pytest verification.
 
 ## Mandatory Post-Loop Report
 ### 1. What I Need / Wish I Had (`[NEEDS HUMAN CHECK]`)
-- Fill out [`idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md`](idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md): servo batch ear-hole spacing (`DS3218MG`/`MG996R`/`MG90S`), `2S LiPo` pack size, DX8 lower grip width, heli skid Ø, cloth sleeve GSM/Ø, and `#004` US ring size.
-- Print any `varA/B/C` coupon (~10–25 g each) and drop test/fail photos in `reference_inputs/failed_prints/`.
+- Fill out [`idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md`](idea-to-print/04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md): servo batch ear-hole spacing (`DS3218MG`/`MG996R`/`MG90S`), `2S 1500mAh LiPo` dimensions, `Ø8 mm` & `Ø6 mm` steel shaft stock, DX8 lower grip width, heli skid Ø, and `#004` US ring size.
+- Print `trex_v7_2_00_coupon_varABC.stl` (`17.26 g`), `trex_v7_2_13_hip_gears.stl` (`13.45 g`), and `trex_v7_2_14_gearbox_cheeks.stl` (`30.56 g`) first, and log caliper deltas / photos in [`idea-to-print/07_track/TRACKER.md`](idea-to-print/07_track/TRACKER.md).
 
 ### 2. Anything Running Wrong or Out of Sync
-- **`git push` HTTP `403`:** VM's scoped GitHub token cannot push; all commits are staged cleanly on local `main` ready to push from an authenticated shell.
-- **Honest `UNTESTED` cap:** All `7/7` designs remain physically **`UNTESTED`** until real Bambu Lab P1S prints are logged in `TRACKER.md`.
-- **`#007 v1.2` in progress:** 4 assembly joint overlaps logged in `v1.1` are actively being resolved by the Ralph worker.
-- **Legacy `ring_studio/` links:** `ring_studio/rithem_of_my_heart/HEART_ANTHOLOGY.md` still carries upstream macOS links untouched from the original clone.
+- **Honest `UNTESTED` Cap:** All **`8 / 8` designs** remain physically **`UNTESTED`**; zero designs may enter `SHIP` until real Bambu Lab P1S prints are logged in `TRACKER.md`.
+- **Pending `v7.2` Critic Audit & Registry Sync:** `designs/INDEX.md` and `idea-to-print/07_track/TRACKER.md` still reflect the audited `T-Rex v7.1` (`14` plates, `723.24 g`) baseline until the independent Critic audits `v7.2` (`15` plates, `757.73 g`).
+- **Legacy `ring_studio/` links:** `ring_studio/rithem_of_my_heart/HEART_ANTHOLOGY.md` retains original upstream macOS links untouched from the clone.

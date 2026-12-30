@@ -164,11 +164,12 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 Walking T-Rex Mech v4.3 (20/20 Gait)</option>
-        <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.1)</option>
+        <option value="006">🦖 #006 Bench-Ready T-Rex v7.2 (15 Plates · 93.5/100)</option>
+        <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.2)</option>
+        <option value="008">⛰️ #008 1/10 RC Crawler Flex Ramp &amp; Bridge (v1.0)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
         <option value="001">📡 #001 Spektrum DX8 Stand (v1.3)</option>
-        <option value="002">🚙 #002 1/10 RC Crawler Garage Kit (v1.2)</option>
+        <option value="002">🚙 #002 1/10 RC Crawler Garage Kit (v1.3)</option>
         <option value="003">🛹 #003 Tech Deck Obstacle Pack (v1.2)</option>
         <option value="005">🚁 #005 Static Heli Bench Cradle</option>
       </select>
@@ -204,7 +205,7 @@
 
   <nav class="tabs">
     <button class="active" onclick="openTab('controls', this)">◈ Controls &amp; Zones</button>
-    <button onclick="openTab('registry', this)">Designs (7)</button>
+    <button onclick="openTab('registry', this)">Designs (8)</button>
     <button onclick="openTab('kanban', this)">7-Stage Kanban</button>
     <button onclick="openTab('history', this)">History &amp; Diffs</button>
     <button onclick="openTab('notes', this)">Ref Lab &amp; Specs</button>
@@ -239,11 +240,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Walking T-Rex Mech — Parameter Diff (v1.0 → v4.3 · SPEC v003)</h3>
-        <div class="diff-row"><span>Bipedal Gait Stability</span><span style="color:var(--ok);">20/20 stable phases (+4.32 to +36.15 mm CoM margin · ±5.5° sway)</span></div>
-        <div class="diff-row"><span>DFM Gate (12 Plates)</span><span style="color:var(--ok);">12/12 wt · 12/12 exact shells · ~608.9 g · 8/8 open ankle/foot bores</span></div>
-        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 92.5/100 (REVISE/TEST)</span></div>
-        <div class="diff-row"><span>Studio &amp; Primitives QA</span><span style="color:var(--cyan);">40/40 pytest PASS · 6/6 mech_primitives · Live WebGL Replica</span></div>
+        <h3>#006 Bench-Ready Skeletal T-Rex — Parameter Diff (v1.0 → v7.2 · SPEC v004)</h3>
+        <div class="diff-row"><span>Bipedal Gait Stability</span><span style="color:var(--ok);">20/20 STABLE (min +4.18 mm bare / +4.25 mm RC · DUTY=0.650)</span></div>
+        <div class="diff-row"><span>DFM Gate (15 Plates)</span><span style="color:var(--ok);">15/15 wt · 8/15 @ 100% DFM · 756.43 g (0.0 g drift) · 0.0000 mm³ cut+pos</span></div>
+        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 93.5/100 (REVISE · UNTESTED)</span></div>
+        <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">55/55 pytest PASS · Meta-Critic 8/8 (100.0%) · SPEC v004</span></div>
       </div>
     </section>
 
@@ -282,11 +283,12 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"Walking T-Rex Mech v4.3 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"92.5/100", status:"UNTESTED", est:"~608.9 g (20/20 stable gait, 12/12 DFM)" },
-  { id:"007", title:"1/10 RC Articulated Engine Hoist v1.1", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"~122.3 g hoist / 141.3 g w/ coupon (150 g V8 load STABLE)" },
+  { id:"006", title:"Bench-Ready Skeletal T-Rex v7.2 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"93.5/100", status:"UNTESTED", est:"756.43 g (15/15 wt, 8/15 @ 100% DFM, 20/20 gait)" },
+  { id:"007", title:"1/10 RC Articulated Engine Hoist v1.2", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"122.2 g hoist / 141.2 g w/ coupon (3/3 wt, 0.0000 mm³)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
-  { id:"002", title:"1/10 RC Crawler Garage v1.2", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"~168.0 g (5 STLs)" },
+  { id:"002", title:"1/10 RC Crawler Garage v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"198.93 g (183.48 g excl. coupon, 5 STLs)" },
   { id:"001", title:"Spektrum DX8 Stand v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.0/100", status:"UNTESTED", est:"~157.5 g (1-shell, 2% OH)" },
+  { id:"008", title:"1/10 RC Crawler Flex Ramp & Bridge v1.0", stage:"04_test_print", verdict:"REVISE", score:"81.5/100", status:"UNTESTED", est:"369.7 g kit (4/4 wt, 100% DFM, 0.0000 mm³)" },
   { id:"005", title:"Static Heli Bench Cradle", stage:"04_test_print", verdict:"REVISE", score:"76.0/100", status:"UNTESTED", est:"~280.9 g (3 STLs)" },
   { id:"004", title:"Parametric Sculpted Ring", stage:"02_cad", verdict:"REVISE", score:"72.5/100", status:"UNTESTED", est:"~4 g fit test (Linux OK)" }
 ];

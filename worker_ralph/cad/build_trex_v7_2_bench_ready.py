@@ -125,14 +125,19 @@ DRIVETRAIN_BENCH_STATUS: Dict[str, Any] = {
         "center_distance_mm": GEAR_CENTER_DIST_MM,
         "rear_standoff_x_mm": CHEEK_STANDOFF_X,
         "rear_standoff_z_mm": [CHEEK_STANDOFF_Z_LO, CHEEK_STANDOFF_Z_HI],
+        "rear_standoff_tie_web_x_mm": 9.2,
         "m3_through_bore_mm": CHEEK_M3_BORE_MM,
+        "m3_tie_rod_path": "full-width L-to-R through-bore (Y=-94..+94 mm) for 2x M3 x 200 mm threaded rods + external nyloc nuts",
+        "axial_shaft_retention": "M8 shaft collars / E-clips on Ø8 x 195 mm hip axle + Ø6 mm collars / 25T coupler on pinion shaft",
     },
     "honest_note": (
-        "Outboard 5.0 mm gearbox cheek plates now support both the Ø8.2 mm hip axle "
+        "Outboard 5.0 mm gearbox cheek plates support both the Ø8.2 mm hip axle "
         "(with inboard Ø22.25 x 3.2 mm 608ZZ seat) and Ø6.2 mm pinion shaft at exact "
-        "27.0 mm CD, anchored via 2x bridged M3 rear standoffs into chassis_core at "
-        "X=-71.5 mm. Requires physical steel shafts (Ø8 mm hip axle, Ø6 mm pinion shaft), "
-        "608ZZ bearings, and M3x65 mm / M3 threaded-rod tie bolts for bench assembly."
+        "27.0 mm CD, anchored via 2x thickened (9.2 mm X-web) rear standoffs clamped "
+        "in pure compression straight through chassis_core at X=-71.5 mm using 2x "
+        "M3 x 200 mm threaded tie-rods + external M3 nyloc nuts & washers at Y=±94.0 mm. "
+        "Requires physical steel shafts (Ø8 x 195 mm hip axle w/ M8 shaft collars/E-clips, "
+        "Ø6 mm pinion shafts + 25T couplers), 608ZZ bearings, and 5-wall PETG/PLA+ on Plate 14."
     ),
 }
 
@@ -577,10 +582,11 @@ def build_v7_2_chassis_core() -> trimesh.Trimesh:
                 cutters.append(mk_cyl(1.4, 38.0, center=(ex, side * 24.0, ez), axis="y", sections=12))
         cutters.append(mk_box((8.0, 14.0, 6.0), center=(DS3218MG_BODY_CENTER_X - 23.5, side * 15.0, -21.0)))
 
-        # v7.2 NEW: Coaxial M3 (Ø3.4 mm) through-bores for outboard gearbox cheek rear standoffs
-        # Positioned at X=-71.5 (behind ds3218 bay X=-69.5!), Z=+6.0 & Z=-18.0 (7.0 mm clear of ear screws)
-        for sz in (CHEEK_STANDOFF_Z_LO, CHEEK_STANDOFF_Z_HI):
-            cutters.append(mk_cyl(CHEEK_M3_BORE_MM * 0.5, 28.0, center=(CHEEK_STANDOFF_X, side * 22.5, sz), axis="y", sections=14))
+    # v7.2.1 FIX #1: Full-width L-to-R coaxial M3 (Ø3.4 mm) tie-rod through-bores (h=74.0 mm, Y=[-37, +37])
+    # Positioned at X=-71.5 (behind ds3218 bay X=-69.5!), Z=+6.0 & Z=-18.0 (7.0 mm clear of ear screws)
+    # Lets 2x M3 x 200 mm threaded tie-rods + external nyloc nuts at Y=±94.0 clamp both cheeks in compression.
+    for sz in (CHEEK_STANDOFF_Z_LO, CHEEK_STANDOFF_Z_HI):
+        cutters.append(mk_cyl(CHEEK_M3_BORE_MM * 0.5, 74.0, center=(CHEEK_STANDOFF_X, 0.0, sz), axis="y", sections=16))
 
     # Chest-mounted MG90S mounting ear bores (27.4 mm Y-pitch matching horizontal orientation)
     for ey in (-13.7, 13.7):
@@ -675,11 +681,11 @@ def build_v7_2_gearbox_cheek(side: float = 1.0) -> trimesh.Trimesh:
     rear_mid_x = 0.5 * (REAR_MOTOR_X + CHEEK_STANDOFF_X)  # -55.25 mm
     rear_web_main = mk_box((rear_span_x, CHEEK_THICKNESS_MM, 24.0), center=(rear_mid_x, y_mid, HIP_SHAFT_Z))
 
-    # Upper & lower rear standoff bosses + vertical tie web (straight along Y for 0% overhang print!)
+    # Upper & lower rear standoff bosses + thickened 9.2 mm vertical tie web (flush with r=4.6 mm cylinders, 0% OH!)
     st_hi = mk_cyl(4.6, standoff_len, center=(CHEEK_STANDOFF_X, standoff_y_mid, CHEEK_STANDOFF_Z_HI), axis="y", sections=20)
     st_lo = mk_cyl(4.6, standoff_len, center=(CHEEK_STANDOFF_X, standoff_y_mid, CHEEK_STANDOFF_Z_LO), axis="y", sections=20)
     st_tie_web = mk_box(
-        (5.0, standoff_len, abs(CHEEK_STANDOFF_Z_HI - CHEEK_STANDOFF_Z_LO)),
+        (9.2, standoff_len, abs(CHEEK_STANDOFF_Z_HI - CHEEK_STANDOFF_Z_LO)),
         center=(CHEEK_STANDOFF_X, standoff_y_mid, 0.5 * (CHEEK_STANDOFF_Z_HI + CHEEK_STANDOFF_Z_LO)),
     )
     # Flared outboard gusset cap tying the two standoffs smoothly into the rear cheek plate

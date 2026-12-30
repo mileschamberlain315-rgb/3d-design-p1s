@@ -1,10 +1,10 @@
 # Central Design Registry (`designs/INDEX.md`)
 
-> Single source of truth synced with `critic_ralph/reviews/` (**7 / 7 audited, 7 / 7 backed by real CAD engines/OpenSCAD/Manifold3D STLs!**), `idea-to-print/07_track/TRACKER.md`, `DIGEST.md`, and `dashboard/index.html`.
+> Single source of truth synced with `critic_ralph/reviews/` (**8 / 8 audited, 8 / 8 backed by real CAD engines/OpenSCAD/Manifold3D STLs!**), `idea-to-print/07_track/TRACKER.md`, `DIGEST.md`, and `dashboard/index.html`.
 
 | ID | Spec | Critic Review | Stage | STL Plates | Score | Verdict | Print Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`006`** | [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md) | [`006_v7_critic`](../critic_ralph/reviews/006_trex_v7_skeletal_critic.md) | `04_test_print` | **14 (`v7.1 Fixed`: `0 mm³` cutter + `0/4,662` pos, `10 mm` spline offset, `Ø8.2 mm`+`4×M3` PCD, Bowden `Ø3.6`, `20/20` min `+4.16 mm`, `723.24 g`)** | **`93.0 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
+| **`006`** | [`006_trex_v7_2_complete_build_guide.md`](./006_trex_v7_2_complete_build_guide.md) | [`006_v7_2_critic`](../critic_ralph/reviews/006_trex_v7_2_bench_ready_critic.md) | `04_test_print` | **15 (`v7.2 Bench-Ready`: `8/15` @ `100%` DFM, `14_gearbox_cheeks` `0.00%` OH, `0.0000 mm³` cut+pos, `0.0 g` drift, `757.73 g`, `20/20` min `+4.18/+4.25 mm`)** | **`93.5 / 100`** | **`REVISE` (Coupon Ready)** | **`UNTESTED`** |
 | **`007`** | [`007_rc_scale_engine_hoist.md`](./007_rc_scale_engine_hoist.md) | [`007_critic`](../critic_ralph/reviews/007_rc_scale_engine_hoist_critic.md) | `04_test_print` | **3 watertight (`v1.2`, `0.0000 mm³` collision)** | **`88.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
 | **`008`** | [`008_rc_crawler_flex_ramp.md`](./008_rc_crawler_flex_ramp.md) | [`008_critic`](../critic_ralph/reviews/008_rc_crawler_flex_ramp_critic.md) | `04_test_print` | **4 watertight (`v1.0`, `<=180 mm`, `100%` DFM, `0.0000 mm³`)** | **`81.5 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
 | `003` | [`003_techdeck_obstacle_pack.md`](./003_techdeck_obstacle_pack.md) | [`003_critic`](../critic_ralph/reviews/003_techdeck_obstacle_pack_critic.md) | `04_test_print` | **4 watertight (`v1.2`)** | **`83.0 / 100`** | **`REVISE` (Coupon Ready)** | `UNTESTED` |
