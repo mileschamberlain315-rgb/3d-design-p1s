@@ -438,8 +438,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Walking T-Rex Mech v8.3",
-            "Museum Fluid — 13/15 100% DFM · 15 P1S Plates",
+            "Walking T-Rex Mech v9.0",
+            "Pleo-Shrouded Concealed Gears — 13/15 100% DFM · 15 P1S Plates",
             "trex_walking_mech",
             "assembled",
             -5,
@@ -487,9 +487,7 @@ def _ensure_p1s_product_tabs_seeded(
         if existing:
             if tab_id == "p1s-trex-walking-mech" and (
                 "v7." in str(existing["title"])
-                or "v8.0" in str(existing["title"])
-                or "v8.1" in str(existing["title"])
-                or "v8.2" in str(existing["title"])
+                or "v8." in str(existing["title"])
             ):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, updated_at = ? WHERE tab_id = ?",
