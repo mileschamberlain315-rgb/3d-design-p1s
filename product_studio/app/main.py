@@ -643,10 +643,20 @@ def build_and_export_current_ring(
     return build_report
 
 
+from contextlib import asynccontextmanager
+
+
+@asynccontextmanager
+async def _studio_lifespan(_app: FastAPI):
+    ensure_initial_build()
+    yield
+
+
 app = FastAPI(
-    title="Antigravity 3D Ring Creator Sidecar Studio",
-    description="Native Antigravity Sidecar for Sketch-to-3D Printable Ring CAD",
-    version="2.0.0",
+    title="Antigravity 3D Product Studio Sidecar",
+    description="Native Antigravity Sidecar for Bambu Lab P1S 3D Products, Physics, DFM & Rings",
+    version="2.1.0",
+    lifespan=_studio_lifespan,
 )
 
 
@@ -774,7 +784,6 @@ class RestoreHistoryRequest(BaseModel):
     image_filename: Optional[str] = None
 
 
-@app.on_event("startup")
 def ensure_initial_build() -> None:
     state = load_session_state()
     img_name = state.get("active_image") or DEFAULT_IMAGE_NAME
