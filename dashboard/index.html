@@ -164,7 +164,7 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 Bench-Ready T-Rex v7.2 (15 Plates · 93.5/100)</option>
+        <option value="006">🦖 #006 Museum-Fluid T-Rex v8.3 (15 Plates · 97.0/100 · UNTESTED)</option>
         <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.2)</option>
         <option value="008">⛰️ #008 1/10 RC Crawler Flex Ramp &amp; Bridge (v1.0)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
@@ -240,11 +240,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Bench-Ready Skeletal T-Rex — Parameter Diff (v1.0 → v7.2 · SPEC v004)</h3>
-        <div class="diff-row"><span>Bipedal Gait Stability</span><span style="color:var(--ok);">20/20 STABLE (min +4.18 mm bare / +4.25 mm RC · DUTY=0.650)</span></div>
-        <div class="diff-row"><span>DFM Gate (15 Plates)</span><span style="color:var(--ok);">15/15 wt · 8/15 @ 100% DFM · 756.43 g (0.0 g drift) · 0.0000 mm³ cut+pos</span></div>
-        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 93.5/100 (REVISE · UNTESTED)</span></div>
-        <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">55/55 pytest PASS · Meta-Critic 8/8 (100.0%) · SPEC v004</span></div>
+        <h3>#006 Museum-Fluid Skeletal T-Rex — Parameter Diff (v1.0 → v8.3 · SPEC v004)</h3>
+        <div class="diff-row"><span>Bipedal Gait Stability</span><span style="color:var(--ok);">20/20 STABLE (min +6.37 mm RC · zero-skate -3.00 mm/f · 0.52° skull pitch p2p · 3.20 mm Z-bob · ±7° forearm sway · +7.4° toe-off)</span></div>
+        <div class="diff-row"><span>DFM Gate (15 Plates)</span><span style="color:var(--ok);">15/15 wt · 13/15 @ 100.0% DFM · 742.05 g (0.0000 g drift) · 0.0000 mm³ cut+pos · 39/39 OPEN</span></div>
+        <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 97.0/100 (REVISE · UNTESTED)</span></div>
+        <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">58/58 pytest PASS · Meta-Critic 10/10 (100.0%) · 24-FPS Walk 3D · SPEC v004</span></div>
       </div>
     </section>
 
@@ -283,7 +283,7 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"Bench-Ready Skeletal T-Rex v7.2 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"93.5/100", status:"UNTESTED", est:"756.43 g (15/15 wt, 8/15 @ 100% DFM, 20/20 gait)" },
+  { id:"006", title:"Museum-Fluid Skeletal T-Rex v8.3 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"97.0/100", status:"UNTESTED", est:"742.05 g (15/15 wt, 13/15 @ 100% DFM, 39/39 OPEN, 20/20 STABLE +6.37 mm RC)" },
   { id:"007", title:"1/10 RC Articulated Engine Hoist v1.2", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"122.2 g hoist / 141.2 g w/ coupon (3/3 wt, 0.0000 mm³)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
   { id:"002", title:"1/10 RC Crawler Garage v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"198.93 g (183.48 g excl. coupon, 5 STLs)" },

@@ -608,3 +608,34 @@ def test_10e_fuzz_chat_infill_word_order(client: TestClient):
         f"UX GAP CONFIRMED: 'set infill to 30%' did not update infill_pct "
         f"(stayed {data['parameters']['infill_pct']}). Changes: {data['changes']}"
     )
+
+
+# ---------------------------------------------------------------------------
+# 11. T-Rex v8.3 24-Slot Walk 3D Pose STL Endpoint Regression
+# ---------------------------------------------------------------------------
+def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
+    """
+    Verify GET /api/trex_pose_stl?phase=0.125&scale=1.0 returns 200 OK with a
+    valid non-empty binary STL (len > 84) and that app/main.py prefers
+    `build_trex_v8_3_assembled_at_phase` with 24 pose slots.
+    """
+    import inspect
+    from app import main as app_main
+
+    assert app_main._TREX_POSE_SLOTS == 24
+    src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
+    idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
+    assert idx_v83 != -1, "get_trex_pose_stl must reference build_trex_v8_3_assembled_at_phase"
+    assert idx_v82 == -1 or idx_v83 < idx_v82, "get_trex_pose_stl must prefer v8.3 over older versions"
+
+    resp = _timed(
+        "GET /api/trex_pose_stl?phase=0.125&scale=1.0",
+        client.get,
+        "/api/trex_pose_stl?phase=0.125&scale=1.0",
+    )
+    assert resp.status_code == 200, resp.text
+    assert len(resp.content) > 84, f"Expected valid binary STL (>84 bytes), got {len(resp.content)} bytes"
+    mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+    assert len(mesh.faces) > 0
+
