@@ -1,0 +1,298 @@
+{
+  "version": "v8.3_museum_fluid",
+  "output_dir": "/Users/mileschamberlain/3d-design-p1s/outputs/trex_v8_3_museum_fluid/3mf_plates",
+  "plates_total": 15,
+  "plates_pass": 15,
+  "assembled_pass": true,
+  "all_pass": true,
+  "files": [
+    {
+      "file": "trex_v8_3_00_coupon_varABC.3mf",
+      "source_stl": "trex_v8_3_00_coupon_varABC.stl",
+      "is_plate": true,
+      "source_tris": 692,
+      "reloaded_tris": 692,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        96.0,
+        36.0,
+        18.0
+      ],
+      "max_dim_mm": 96.0,
+      "fits_p1s_240mm": true,
+      "size_bytes": 7843,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_01_skull_upper.3mf",
+      "source_stl": "trex_v8_3_01_skull_upper.stl",
+      "is_plate": true,
+      "source_tris": 41276,
+      "reloaded_tris": 41276,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        52.37,
+        73.88,
+        126.62
+      ],
+      "max_dim_mm": 126.62,
+      "fits_p1s_240mm": true,
+      "size_bytes": 770410,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_02_jaw_lower.3mf",
+      "source_stl": "trex_v8_3_02_jaw_lower.stl",
+      "is_plate": true,
+      "source_tris": 18604,
+      "reloaded_tris": 18604,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        105.18,
+        61.67,
+        23.89
+      ],
+      "max_dim_mm": 105.18,
+      "fits_p1s_240mm": true,
+      "size_bytes": 353275,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_03_neck_pack.3mf",
+      "source_stl": "trex_v8_3_03_neck_pack.stl",
+      "is_plate": true,
+      "source_tris": 5640,
+      "reloaded_tris": 5640,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        60.0,
+        128.27,
+        66.19
+      ],
+      "max_dim_mm": 128.27,
+      "fits_p1s_240mm": true,
+      "size_bytes": 61174,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_04_chassis_core.3mf",
+      "source_stl": "trex_v8_3_04_chassis_core.stl",
+      "is_plate": true,
+      "source_tris": 3712,
+      "reloaded_tris": 3712,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        170.0,
+        84.0,
+        88.0
+      ],
+      "max_dim_mm": 170.0,
+      "fits_p1s_240mm": true,
+      "size_bytes": 38745,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_05_torso_ribs_L_R.3mf",
+      "source_stl": "trex_v8_3_05_torso_ribs_L_R.stl",
+      "is_plate": true,
+      "source_tris": 10066,
+      "reloaded_tris": 10066,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        138.97,
+        183.74,
+        53.84
+      ],
+      "max_dim_mm": 183.74,
+      "fits_p1s_240mm": true,
+      "size_bytes": 170619,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_06_forearms_pair.3mf",
+      "source_stl": "trex_v8_3_06_forearms_pair.stl",
+      "is_plate": true,
+      "source_tris": 1590,
+      "reloaded_tris": 1590,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        90.78,
+        28.4,
+        13.5
+      ],
+      "max_dim_mm": 90.78,
+      "fits_p1s_240mm": true,
+      "size_bytes": 23987,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_07_thighs_pair.3mf",
+      "source_stl": "trex_v8_3_07_thighs_pair.stl",
+      "is_plate": true,
+      "source_tris": 1836,
+      "reloaded_tris": 1836,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        117.04,
+        84.6,
+        15.0
+      ],
+      "max_dim_mm": 117.04,
+      "fits_p1s_240mm": true,
+      "size_bytes": 20579,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_08_tibia_metatarsus_pair.3mf",
+      "source_stl": "trex_v8_3_08_tibia_metatarsus_pair.stl",
+      "is_plate": true,
+      "source_tris": 1036,
+      "reloaded_tris": 1036,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        109.6,
+        136.5,
+        6.4
+      ],
+      "max_dim_mm": 136.5,
+      "fits_p1s_240mm": true,
+      "size_bytes": 12081,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_09_c07arex_linkages_plate.3mf",
+      "source_stl": "trex_v8_3_09_c07arex_linkages_plate.stl",
+      "is_plate": true,
+      "source_tris": 5000,
+      "reloaded_tris": 5000,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        182.67,
+        138.18,
+        5.0
+      ],
+      "max_dim_mm": 182.67,
+      "fits_p1s_240mm": true,
+      "size_bytes": 50341,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_10_feet_pair.3mf",
+      "source_stl": "trex_v8_3_10_feet_pair.stl",
+      "is_plate": true,
+      "source_tris": 5406,
+      "reloaded_tris": 5406,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        126.66,
+        115.0,
+        34.8
+      ],
+      "max_dim_mm": 126.66,
+      "fits_p1s_240mm": true,
+      "size_bytes": 63586,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_11_tail_segments.3mf",
+      "source_stl": "trex_v8_3_11_tail_segments.stl",
+      "is_plate": true,
+      "source_tris": 4764,
+      "reloaded_tris": 4764,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        198.04,
+        143.89,
+        44.3
+      ],
+      "max_dim_mm": 198.04,
+      "fits_p1s_240mm": true,
+      "size_bytes": 48780,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_12_belly_tray.3mf",
+      "source_stl": "trex_v8_3_12_belly_tray.stl",
+      "is_plate": true,
+      "source_tris": 460,
+      "reloaded_tris": 460,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        122.0,
+        58.0,
+        18.2
+      ],
+      "max_dim_mm": 122.0,
+      "fits_p1s_240mm": true,
+      "size_bytes": 5161,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_13_hip_gears.3mf",
+      "source_stl": "trex_v8_3_13_hip_gears.stl",
+      "is_plate": true,
+      "source_tris": 5152,
+      "reloaded_tris": 5152,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        87.68,
+        69.68,
+        10.0
+      ],
+      "max_dim_mm": 87.68,
+      "fits_p1s_240mm": true,
+      "size_bytes": 54916,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_14_gearbox_cheeks.3mf",
+      "source_stl": "trex_v8_3_14_gearbox_cheeks.stl",
+      "is_plate": true,
+      "source_tris": 1346,
+      "reloaded_tris": 1346,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        170.2,
+        33.2,
+        59.6
+      ],
+      "max_dim_mm": 170.2,
+      "fits_p1s_240mm": true,
+      "size_bytes": 14468,
+      "pass": true
+    },
+    {
+      "file": "trex_v8_3_assembled.3mf",
+      "source_stl": "trex_v8_3_assembled.stl",
+      "is_plate": false,
+      "source_tris": 104802,
+      "reloaded_tris": 104802,
+      "tris_match": true,
+      "is_watertight": true,
+      "bbox_mm": [
+        699.18,
+        189.73,
+        259.69
+      ],
+      "max_dim_mm": 699.18,
+      "fits_p1s_240mm": false,
+      "size_bytes": 1845266,
+      "pass": true
+    }
+  ]
+}

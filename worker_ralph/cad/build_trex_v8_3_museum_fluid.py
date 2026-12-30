@@ -1034,7 +1034,7 @@ def render_v8_3_preview_png(posed: Dict[str, trimesh.Trimesh], bed_shift_mm: Lis
         820,
         full_xlim,
         full_zlim,
-        "T-REX v8.3 (MUSEUM FLUID — 13/15 @ 100% DFM) — SIDE PROFILE",
+        "T-REX v8.3 (MUSEUM FLUID - 13/15 @ 100% DFM) - SIDE PROFILE",
         "Upright Skull (<8.5% OH) | 52-deg Teardrop Ribs (<7.5% OH) | 22-deg Belly Keel | Arm Sway + Toe-Off",
     )
     p_right = _render_panel(
