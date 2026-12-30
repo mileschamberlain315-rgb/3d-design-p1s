@@ -158,7 +158,9 @@
   function buildHardwareOverlay(THREE, physics) {
     const group = new THREE.Group();
     group.name = "trex_3d_hardware_overlay";
-    const items = (physics && Array.isArray(physics.hardware_masses)) ? physics.hardware_masses : [];
+    const items = (physics && physics.mass && Array.isArray(physics.mass.hardware_breakdown))
+      ? physics.mass.hardware_breakdown
+      : (physics && Array.isArray(physics.hardware_masses) ? physics.hardware_masses : []);
     if (!items.length) return group;
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
