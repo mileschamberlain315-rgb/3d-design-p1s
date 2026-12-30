@@ -2112,26 +2112,25 @@ _TREX_POSE_CACHE_MAX = 24
 
 @app.get("/api/trex_pose_stl")
 def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0):
-    """Return binary STL bytes for an exact posed Lifelike Skeletal T-Rex v7.0 frame (LRU-cached)."""
+    """Return binary STL bytes for an exact posed Walking T-Rex Mech v8.0 (@c07arex Parallel-Linkage Legs) frame (LRU-cached)."""
     from fastapi.responses import Response
     import io, sys
     from pathlib import Path
 
-    cad_dir = str((Path(__file__).resolve().parents[2] / "worker_ralph" / "cad"))
-    if cad_dir not in sys.path:
-        sys.path.insert(0, cad_dir)
+    repo_root = Path(__file__).resolve().parents[2]
+    cad_dir = repo_root / "worker_ralph" / "cad"
+    for p_str in (str(repo_root), str(cad_dir)):
+        if p_str not in sys.path:
+            sys.path.insert(0, p_str)
 
     slot = int(round((float(phase) % 1.0) * 12)) % 12
     sc = round(max(0.3, min(2.0, float(scale))), 3)
-    cache_key = f"{slot}:{sc}"
+    cache_key = f"v8:{slot}:{sc}"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    from build_trex_v7_2_bench_ready import assemble_v7_2_walker, DEFAULT_V7_2_PARAMS
-    p = dict(DEFAULT_V7_2_PARAMS)
-    p["gait_phase"] = slot / 12.0
-    p["scale"] = sc
-    res = assemble_v7_2_walker(p, export_plates=False)
+    from worker_ralph.cad.build_trex_v8_c07arex_leg import build_trex_v8_assembled_at_phase
+    res = build_trex_v8_assembled_at_phase(phase=slot / 12.0, scale=sc)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
