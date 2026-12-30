@@ -611,24 +611,27 @@ def test_10e_fuzz_chat_infill_word_order(client: TestClient):
 
 
 # ---------------------------------------------------------------------------
-# 11. T-Rex v9.1 / v9.0 / v8.3 24-Slot Walk 3D Pose STL Endpoint Regression
+# 11. T-Rex v9.2 / v9.1 / v9.0 / v8.3 24-Slot Walk 3D Pose STL Endpoint Regression
 # ---------------------------------------------------------------------------
 def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     """
     Verify GET /api/trex_pose_stl?phase=0.125&scale=1.0 returns 200 OK with a
     valid non-empty binary STL (len > 84) and that app/main.py prefers
-    `build_trex_v9_1_assembled_at_phase` (falling back to v9.0/v8.3/v8.2) with 24 pose slots.
+    `build_trex_v9_2_assembled_at_phase` (falling back to v9.1/v9.0/v8.3/v8.2) with 24 pose slots.
     """
     import inspect
     from app import main as app_main
 
     assert app_main._TREX_POSE_SLOTS == 24
     src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v92 = src.find("build_trex_v9_2_assembled_at_phase")
     idx_v91 = src.find("build_trex_v9_1_assembled_at_phase")
     idx_v90 = src.find("build_trex_v9_0_assembled_at_phase")
     idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
     idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
-    assert idx_v91 != -1 or idx_v90 != -1 or idx_v83 != -1, "get_trex_pose_stl must reference v9.1, v9.0, or v8.3 pose builder"
+    assert idx_v92 != -1, "get_trex_pose_stl must reference v9.2 pose builder"
+    if idx_v92 != -1 and idx_v91 != -1:
+        assert idx_v92 < idx_v91, "get_trex_pose_stl must prefer v9.2 over v9.1"
     if idx_v91 != -1 and idx_v90 != -1:
         assert idx_v91 < idx_v90, "get_trex_pose_stl must prefer v9.1 over v9.0"
     if idx_v90 != -1 and idx_v83 != -1:
