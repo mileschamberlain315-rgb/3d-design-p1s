@@ -438,8 +438,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Walking T-Rex Mech v12.0",
-            "True Horizontal Balance — No-Side-Gears · 15/15 100% DFM · 72/77 mm Walk/Run",
+            "Walking T-Rex Mech v12.1",
+            "Real 2-Clawed Muscular Arms · 20/20 Walk & Run · 15/15 100% DFM",
             "trex_walking_mech",
             "assembled",
             -5,

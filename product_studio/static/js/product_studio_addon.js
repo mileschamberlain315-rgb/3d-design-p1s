@@ -408,10 +408,10 @@
     spline.position.set(10.0, 24.4, 0);
     g.add(spline);
 
-    // Red anodized 25T aluminum servo horn extending outboard/forward
+    // Red anodized 25T aluminum servo horn dead-centered on the spline shaft (S-DO-01)
     const hornGroup = new THREE.Group();
     hornGroup.name = sideSign < 0 ? "hipHornL" : "hipHornR";
-    hornGroup.position.set(10.0, 25.8, sideSign * 1.2);
+    hornGroup.position.set(10.0, 25.8, 0);
     const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 3.2, 16), hornRedMat);
     hornGroup.add(hornHub);
     const hornArm = new THREE.Mesh(new THREE.BoxGeometry(20.0, 2.8, 6.0), hornRedMat);
@@ -776,11 +776,12 @@
     });
     [-5.8, 5.8].forEach((zOff) => {
       const tCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0, zOff),
-        new THREE.Vector3(-48.0, 4.0, zOff * 0.72),
-        new THREE.Vector3(-100.0, 10.0, zOff * 0.28),
+        new THREE.Vector3(-24.0, 8.0, zOff),
+        new THREE.Vector3(-72.0, 10.0, zOff * 0.72),
+        new THREE.Vector3(-124.0, 12.0, zOff * 0.28),
       ]);
-      tailPulleyGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tCurve, 16, 0.95, 6, false), glowingTendonMat));
+      // Attach braided tail tendons to static frame so ONLY the grooved capstan wheel spins (no helicopter-blade sweep!)
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(tCurve, 16, 0.95, 6, false), glowingTendonMat));
     });
     g.add(tailPulleyGroup);
     g.userData.tailPulley = tailPulleyGroup;
@@ -827,13 +828,17 @@
       if (name.includes("DS3218MG")) {
         const sideSign = name.toLowerCase().includes("right") ? 1 : -1;
         part = buildHVHipServo(THREE, sideSign);
+        // S-DO-01 / S-DONT-01: Mount hip servo sideways so its output spline points
+        // strictly along the lateral hip shaft axis (+/-Z in Three.js) and the horn
+        // spins purely 1-DOF around its local spline axis (rotation.y) in the sagittal plane!
+        part.rotation.x = sideSign * (Math.PI / 2);
         if (part.userData && part.userData.hornGroup) {
           if (sideSign < 0) addonState.servoRig.hipHornL = part.userData.hornGroup;
           else addonState.servoRig.hipHornR = part.userData.hornGroup;
         }
         pushAnchor(
           "hip_servos",
-          "L/R Hip HV Brushless Servo (35 kg·cm)",
+          "L/R Hip HV Brushless Servo (35 kg·cm, 1-DOF Rotary)",
           "#3b82f6",
           p.clone().add(new THREE.Vector3(0, 18 * hwScale, 0))
         );
@@ -850,6 +855,9 @@
         );
       } else if (name.includes("MG90S")) {
         part = buildMG90SMicroServo(THREE);
+        // S-DO-01: Mount MG90S sideways so its output spline points laterally (+Z in Three.js)
+        // and its horn spins purely 1-DOF around its spline axis (local rotation.y) driving the jaw pushrod!
+        part.rotation.x = Math.PI / 2;
         if (part.userData && part.userData.jawHorn) {
           if (!addonState.servoRig.jawHorn || name.toLowerCase().includes("jaw")) {
             addonState.servoRig.jawHorn = part.userData.jawHorn;
@@ -941,20 +949,22 @@
 
     const rig = addonState.servoRig;
     if (rig) {
-      if (rig.hipHornL) rig.hipHornL.rotation.z = hipLDeg * DEG2RAD;
-      if (rig.hipHornR) rig.hipHornR.rotation.z = hipRDeg * DEG2RAD;
-      if (rig.hipAxle) rig.hipAxle.rotation.z = hipLDeg * DEG2RAD;
+      // STRICT 1-DOF ROTARY SERVO RULE (S-DO-01 / S-DONT-01):
+      // Every servo horn spins PURELY around its own local spline axis (rotation.y)!
+      // Zero illegal 2-axis flapping, zero up/down floating through servo housings!
+      if (rig.hipHornL) rig.hipHornL.rotation.y = -hipLDeg * DEG2RAD;
+      if (rig.hipHornR) rig.hipHornR.rotation.y = hipRDeg * DEG2RAD;
+      // S-DO-02: hipAxle is a stationary Ø8 mm steel dead-axle carrying 608ZZ bearings so L & R legs rotate independently 180° out of phase!
       if (rig.neckHorn) {
         rig.neckHorn.rotation.y = neckYawDeg * DEG2RAD;
-        rig.neckHorn.rotation.z = neckPitchDeg * DEG2RAD;
       }
       const jawRad = (jawCycleDeg - 18.0) * 1.15 * DEG2RAD;
       if (Array.isArray(rig.jawHorns) && rig.jawHorns.length > 0) {
         rig.jawHorns.forEach((jh) => {
-          if (jh) jh.rotation.z = jawRad;
+          if (jh) jh.rotation.y = jawRad;
         });
       } else if (rig.jawHorn) {
-        rig.jawHorn.rotation.z = jawRad;
+        rig.jawHorn.rotation.y = jawRad;
       }
       if (rig.tailPulley) rig.tailPulley.rotation.y = tailDeg * DEG2RAD;
     }
@@ -1876,12 +1886,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v12_0_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v12.0 Preview";
-      if (bpName) bpName.textContent = "trex_v12_0_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v12.0 (True Horizontal Balance — No-Side-Gears, 15/15 100% DFM, 72/77 mm Walk/Run)";
+      bpImg.src = "/uploads/trex_v12_1_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v12.1 Preview";
+      if (bpName) bpName.textContent = "trex_v12_1_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v12.1 (Real 2-Clawed Muscular Arms — 20/20 Walk & Run, 15/15 100% DFM)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -1996,7 +2006,7 @@
           modeBtn.type = "button";
           modeBtn.className = physBtn.className;
           modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v12.0 Dual-Gait mode: 🚶 Walk (72 mm stride, -4.61 mm/f) ↔ 🏃 Run (77 mm sprint, -5.94 mm/f)";
+          modeBtn.title = "Toggle T-Rex v12.1 Dual-Gait mode: 🚶 Walk (72 mm stride, -4.61 mm/f) ↔ 🏃 Run (75 mm sprint, -5.79 mm/f, 20/20 STABLE)";
           modeBtn.addEventListener("click", () => {
             const wasPlaying = addonState.walking3D;
             addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";
