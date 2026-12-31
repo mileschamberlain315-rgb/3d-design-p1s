@@ -611,14 +611,14 @@ def test_10e_fuzz_chat_infill_word_order(client: TestClient):
 
 
 # ---------------------------------------------------------------------------
-# 11. T-Rex v13.1 / v13.0 / v12.1 / v12.0 / v11.1 / v11.0 / v10.1 / v10.0 / v9.2 / v9.1 / v9.0 / v8.3 24-Slot Dual-Gait (Walk + Run) Pose STL Regression
+# 11. T-Rex v14.1 / v14.0 / v13.1 / v13.0 / v12.1 / v12.0 / v11.1 / v11.0 / v10.1 / v10.0 / v9.2 / v9.1 / v9.0 / v8.3 24-Slot Dual-Gait (Walk + Run) Pose STL Regression
 # ---------------------------------------------------------------------------
 def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     """
     Verify GET /api/trex_pose_stl?phase=0.125&scale=1.0&mode=walk AND mode=run
     both return 200 OK with valid non-empty binary STLs (len > 84), and that
-    app/main.py prefers `build_trex_v13_1_assembled_at_phase` (falling back to
-    v13.0/v12.1/v12.0/v11.1/v11.0/v10.1/v10.0/v9.2/v9.1/v9.0/v8.3/v8.2) with 24 pose slots and cache >= 72.
+    app/main.py prefers `build_trex_v14_1_assembled_at_phase` (falling back to
+    v14.0/v13.1/v13.0/v12.1/v12.0/v11.1/v11.0/v10.1/v10.0/v9.2/v9.1/v9.0/v8.3/v8.2) with 24 pose slots and cache >= 72.
     """
     import inspect
     from app import main as app_main
@@ -626,6 +626,8 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     assert app_main._TREX_POSE_SLOTS == 24
     assert app_main._TREX_POSE_CACHE_MAX >= 72
     src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v141 = src.find("build_trex_v14_1_assembled_at_phase")
+    idx_v140 = src.find("build_trex_v14_0_assembled_at_phase")
     idx_v131 = src.find("build_trex_v13_1_assembled_at_phase")
     idx_v130 = src.find("build_trex_v13_0_assembled_at_phase")
     idx_v121 = src.find("build_trex_v12_1_assembled_at_phase")
@@ -639,6 +641,11 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     idx_v90 = src.find("build_trex_v9_0_assembled_at_phase")
     idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
     idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
+    assert idx_v141 != -1, "get_trex_pose_stl must reference v14.1 pose builder"
+    if idx_v141 != -1 and idx_v140 != -1:
+        assert idx_v141 < idx_v140, "get_trex_pose_stl must prefer v14.1 over v14.0"
+    if idx_v140 != -1 and idx_v131 != -1:
+        assert idx_v140 < idx_v131, "get_trex_pose_stl must prefer v14.0 over v13.1"
     assert idx_v131 != -1, "get_trex_pose_stl must reference v13.1 pose builder"
     if idx_v131 != -1 and idx_v130 != -1:
         assert idx_v131 < idx_v130, "get_trex_pose_stl must prefer v13.1 over v13.0"

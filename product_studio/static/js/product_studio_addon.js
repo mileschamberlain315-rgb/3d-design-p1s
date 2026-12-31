@@ -1307,7 +1307,7 @@
           <div class="ps-fb-slider-ends"><span>15% X-Ray</span><span>100% Solid Cover</span></div>
         </div>
         <div class="ps-fb-howitworks">
-          <strong>How It Works (v13.1):</strong> Coaxial DS3218MG Hips (X=-12) → Vertical Waist-Swivel MG996R (X=+18) → Triple-Parallelogram Z-Shin → Sculpted 3-Toed Feet
+          <strong>How It Works (v14.1):</strong> Coaxial DS3218MG Hips (X=-12) → Vertical Waist-Swivel MG996R (X=+18) → 45° Cam-Slot Foot-Pitch + Plantar Toe-Curl Hooks → Zero Body X-Surge
         </div>
       `;
       container.appendChild(legendCard);
@@ -1560,18 +1560,18 @@
     modal.id = "ps-cloth-view-modal";
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-label", "T-Rex v13.1 Cloth-Finished 3D Render Preview");
+    modal.setAttribute("aria-label", "T-Rex v14.1 Cloth-Finished 3D Render Preview");
     modal.innerHTML = `
       <div class="ps-cloth-card">
         <div class="ps-cloth-hdr">
-          <span class="ps-cloth-title">🦖 T-Rex v13.1 — Cloth-Finished Skin Render Preview</span>
+          <span class="ps-cloth-title">🦖 T-Rex v14.1 — Cloth-Finished Skin Render Preview</span>
           <button type="button" id="ps-cloth-close-btn" class="ps-cloth-close" title="Close preview (Esc)">✕ Close</button>
         </div>
         <div class="ps-cloth-media">
-          <img class="ps-cloth-img" src="/uploads/trex_v13_0_cloth_finished_render.jpg" alt="T-Rex v13.1 Cloth-Finished 3D Render" />
+          <img class="ps-cloth-img" src="/uploads/trex_v13_0_cloth_finished_render.jpg" alt="T-Rex v14.1 Cloth-Finished 3D Render" />
         </div>
         <div class="ps-cloth-caption">
-          <strong>Tailored Cloth-Skin Draping (v13.1):</strong> The stretch-textured cloth skin drapes seamlessly over the beefy <strong>v13.1 coaxial-driven moving legs</strong>, clears the <strong>sculpted 3-toed zero-skate feet</strong>, and flexes naturally across the <strong>vertical waist-swivel rib cage</strong> (±7.5° Walk / ±11.5° Run) while concealing the internal DS3218MG hip &amp; MG996R waist servos.
+          <strong>Tailored Cloth-Skin Draping (v14.1):</strong> The stretch-textured cloth skin drapes seamlessly over the beefy <strong>v14.1 coaxial-driven moving legs</strong> and <strong>organic boat-hull underbelly</strong>, clears the <strong>45° articulated bird-of-prey feet</strong>, and flexes naturally across the <strong>vertical waist-swivel rib cage</strong> (±7.5° Walk / ±11.5° Run) while concealing the internal DS3218MG hip &amp; MG996R waist servos.
         </div>
       </div>
     `;
@@ -2146,12 +2146,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v13_1_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v13.1 Preview";
-      if (bpName) bpName.textContent = "trex_v13_1_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v13.1 (True 2-Piece Waist-Swivel · Coaxial Servos · Sculpted 3D Feet · Beefy Cloth-Ready Legs · UNTESTED)";
+      bpImg.src = "/uploads/trex_v14_1_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v14.1 Preview";
+      if (bpName) bpName.textContent = "trex_v14_1_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v14.1 (45° Articulated Feet · Zero Body X-Surge · Organic Underbelly · True 2-Piece Waist-Swivel · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v13_1_preview") || o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v14_1_preview") || o.value.includes("trex_v13_1_preview") || o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -2245,7 +2245,7 @@
       clothBtn.type = "button";
       clothBtn.className = physBtn.className;
       clothBtn.textContent = "🦖 Cloth View";
-      clothBtn.title = "Preview the photorealistic finished cloth-skinned T-Rex v13.1 render";
+      clothBtn.title = "Preview the photorealistic finished cloth-skinned T-Rex v14.1 render";
       clothBtn.addEventListener("click", () => {
         setClothViewModalOpen(!addonState.clothModalOpen);
       });
@@ -2290,7 +2290,7 @@
           modeBtn.type = "button";
           modeBtn.className = physBtn.className;
           modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v13.1 Dual-Gait mode: 🚶 Walk (72 mm stride, 14.9° waist swivel) ↔ 🏃 Run (75 mm sprint, 22.9° waist swivel, 20/20 STABLE)";
+          modeBtn.title = "Toggle T-Rex v14.1 Dual-Gait mode: 🚶 Walk (45° feet, 0 mm X-surge, 14.9° waist swivel) ↔ 🏃 Run (45° feet, 22.9° waist swivel, 20/20 STABLE)";
           modeBtn.addEventListener("click", () => {
             const wasPlaying = addonState.walking3D;
             addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";

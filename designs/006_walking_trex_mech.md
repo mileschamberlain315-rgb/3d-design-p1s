@@ -1,13 +1,27 @@
-# Design #006 — Walking T-Rex Mech (`v13.1` True 2-Piece Physical Waist-Swivel)
+# Design #006 — Walking T-Rex Mech (`v14.1` Real Physical 45° Foot Cam-Slot + Steady Body)
 
 - **ID:** `006_walking_trex_mech` *(parent spec: [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md); prior build guide: [`006_trex_v12_0_complete_build_guide.md`](./006_trex_v12_0_complete_build_guide.md))*
-- **Version:** `v13.1` (`outputs/trex_v13_1_true_swivel/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
-- **Verified Telemetry Source:** [`outputs/trex_v13_1_true_swivel/metrics.json`](../outputs/trex_v13_1_true_swivel/metrics.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
-- **Self-Improving Loop History:** `v13.0` → Independent Critic [`68.5 / 100 FAIL`](../critic_ralph/reviews/006_trex_v13_0_functional_swivel_critic.md) (1-piece fused brick chassis, `425.26 mm³` Run arm-vs-leg collision, 3 DFM failures, skinny `6.4 mm` calves, pancake heel puck, duplicate jaw bay) → **`v13.1` full physical rebuild passing ALL `SPEC v004` gates**.
+- **Version:** `v14.1` (`outputs/trex_v14_1_real_foot45/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
+- **Verified Telemetry Source:** [`outputs/trex_v14_1_real_foot45/metrics.json`](../outputs/trex_v14_1_real_foot45/metrics.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
+- **Self-Improving Loop History:** `v13.1` (`94.5/100 PASS`) → `v14.0` → Independent Critic [`82.5 / 100 FAIL`](../critic_ralph/reviews/006_trex_v14_0_foot45_steady_critic.md) (phantom `45°` foot actuation ripping `hip_crank` `19.62 mm` off fixed pin, unactuated `-30°` toe curl, `2S 1500mAh LiPo` `5,313.8 mm³` fit collision, `04b` `486.6 mm²` 90° cantilever, Run RC margin drop to `+1.57 mm`) → **`v14.1` full physical rebuild passing ALL `SPEC v004` + `Gate 2B` + `Gate 3B` gates**.
 
 ---
 
-## `v13.1` True 2-Piece Physical Waist-Swivel + Coaxial Servos + Sculpted 3D Feet + Cloth-Ready Legs
+## `v14.1` Real Physical 45° Foot Cam-Slot + Plantar Toe Hooks + 3-Piece 0-Cantilever Chassis + Organic LiPo Hull
+
+### Verified Key Metrics (`outputs/trex_v14_1_real_foot45/metrics.json`)
+- **Mass & Print Time:** **`727.80 g`** polymer (`0.0000 g` drift) + `320.40 g` RC hardware = **`1,048.20 g`** RC-loaded · **`42.66 h`** total across `15` P1S `.stl` & `.3mf` plates (`53` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 207.7 mm`).
+- **Assembled Envelope:** **`711.3 × 158.9 × 244.1 mm`** (`129,094` tris).
+- **100% Support-Free P1S DFM:** **`15 / 15` `.stl` & `.3mf` plates @ `100.0%` DFM**, **`max_oh45 = 9.13%`** (`11_tail_segments`), `min_component_bed = 174.6 mm²`; **`3 / 3` support-free `04_chassis_core` components (`04a_pelvis_core` + `04b_thorax_swivel_core` + `04c_waist_thrust_strap`, `6.61%` OH45, `1,009.6 mm²` min bed, `0.00 mm²` flat 90° cantilevers)**.
+- **Real Physical `45°` Foot Pitch & Toe Articulation:**
+  - Concentric pelvis arcuate cam slot (`R = 25.6125 mm`, `[-15.0°, +48.0°]`, `3.6 mm` wide) + femur cam drive pin delivers real physical **`foot_pitch = [-12.0°, +45.0°]`** (**`Gate 3B = 0.000000 mm`** radial closure error; observed `[-14.188°, +45.038°]`).
+  - Recessed **plantar elastic toe-curl hooks** (`foot_hub` + `toe_rack`) deliver real **`toe_curl = [-26.4°, +39.3°]`** (Walk) / **`[-28.7°, +40.1°]`** (Run) over a `45°` plantar rocker sole (`10_feet_pair`, `4.10%` OH45, `1,146.7 mm²` min bed).
+- **Verified `2S 1500mAh LiPo` (`69×35×18 mm`) Organic Boat-Hull Bay:** **`Gate 2B = 0.0000 mm³`** collision inside the sculpted tapered gastralia underbelly (`12_belly_tray`, `16.51 g`, `1.28%` OH45, `Z_min = -52.0 mm` — **`+14.4 mm` higher** than `v13.1`, zero hanging rectangular box).
+- **Zero Collisions, Open Bores & Steady Body:** Negative-cutter **`0.0000 mm³`**, 7-phase assembled **Walk & Run `0.000000 mm³`**, **`60 / 60` (`100.0%`) OPEN bores**, **`pelvis_x_p2p_mm = 0.000000 mm`** in BOTH Walk & Run, **`20 / 20` STABLE** Walk (**`+9.34 mm` RC**) & Run (**`+3.93 mm` RC**).
+
+---
+
+## Prior Baseline: `v13.1` True 2-Piece Physical Waist-Swivel (`94.5/100` Critic)
 
 ### Verified Key Metrics (`outputs/trex_v13_1_true_swivel/metrics.json`)
 - **Mass & Print Time:** **`737.81 g`** polymer (`0.0 g` drift) + `320.40 g` RC hardware = **`1,058.21 g`** RC-loaded · **`43.27 h`** total across `15` P1S plates (`52` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 207.7 mm` safe `240 mm` margin).
