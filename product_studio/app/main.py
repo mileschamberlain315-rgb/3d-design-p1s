@@ -2126,70 +2126,34 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         if p_str not in sys.path:
             sys.path.insert(0, p_str)
 
-    try:
-        from worker_ralph.cad.build_trex_v11_1_thick_final import (
-            build_trex_v11_1_assembled_at_phase as _pose_builder,
-        )
-        ver_tag = "v11.1"
-    except Exception:
+    import importlib
+
+    _pose_builder = None
+    ver_tag = "v8.0"
+    _candidates = [
+        ("worker_ralph.cad.build_trex_v12_0_true_balance", "build_trex_v12_0_assembled_at_phase", "v12.0"),
+        ("worker_ralph.cad.build_trex_v11_1_thick_final", "build_trex_v11_1_assembled_at_phase", "v11.1"),
+        ("worker_ralph.cad.build_trex_v11_0_thick_apex", "build_trex_v11_0_assembled_at_phase", "v11.0"),
+        ("worker_ralph.cad.build_trex_v10_1_living_sculpted", "build_trex_v10_1_assembled_at_phase", "v10.1"),
+        ("worker_ralph.cad.build_trex_v10_0_living_apex", "build_trex_v10_0_assembled_at_phase", "v10.0"),
+        ("worker_ralph.cad.build_trex_v9_2_pleo_apex", "build_trex_v9_2_assembled_at_phase", "v9.2"),
+        ("worker_ralph.cad.build_trex_v9_1_pleo_organic", "build_trex_v9_1_assembled_at_phase", "v9.1"),
+        ("worker_ralph.cad.build_trex_v9_0_pleo_shrouded", "build_trex_v9_0_assembled_at_phase", "v9.0"),
+        ("worker_ralph.cad.build_trex_v8_3_museum_fluid", "build_trex_v8_3_assembled_at_phase", "v8.3"),
+        ("worker_ralph.cad.build_trex_v8_2_sculpted_fluid", "build_trex_v8_2_assembled_at_phase", "v8.2"),
+        ("worker_ralph.cad.build_trex_v8_1_proportions_fluid", "build_trex_v8_1_assembled_at_phase", "v8.1"),
+        ("worker_ralph.cad.build_trex_v8_c07arex_leg", "build_trex_v8_assembled_at_phase", "v8.0"),
+    ]
+    for _mod_name, _fn_name, _tag in _candidates:
         try:
-            from worker_ralph.cad.build_trex_v11_0_thick_apex import (
-                build_trex_v11_0_assembled_at_phase as _pose_builder,
-            )
-            ver_tag = "v11.0"
+            _mod = importlib.import_module(_mod_name)
+            _pose_builder = getattr(_mod, _fn_name)
+            ver_tag = _tag
+            break
         except Exception:
-            try:
-                from worker_ralph.cad.build_trex_v10_1_living_sculpted import (
-                    build_trex_v10_1_assembled_at_phase as _pose_builder,
-                )
-                ver_tag = "v10.1"
-            except Exception:
-                try:
-                    from worker_ralph.cad.build_trex_v10_0_living_apex import (
-                        build_trex_v10_0_assembled_at_phase as _pose_builder,
-                    )
-                    ver_tag = "v10.0"
-                except Exception:
-                    try:
-                        from worker_ralph.cad.build_trex_v9_2_pleo_apex import (
-                            build_trex_v9_2_assembled_at_phase as _pose_builder,
-                        )
-                        ver_tag = "v9.2"
-                    except Exception:
-                        try:
-                            from worker_ralph.cad.build_trex_v9_1_pleo_organic import (
-                                build_trex_v9_1_assembled_at_phase as _pose_builder,
-                            )
-                            ver_tag = "v9.1"
-                        except Exception:
-                            try:
-                                from worker_ralph.cad.build_trex_v9_0_pleo_shrouded import (
-                                    build_trex_v9_0_assembled_at_phase as _pose_builder,
-                                )
-                                ver_tag = "v9.0"
-                            except Exception:
-                                try:
-                                    from worker_ralph.cad.build_trex_v8_3_museum_fluid import (
-                                        build_trex_v8_3_assembled_at_phase as _pose_builder,
-                                    )
-                                    ver_tag = "v8.3"
-                                except Exception:
-                                    try:
-                                        from worker_ralph.cad.build_trex_v8_2_sculpted_fluid import (
-                                            build_trex_v8_2_assembled_at_phase as _pose_builder,
-                                        )
-                                        ver_tag = "v8.2"
-                                    except Exception:
-                                        try:
-                                            from worker_ralph.cad.build_trex_v8_1_proportions_fluid import (
-                                                build_trex_v8_1_assembled_at_phase as _pose_builder,
-                                            )
-                                            ver_tag = "v8.1"
-                                        except Exception:
-                                            from worker_ralph.cad.build_trex_v8_c07arex_leg import (
-                                                build_trex_v8_assembled_at_phase as _pose_builder,
-                                            )
-                                            ver_tag = "v8.0"
+            continue
+    if _pose_builder is None:
+        raise HTTPException(status_code=500, detail="No T-Rex pose builder module available")
 
     slot = int(round((float(phase) % 1.0) * float(_TREX_POSE_SLOTS))) % _TREX_POSE_SLOTS
     sc = round(max(0.3, min(2.0, float(scale))), 3)
@@ -2197,7 +2161,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("v11.1", "v11.0", "v10.1", "v10.0"):
+    if ver_tag in ("v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
     else:
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)

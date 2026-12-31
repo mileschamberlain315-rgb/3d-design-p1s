@@ -164,7 +164,7 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 Thick Apex Final T-Rex v11.1 (15 Plates/.3mf · 15/15 @ 100% DFM · Walk +9.31 / Run +5.29 mm · 97.0/100 · UNTESTED)</option>
+        <option value="006">🦖 #006 True Horizontal Balance T-Rex v12.0 (Direct-Drive No-Side-Gears · 15/15 @ 100% DFM · 794.40 g · 72/77 mm Strides · 97.0/100 · UNTESTED)</option>
         <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.2)</option>
         <option value="008">⛰️ #008 1/10 RC Crawler Flex Ramp &amp; Bridge (v1.0)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
@@ -240,11 +240,12 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Thick Apex Final T-Rex — Parameter Diff (v1.0 → v11.1 · SPEC v004)</h3>
-        <div class="diff-row"><span>Dual-Gait Walk &amp; Run Motion</span><span style="color:var(--ok);">20/20 STABLE in BOTH Walk (+9.31 mm RC · 59.5 mm p2p / -3.81 mm/f zero-skate) &amp; Run (+5.29 mm RC · 63.5 mm p2p / -4.90 mm/f · 35.56 mm lift · ±12° arms · 0.000000 mm closure)</span></div>
-        <div class="diff-row"><span>100% Support-Free DFM (15 Plates)</span><span style="color:var(--ok);">15/15 wt &amp; .3mf · 15/15 (100.0%!) support-free @ 100.0% DFM · 830.63 g (0.0000 g drift) · 01_skull 4.85% OH / 1,700.4 mm² bed · 0.0000 mm³ cut+pos · 47/47 OPEN</span></div>
+        <h3>#006 True Horizontal Balance T-Rex — Parameter Diff (v1.0 → v12.0 · SPEC v004)</h3>
+        <div class="diff-row"><span>Direct-Drive 1:1 &amp; Horizontal Balance</span><span style="color:var(--ok);">ZERO side gear pods (184.6 → 155.0 mm width) · Internal coaxial couplers (Pl. 13) + flush 608ZZ caps (Pl. 14) · Level +2.08° head &amp; horizontal straight-back tail</span></div>
+        <div class="diff-row"><span>Dual-Gait Walk &amp; Run Strides</span><span style="color:var(--ok);">20/20 STABLE Walk (+8.67 mm RC · 72.0 mm p2p / -4.62 mm/f · 28.37 mm lift) &amp; Run (+0.37 mm RC · 77.0 mm p2p / -5.95 mm/f · 37.49 mm lift · ±14° arms · 0.000000 mm closure)</span></div>
+        <div class="diff-row"><span>100% Support-Free DFM (15 Plates)</span><span style="color:var(--ok);">15/15 wt &amp; .3mf · 15/15 (100.0%!) support-free @ 100.0% DFM · 794.40 g (0.0000 g drift) · 01_skull 4.88% OH / 1,640.7 mm² bed · 0.0000 mm³ cut+pos · 45/45 OPEN</span></div>
         <div class="diff-row"><span>Critic 200-Rule Score</span><span style="color:var(--accent-bright);">79.5/100 → 97.0/100 (REVISE · Coupon Ready · UNTESTED)</span></div>
-        <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">🔧 Full Build X-Ray &amp; 24-FPS Walk/Run 3D · Meta-Critic 10/10 (100.0%) · SPEC v004</span></div>
+        <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">Live Animated 3D Servos + 🔧 Full Build X-Ray · 24-FPS Walk/Run 3D · Meta-Critic 10/10 (100.0%) · SPEC v004</span></div>
       </div>
     </section>
 
@@ -283,7 +284,7 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"Thick Apex Final T-Rex v11.1 (DX8)", stage:"04_test_print", verdict:"REVISE", score:"97.0/100", status:"UNTESTED", est:"830.63 g (15/15 wt & .3mf, 15/15 @ 100% DFM support-free, 01_skull 4.85% OH, 47/47 OPEN, 20/20 STABLE Walk +9.31 mm & Run +5.29 mm RC)" },
+  { id:"006", title:"True Horizontal Balance T-Rex v12.0 (Direct-Drive)", stage:"04_test_print", verdict:"REVISE", score:"97.0/100", status:"UNTESTED", est:"794.40 g (15/15 wt & .3mf, 15/15 @ 100% DFM support-free, 155.0 mm width ZERO side gears, 72/77 mm strides, 45/45 OPEN, 20/20 STABLE Walk +8.67 mm & Run +0.37 mm RC)" },
   { id:"007", title:"1/10 RC Articulated Engine Hoist v1.2", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"122.2 g hoist / 141.2 g w/ coupon (3/3 wt, 0.0000 mm³)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
   { id:"002", title:"1/10 RC Crawler Garage v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"198.93 g (183.48 g excl. coupon, 5 STLs)" },
