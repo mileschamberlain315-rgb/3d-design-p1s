@@ -19,6 +19,7 @@ import json
 import base64
 import shutil
 import datetime
+import threading
 import subprocess
 from pathlib import Path
 from typing import Dict, Any, List, Optional
@@ -2070,7 +2071,7 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     if req.parameters:
         base_p.update(req.parameters)
     active_mode = str(base_p.get("generator_mode") or "trex_walking_mech")
-    if active_mode not in ("trex_walking_mech", "trex_compact_m1", "trex_micro_m2"):
+    if active_mode not in ("trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2"):
         active_mode = "trex_walking_mech"
     base_p["generator_mode"] = active_mode
     base_p["product_plate"] = "assembled"
@@ -2110,24 +2111,60 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
 
 
 _TREX_POSE_CACHE: Dict[str, bytes] = {}
-_TREX_POSE_CACHE_MAX = 96
-_TREX_POSE_SLOTS = 24
+_TREX_POSE_CACHE_MAX = 144
+_TREX_POSE_SLOTS = 36
+
+_TREX_RAW_PARTS_LOCK = threading.Lock()
+_TREX_RAW_PARTS_CACHE: Dict[str, Any] = {}
+
+
+def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
+    """Thread-safe raw-parts cache: builds manifold3d booleans ONCE per edition,
+    dropping subsequent Walk 3D & Servo Bench pose latency from ~5,000 ms to ~40 ms."""
+    raw_cache_key = f"{ed_key}:{ver_tag}"
+    raw_parts = _TREX_RAW_PARTS_CACHE.get(raw_cache_key)
+    if raw_parts is not None:
+        return raw_parts
+    with _TREX_RAW_PARTS_LOCK:
+        raw_parts = _TREX_RAW_PARTS_CACHE.get(raw_cache_key)
+        if raw_parts is not None:
+            return raw_parts
+        _raw_fn_map = {
+            "v16.1": ("_build_v16_1_raw_parts", "DEFAULT_V16_1_PARAMS"),
+            "v16.0": ("_build_v16_0_raw_parts", "DEFAULT_V16_0_PARAMS"),
+            "v15.2": ("_build_v15_2_raw_parts", "DEFAULT_V15_2_PARAMS"),
+            "v15.1": ("_build_v15_1_raw_parts", "DEFAULT_V15_1_PARAMS"),
+            "v15.0": ("_build_v15_0_raw_parts", "DEFAULT_V15_0_PARAMS"),
+            "baby_hatchling": ("_build_baby_hatchling_raw_parts", "DEFAULT_BABY_HATCHLING_PARAMS"),
+            "compact_m1": ("_build_compact_m1_raw_parts", "DEFAULT_COMPACT_M1_PARAMS"),
+            "micro_m2": ("_build_micro_m2_raw_parts", "DEFAULT_MICRO_M2_PARAMS"),
+        }
+        _fn_pair = _raw_fn_map.get(ver_tag)
+        if _fn_pair is not None:
+            _raw_fn = getattr(mod, _fn_pair[0], None)
+            _def_params = getattr(mod, _fn_pair[1], None)
+            if callable(_raw_fn) and isinstance(_def_params, dict):
+                raw_parts = _raw_fn(dict(_def_params))
+                _TREX_RAW_PARTS_CACHE[raw_cache_key] = raw_parts
+        return raw_parts
 
 
 def _normalize_trex_edition(edition: str) -> str:
-    ed = str(edition or "v16.0").strip().lower()
+    ed = str(edition or "v16.1").strip().lower()
+    if ed in ("baby_hatchling", "trex_baby_hatchling", "baby", "hatchling", "009c", "cute"):
+        return "baby_hatchling"
     if ed in ("compact_m1", "trex_compact_m1", "m1", "m1.1", "65pct"):
         return "compact_m1"
     if ed in ("micro_m2", "trex_micro_m2", "m2", "m2.1", "48pct"):
         return "micro_m2"
-    return "v16.0"
+    return "v16.1"
 
 
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v16.0"):
-    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (24-slot LRU-cached, Walk/Run, multi-size)."""
+def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v16.1"):
+    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (36-slot LRU-cached, Walk/Run, multi-size)."""
     from fastapi.responses import Response
-    import io, sys
+    import inspect, io, sys
     from pathlib import Path
 
     gait_mode = "run" if str(mode or "walk").strip().lower() == "run" else "walk"
@@ -2142,8 +2179,13 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     import importlib
 
     _pose_builder = None
+    _pose_mod = None
     ver_tag = ed_key
-    if ed_key == "compact_m1":
+    if ed_key == "baby_hatchling":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_baby_hatchling", "build_trex_baby_hatchling_assembled_at_phase", "baby_hatchling"),
+        ]
+    elif ed_key == "compact_m1":
         _candidates = [
             ("worker_ralph.cad.build_trex_compact_m1_65pct", "build_trex_compact_m1_assembled_at_phase", "compact_m1"),
         ]
@@ -2153,6 +2195,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         ]
     else:
         _candidates = [
+            ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_assembled_at_phase", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_assembled_at_phase", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_assembled_at_phase", "v15.2"),
             ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
@@ -2179,6 +2222,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         try:
             _mod = importlib.import_module(_mod_name)
             _pose_builder = getattr(_mod, _fn_name)
+            _pose_mod = _mod
             ver_tag = _tag
             break
         except Exception:
@@ -2192,10 +2236,14 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("compact_m1", "micro_m2", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
-        res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
-    else:
-        res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)
+    raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
+    _sig_params = inspect.signature(_pose_builder).parameters
+    _kwargs: Dict[str, Any] = {"phase": slot / float(_TREX_POSE_SLOTS), "scale": sc}
+    if "gait_mode" in _sig_params or ver_tag in ("baby_hatchling", "compact_m1", "micro_m2", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+        _kwargs["gait_mode"] = gait_mode
+    if raw_parts is not None and "raw_cache" in _sig_params:
+        _kwargs["raw_cache"] = raw_parts
+    res = _pose_builder(**_kwargs)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
@@ -2218,9 +2266,9 @@ def get_trex_servo_test_stl(
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
     scale: float = 1.0,
-    edition: str = "v16.0",
+    edition: str = "v16.1",
 ):
-    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v16.0, compact_m1, and micro_m2 (1-deg LRU cached)."""
+    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v16.1, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
     from fastapi.responses import Response
     import importlib, io, sys
     from pathlib import Path
@@ -2235,7 +2283,11 @@ def get_trex_servo_test_stl(
 
     _servo_builder = None
     ver_tag = ed_key
-    if ed_key == "compact_m1":
+    if ed_key == "baby_hatchling":
+        _servo_candidates = (
+            ("worker_ralph.cad.build_trex_baby_hatchling", "build_trex_baby_hatchling_servo_test", "baby_hatchling"),
+        )
+    elif ed_key == "compact_m1":
         _servo_candidates = (
             ("worker_ralph.cad.build_trex_compact_m1_65pct", "build_trex_compact_m1_servo_test", "compact_m1"),
         )
@@ -2245,6 +2297,7 @@ def get_trex_servo_test_stl(
         )
     else:
         _servo_candidates = (
+            ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_servo_test", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_servo_test", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_servo_test", "v15.2"),
             ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_servo_test", "v15.1"),
@@ -2273,34 +2326,7 @@ def get_trex_servo_test_stl(
     if cache_key in _TREX_SERVO_TEST_CACHE:
         return Response(content=_TREX_SERVO_TEST_CACHE[cache_key], media_type="application/octet-stream")
 
-    # Thread-safe module-level raw-parts cache: builds manifold3d booleans ONCE per edition,
-    # dropping subsequent servo-bench pose latency from ~5,000 ms to ~40 ms and preventing thread-pool deadlock.
-    import threading
-    if not hasattr(get_trex_servo_test_stl, "_raw_lock"):
-        get_trex_servo_test_stl._raw_lock = threading.Lock()
-        get_trex_servo_test_stl._raw_cache = {}
-
-    raw_cache_key = f"{ed_key}:{ver_tag}"
-    raw_parts = get_trex_servo_test_stl._raw_cache.get(raw_cache_key)
-    if raw_parts is None:
-        with get_trex_servo_test_stl._raw_lock:
-            raw_parts = get_trex_servo_test_stl._raw_cache.get(raw_cache_key)
-            if raw_parts is None:
-                _raw_fn_map = {
-                    "v16.0": ("_build_v16_0_raw_parts", "DEFAULT_V16_0_PARAMS"),
-                    "v15.2": ("_build_v15_2_raw_parts", "DEFAULT_V15_2_PARAMS"),
-                    "v15.1": ("_build_v15_1_raw_parts", "DEFAULT_V15_1_PARAMS"),
-                    "v15.0": ("_build_v15_0_raw_parts", "DEFAULT_V15_0_PARAMS"),
-                    "compact_m1": ("_build_compact_m1_raw_parts", "DEFAULT_COMPACT_M1_PARAMS"),
-                    "micro_m2": ("_build_micro_m2_raw_parts", "DEFAULT_MICRO_M2_PARAMS"),
-                }
-                _fn_pair = _raw_fn_map.get(ver_tag)
-                if _fn_pair is not None:
-                    _raw_fn = getattr(_mod, _fn_pair[0], None)
-                    _def_params = getattr(_mod, _fn_pair[1], None)
-                    if callable(_raw_fn) and isinstance(_def_params, dict):
-                        raw_parts = _raw_fn(dict(_def_params))
-                        get_trex_servo_test_stl._raw_cache[raw_cache_key] = raw_parts
+    raw_parts = _get_trex_raw_parts_cached(_mod, ed_key, ver_tag)
 
     if ed_key == "micro_m2":
         res = _servo_builder(

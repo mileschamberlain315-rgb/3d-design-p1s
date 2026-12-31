@@ -14,12 +14,14 @@
 
   const TREX_MODES = new Set([
     "trex_walking_mech",
+    "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
   ]);
 
   const PRODUCT_MODES = new Set([
     "trex_walking_mech",
+    "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
     "rc_engine_hoist",
@@ -35,13 +37,14 @@
 
   function getTrexEdition(buildReport) {
     const mode = buildReport && buildReport.generator_mode;
+    if (mode === "trex_baby_hatchling") return "baby_hatchling";
     if (mode === "trex_compact_m1") return "compact_m1";
     if (mode === "trex_micro_m2") return "micro_m2";
-    return "v16.0";
+    return "v16.1";
   }
 
-  const WALK_FRAME_COUNT = 24;
-  const WALK_MODE_HZ = { walk: 1.5, run: 2.4 };
+  const WALK_FRAME_COUNT = 36;
+  const WALK_MODE_HZ = { walk: 30.0 / 36.0, run: 42.0 / 36.0 };
   const WALK_SPEED_STEPS = [0.5, 1.0, 1.5];
 
   const addonState = {
@@ -613,10 +616,11 @@
         } else {
           addonState.walkLastFrameTs += frameIntervalMs;
         }
-        const frameIdx = addonState.walkIdx % addonState.walkFrames.length;
+        const walkTotalFrames = addonState.walkFrames.length || WALK_FRAME_COUNT;
+        const frameIdx = addonState.walkIdx % walkTotalFrames;
         const geo = addonState.walkFrames[frameIdx];
-        addonState.walkIdx = (addonState.walkIdx + 1) % addonState.walkFrames.length;
-        updateAnimatedServos(frameIdx / WALK_FRAME_COUNT, addonState.walkMode);
+        addonState.walkIdx = (addonState.walkIdx + 1) % walkTotalFrames;
+        updateAnimatedServos(frameIdx / walkTotalFrames, addonState.walkMode);
         if (geo && addonState.walkMesh) {
           addonState.walkMesh.geometry = geo;
           syncActiveMeshSkin(addonState.walkMesh);
@@ -817,20 +821,22 @@
     spline.position.set(10.0, 24.4, 0);
     g.add(spline);
 
-    // Red anodized 25T aluminum servo horn dead-centered on the spline shaft (S-DO-01)
+    // Red anodized 25T aluminum servo horn dead-centered on the spline shaft (S-DO-01),
+    // aligned vertically downward along the femur axis (local sideSign * Z => world -Y)
+    // so both the servo horn and femur drive crank rotate 1:1 with the translucent femurs.
     const hornGroup = new THREE.Group();
     hornGroup.name = sideSign < 0 ? "hipHornL" : "hipHornR";
     hornGroup.position.set(10.0, 25.8, 0);
     const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 3.2, 16), hornRedMat);
     hornGroup.add(hornHub);
-    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(20.0, 2.8, 6.0), hornRedMat);
-    hornArm.position.set(9.0, 0, 0);
+    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(6.0, 2.8, 20.0), hornRedMat);
+    hornArm.position.set(0, 0, sideSign * 9.0);
     hornGroup.add(hornArm);
     const hornScrew = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 3.8, 12), steelMat);
     hornGroup.add(hornScrew);
-    [6.5, 11.5, 16.5].forEach((hx) => {
+    [6.5, 11.5, 16.5].forEach((hz) => {
       const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 3.2, 10), botCapMat);
-      hole.position.set(hx, 0, 0);
+      hole.position.set(0, 0, sideSign * hz);
       hornGroup.add(hole);
     });
     // Metallic stepped coupler sleeve + femur drive crank arm coaxially coupled to spinning horn
@@ -840,11 +846,11 @@
     const couplerCollar = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 2.2, 18), gunmetalMat);
     couplerCollar.position.set(0, 7.6, 0);
     hornGroup.add(couplerCollar);
-    const femurCrank = new THREE.Mesh(new THREE.BoxGeometry(26.0, 3.4, 7.2), steelMat);
-    femurCrank.position.set(11.0, 8.2, 0);
+    const femurCrank = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.4, 26.0), steelMat);
+    femurCrank.position.set(0, 8.2, sideSign * 11.0);
     hornGroup.add(femurCrank);
     const femurPin = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 6.5, 12), brassMat);
-    femurPin.position.set(21.5, 9.4, 0);
+    femurPin.position.set(0, 9.4, sideSign * 21.5);
     hornGroup.add(femurPin);
 
     g.add(hornGroup);
@@ -1386,7 +1392,7 @@
   }
 
   const SERVO_BENCH_DEFS_BY_EDITION = {
-    "v16.0": [
+    "v16.1": [
       {
         id: "l_hip",
         label: "L-Hip",
@@ -1411,10 +1417,10 @@
       },
       {
         id: "neck_yaw",
-        label: "Neck Yaw (L/R Differential)",
-        model: "2× MG996R Bilateral",
-        torque: "2× 11 kg·cm",
-        drives: "L-Neck Pulls + R-Neck Pushes → Bilateral Pushrods + Cardan Gimbal",
+        label: "Neck Yaw (4-Hinge L/R Diff)",
+        model: "2× SPT4412LV Bilateral",
+        torque: "2× 12 kg·cm",
+        drives: "L-Neck Pulls + R-Neck Pushes → 4-Hinge Pushrods + Head Tie-Bars + Cardan Gimbal",
         min: -22,
         max: 22,
         neutral: 0,
@@ -1422,10 +1428,10 @@
       },
       {
         id: "neck_pitch",
-        label: "Neck Pitch (Both Pull/Push)",
-        model: "2× MG996R Bilateral",
-        torque: "2× 11 kg·cm",
-        drives: "Both L & R Neck Servos Pull/Push Together → Bilateral Pushrods",
+        label: "Neck Pitch (4-Hinge Gaze)",
+        model: "2× SPT4412LV Bilateral",
+        torque: "2× 12 kg·cm",
+        drives: "Both L & R Servos Pull/Push → 4-Hinge Mid-Neck + Gaze-Stabilized Head Tie-Bars",
         min: -15,
         max: 15,
         neutral: 0,
@@ -1447,7 +1453,75 @@
         label: "Tail Sway",
         model: "MG996R",
         torque: "11 kg·cm",
-        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → Tail Root",
+        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → S-Curve Tail Root",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
+    "baby_hatchling": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Baby Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Baby Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw (4-Hinge Bilateral)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "L-Neck Pulls + R-Neck Pushes → 4-Hinge Bilateral Pushrods + Cardan Gimbal",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "neck_pitch",
+        label: "Neck Pitch (4-Hinge Bilateral)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "Both L & R Neck Servos Pull/Push → 4-Hinge Articulated Baby S-Neck",
+        min: -15,
+        max: 15,
+        neutral: 0,
+        color: "#a78bfa",
+      },
+      {
+        id: "jaw",
+        label: "Baby Jaw Bite",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Oversized Baby Skull Horn → Metallic Jaw Pushrod → Smiling Mandible Crank",
+        min: 0,
+        max: 38,
+        neutral: 24,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Perky Tail Wag",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → 8-Seg Baby Tail",
         min: -20,
         max: 20,
         neutral: 0,
@@ -1582,11 +1656,17 @@
   };
 
   const EDITION_META = {
-    "v16.0": {
-      badge: "v16.0 (2-Axis Neck)",
+    "v16.1": {
+      badge: "v16.1 (4-Hinge Neck)",
       servoCount: 6,
       howItWorks:
-        "<strong>How It Works (Full-Size v16.0 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>2× Bilateral MG996R Neck Servos (L &amp; R Sides)</strong> driving a <strong>2-DOF Cardan Gimbal</strong> via <strong>Differential Pushrods</strong> · MG90S Jaw Pushrod · MG996R Tail Yoke + Thrust Bearing",
+        "<strong>How It Works (Adult Apex v16.1 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>2× Bilateral SPT4412LV Neck Servos (L &amp; R Sides)</strong> driving a <strong>4-Hinge Bilateral Neck + Head Tie-Bars + 2-DOF Cardan Gimbal</strong> · MG90S Jaw Pushrod · MG996R S-Curve Tail Yoke",
+    },
+    "baby_hatchling": {
+      badge: "Baby Hatchling #009C (~420mm · Cute)",
+      servoCount: 6,
+      howItWorks:
+        "<strong>How It Works (Baby Hatchling #009C Cute Edition):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R Sides)</strong> driving a <strong>4-Hinge Articulated Baby Neck</strong> + Cardan Gimbal · MG90S Oversized Baby Jaw · MG90S Perky Tail Wag · 2S 500mAh LiPo",
     },
     "compact_m1": {
       badge: "Compact M1.1 (0.65×)",
@@ -1604,7 +1684,7 @@
 
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
-    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v16.0"];
+    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v16.1"];
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
@@ -1727,7 +1807,7 @@
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
     const activeEdition = getTrexEdition(addonState.lastBuild);
-    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" ? 0.65 : 1.0);
+    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" ? 0.65 : 1.0);
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
@@ -1926,10 +2006,9 @@
       hardwarePivot.add(pitchArr);
       addonState.servoRig.arrows.neck_pitch = pitchArr;
 
-      const neckModel = activeEdition === "micro_m2" ? "2× ES9051" : (activeEdition === "compact_m1" ? "2× MG90S" : "2× MG996R");
       pushAnchor(
         "neck_bilateral_servos",
-        `L & R Bilateral Neck (${neckModel}) + Pushrods + Cardan`,
+        "4-Hinge 2-Axis Neck (2 Body + 2 Head + L/R Pushrods)",
         "#f97316",
         pivotPos.clone().add(new THREE.Vector3(neckGimbalLocalPos.x, neckGimbalLocalPos.y + 24.0 * partScale, -neckLatZ)),
         hardwarePivot
@@ -2011,7 +2090,7 @@
         const hipLabel =
           activeEdition === "micro_m2"
             ? "L/R Hip MG90S → Coupler → Ø4mm Axle → Femur Crank"
-            : activeEdition === "compact_m1"
+            : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling")
             ? "L/R Hip MG92B → Coupler → Ø5mm Axle → Femur Crank"
             : "L/R Hip DS3218MG → Coupler → Ø8mm Axle → Femur Crank";
         pushAnchor(
@@ -2250,51 +2329,34 @@
     addonState.lastServoPhase = phase;
 
     const DEG2RAD = Math.PI / 180;
-    const theta = phase * Math.PI * 2;
+    const twoPiPhase = 2.0 * Math.PI * phase;
 
-    const hipAmpDeg = isRun ? 30.0 : 24.0;
-    const hipLDeg = hipAmpDeg * Math.sin(theta);
-    const hipRDeg = -hipLDeg;
-    const neckYawDeg = (isRun ? 16.0 : 12.5) * Math.sin(theta - 0.15);
-    const neckPitchDeg = (isRun ? 6.0 : 3.5) * Math.cos(theta * 2.0);
-    const jawSlider = document.getElementById("ps-jaw-slider");
-    const baseJawDeg = jawSlider
-      ? Number(jawSlider.value)
-      : Number(
-          (addonState.lastBuild &&
-            addonState.lastBuild.parameters &&
-            addonState.lastBuild.parameters.jaw_open_deg) ??
-            14
-        );
-    const jawCycleDeg = Math.max(
-      0,
-      Math.min(38, baseJawDeg + (isRun ? 8.5 : 5.5) * Math.sin(theta - 0.4))
-    );
-    const tailDeg = (isRun ? 16.0 : 12.0) * Math.sin(theta + Math.PI * 0.65);
+    // 1:1 EXACT CAD GAIT PHASE EQUATIONS (locked directly to displayed STL frame phase):
+    const hipLDeg = -24.0 * Math.sin(twoPiPhase);
+    const hipRDeg = -24.0 * Math.sin(2.0 * Math.PI * (phase + 0.5));
+    const neckYawDeg = (isRun ? 15.0 : 12.0) * Math.sin(twoPiPhase + 0.15);
+    const neckPitchDeg = (isRun ? 4.5 : 3.0) * Math.cos(4.0 * Math.PI * phase);
+    const jawCycleDeg = 14.0 + 5.0 * (0.5 + 0.5 * Math.sin(twoPiPhase));
+    const tailDeg = -(isRun ? 14.0 : 10.0) * Math.sin(twoPiPhase + 0.15);
 
+    // LOCK hardwarePivot.position.x and .z to ZERO drift (CAD pelvis_x_p2p = 0.000000 mm),
+    // applying ONLY the exact subtle vertical heave (±2.2 mm at 4π·phase) and gentle roll (±5° at 2π·phase).
     const pivot = addonState.hardwarePivot;
     const basePos = addonState.hardwarePivotBasePos;
     if (pivot && basePos) {
       const hwScale = addonState.hardwareScale || 1.0;
       if (addonState.walking3D) {
-        const bodyBobMm = (isRun ? -4.2 : -4.0) * Math.cos(2.0 * (theta - 0.075 * Math.PI * 2));
-        const runDropMm = isRun ? -5.0 : 0.0;
-        const bodyPitchDeg = isRun
-          ? -6.5 + 3.0 * Math.sin(2.0 * (theta - 0.05 * Math.PI * 2))
-          : -1.5 + 2.2 * Math.sin(2.0 * (theta - 0.05 * Math.PI * 2));
-        const sway = -Math.cos(theta - (isRun ? 0.295 : 0.340) * Math.PI * 2);
-        const bodyRollDeg = (isRun ? 12.2 : 9.0) * sway;
-        const bodyYawDeg = (isRun ? 3.2 : 2.0) * Math.sin(theta);
-
+        const heaveMm = -2.2 * Math.cos(4.0 * Math.PI * phase);
+        const rollDeg = -5.0 * Math.cos(twoPiPhase);
         pivot.position.set(
           basePos.x,
-          basePos.y + (bodyBobMm + runDropMm) * hwScale,
+          basePos.y + heaveMm * hwScale,
           basePos.z
         );
         pivot.rotation.set(
-          bodyRollDeg * DEG2RAD,
-          bodyYawDeg * DEG2RAD,
-          bodyPitchDeg * DEG2RAD
+          rollDeg * DEG2RAD,
+          0,
+          0
         );
       } else {
         pivot.position.copy(basePos);
@@ -2302,14 +2364,13 @@
       }
     }
 
-    const activeYaw = (addonState.walking3D || addonState.servoDemoActive) ? neckYawDeg : 0;
-    const activePitch = (addonState.walking3D || addonState.servoDemoActive) ? neckPitchDeg : 0;
+    const activeNeck = Boolean(addonState.walking3D || addonState.servoDemoActive);
     applyServoRigAngles(
       {
         l_hip: hipLDeg,
         r_hip: hipRDeg,
-        neck_yaw: activeYaw,
-        neck_pitch: activePitch,
+        neck_yaw: activeNeck ? neckYawDeg : 0,
+        neck_pitch: activeNeck ? neckPitchDeg : 0,
         jaw: jawCycleDeg,
         tail_yaw: tailDeg,
       },
@@ -2640,7 +2701,7 @@
   function renderServoBenchForEdition(legendCard) {
     if (!legendCard) return;
     const ed = getTrexEdition(addonState.lastBuild);
-    const meta = EDITION_META[ed] || EDITION_META["v16.0"];
+    const meta = EDITION_META[ed] || EDITION_META["v16.1"];
     const defs = getActiveServoBenchDefs();
 
     const hdrBadge = legendCard.querySelector("#ps-fb-edition-title");
@@ -2726,7 +2787,7 @@
 
       legendCard.innerHTML = `
         <div class="ps-fb-legend-hdr">
-          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v16.0</span>
+          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v16.1</span>
           <div class="ps-fb-hdr-actions">
             <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive Servo Test Bench drawer">🎛️ Bench</button>
             <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep active 3D servo horns">▶ Demo</button>
@@ -3643,12 +3704,21 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v16_0_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v16.0 Preview";
-      if (bpName) bpName.textContent = "trex_v16_0_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v16.0 (Bilateral 2-Axis Neck · High-Lift 40.5/44.4 mm · ±42° Toe Curl · 790.49 g · UNTESTED)";
+      bpImg.src = "/uploads/trex_v16_1_preview.png";
+      bpImg.alt = "Adult Apex T-Rex v16.1 (4-Hinge Neck) Preview";
+      if (bpName) bpName.textContent = "trex_v16_1_preview.png";
+      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 70/70 OPEN · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v16_0_preview") || o.value.includes("trex_v15_2_preview") || o.value.includes("trex_v15_1_preview"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v16_1_preview") || o.value.includes("trex_v16_0_preview") || o.value.includes("trex_v15_2_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && buildReport.generator_mode === "trex_baby_hatchling") {
+      bpImg.src = "/uploads/trex_baby_hatchling_preview.png";
+      bpImg.alt = "Baby Hatchling T-Rex #009C (~420mm · Cute Edition) Preview";
+      if (bpName) bpName.textContent = "trex_baby_hatchling_preview.png";
+      if (bpArch) bpArch.textContent = "Baby Hatchling T-Rex #009C (~420mm Cute · 4-Hinge Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9/9 Plates · UNTESTED)";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_baby_hatchling_preview"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "trex_compact_m1") {

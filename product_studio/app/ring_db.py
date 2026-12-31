@@ -199,7 +199,7 @@ def init_ring_db(
         master_params["generator_mode"] = "sandworm_lattice"
         if isinstance(l_state.get("parameters"), dict):
             master_params.update(l_state["parameters"])
-        if master_params.get("generator_mode") in ("trex_walking_mech", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
+        if master_params.get("generator_mode") in ("trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
             master_params["generator_mode"] = "sandworm_lattice"
         master_image = str(l_state.get("active_image") or "IMG_4325.jpeg")
         master_last_build = l_state.get("last_build") or {}
@@ -433,14 +433,23 @@ def _ensure_p1s_product_tabs_seeded(
     conn: sqlite3.Connection,
     default_params: Dict[str, Any],
 ) -> None:
-    """Seed the 7 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
+    """Seed the 8 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
     now = _now_iso()
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Walking T-Rex Mech v16.0",
-            "Bilateral 2-Axis Differential Gimbal Neck · High-Lift Stride (40.5/44.4 mm) · ±42° Toe Curl · 790.49 g · 62/62 OPEN · UNTESTED",
+            "Adult Apex T-Rex v16.1 (4-Hinge Neck)",
+            "4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 70/70 OPEN · 15 Plates · UNTESTED",
             "trex_walking_mech",
+            "assembled",
+            -8,
+            1,
+        ),
+        (
+            "p1s-trex-baby-hatchling",
+            "Baby Hatchling T-Rex (~420mm · Cute Edition)",
+            "#009C Cute Baby Hatchling · 4-Hinge Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9 Plates · 421×118×192 mm · UNTESTED",
+            "trex_baby_hatchling",
             "assembled",
             -7,
             1,
@@ -515,6 +524,7 @@ def _ensure_p1s_product_tabs_seeded(
                 or "v15.0" in str(existing["title"])
                 or "v15.1" in str(existing["title"])
                 or "v15.2" in str(existing["title"])
+                or "v16.0" in str(existing["title"])
             ):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",

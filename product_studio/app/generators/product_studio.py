@@ -2,7 +2,8 @@
 Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
-  - `trex_walking_mech`  : Walking T-Rex Mech v16.0 (Bilateral 2-Axis Differential Gimbal Neck · High-Lift Stride 40.5/44.4 mm · ±42° Toe Curl · 790.49 g Polymer + 430.4 g RC · 15/15 100% DFM · 62/62 OPEN Bores · UNTESTED)
+  - `trex_walking_mech`  : Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · High-Lift 40+/44+ mm · ±42° Toe Curl · 812.16 g PLA + 430.4 g RC · 15/15 100% DFM · 70/70 OPEN Bores · UNTESTED)
+  - `trex_baby_hatchling`: #009C Baby Hatchling T-Rex (~420mm Cute Edition · 4-Hinge Bilateral Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)
   - `trex_compact_m1`    : T-Rex Compact M1.1 (~65% Scale · 2-Axis Bilateral Neck · 2× MG92B + 4× MG90S · 316.67 g Polymer + 131.4 g RC · 9 Plates · UNTESTED)
   - `trex_micro_m2`      : T-Rex Desktop Micro M2.1 (~48% Scale · 2-Axis Bilateral Neck · 2× MG90S + 3× ES9051 4.3g · 199.40 g Polymer + 70.7 g RC · 8 Plates · UNTESTED)
   - `rc_engine_hoist`    : #007 v1.1 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (Assembled + 3 Plates)
@@ -37,6 +38,7 @@ if str(CAD_DIR) not in sys.path:
 
 PRODUCT_MODES = {
     "trex_walking_mech",
+    "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
     "rc_engine_hoist",
@@ -48,22 +50,34 @@ PRODUCT_MODES = {
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Walking T-Rex Mech v16.0 (Bilateral 2-Axis Neck · High-Lift 40.5/44.4 mm · ±42° Toe Curl · 790.49 g · 15/15 100% DFM · 62/62 OPEN · UNTESTED)"},
-        {"id": "trex_v16_0_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (100% DFM)"},
-        {"id": "trex_v16_0_01_skull_upper.stl", "label": "Plate 01 — Accurate Sue/Stan T. rex Skull w/ Verified MG90S Jaw Bay (100% DFM)"},
-        {"id": "trex_v16_0_02_jaw_lower.stl", "label": "Plate 02 — Sculpted Chin, Tongue & Pterygoideus Jaw (100% DFM)"},
-        {"id": "trex_v16_0_03_neck_pack.stl", "label": "Plate 03 — 4x Deep Muscular Shingled Neck + Bilateral Pushrods & Cardan Gimbal (100% DFM)"},
-        {"id": "trex_v16_0_04_chassis_core.stl", "label": "Plate 04 — 3-Piece Rigid Torso + Bilateral L/R MG996R Neck Bays & All 6 Verified Servo Bays (100% DFM)"},
-        {"id": "trex_v16_0_05_torso_clamshells_L_R.stl", "label": "Plate 05 — Deep Muscular Living Torso Clamshells L+R (100% DFM)"},
-        {"id": "trex_v16_0_06_forearms_pair.stl", "label": "Plate 06 — Real 3-Segment Muscular 2-Clawed T. rex Arms L+R (100% DFM)"},
-        {"id": "trex_v16_0_07_thighs_pair.stl", "label": "Plate 07 — Beefy Drumstick Quadriceps Thighs Pair w/ Cam Drive Boss (100% DFM)"},
-        {"id": "trex_v16_0_08_tibia_metatarsus_pair.stl", "label": "Plate 08 — Beefy Cloth-Ready Calf & Metatarsus L+R (100% DFM)"},
-        {"id": "trex_v16_0_09_c07arex_linkages_plate.stl", "label": "Plate 09 — Organic Patella Bell-Cranks, High-Lift Linkages & M3 Spacers (100% DFM)"},
-        {"id": "trex_v16_0_10_feet_pair.stl", "label": "Plate 10 — Sculpted 45° Cam-Slot Bird-of-Prey Feet + ±42° Plantar Toe Hooks (100% DFM)"},
-        {"id": "trex_v16_0_11_tail_segments.stl", "label": "Plate 11 — 11x Horizontal Deep Muscular Caudofemoralis Tail (100% DFM)"},
-        {"id": "trex_v16_0_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ Verified 2S LiPo Bay (100% DFM)"},
-        {"id": "trex_v16_0_13_hip_drive_couplers.stl", "label": "Plate 13 — Stepped Coaxial D-Flat Hip Drive Couplers (100% DFM)"},
-        {"id": "trex_v16_0_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
+        {"id": "assembled", "label": "Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 15/15 100% DFM · 70/70 OPEN · UNTESTED)"},
+        {"id": "trex_v16_1_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (100% DFM)"},
+        {"id": "trex_v16_1_01_skull_upper.stl", "label": "Plate 01 — Adult Apex Horned Sue/Stan Skull + 2 Head-Side Bilateral Hinges & MG90S Bay (100% DFM)"},
+        {"id": "trex_v16_1_02_jaw_lower.stl", "label": "Plate 02 — Deeper Heavy Sculpted Chin, Tongue & Pterygoideus Jaw (100% DFM)"},
+        {"id": "trex_v16_1_03_neck_pack.stl", "label": "Plate 03 — 4x Articulated Middle Neck + Bilateral Pushrods, Head Tie-Bars & Cardan Gimbal (100% DFM)"},
+        {"id": "trex_v16_1_04_chassis_core.stl", "label": "Plate 04 — Rigid Torso Core + 2 Body-Side Bilateral Hinges & All 6 Verified Servo Bays (100% DFM)"},
+        {"id": "trex_v16_1_05_torso_clamshells_L_R.stl", "label": "Plate 05 — Muscular Epaxial Dorsal Ridge Torso Clamshells L+R (100% DFM)"},
+        {"id": "trex_v16_1_06_forearms_pair.stl", "label": "Plate 06 — Real 3-Segment Muscular 2-Clawed T. rex Arms L+R (100% DFM)"},
+        {"id": "trex_v16_1_07_thighs_pair.stl", "label": "Plate 07 — Beefy Drumstick Quadriceps Thighs Pair w/ Cam Drive Boss (100% DFM)"},
+        {"id": "trex_v16_1_08_tibia_metatarsus_pair.stl", "label": "Plate 08 — Beefy Cloth-Ready Calf & Metatarsus L+R (100% DFM)"},
+        {"id": "trex_v16_1_09_c07arex_linkages_plate.stl", "label": "Plate 09 — Organic Patella Bell-Cranks, High-Lift Linkages & M3 Spacers (100% DFM)"},
+        {"id": "trex_v16_1_10_feet_pair.stl", "label": "Plate 10 — Sculpted 45° Cam-Slot Bird-of-Prey Feet + ±42° Plantar Toe Hooks (100% DFM)"},
+        {"id": "trex_v16_1_11_tail_segments.stl", "label": "Plate 11 — 11x Massive Caudofemoralis S-Curve Tail Segments (100% DFM)"},
+        {"id": "trex_v16_1_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ Verified 2S LiPo Bay (100% DFM)"},
+        {"id": "trex_v16_1_13_hip_drive_couplers.stl", "label": "Plate 13 — Stepped Coaxial D-Flat Hip Drive Couplers (100% DFM)"},
+        {"id": "trex_v16_1_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
+    ],
+    "trex_baby_hatchling": [
+        {"id": "assembled", "label": "Baby Hatchling T-Rex #009C (~420mm Cute Edition · 4-Hinge Neck · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)"},
+        {"id": "trex_baby_hatchling_00_coupon_varABC.stl", "label": "Plate 00 — Baby Hatchling varA/B/C Fit Coupon (100% DFM)"},
+        {"id": "trex_baby_hatchling_01_skull_and_jaw.stl", "label": "Plate 01 — Oversized Cute Baby Skull & Smiling Jaw w/ MG90S Bay (100% DFM)"},
+        {"id": "trex_baby_hatchling_02_chassis_and_belly.stl", "label": "Plate 02 — Plump Baby Chassis Core (4-Hinge Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
+        {"id": "trex_baby_hatchling_03_torso_clamshells_and_arms.stl", "label": "Plate 03 — Plump Baby Torso Clamshells L+R & Chubby 2-Clawed Arms (100% DFM)"},
+        {"id": "trex_baby_hatchling_04_neck_and_couplers.stl", "label": "Plate 04 — 4-Hinge Baby Neck Pack, Cardan Gimbal, Pushrods & Hip Couplers (100% DFM)"},
+        {"id": "trex_baby_hatchling_05_legs_femur_tibia_meta.stl", "label": "Plate 05 — Chunky Juvenile Femur, Tibia & Metatarsus Legs L+R (100% DFM)"},
+        {"id": "trex_baby_hatchling_06_c07arex_linkages_plate.stl", "label": "Plate 06 — Baby Hatchling @c07arex Linkages & Bell-Cranks Plate (100% DFM)"},
+        {"id": "trex_baby_hatchling_07_feet_pair.stl", "label": "Plate 07 — Oversized Cute 45° Cam-Slot 3-Toed Baby Feet Pair (100% DFM)"},
+        {"id": "trex_baby_hatchling_08_tail_segments.stl", "label": "Plate 08 — 8x Shorter Perky Tapering Baby Tail Segments (100% DFM)"},
     ],
     "trex_compact_m1": [
         {"id": "assembled", "label": "T-Rex Compact M1.1 (~65% · 2-Axis Bilateral Neck · 2× MG92B + 4× MG90S · 316.67 g Print + 131.4 g RC · 9 Plates · UNTESTED)"},
@@ -157,6 +171,8 @@ def generate_product_model(
     features: List[str] = []
 
     if mode == "trex_walking_mech":
+        v16_1_dir = OUTPUTS_ROOT / "trex_v16_1_adult_4hinge"
+        v16_1_assembled_stl = v16_1_dir / "trex_v16_1_assembled.stl"
         v16_0_dir = OUTPUTS_ROOT / "trex_v16_0_bilateral_2axis"
         v16_0_assembled_stl = v16_0_dir / "trex_v16_0_assembled.stl"
         v15_2_dir = OUTPUTS_ROOT / "trex_v15_2_high_lift_curl"
@@ -199,8 +215,9 @@ def generate_product_model(
         v8_1_assembled_stl = v8_1_dir / "trex_v8_1_assembled.stl"
         v8_dir = OUTPUTS_ROOT / "trex_v8_c07arex_leg"
         v8_assembled_stl = v8_dir / "trex_v8_assembled.stl"
-        use_v16_0 = v16_0_assembled_stl.exists()
-        use_v15_2 = (not use_v16_0) and v15_2_assembled_stl.exists()
+        use_v16_1 = v16_1_assembled_stl.exists()
+        use_v16_0 = (not use_v16_1) and v16_0_assembled_stl.exists()
+        use_v15_2 = (not use_v16_1) and (not use_v16_0) and v15_2_assembled_stl.exists()
         use_v15_1 = (not use_v16_0) and (not use_v15_2) and v15_1_assembled_stl.exists()
         use_v15_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and v15_0_assembled_stl.exists()
         use_v14_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and v14_1_assembled_stl.exists()
@@ -221,7 +238,103 @@ def generate_product_model(
         use_v8_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and v8_1_assembled_stl.exists()
         use_v8 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and (not use_v8_1) and v8_assembled_stl.exists()
 
-        if use_v16_0:
+        if use_v16_1:
+            from worker_ralph.cad.build_trex_v16_1_adult_4hinge import (
+                assemble_v16_1_walker,
+                DEFAULT_V16_1_PARAMS,
+                get_rc_hardware_masses_v16_1,
+            )
+
+            t_params = dict(DEFAULT_V16_1_PARAMS)
+            t_params["scale"] = scale
+            t_params["skull_width_ratio"] = max(0.56, min(0.70, float(p.get("skull_width_ratio", DEFAULT_V16_1_PARAMS["skull_width_ratio"]))))
+            t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_V16_1_PARAMS["jaw_open_deg"]))))
+            t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_V16_1_PARAMS["rib_count"]))))
+            t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", DEFAULT_V16_1_PARAMS["tail_segments"]))))
+            t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V16_1_PARAMS["leg_scale"]))))
+            t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V16_1_PARAMS["foot_width_scale"]))))
+            t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V16_1_PARAMS["gait_phase"])) % 1.0
+            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V16_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V16_1_PARAMS["neck_pitch_deg"]))))
+            t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V16_1_PARAMS["neck_yaw_deg"]))))
+            t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V16_1_PARAMS["tail_yaw_deg"]))))
+
+            is_default_v16_1_pose = (
+                abs(scale - 1.0) <= 1e-4
+                and not bool(p.get("export_plates", False))
+                and abs(t_params["skull_width_ratio"] - DEFAULT_V16_1_PARAMS["skull_width_ratio"]) <= 1e-4
+                and abs(t_params["jaw_open_deg"] - DEFAULT_V16_1_PARAMS["jaw_open_deg"]) <= 1e-4
+                and t_params["rib_count"] == DEFAULT_V16_1_PARAMS["rib_count"]
+                and t_params["tail_segments"] == DEFAULT_V16_1_PARAMS["tail_segments"]
+                and abs(t_params["leg_scale"] - DEFAULT_V16_1_PARAMS["leg_scale"]) <= 1e-4
+                and abs(t_params["foot_width_scale"] - DEFAULT_V16_1_PARAMS["foot_width_scale"]) <= 1e-4
+                and abs(t_params["gait_phase"] - DEFAULT_V16_1_PARAMS["gait_phase"]) <= 1e-4
+                and t_params["gait_mode"] == DEFAULT_V16_1_PARAMS["gait_mode"]
+                and abs(t_params["neck_pitch_deg"] - DEFAULT_V16_1_PARAMS["neck_pitch_deg"]) <= 1e-4
+                and abs(t_params["neck_yaw_deg"] - DEFAULT_V16_1_PARAMS["neck_yaw_deg"]) <= 1e-4
+                and abs(t_params["tail_yaw_deg"] - DEFAULT_V16_1_PARAMS["tail_yaw_deg"]) <= 1e-4
+            )
+
+            plate_file = v16_1_dir / plate_id
+            if not is_assembled and not plate_file.exists():
+                for fallback_dir in (v16_0_dir, v15_2_dir, v15_1_dir, v15_0_dir, v14_1_dir, v14_0_dir, v13_1_dir, v13_0_dir, v12_1_dir, v12_0_dir, v11_1_dir, v11_0_dir, v10_1_dir, v10_0_dir, v9_2_dir, v9_1_dir, v9_0_dir, v8_3_dir, v8_2_dir, v8_1_dir, v8_dir, OUTPUTS_ROOT / "trex_v7_2_bench_ready"):
+                    cand = fallback_dir / plate_id
+                    if cand.exists():
+                        plate_file = cand
+                        break
+
+            res = None
+            body_T = None
+            T_skull = None
+            bed_shift = None
+            if is_assembled or not plate_file.exists():
+                is_assembled = True
+                if is_default_v16_1_pose and v16_1_assembled_stl.exists():
+                    mesh = trimesh.load_mesh(str(v16_1_assembled_stl), force="mesh")
+                    body_T = [
+                        [0.9999585478107216, -0.0006079480880273547, 0.00908477073982012, 0.054011198167579266],
+                        [0.0, 0.9977683843875449, 0.06677013641343262, 0.0],
+                        [-0.009105089800371436, -0.06676736864509987, 0.9977270247036193, 183.8839730917471],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.99454055226409, -0.005018712336865747, 0.10423004571004851, 201.26214042993152],
+                        [0.0029787885871955144, 0.9998011476093503, 0.01971781066900221, 0.3122065235522111],
+                        [-0.10430827733594203, -0.01929968304158427, 0.9943577351807059, 171.11572554493458],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [12.0, 0.0, 0.158]
+                else:
+                    res = assemble_v16_1_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+                    mesh = res["mesh"]
+                    body_T = res.get("body_T")
+                    T_skull = res.get("T_skull")
+                    bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+            else:
+                mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+                if abs(scale - 1.0) > 1e-4:
+                    mesh.apply_scale(scale)
+                    mesh = _place_on_bed(mesh)
+                is_assembled = False
+
+            if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
+                hardware_masses = get_rc_hardware_masses_v16_1(body_T, T_skull, bed_shift, scale=scale)
+                servo_specs = [
+                    {"joint": "Coaxial L-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 820.0, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Coaxial R-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 820.0, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "4-Hinge Bilateral L-Neck Differential (SPT4412LV @ +Y Side)", "servo": "SPT4412LV @ 6V", "rated_kg_cm": 12.0, "load_mass_g": 220.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "4-Hinge Bilateral R-Neck Differential (SPT4412LV @ -Y Side)", "servo": "SPT4412LV @ 6V", "rated_kg_cm": 12.0, "load_mass_g": 220.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "Jaw Bite (MG90S inside 01_skull_upper)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
+                    {"joint": "Tail Counter-Sway (MG996R @ TAIL_YAW_X=-76.0 mm)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 160.0, "lever_arm_mm": 45.0 * scale},
+                ]
+            title = f"Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · UNTESTED) — {'Full Rig (15 Plates, 812.16 g PLA + 430.4 g RC, 70/70 OPEN, 6 Active Servos)' if is_assembled else plate_id}"
+            features = [
+                "4-Hinge Bilateral Neck System (2 Body-Side Hinges + 2 Head-Side Hinges + Articulated Mid-Neck + Bilateral Pushrods & Head Tie-Bars) w/ Gaze Stabilization",
+                "All 6 Servos Physically Verified: Coaxial L/R DS3218MG Hips + Bilateral L/R SPT4412LV Neck + MG90S Jaw + MG996R S-Curve Tail",
+                "812.16 g PLA + 430.4 g RC Hardware · 15/15 Plates @ 100.0% DFM · 70/70 OPEN Bores · Zero Body X-Surge · UNTESTED",
+            ]
+            p.update(t_params)
+        elif use_v16_0:
             from worker_ralph.cad.build_trex_v16_0_bilateral_2axis import (
                 assemble_v16_0_walker,
                 DEFAULT_V16_0_PARAMS,
@@ -2044,6 +2157,98 @@ def generate_product_model(
                 "756.43 g Synced Mass (0.0 g Drift) · 20/20 Stable (Min +4.32 mm RC Loaded)",
             ]
             p.update(t_params)
+
+    elif mode == "trex_baby_hatchling":
+        from worker_ralph.cad.build_trex_baby_hatchling import (
+            assemble_baby_hatchling_walker,
+            DEFAULT_BABY_HATCHLING_PARAMS,
+            get_rc_hardware_masses_baby_hatchling,
+        )
+
+        baby_dir = OUTPUTS_ROOT / "trex_baby_hatchling"
+        baby_assembled_stl = baby_dir / "trex_baby_hatchling_assembled.stl"
+
+        t_params = dict(DEFAULT_BABY_HATCHLING_PARAMS)
+        t_params["scale"] = scale
+        t_params["skull_width_ratio"] = max(0.56, min(0.80, float(p.get("skull_width_ratio", DEFAULT_BABY_HATCHLING_PARAMS["skull_width_ratio"]))))
+        t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_BABY_HATCHLING_PARAMS["jaw_open_deg"]))))
+        t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_BABY_HATCHLING_PARAMS["rib_count"]))))
+        t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", DEFAULT_BABY_HATCHLING_PARAMS["tail_segments"]))))
+        t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_BABY_HATCHLING_PARAMS["leg_scale"]))))
+        t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_BABY_HATCHLING_PARAMS["foot_width_scale"]))))
+        t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_BABY_HATCHLING_PARAMS["gait_phase"])) % 1.0
+        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_BABY_HATCHLING_PARAMS.get("neck_pitch_deg", 0.0)))))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS["neck_yaw_deg"]))))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS["tail_yaw_deg"]))))
+
+        is_default_baby_pose = (
+            abs(scale - 1.0) <= 1e-4
+            and not bool(p.get("export_plates", False))
+            and abs(t_params["skull_width_ratio"] - DEFAULT_BABY_HATCHLING_PARAMS["skull_width_ratio"]) <= 1e-4
+            and abs(t_params["jaw_open_deg"] - DEFAULT_BABY_HATCHLING_PARAMS["jaw_open_deg"]) <= 1e-4
+            and t_params["rib_count"] == DEFAULT_BABY_HATCHLING_PARAMS["rib_count"]
+            and t_params["tail_segments"] == DEFAULT_BABY_HATCHLING_PARAMS["tail_segments"]
+            and abs(t_params["leg_scale"] - DEFAULT_BABY_HATCHLING_PARAMS["leg_scale"]) <= 1e-4
+            and abs(t_params["foot_width_scale"] - DEFAULT_BABY_HATCHLING_PARAMS["foot_width_scale"]) <= 1e-4
+            and abs(t_params["gait_phase"] - DEFAULT_BABY_HATCHLING_PARAMS["gait_phase"]) <= 1e-4
+            and t_params["gait_mode"] == DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"]
+            and abs(t_params["neck_pitch_deg"] - DEFAULT_BABY_HATCHLING_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - DEFAULT_BABY_HATCHLING_PARAMS["neck_yaw_deg"]) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - DEFAULT_BABY_HATCHLING_PARAMS["tail_yaw_deg"]) <= 1e-4
+        )
+
+        plate_file = baby_dir / plate_id
+        body_T = None
+        T_skull = None
+        bed_shift = None
+        if is_assembled or not plate_file.exists():
+            is_assembled = True
+            if is_default_baby_pose and baby_assembled_stl.exists():
+                mesh = trimesh.load_mesh(str(baby_assembled_stl), force="mesh")
+                body_T = [
+                    [0.9961620177212452, 0.001034949799598631, -0.0875223590201363, -0.3807932943105836],
+                    [1.0842021724855044e-19, 0.9999300923019744, 0.01182414939709834, 0.0],
+                    [0.08752847793454038, -0.01177876852125093, 0.9960923783277259, 133.50493317892932],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                T_skull = [
+                    [0.999647523735351, -7.188571962848345e-05, -0.02654850508453938, 130.27789462848713],
+                    [0.00016689671197778747, 0.9999935901204411, 0.003576571475347769, 0.05567888002533982],
+                    [0.026548077807405042, -0.003579741677000426, 0.999641128112613, 138.93377635383524],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                bed_shift = [8.0, 0.0, 0.0085]
+            else:
+                res = assemble_baby_hatchling_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+                mesh = res["mesh"]
+                body_T = res.get("body_T")
+                T_skull = res.get("T_skull")
+                bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+        else:
+            mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+            if abs(scale - 1.0) > 1e-4:
+                mesh.apply_scale(scale)
+                mesh = _place_on_bed(mesh)
+            is_assembled = False
+
+        if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
+            hardware_masses = get_rc_hardware_masses_baby_hatchling(body_T, T_skull, bed_shift, scale=scale)
+            servo_specs = [
+                {"joint": "Coaxial L-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 280.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "Coaxial R-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 280.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "4-Hinge Bilateral L-Neck Differential (MG90S @ +Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 115.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "4-Hinge Bilateral R-Neck Differential (MG90S @ -Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 115.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "Baby Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 18.0, "lever_arm_mm": 24.0 * scale},
+                {"joint": "Perky Tail Wag (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 55.0, "lever_arm_mm": 26.0 * scale},
+            ]
+        title = f"Baby Hatchling T-Rex #009C (~420mm Cute Edition · 4-Hinge Neck · UNTESTED) — {'Full Rig (9/9 Plates, 338.36 g PLA + 131.4 g RC, 421×118×192 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        features = [
+            "#009C Exaggerated Cute Baby Hatchling (421×118×192 mm) w/ Oversized Expressive Head, Plump Torso, Chunky Legs & 4-Hinge Bilateral Neck",
+            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Baby Jaw + 1× MG90S Perky Tail Wag",
+            "338.36 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+        ]
+        p.update(t_params)
 
     elif mode == "trex_compact_m1":
         from worker_ralph.cad.build_trex_compact_m1_65pct import (

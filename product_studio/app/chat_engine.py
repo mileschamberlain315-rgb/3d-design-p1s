@@ -27,15 +27,20 @@ def parse_feedback_and_update_params(
 
     # 0. Product Studio & Physics NLP commands (T-Rex, Engine Hoist, DX8 Stand, Tech Deck, Crawler Garage, Custom STL)
     product_modes = {
-        "trex_walking_mech", "trex_compact_m1", "trex_micro_m2",
+        "trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
         "rc_engine_hoist", "dx8_stand",
         "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio",
     }
-    if any(k in msg_lower for k in ["t-rex", "trex", "dinosaur", "dino", "walking mech"]):
+    if any(k in msg_lower for k in ["baby hatchling", "baby t-rex", "baby trex", "hatchling", "cute dino", "009c"]):
+        if params.get("generator_mode") != "trex_baby_hatchling":
+            params["generator_mode"] = "trex_baby_hatchling"
+            params["product_plate"] = "assembled"
+            changes.append("Switched active 3D Product to **Baby Hatchling T-Rex #009C** (~420mm Cute Edition, Assembled)")
+    elif any(k in msg_lower for k in ["t-rex", "trex", "dinosaur", "dino", "walking mech"]):
         if params.get("generator_mode") != "trex_walking_mech":
             params["generator_mode"] = "trex_walking_mech"
             params["product_plate"] = "assembled"
-            changes.append("Switched active 3D Product to **Walking T-Rex Mech v4.2.1** (Assembled)")
+            changes.append("Switched active 3D Product to **Adult Apex T-Rex v16.1** (4-Hinge Neck, Assembled)")
     elif any(k in msg_lower for k in ["engine hoist", "shop crane", "hoist"]):
         params["generator_mode"] = "rc_engine_hoist"
         params["product_plate"] = "assembled"
