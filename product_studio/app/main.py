@@ -2131,6 +2131,8 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     _pose_builder = None
     ver_tag = "v8.0"
     _candidates = [
+        ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
+        ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_assembled_at_phase", "v15.0"),
         ("worker_ralph.cad.build_trex_v14_1_real_foot45", "build_trex_v14_1_assembled_at_phase", "v14.1"),
         ("worker_ralph.cad.build_trex_v14_0_foot45_steady", "build_trex_v14_0_assembled_at_phase", "v14.0"),
         ("worker_ralph.cad.build_trex_v13_1_true_swivel", "build_trex_v13_1_assembled_at_phase", "v13.1"),
@@ -2166,7 +2168,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if ver_tag in ("v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
     else:
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)
@@ -2176,6 +2178,77 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if len(_TREX_POSE_CACHE) >= _TREX_POSE_CACHE_MAX:
         _TREX_POSE_CACHE.pop(next(iter(_TREX_POSE_CACHE)))
     _TREX_POSE_CACHE[cache_key] = raw
+    return Response(content=raw, media_type="application/octet-stream")
+
+
+_TREX_SERVO_TEST_CACHE: Dict[str, bytes] = {}
+_TREX_SERVO_TEST_CACHE_MAX = 64
+
+
+@app.get("/api/trex_servo_test_stl")
+def get_trex_servo_test_stl(
+    l_hip: float = 0.0,
+    r_hip: float = 0.0,
+    neck_yaw: float = 0.0,
+    neck_pitch: float = 0.0,
+    jaw: float = 14.0,
+    tail_yaw: float = 0.0,
+    scale: float = 1.0,
+):
+    """Return binary STL bytes for an individual 6-servo bench-test T-Rex v15.1 pose (1-deg LRU cached)."""
+    from fastapi.responses import Response
+    import importlib, io, sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[2]
+    cad_dir = repo_root / "worker_ralph" / "cad"
+    for p_str in (str(repo_root), str(cad_dir)):
+        if p_str not in sys.path:
+            sys.path.insert(0, p_str)
+
+    _servo_builder = None
+    ver_tag = "v15.1"
+    for _mod_name, _fn_name, _tag in (
+        ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_servo_test", "v15.1"),
+        ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_servo_test", "v15.0"),
+    ):
+        try:
+            _mod = importlib.import_module(_mod_name)
+            _servo_builder = getattr(_mod, _fn_name)
+            ver_tag = _tag
+            break
+        except Exception:
+            continue
+    if _servo_builder is None:
+        raise HTTPException(status_code=500, detail="v15.1/v15.0 servo test builder unavailable")
+
+    lh = int(round(max(-35.0, min(35.0, float(l_hip)))))
+    rh = int(round(max(-35.0, min(35.0, float(r_hip)))))
+    ny = int(round(max(-25.0, min(25.0, float(neck_yaw)))))
+    np_deg = int(round(max(-18.0, min(18.0, float(neck_pitch)))))
+    jw = int(round(max(0.0, min(38.0, float(jaw)))))
+    ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
+    sc = round(max(0.3, min(2.0, float(scale))), 3)
+
+    cache_key = f"{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{sc}"
+    if cache_key in _TREX_SERVO_TEST_CACHE:
+        return Response(content=_TREX_SERVO_TEST_CACHE[cache_key], media_type="application/octet-stream")
+
+    res = _servo_builder(
+        l_hip_deg=float(lh),
+        r_hip_deg=float(rh),
+        neck_yaw_deg=float(ny),
+        neck_pitch_deg=float(np_deg),
+        jaw_deg=float(jw),
+        tail_yaw_deg=float(ty),
+        scale=sc,
+    )
+    buf = io.BytesIO()
+    res["mesh"].export(buf, file_type="stl")
+    raw = buf.getvalue()
+    if len(_TREX_SERVO_TEST_CACHE) >= _TREX_SERVO_TEST_CACHE_MAX:
+        _TREX_SERVO_TEST_CACHE.pop(next(iter(_TREX_SERVO_TEST_CACHE)))
+    _TREX_SERVO_TEST_CACHE[cache_key] = raw
     return Response(content=raw, media_type="application/octet-stream")
 
 

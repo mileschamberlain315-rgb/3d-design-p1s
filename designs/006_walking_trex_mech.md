@@ -1,13 +1,29 @@
-# Design #006 — Walking T-Rex Mech (`v14.1` Real Physical 45° Foot Cam-Slot + Steady Body)
+# Design #006 — Walking T-Rex Mech (`v15.1` All-6-Servos Physically Verified + Rigid Muscular Torso + Dual-Shear Neck Swivel)
 
 - **ID:** `006_walking_trex_mech` *(parent spec: [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md); prior build guide: [`006_trex_v12_0_complete_build_guide.md`](./006_trex_v12_0_complete_build_guide.md))*
-- **Version:** `v14.1` (`outputs/trex_v14_1_real_foot45/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
-- **Verified Telemetry Source:** [`outputs/trex_v14_1_real_foot45/metrics.json`](../outputs/trex_v14_1_real_foot45/metrics.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
-- **Self-Improving Loop History:** `v13.1` (`94.5/100 PASS`) → `v14.0` → Independent Critic [`82.5 / 100 FAIL`](../critic_ralph/reviews/006_trex_v14_0_foot45_steady_critic.md) (phantom `45°` foot actuation ripping `hip_crank` `19.62 mm` off fixed pin, unactuated `-30°` toe curl, `2S 1500mAh LiPo` `5,313.8 mm³` fit collision, `04b` `486.6 mm²` 90° cantilever, Run RC margin drop to `+1.57 mm`) → **`v14.1` full physical rebuild passing ALL `SPEC v004` + `Gate 2B` + `Gate 3B` gates**.
+- **Version:** `v15.1` (`outputs/trex_v15_1_all6_servos_verified/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
+- **Verified Telemetry Source:** [`outputs/trex_v15_1_all6_servos_verified/metrics.json`](../outputs/trex_v15_1_all6_servos_verified/metrics.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
+- **Self-Improving Loop History:** `v14.1` (`88.5/100 REVISE` — CW arc-slot winding bug) → `v15.0` → Independent Critic [`84.5 / 100 FAIL`](../critic_ralph/reviews/006_trex_v15_0_neck_swivel_muscle_critic.md) (3 P0 servo-bay failures on `Tail Sway`, `Neck Pitch`, `Neck Yaw` flange + P1 `skull <-> jaw` collision at `jaw <= 14°`) → **`v15.1` full 6-servo physical rebuild passing ALL `SPEC v004` + `Gate 2B/2C` + `Gate 3B/3C` + `Gate 4B` gates**.
 
 ---
 
-## `v14.1` Real Physical 45° Foot Cam-Slot + Plantar Toe Hooks + 3-Piece 0-Cantilever Chassis + Organic LiPo Hull
+## `v15.1` All-6-Servos Physically Verified (`Gate 2C`/`3C`) + Rigid Muscular Torso + Dual-Shear Neck Swivel
+
+### Verified Key Metrics (`outputs/trex_v15_1_all6_servos_verified/metrics.json`)
+- **Mass & Print Time:** **`815.68 g`** polymer (`0.0000 g` drift) + `430.40 g` RC hardware (6 servos + LiPo + Rx/UBEC/IMU) = **`1,246.08 g`** RC-loaded · **`47.83 h`** total across `15` P1S `.stl` & `.3mf` plates (`53` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 232.5 mm`).
+- **Assembled Envelope:** **`740.7 × 161.4 × 258.6 mm`** (`126,630` tris) — rigid unified muscular torso (`+18.5%` depth, sleek `161.4 mm <= 165 mm` lateral width) + full dual-shear neck swivel (`±22°`) w/ telescoping cervical collar.
+- **100% Support-Free P1S DFM:** **`15 / 15` `.stl` & `.3mf` plates @ `100.0%` DFM**, **`max_oh45 = 8.35%`** (`02_jaw_lower`), `min_component_bed = 174.6 mm²`; `04_chassis_core` (`04a_chassis_core` + `04b_neck_swivel_yoke` + `04c_neck_thrust_strap`, `6.09%` OH45, `820.6 mm²` min bed, `0.00 mm²` flat cantilevers).
+- **ALL 6 Servos Physically Verified (`Gate 2C = 0.0000 mm³` & `Gate 3C = 0.000000 mm³`):**
+  - `Gate 2C = 0.0000 mm³` across all 6 real servo bodies, mounting ears, horns, and lateral `|Y| = 18 mm` neck tendon channels (L/R coaxial `DS3218MG` hips, dual-shear `MG996R` Neck Yaw w/ recessed `Z = +32 mm` flange shelf, horizontal `MG996R` Neck Pitch w/ open `Ø26×11 mm` `+Y` horn pocket & `4× M2.5` bores, upright dual-shear `MG996R` Tail Counter-Sway at `X = -76 mm`, and internal cranium `MG90S` Jaw servo).
+  - `Gate 3C = 0.000000 mm³` across all **13 extreme 6-servo bench poses** (including `jaw = 0°..38°`, `neck_yaw = ±22°`, `neck_pitch = ±15°`, `tail_yaw = ±20°`, L/R hips `-28°/+25°`).
+- **Verified LiPo Fit, Solid Arc-Slot & Dual-Gait Stability:**
+  - `Gate 2B = 0.0000 mm³` (`69×35×18 mm` `2S 1500mAh LiPo` under `48.4°` gabled roof inside organic belly tray, `1.28%` OH45).
+  - `Gate 3B = 0.000000 mm` closure error & **`Gate 4B` solid arc walls** (`outer = 276.40 mm³`, `inner = 206.62 mm³`, `stops = 52.30 mm³`, `open_channel = 0.0000 mm³`) driving physical `foot_pitch = [-12.0°, +45.0°]`.
+  - **`64 / 64` (`100.0%`) OPEN bores**, **`pelvis_x_p2p = 0.000000 mm`** (Walk & Run), **`0.000000 mm³`** 7-phase Walk & Run collision, **`20 / 20` STABLE** Walk (**`+12.47 mm` RC**) & Run (**`+6.06 mm` RC**).
+
+---
+
+## Prior Baseline: `v14.1` Real Physical 45° Foot Cam-Slot + Steady Body (`88.5/100` Critic)
 
 ### Verified Key Metrics (`outputs/trex_v14_1_real_foot45/metrics.json`)
 - **Mass & Print Time:** **`727.80 g`** polymer (`0.0000 g` drift) + `320.40 g` RC hardware = **`1,048.20 g`** RC-loaded · **`42.66 h`** total across `15` P1S `.stl` & `.3mf` plates (`53` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 207.7 mm`).

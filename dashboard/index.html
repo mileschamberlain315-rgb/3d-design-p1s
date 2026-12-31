@@ -164,7 +164,7 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 Real 45° Foot Cam-Slot T-Rex v14.1 (15/15 .stl/.3mf @ 100% DFM · max OH45 9.13% · 727.80 g / 1,048.20 g RC · Gate 2B/3B 0.00 · 60/60 OPEN · 0.000000 mm³ Walk &amp; Run · UNTESTED)</option>
+        <option value="006">🦖 #006 All-6-Servos Verified Muscular T-Rex v15.1 (15/15 .stl/.3mf @ 100% DFM · max OH45 8.35% · 815.68 g / 1,246.08 g RC · Gate 2B/2C/3B/3C/4B PASS · 64/64 OPEN · 20/20 STABLE Walk +12.47 mm &amp; Run +6.06 mm RC · UNTESTED)</option>
         <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.2)</option>
         <option value="008">⛰️ #008 1/10 RC Crawler Flex Ramp &amp; Bridge (v1.0)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
@@ -240,11 +240,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 Real 45° Foot Cam-Slot + Steady Body T-Rex — Parameter Diff (v1.0 → v14.0 FAIL → v14.1 · SPEC v004)</h3>
-        <div class="diff-row"><span>Real Physical 45° Foot Cam-Slot &amp; Plantar Toe Hooks</span><span style="color:var(--ok);">Concentric pelvis cam slot + femur pin drives foot_pitch = [-12.0°, +45.0°] (Gate 3B = 0.000000 mm) · Plantar elastic hooks drive toe_curl = [-26.4°, +39.3°] Walk / [-28.7°, +40.1°] Run · pelvis_x_p2p = 0.000000 mm</span></div>
-        <div class="diff-row"><span>3-Piece 0-Cantilever Chassis &amp; Organic LiPo Hull</span><span style="color:var(--ok);">3/3 support-free 04_chassis_core (04a+04b+04c, 0.00 mm² flat cantilevers, 6.61% OH45) · 2S 1500mAh LiPo verified Gate 2B = 0.0000 mm³ inside organic boat-hull underbelly (+14.4 mm higher, zero hanging box)</span></div>
-        <div class="diff-row"><span>100% Support-Free DFM &amp; Dual-Gait Stability</span><span style="color:var(--ok);">15/15 .stl &amp; .3mf @ 100.0% DFM (max OH45 9.13%) · 727.80 g polymer / 1,048.20 g RC (0.0000 g drift) · 0.000000 mm³ Walk &amp; Run collision · 60/60 OPEN bores · 20/20 STABLE Walk (+9.34 mm RC) &amp; Run (+3.93 mm RC)</span></div>
-        <div class="diff-row"><span>Self-Improving Ralph Loop Status</span><span style="color:var(--accent-bright);">v14.0 Critic 82.5/100 FAIL → v14.1 SPEC v004 + Gate 2B + Gate 3B PASS (REVISE · Coupon Ready · UNTESTED)</span></div>
+        <h3>#006 All-6-Servos Verified Muscular T-Rex — Parameter Diff (v1.0 → v15.0 FAIL → v15.1 · SPEC v004)</h3>
+        <div class="diff-row"><span>All 6 Real Servos &amp; Bench Sweep Verified</span><span style="color:var(--ok);">Gate 2C = 0.0000 mm³ (all 6 servos + ears + horns + lateral neck tendons) · Gate 3C = 0.000000 mm³ across 13 extreme 6-servo bench poses incl. jaw = 0°..38° · 64/64 OPEN bores</span></div>
+        <div class="diff-row"><span>Rigid Muscular Torso, Dual-Shear Neck Swivel &amp; Solid Arc-Slot</span><span style="color:var(--ok);">Rigid unified muscular torso (+18.5% depth, 161.4 mm &lt;= 165 mm width) + dual-shear neck swivel (±22°) w/ telescoping cervical collar · Gate 2B = 0.0000 mm³ (69×35×18 mm LiPo under 48.4° gabled roof) · Gate 3B = 0.000000 mm &amp; Gate 4B solid arc walls · pelvis_x_p2p = 0.000000 mm</span></div>
+        <div class="diff-row"><span>100% Support-Free DFM &amp; Dual-Gait Stability</span><span style="color:var(--ok);">15/15 .stl &amp; .3mf @ 100.0% DFM (max OH45 8.35%) · 815.68 g polymer / 1,246.08 g RC-loaded (0.0000 g drift) · 0.000000 mm³ Walk &amp; Run collision · 20/20 STABLE Walk (+12.47 mm RC) &amp; Run (+6.06 mm RC)</span></div>
+        <div class="diff-row"><span>Self-Improving Ralph Loop Status</span><span style="color:var(--accent-bright);">v15.0 Critic 84.5/100 FAIL → v15.1 SPEC v004 + Gate 2B/2C/3B/3C/4B PASS (REVISE · Coupon Ready · UNTESTED)</span></div>
         <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">Live Animated 3D Servos + 🔧 Full Build X-Ray · 24-FPS Walk/Run 3D · Meta-Critic 10/10 (100.0%) · SPEC v004</span></div>
       </div>
     </section>
@@ -284,7 +284,7 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"Real 45° Foot Cam-Slot + Steady Body T-Rex v14.1", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (v14.1)", status:"UNTESTED", est:"727.80 g polymer / 1,048.20 g RC (15/15 .stl/.3mf @ 100% DFM, max OH45 9.13%, 3/3 0-cantilever 04_chassis_core, LiPo Gate 2B 0.0000 mm³, cam-slot foot [-12°,+45°] Gate 3B 0.000000 mm, pelvis_x_p2p 0.000000 mm, 0.000000 mm³ Walk & Run, 60/60 OPEN, 20/20 STABLE Walk +9.34 mm & Run +3.93 mm RC)" },
+  { id:"006", title:"All-6-Servos Verified Muscular T-Rex v15.1", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (v15.1)", status:"UNTESTED", est:"815.68 g polymer / 1,246.08 g RC (15/15 .stl/.3mf @ 100% DFM, max OH45 8.35%, rigid muscular torso +18.5% depth & 161.4 mm W + dual-shear neck swivel ±22°, Gate 2C 0.0000 mm³ all 6 servos, Gate 3C 0.000000 mm³ 13 extreme poses incl. jaw 0..38°, Gate 2B LiPo 0.0000 mm³, Gate 3B/4B solid arc walls, 64/64 OPEN, pelvis_x_p2p 0.000000 mm, 20/20 STABLE Walk +12.47 mm & Run +6.06 mm RC)" },
   { id:"007", title:"1/10 RC Articulated Engine Hoist v1.2", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"122.2 g hoist / 141.2 g w/ coupon (3/3 wt, 0.0000 mm³)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
   { id:"002", title:"1/10 RC Crawler Garage v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"198.93 g (183.48 g excl. coupon, 5 STLs)" },
