@@ -49,10 +49,16 @@
     p1sBedGroup: null,
     physicsGroup: null,
     hardwareGroup: null,
+    hardwarePivot: null,
+    hardwarePivotBasePos: null,
+    thoraxSwivelPivot: null,
+    hardwareScale: 1.0,
+    clothModalOpen: false,
     servoRig: {
       hipHornL: null,
       hipHornR: null,
       hipAxle: null,
+      waistHorn: null,
       neckHorn: null,
       jawHorn: null,
       jawHorns: [],
@@ -103,6 +109,19 @@
     return best;
   }
 
+  function resetHardwarePivotPose() {
+    const pivot = addonState.hardwarePivot;
+    const base = addonState.hardwarePivotBasePos;
+    if (addonState.thoraxSwivelPivot) {
+      addonState.thoraxSwivelPivot.rotation.set(0, 0, 0);
+    }
+    if (pivot && base) {
+      pivot.position.copy(base);
+      pivot.rotation.set(0, 0, 0);
+      pivot.updateMatrixWorld(true);
+    }
+  }
+
   function stopAndDisposeWalk3D() {
     addonState.walking3D = false;
     if (addonState.walkRafId !== null) {
@@ -110,10 +129,16 @@
       addonState.walkRafId = null;
     }
     addonState.walkLastFrameTs = 0;
+    resetHardwarePivotPose();
     const ctx = window.__STUDIO_THREE__;
     if (addonState.origGeometry && addonState.walkMesh) {
       addonState.walkMesh.geometry = addonState.origGeometry;
       if (ctx && ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
+    } else if (ctx && ctx.renderer && ctx.scene && ctx.camera) {
+      ctx.renderer.render(ctx.scene, ctx.camera);
+    }
+    if (addonState.fullBuildMode && addonState.fullBuildShowLabels) {
+      updateFullBuildLabelsOnce();
     }
     addonState.origGeometry = null;
     addonState.walkMesh = null;
@@ -438,14 +463,19 @@
     return g;
   }
 
-  function buildMG996RServo(THREE) {
-    // Classic black MG996R neck/sway servo (40.7 x 42.9 x 19.7 mm)
+  function buildMG996RServo(THREE, options) {
+    // Classic black MG996R servo (40.7 x 42.9 x 19.7 mm); supports red 25T horn for Waist Swivel
+    const opts = options || {};
+    const useRedHorn = Boolean(opts.redHorn);
     const g = new THREE.Group();
     const blackBodyMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.62, metalness: 0.16 });
     const seamMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.35 });
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.25, metalness: 0.85 });
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.88 });
-    const whiteHornMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.38, metalness: 0.05 });
+    const hornMat = useRedHorn
+      ? new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.22, metalness: 0.82 })
+      : new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.38, metalness: 0.05 });
+    const holeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7, metalness: 0.15 });
 
     const body = new THREE.Mesh(new THREE.BoxGeometry(40.7, 38.0, 19.7), blackBodyMat);
     g.add(body);
@@ -467,7 +497,7 @@
       });
     });
 
-    // Silver/brass spline shaft + white servo horn
+    // Silver/brass spline shaft + 25T servo horn (red aluminum for Waist Swivel, white for Neck)
     const boss = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.2, 3.8, 16), blackBodyMat);
     boss.position.set(10.0, 20.5, 0);
     g.add(boss);
@@ -475,18 +505,26 @@
     spline.position.set(10.0, 23.4, 0);
     g.add(spline);
 
-    const neckHornGroup = new THREE.Group();
-    neckHornGroup.name = "neckHorn";
-    neckHornGroup.position.set(10.0, 25.2, 0);
-    const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 2.6, 14), whiteHornMat);
-    neckHornGroup.add(hornHub);
-    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(18.5, 2.2, 5.2), whiteHornMat);
-    hornArm.position.set(8.0, 0, 0);
-    neckHornGroup.add(hornArm);
-    const hornPin = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 3.2, 10), steelMat);
-    neckHornGroup.add(hornPin);
-    g.add(neckHornGroup);
-    g.userData.neckHorn = neckHornGroup;
+    const hornGroup = new THREE.Group();
+    hornGroup.name = useRedHorn ? "waistHorn" : "neckHorn";
+    hornGroup.position.set(10.0, 25.2, 0);
+    const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 2.8, 16), hornMat);
+    hornGroup.add(hornHub);
+    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(19.5, 2.5, 5.6), hornMat);
+    hornArm.position.set(8.5, 0, 0);
+    hornGroup.add(hornArm);
+    const hornPin = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 3.4, 10), steelMat);
+    hornGroup.add(hornPin);
+    if (useRedHorn) {
+      [6.2, 11.0, 15.8].forEach((hx) => {
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 2.9, 10), holeMat);
+        hole.position.set(hx, 0, 0);
+        hornGroup.add(hole);
+      });
+    }
+    g.add(hornGroup);
+    g.userData.neckHorn = hornGroup;
+    if (useRedHorn) g.userData.waistHorn = hornGroup;
 
     addPwmLead(THREE, g, [
       [-19.5, -12.0, 0],
@@ -793,10 +831,14 @@
     const group = new THREE.Group();
     group.name = "trex_3d_hardware_overlay";
     addonState.hardwareLabelAnchors = [];
+    addonState.hardwarePivot = null;
+    addonState.hardwarePivotBasePos = null;
+    addonState.thoraxSwivelPivot = null;
     addonState.servoRig = {
       hipHornL: null,
       hipHornR: null,
       hipAxle: null,
+      waistHorn: null,
       neckHorn: null,
       jawHorn: null,
       jawHorns: [],
@@ -812,12 +854,84 @@
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
+    addonState.hardwareScale = hwScale;
+
+    // Locate T-Rex hip pivot in bed-shifted Three.js coordinates (CAD X = -12.0 mm, Z = -6.0 mm)
+    // so the entire pelvis hardware assembly pitches, rolls, yaws, and heaves around the real hip shaft.
+    let pivotPos = null;
+    const bearingItem = items.find((hw) => {
+      const n = String(hw.name || "");
+      return n.includes("608ZZ") || n.includes("Bearing");
+    });
+    if (bearingItem && Array.isArray(bearingItem.pos_mm) && bearingItem.pos_mm.length >= 3) {
+      pivotPos = toThree(bearingItem.pos_mm[0], 0, bearingItem.pos_mm[2]);
+    } else {
+      const hipItems = items.filter((hw) => String(hw.name || "").includes("DS3218MG") && Array.isArray(hw.pos_mm));
+      const srcItems = hipItems.length ? hipItems : items.filter((hw) => Array.isArray(hw.pos_mm));
+      if (srcItems.length) {
+        const sum = new THREE.Vector3();
+        srcItems.forEach((hw) => {
+          sum.add(toThree(hw.pos_mm[0], hw.pos_mm[1], hw.pos_mm[2]));
+        });
+        pivotPos = sum.multiplyScalar(1.0 / srcItems.length);
+      } else {
+        pivotPos = toThree(0, 0, 180 * hwScale);
+      }
+    }
+
+    const hardwarePivot = new THREE.Group();
+    hardwarePivot.name = "trex_hardware_body_pivot";
+    hardwarePivot.rotation.order = "XZY";
+    hardwarePivot.position.copy(pivotPos);
+    group.add(hardwarePivot);
+    addonState.hardwarePivot = hardwarePivot;
+    addonState.hardwarePivotBasePos = pivotPos.clone();
+
+    // Child pivot at the vertical waist hinge (CAD X = +18.0 mm => +30.0 mm ahead of hip shaft X = -12.0 mm)
+    // Holds all front-torso electronics (neck pitch/yaw servos, jaw MG90S, Rx/IMU) so they swivel side-to-side in yaw!
+    const WAIST_HINGE_DX_MM = 30.0;
+    const waistHingeLocalPos = new THREE.Vector3(WAIST_HINGE_DX_MM * hwScale, 0, 0);
+    const thoraxSwivelPivot = new THREE.Group();
+    thoraxSwivelPivot.name = "trex_thorax_swivel_pivot";
+    thoraxSwivelPivot.position.copy(waistHingeLocalPos);
+    hardwarePivot.add(thoraxSwivelPivot);
+    addonState.thoraxSwivelPivot = thoraxSwivelPivot;
+
     const seenLabelKeys = new Set();
-    const pushAnchor = (key, title, color, posVec) => {
+    const pushAnchor = (key, title, color, posVec, parentObj = hardwarePivot) => {
       if (seenLabelKeys.has(key)) return;
       seenLabelKeys.add(key);
-      addonState.hardwareLabelAnchors.push({ key, title, color, pos: posVec.clone() });
+      const anchorObj = new THREE.Object3D();
+      anchorObj.name = `hw_label_anchor_${key}`;
+      const localOrigin = parentObj === thoraxSwivelPivot
+        ? pivotPos.clone().add(waistHingeLocalPos)
+        : pivotPos;
+      anchorObj.position.copy(posVec).sub(localOrigin);
+      parentObj.add(anchorObj);
+      addonState.hardwareLabelAnchors.push({ key, title, color, pos: posVec.clone(), anchorObj });
     };
+
+    const mountWaistSwivelServo = (srcPosThree) => {
+      const waistPart = buildMG996RServo(THREE, { redHorn: true });
+      // Rotate 180 deg around Y so the output spline (local +10 mm X) sits coaxially at the waist hinge (X = +18.0 mm)
+      waistPart.rotation.y = Math.PI;
+      waistPart.scale.setScalar(hwScale);
+      const waistY = srcPosThree ? (srcPosThree.y - pivotPos.y) : (16.0 * hwScale);
+      waistPart.position.set((WAIST_HINGE_DX_MM + 10.0) * hwScale, waistY, 0);
+      hardwarePivot.add(waistPart);
+      if (waistPart.userData && waistPart.userData.waistHorn) {
+        addonState.servoRig.waistHorn = waistPart.userData.waistHorn;
+      }
+      pushAnchor(
+        "waist_servo",
+        "Waist Swivel MG996R (Vertical Yaw)",
+        "#ef4444",
+        pivotPos.clone().add(new THREE.Vector3(WAIST_HINGE_DX_MM * hwScale, waistY + 26.0 * hwScale, 0)),
+        hardwarePivot
+      );
+    };
+
+    let hasWaistSwivelServo = false;
 
     items.forEach((hw) => {
       const name = String(hw.name || "");
@@ -825,6 +939,9 @@
       const p = toThree(pos[0], pos[1], pos[2]);
 
       let part;
+      let targetParent = hardwarePivot;
+      let customPos = null;
+
       if (name.includes("DS3218MG")) {
         const sideSign = name.toLowerCase().includes("right") ? 1 : -1;
         part = buildHVHipServo(THREE, sideSign);
@@ -832,29 +949,43 @@
         // strictly along the lateral hip shaft axis (+/-Z in Three.js) and the horn
         // spins purely 1-DOF around its local spline axis (rotation.y) in the sagittal plane!
         part.rotation.x = sideSign * (Math.PI / 2);
+        // Coaxial lock onto hip shaft (CAD X = -12.0 mm, Z = -6.0 mm => hardwarePivot origin):
+        // Spline sits at local +10.0 mm X, so body center at local -10.0 mm X gives 0.0 mm disconnect.
+        const lateralZ = Math.abs(p.z - pivotPos.z) > 1.0 ? (p.z - pivotPos.z) : (sideSign * 19.7 * hwScale);
+        customPos = new THREE.Vector3(-10.0 * hwScale, 0.0, lateralZ);
         if (part.userData && part.userData.hornGroup) {
           if (sideSign < 0) addonState.servoRig.hipHornL = part.userData.hornGroup;
           else addonState.servoRig.hipHornR = part.userData.hornGroup;
         }
         pushAnchor(
           "hip_servos",
-          "L/R Hip HV Brushless Servo (35 kg·cm, 1-DOF Rotary)",
+          "L/R Hip DS3218MG (Coaxial X=-12, 1-DOF)",
           "#3b82f6",
-          p.clone().add(new THREE.Vector3(0, 18 * hwScale, 0))
+          pivotPos.clone().add(new THREE.Vector3(0, 18 * hwScale, lateralZ)),
+          hardwarePivot
         );
       } else if (name.includes("MG996R")) {
+        const lowerName = name.toLowerCase();
+        if (lowerName.includes("waist") || lowerName.includes("swivel")) {
+          hasWaistSwivelServo = true;
+          mountWaistSwivelServo(p);
+          return;
+        }
         part = buildMG996RServo(THREE);
+        targetParent = thoraxSwivelPivot;
         if (part.userData && part.userData.neckHorn) {
           addonState.servoRig.neckHorn = part.userData.neckHorn;
         }
         pushAnchor(
           "neck_servo",
-          "MG996R Neck / Sway Servo",
+          "MG996R Neck Pitch/Yaw Servo",
           "#94a3b8",
-          p.clone().add(new THREE.Vector3(6 * hwScale, 18 * hwScale, 0))
+          p.clone().add(new THREE.Vector3(6 * hwScale, 18 * hwScale, 0)),
+          thoraxSwivelPivot
         );
       } else if (name.includes("MG90S")) {
         part = buildMG90SMicroServo(THREE);
+        targetParent = thoraxSwivelPivot;
         // S-DO-01: Mount MG90S sideways so its output spline points laterally (+Z in Three.js)
         // and its horn spins purely 1-DOF around its spline axis (local rotation.y) driving the jaw pushrod!
         part.rotation.x = Math.PI / 2;
@@ -868,7 +999,8 @@
           "jaw_servo",
           "MG90S Jaw / Arm Servos",
           "#38bdf8",
-          p.clone().add(new THREE.Vector3(6 * hwScale, 10 * hwScale, 0))
+          p.clone().add(new THREE.Vector3(6 * hwScale, 10 * hwScale, 0)),
+          thoraxSwivelPivot
         );
       } else if (name.includes("LiPo")) {
         part = buildLiPoBattery(THREE);
@@ -876,15 +1008,18 @@
           "lipo_battery",
           "2S 1500mAh LiPo (7.4V) + XT60",
           "#eab308",
-          p.clone().add(new THREE.Vector3(0, -6 * hwScale, 0))
+          p.clone().add(new THREE.Vector3(0, -6 * hwScale, 0)),
+          hardwarePivot
         );
-      } else if (name.includes("UBEC") || name.includes("Rx")) {
+      } else if (name.includes("UBEC") || name.includes("Rx") || name.includes("IMU")) {
         part = buildRxUbecImu(THREE);
+        targetParent = thoraxSwivelPivot;
         pushAnchor(
           "rx_ubec_imu",
           "Lemon Rx + 8A UBEC + 6-Axis IMU",
           "#4ade80",
-          p.clone().add(new THREE.Vector3(0, 4 * hwScale, 0))
+          p.clone().add(new THREE.Vector3(0, 4 * hwScale, 0)),
+          thoraxSwivelPivot
         );
       } else if (name.includes("608ZZ") || name.includes("Bearing")) {
         part = buildDrivetrainHardware(THREE);
@@ -896,18 +1031,34 @@
           "hip_axle_bearings",
           "Ø8mm Steel Hip Axle + 608ZZ Bearings",
           "#e2e8f0",
-          p.clone().add(new THREE.Vector3(0, 0, -34 * hwScale))
+          p.clone().add(new THREE.Vector3(0, 0, -34 * hwScale)),
+          hardwarePivot
         );
       } else {
         part = new THREE.Mesh(
           new THREE.BoxGeometry(16, 16, 16),
           new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.85 })
         );
+        if ((p.x - pivotPos.x) > waistHingeLocalPos.x) {
+          targetParent = thoraxSwivelPivot;
+        }
       }
       part.scale.setScalar(hwScale);
-      part.position.copy(p);
-      group.add(part);
+      if (customPos) {
+        part.position.copy(customPos);
+      } else if (targetParent === thoraxSwivelPivot) {
+        part.position.copy(p).sub(pivotPos).sub(waistHingeLocalPos);
+      } else {
+        part.position.copy(p).sub(pivotPos);
+      }
+      targetParent.add(part);
     });
+
+    // Always ensure the dedicated vertical Waist-Swivel MG996R servo is present at X = +18.0 mm
+    if (!hasWaistSwivelServo) {
+      mountWaistSwivelServo(null);
+    }
+
     return group;
   }
 
@@ -920,10 +1071,14 @@
     const DEG2RAD = Math.PI / 180;
     const theta = phase * Math.PI * 2;
 
-    // 1. L/R HV Brushless Hip Servo Horns (±24° Walk / ±30° Run, 180° out of phase)
+    // 1. L/R Coaxial DS3218MG Hip Servo Horns (±24° Walk / ±30° Run, 180° out of phase)
     const hipAmpDeg = isRun ? 30.0 : 24.0;
     const hipLDeg = hipAmpDeg * Math.sin(theta);
     const hipRDeg = -hipLDeg;
+
+    // 1b. Vertical Waist-Swivel MG996R Servo + Thorax Swivel Pivot (±7.5° Walk / ±11.5° Run)
+    const waistYawAmpDeg = isRun ? 11.5 : 7.5;
+    const waistYawDeg = waistYawAmpDeg * Math.sin(theta + 0.10);
 
     // 2. Gaze-stabilized MG996R Neck / Sway Servo Horn (side-to-side yaw + 2× bob pitch)
     const neckYawDeg = (isRun ? 9.5 : 6.5) * Math.sin(theta - 0.35);
@@ -947,6 +1102,46 @@
     // 4. Tail Tendon Pulley Wheel (horizontal traveling-wave yaw counter-balance)
     const tailDeg = (isRun ? 14.5 : 10.5) * Math.sin(theta + Math.PI * 0.65);
 
+    // 5. Sync entire internal hardware assembly (pelvis + swiveling front thorax) to walking/running T-Rex!
+    const pivot = addonState.hardwarePivot;
+    const basePos = addonState.hardwarePivotBasePos;
+    const thoraxPivot = addonState.thoraxSwivelPivot;
+    if (pivot && basePos) {
+      const hwScale = addonState.hardwareScale || 1.0;
+      if (addonState.walking3D) {
+        const bodyBobMm = (isRun ? -4.2 : -4.0) * Math.cos(2.0 * (theta - 0.075 * Math.PI * 2));
+        const runDropMm = isRun ? -5.0 : 0.0;
+        const bodyPitchDeg = isRun
+          ? -6.5 + 3.0 * Math.sin(2.0 * (theta - 0.05 * Math.PI * 2))
+          : -1.5 + 2.2 * Math.sin(2.0 * (theta - 0.05 * Math.PI * 2));
+        const sway = -Math.cos(theta - (isRun ? 0.295 : 0.340) * Math.PI * 2);
+        const bodyRollDeg = (isRun ? 12.2 : 9.0) * sway;
+        const bodyYawDeg = (isRun ? 3.2 : 2.0) * Math.sin(theta);
+
+        pivot.position.set(
+          basePos.x,
+          basePos.y + (bodyBobMm + runDropMm) * hwScale,
+          basePos.z
+        );
+        pivot.rotation.set(
+          bodyRollDeg * DEG2RAD,
+          bodyYawDeg * DEG2RAD,
+          bodyPitchDeg * DEG2RAD
+        );
+      } else {
+        pivot.position.copy(basePos);
+        pivot.rotation.set(0, 0, 0);
+      }
+      if (thoraxPivot) {
+        thoraxPivot.rotation.set(
+          0,
+          (addonState.walking3D || addonState.servoDemoActive) ? (waistYawDeg * DEG2RAD) : 0,
+          0
+        );
+      }
+      pivot.updateMatrixWorld(true);
+    }
+
     const rig = addonState.servoRig;
     if (rig) {
       // STRICT 1-DOF ROTARY SERVO RULE (S-DO-01 / S-DONT-01):
@@ -954,6 +1149,7 @@
       // Zero illegal 2-axis flapping, zero up/down floating through servo housings!
       if (rig.hipHornL) rig.hipHornL.rotation.y = -hipLDeg * DEG2RAD;
       if (rig.hipHornR) rig.hipHornR.rotation.y = hipRDeg * DEG2RAD;
+      if (rig.waistHorn) rig.waistHorn.rotation.y = waistYawDeg * DEG2RAD;
       // S-DO-02: hipAxle is a stationary Ø8 mm steel dead-axle carrying 608ZZ bearings so L & R legs rotate independently 180° out of phase!
       if (rig.neckHorn) {
         rig.neckHorn.rotation.y = neckYawDeg * DEG2RAD;
@@ -973,14 +1169,14 @@
     const fmtSigned = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}°`;
     const hipsEl = document.getElementById("ps-fb-telem-hips");
     if (hipsEl) {
-      hipsEl.textContent = `L-Hip: ${fmtSigned(hipLDeg)} | R-Hip: ${fmtSigned(hipRDeg)}`;
+      hipsEl.textContent = `L-Hip: ${fmtSigned(hipLDeg)} | R-Hip: ${fmtSigned(hipRDeg)} | Waist: ${fmtSigned(waistYawDeg)}`;
     }
     const auxEl = document.getElementById("ps-fb-telem-aux");
     if (auxEl) {
       auxEl.textContent = `Neck: ${fmtSigned(neckYawDeg)} | Jaw: ${jawCycleDeg.toFixed(1)}° | Tail: ${fmtSigned(tailDeg)}`;
     }
 
-    return { hipLDeg, hipRDeg, neckYawDeg, neckPitchDeg, jawCycleDeg, tailDeg };
+    return { hipLDeg, hipRDeg, waistYawDeg, neckYawDeg, neckPitchDeg, jawCycleDeg, tailDeg };
   }
 
   function stopServoDemoLoop() {
@@ -1099,7 +1295,7 @@
           </div>
         </div>
         <div class="ps-fb-telemetry" id="ps-fb-telemetry-bar">
-          <div class="ps-fb-telem-row" id="ps-fb-telem-hips">L-Hip: +0.0° | R-Hip: -0.0°</div>
+          <div class="ps-fb-telem-row" id="ps-fb-telem-hips">L-Hip: +0.0° | R-Hip: -0.0° | Waist: +0.0°</div>
           <div class="ps-fb-telem-row" id="ps-fb-telem-aux">Neck: +0.0° | Jaw: 24.0° | Tail: +0.0°</div>
         </div>
         <div class="ps-fb-slider-row">
@@ -1111,7 +1307,7 @@
           <div class="ps-fb-slider-ends"><span>15% X-Ray</span><span>100% Solid Cover</span></div>
         </div>
         <div class="ps-fb-howitworks">
-          <strong>How It Works:</strong> HV Brushless Servos → 2:1 Shifted Gears inside Haunch Shroud → @c07arex Triple-Parallelogram Z-Shin → Zero-Skate Dewclaw Feet
+          <strong>How It Works (v13.1):</strong> Coaxial DS3218MG Hips (X=-12) → Vertical Waist-Swivel MG996R (X=+18) → Triple-Parallelogram Z-Shin → Sculpted 3-Toed Feet
         </div>
       `;
       container.appendChild(legendCard);
@@ -1222,9 +1418,18 @@
     const pills = pillsHost.querySelectorAll(".ps-fb-callout");
     if (!pills.length) return;
 
-    // Project 3D anchors into 2D viewport pixel coordinates
+    // Project 3D anchors into 2D viewport pixel coordinates (tracking moving hardwarePivot in real time)
+    if (addonState.hardwareGroup) {
+      addonState.hardwareGroup.updateMatrixWorld(true);
+    }
+    const worldPos = ctx.THREE ? new ctx.THREE.Vector3() : null;
     const proj = addonState.hardwareLabelAnchors.map((anchor, idx) => {
-      const v = anchor.pos.clone().project(ctx.camera);
+      let srcVec = anchor.pos;
+      if (worldPos && anchor.anchorObj && typeof anchor.anchorObj.getWorldPosition === "function") {
+        anchor.anchorObj.getWorldPosition(worldPos);
+        srcVec = worldPos;
+      }
+      const v = srcVec.clone().project(ctx.camera);
       const sx = (v.x * 0.5 + 0.5) * w;
       const sy = (-v.y * 0.5 + 0.5) * h;
       const inFront = v.z >= -1 && v.z <= 1;
@@ -1348,6 +1553,53 @@
     }
   }
 
+  function ensureClothViewModal() {
+    let modal = document.getElementById("ps-cloth-view-modal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "ps-cloth-view-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "T-Rex v13.1 Cloth-Finished 3D Render Preview");
+    modal.innerHTML = `
+      <div class="ps-cloth-card">
+        <div class="ps-cloth-hdr">
+          <span class="ps-cloth-title">🦖 T-Rex v13.1 — Cloth-Finished Skin Render Preview</span>
+          <button type="button" id="ps-cloth-close-btn" class="ps-cloth-close" title="Close preview (Esc)">✕ Close</button>
+        </div>
+        <div class="ps-cloth-media">
+          <img class="ps-cloth-img" src="/uploads/trex_v13_0_cloth_finished_render.jpg" alt="T-Rex v13.1 Cloth-Finished 3D Render" />
+        </div>
+        <div class="ps-cloth-caption">
+          <strong>Tailored Cloth-Skin Draping (v13.1):</strong> The stretch-textured cloth skin drapes seamlessly over the beefy <strong>v13.1 coaxial-driven moving legs</strong>, clears the <strong>sculpted 3-toed zero-skate feet</strong>, and flexes naturally across the <strong>vertical waist-swivel rib cage</strong> (±7.5° Walk / ±11.5° Run) while concealing the internal DS3218MG hip &amp; MG996R waist servos.
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener("click", (ev) => {
+      if (ev.target === modal) setClothViewModalOpen(false);
+    });
+    const closeBtn = modal.querySelector("#ps-cloth-close-btn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => setClothViewModalOpen(false));
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && addonState.clothModalOpen) {
+        setClothViewModalOpen(false);
+      }
+    });
+    return modal;
+  }
+
+  function setClothViewModalOpen(open) {
+    const next = Boolean(open);
+    addonState.clothModalOpen = next;
+    const modal = ensureClothViewModal();
+    modal.classList.toggle("open", next);
+    const btn = document.getElementById("toggle-cloth-view-btn");
+    if (btn) btn.classList.toggle("active", next);
+  }
+
   function updateThreeOverlays(buildReport) {
     const ctx = window.__STUDIO_THREE__;
     if (!ctx || !ctx.scene || !ctx.THREE) return;
@@ -1359,6 +1611,9 @@
     addonState.p1sBedGroup = null;
     addonState.physicsGroup = null;
     addonState.hardwareGroup = null;
+    addonState.hardwarePivot = null;
+    addonState.hardwarePivotBasePos = null;
+    addonState.thoraxSwivelPivot = null;
 
     const isProd = Boolean(buildReport && (buildReport.is_product_mode || buildReport.physics));
     if (!isProd) {
@@ -1772,8 +2027,13 @@
     if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
     const fullBuildBtnEl = document.getElementById("toggle-full-build-btn");
     if (fullBuildBtnEl) fullBuildBtnEl.style.display = isTrex ? "" : "none";
+    const clothViewBtnEl = document.getElementById("toggle-cloth-view-btn");
+    if (clothViewBtnEl) clothViewBtnEl.style.display = isTrex ? "" : "none";
     if (!isTrex && addonState.fullBuildMode) {
       setFullBuildMode(false);
+    }
+    if (!isTrex && addonState.clothModalOpen) {
+      setClothViewModalOpen(false);
     }
 
     // Restore Ring labels / ROI controls when switching back to a Ring tab
@@ -1886,12 +2146,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v12_1_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v12.1 Preview";
-      if (bpName) bpName.textContent = "trex_v12_1_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v12.1 (Real 2-Clawed Muscular Arms — 20/20 Walk & Run, 15/15 100% DFM)";
+      bpImg.src = "/uploads/trex_v13_1_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v13.1 Preview";
+      if (bpName) bpName.textContent = "trex_v13_1_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v13.1 (True 2-Piece Waist-Swivel · Coaxial Servos · Sculpted 3D Feet · Beefy Cloth-Ready Legs · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v13_1_preview") || o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -1934,6 +2194,17 @@
       ".ps-fb-slider-ends { display: flex; justify-content: space-between; font-size: 9px; color: #94a3b8; }",
       ".ps-fb-howitworks { padding-top: 6px; border-top: 1px solid rgba(148,163,184,0.22); font-size: 9.8px; color: #cbd5e1; }",
       ".ps-fb-howitworks strong { color: #34d399; }",
+      "#ps-cloth-view-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 23, 0.80); backdrop-filter: blur(8px); }",
+      "#ps-cloth-view-modal.open { display: flex; }",
+      ".ps-cloth-card { position: relative; width: min(860px, 94vw); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.45); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); color: #e2e8f0; }",
+      ".ps-cloth-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 23, 42, 0.96); }",
+      ".ps-cloth-title { font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: #38bdf8; }",
+      ".ps-cloth-close { cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border-radius: 7px; padding: 3px 9px; font-size: 12px; font-weight: 700; }",
+      ".ps-cloth-close:hover { border-color: rgba(248, 113, 113, 0.7); color: #fca5a5; }",
+      ".ps-cloth-media { display: flex; align-items: center; justify-content: center; background: #020617; padding: 12px; overflow: hidden; }",
+      ".ps-cloth-img { max-width: 100%; max-height: 64vh; width: auto; height: auto; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }",
+      ".ps-cloth-caption { padding: 12px 16px 14px; font-size: 12px; line-height: 1.5; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.94); }",
+      ".ps-cloth-caption strong { color: #34d399; }",
     ].join("\n");
     document.head.appendChild(st);
 
@@ -1968,6 +2239,19 @@
       const anchorHw = document.getElementById("toggle-hardware-overlay") || physBtn;
       anchorHw.insertAdjacentElement("afterend", fbBtn);
     }
+    if (physBtn && !document.getElementById("toggle-cloth-view-btn")) {
+      const clothBtn = document.createElement("button");
+      clothBtn.id = "toggle-cloth-view-btn";
+      clothBtn.type = "button";
+      clothBtn.className = physBtn.className;
+      clothBtn.textContent = "🦖 Cloth View";
+      clothBtn.title = "Preview the photorealistic finished cloth-skinned T-Rex v13.1 render";
+      clothBtn.addEventListener("click", () => {
+        setClothViewModalOpen(!addonState.clothModalOpen);
+      });
+      const anchorFb = document.getElementById("toggle-full-build-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
+      anchorFb.insertAdjacentElement("afterend", clothBtn);
+    }
     if (physBtn && !document.getElementById("toggle-walk-3d-btn")) {
       const walk3dBtn = document.createElement("button");
       walk3dBtn.id = "toggle-walk-3d-btn";
@@ -1983,7 +2267,7 @@
           addonState.walking3D = false;
         });
       });
-      const anchor3d = document.getElementById("toggle-full-build-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
+      const anchor3d = document.getElementById("toggle-cloth-view-btn") || document.getElementById("toggle-full-build-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
       anchor3d.insertAdjacentElement("afterend", walk3dBtn);
 
       if (!document.getElementById("toggle-walk-speed-btn")) {
@@ -2006,7 +2290,7 @@
           modeBtn.type = "button";
           modeBtn.className = physBtn.className;
           modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v12.1 Dual-Gait mode: 🚶 Walk (72 mm stride, -4.61 mm/f) ↔ 🏃 Run (75 mm sprint, -5.79 mm/f, 20/20 STABLE)";
+          modeBtn.title = "Toggle T-Rex v13.1 Dual-Gait mode: 🚶 Walk (72 mm stride, 14.9° waist swivel) ↔ 🏃 Run (75 mm sprint, 22.9° waist swivel, 20/20 STABLE)";
           modeBtn.addEventListener("click", () => {
             const wasPlaying = addonState.walking3D;
             addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";

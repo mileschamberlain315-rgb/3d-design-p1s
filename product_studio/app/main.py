@@ -2131,6 +2131,8 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     _pose_builder = None
     ver_tag = "v8.0"
     _candidates = [
+        ("worker_ralph.cad.build_trex_v13_1_true_swivel", "build_trex_v13_1_assembled_at_phase", "v13.1"),
+        ("worker_ralph.cad.build_trex_v13_0_functional_swivel", "build_trex_v13_0_assembled_at_phase", "v13.0"),
         ("worker_ralph.cad.build_trex_v12_1_real_arms", "build_trex_v12_1_assembled_at_phase", "v12.1"),
         ("worker_ralph.cad.build_trex_v12_0_true_balance", "build_trex_v12_0_assembled_at_phase", "v12.0"),
         ("worker_ralph.cad.build_trex_v11_1_thick_final", "build_trex_v11_1_assembled_at_phase", "v11.1"),
@@ -2162,7 +2164,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if ver_tag in ("v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
     else:
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)

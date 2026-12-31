@@ -98,3 +98,11 @@ Adults & collectors (18–45+) get a **museum-grade, Spektrum DX8-controlled ani
 | `trex_v4_10_feet_pair.stl` | 2 | `192.7 × 51.0 × 27.1` | ✅ | `29.6 g` | ✅ |
 | `trex_v4_11_tail_segments.stl` | 10 | `187.3 × 123.1 × 41.7` | ✅ | `84.3 g` | ✅ |
 | **Total (`12 / 12` Plates)** | **32** | **All `≤ 194.0 mm` max dim** | **12/12 ✅** | **`608.9 g`** | **12/12 ✅** |
+
+
+---
+
+## v13.1 Upgrade — True 2-Piece Physical Waist-Swivel + Coaxial Servos + Sculpted 3D Feet + Cloth-Ready Legs
+- **Full Spec:** [`006_walking_trex_mech.md`](./006_walking_trex_mech.md) | **Output & Metrics:** [`outputs/trex_v13_1_true_swivel/metrics.json`](../outputs/trex_v13_1_true_swivel/metrics.json) | **Print Status:** **`UNTESTED`**
+- **Verified Summary:** **`737.81 g`** polymer (`1,058.21 g` RC-loaded, `0.0 g` drift, `43.27 h`), **`15/15` @ `100.0%` DFM** (`max_oh45 = 9.13%`, `min_bed = 174.6 mm²`, `52` watertight shells, `0` voids/floating), **`0.000000 mm³`** Walk & Run collision (`7` phases), **`48/48` OPEN bores**, **`20/20` STABLE** Walk (`+6.54 mm` RC, `72.0 mm` p2p, `14.92°` waist yaw) & Run (`+4.54 mm` RC, `75.0 mm` p2p, `22.88°` waist yaw).
+- **Key Physical Fixes (`v13.0` Critic `68.5 FAIL` → `v13.1` SPEC v004 PASS):** Split `04_chassis_core` into true 2-piece physical waist-swivel chassis (`04a_pelvis_core` + `04b_thorax_swivel_core`, dual-shear upper `25T` MG996R horn + lower `M4`/`608ZZ` thrust pivot + integral neck clevis), coaxial L/R `DS3218MG` hips (`0.0 mm` fore-aft gap) with stepped `Ø6.2→Ø8.1 mm` D-flat couplers (`13_hip_drive_couplers`), single skull-only `MG90S` jaw bay, seamless sculpted 3D feet (`10_feet_pair`, `2.97%` OH45), and beefy `15.7 mm` cloth-ready lower legs (`08_tibia_metatarsus_pair`, `0.00%` OH45).
