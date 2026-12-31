@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T16:38:34.639350+00:00",
+  "timestamp": "2026-12-31T17:27:44.176918+00:00",
   "passed": 10,
   "total": 10,
   "score_pct": 100.0,
@@ -32,7 +32,7 @@
     {
       "gate": "CRITIC_COVERAGE_001_008",
       "passed": true,
-      "detail": "covered=8/8, total_reviews=32, missing=[]"
+      "detail": "covered=8/8, total_reviews=35, missing=[]"
     },
     {
       "gate": "SPEC_HAS_NEGATIVE_CUTTER_GATE",

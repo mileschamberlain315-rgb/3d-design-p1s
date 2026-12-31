@@ -199,7 +199,7 @@ def init_ring_db(
         master_params["generator_mode"] = "sandworm_lattice"
         if isinstance(l_state.get("parameters"), dict):
             master_params.update(l_state["parameters"])
-        if master_params.get("generator_mode") in ("trex_walking_mech", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
+        if master_params.get("generator_mode") in ("trex_walking_mech", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
             master_params["generator_mode"] = "sandworm_lattice"
         master_image = str(l_state.get("active_image") or "IMG_4325.jpeg")
         master_last_build = l_state.get("last_build") or {}
@@ -433,14 +433,32 @@ def _ensure_p1s_product_tabs_seeded(
     conn: sqlite3.Connection,
     default_params: Dict[str, Any],
 ) -> None:
-    """Seed the 5 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
+    """Seed the 7 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
     now = _now_iso()
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Walking T-Rex Mech v15.1",
-            "All 6 Servos Gate 2C/3C Verified · Full Neck Swivel · 6-Servo Test Bench · 45° Feet · UNTESTED",
+            "Walking T-Rex Mech v15.2",
+            "High-Lift Stride (40.5/44.4 mm) · ±42° Toe Curl · Gate 2D Verified · 812.89 g · 64/64 OPEN · UNTESTED",
             "trex_walking_mech",
+            "assembled",
+            -7,
+            1,
+        ),
+        (
+            "p1s-trex-compact-m1",
+            "T-Rex Compact M1 (~65% · MG92B/MG90S)",
+            "Compact ~65% Scale · 2× MG92B + 3× MG90S · 324.3 g Print + 118 g RC · 9 Plates · UNTESTED",
+            "trex_compact_m1",
+            "assembled",
+            -6,
+            1,
+        ),
+        (
+            "p1s-trex-micro-m2",
+            "T-Rex Desktop Micro M2 (~48% · MG90S/ES9051)",
+            "Desktop Micro ~48% Scale · 2× MG90S + 2× ES9051 · 206.4 g Print + 66.4 g RC · 7 Plates · UNTESTED",
+            "trex_micro_m2",
             "assembled",
             -5,
             1,
@@ -495,10 +513,11 @@ def _ensure_p1s_product_tabs_seeded(
                 or "v13." in str(existing["title"])
                 or "v14." in str(existing["title"])
                 or "v15.0" in str(existing["title"])
+                or "v15.1" in str(existing["title"])
             ):
                 conn.execute(
-                    "UPDATE ring_tabs SET title = ?, subtitle = ?, updated_at = ? WHERE tab_id = ?",
-                    (title, subtitle, now, tab_id),
+                    "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
+                    (title, subtitle, sort_ord, now, tab_id),
                 )
             continue
         tab_params = dict(default_params)

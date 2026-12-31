@@ -27,7 +27,8 @@ def parse_feedback_and_update_params(
 
     # 0. Product Studio & Physics NLP commands (T-Rex, Engine Hoist, DX8 Stand, Tech Deck, Crawler Garage, Custom STL)
     product_modes = {
-        "trex_walking_mech", "rc_engine_hoist", "dx8_stand",
+        "trex_walking_mech", "trex_compact_m1", "trex_micro_m2",
+        "rc_engine_hoist", "dx8_stand",
         "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio",
     }
     if any(k in msg_lower for k in ["t-rex", "trex", "dinosaur", "dino", "walking mech"]):

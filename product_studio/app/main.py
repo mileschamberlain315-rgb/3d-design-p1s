@@ -2069,7 +2069,10 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     base_p = dict(state.get("parameters") or DEFAULT_PARAMS)
     if req.parameters:
         base_p.update(req.parameters)
-    base_p["generator_mode"] = "trex_walking_mech"
+    active_mode = str(base_p.get("generator_mode") or "trex_walking_mech")
+    if active_mode not in ("trex_walking_mech", "trex_compact_m1", "trex_micro_m2"):
+        active_mode = "trex_walking_mech"
+    base_p["generator_mode"] = active_mode
     base_p["product_plate"] = "assembled"
     base_p["_skip_dfm"] = True
 
@@ -2079,7 +2082,7 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
         ph = round(i / float(n_steps), 3)
         p_run = dict(base_p)
         p_run["gait_phase"] = ph
-        res = generate_product_model("trex_walking_mech", p_run)
+        res = generate_product_model(active_mode, p_run)
         phys = res["physics"]
         stab = phys["stability"]
         phases.append({
@@ -2107,18 +2110,28 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
 
 
 _TREX_POSE_CACHE: Dict[str, bytes] = {}
-_TREX_POSE_CACHE_MAX = 72
+_TREX_POSE_CACHE_MAX = 96
 _TREX_POSE_SLOTS = 24
 
 
+def _normalize_trex_edition(edition: str) -> str:
+    ed = str(edition or "v15.2").strip().lower()
+    if ed in ("compact_m1", "trex_compact_m1", "m1", "65pct"):
+        return "compact_m1"
+    if ed in ("micro_m2", "trex_micro_m2", "m2", "48pct"):
+        return "micro_m2"
+    return "v15.2"
+
+
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"):
-    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (24-slot LRU-cached, Walk/Run)."""
+def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v15.2"):
+    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (24-slot LRU-cached, Walk/Run, multi-size)."""
     from fastapi.responses import Response
     import io, sys
     from pathlib import Path
 
     gait_mode = "run" if str(mode or "walk").strip().lower() == "run" else "walk"
+    ed_key = _normalize_trex_edition(edition)
 
     repo_root = Path(__file__).resolve().parents[2]
     cad_dir = repo_root / "worker_ralph" / "cad"
@@ -2129,28 +2142,38 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     import importlib
 
     _pose_builder = None
-    ver_tag = "v8.0"
-    _candidates = [
-        ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
-        ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_assembled_at_phase", "v15.0"),
-        ("worker_ralph.cad.build_trex_v14_1_real_foot45", "build_trex_v14_1_assembled_at_phase", "v14.1"),
-        ("worker_ralph.cad.build_trex_v14_0_foot45_steady", "build_trex_v14_0_assembled_at_phase", "v14.0"),
-        ("worker_ralph.cad.build_trex_v13_1_true_swivel", "build_trex_v13_1_assembled_at_phase", "v13.1"),
-        ("worker_ralph.cad.build_trex_v13_0_functional_swivel", "build_trex_v13_0_assembled_at_phase", "v13.0"),
-        ("worker_ralph.cad.build_trex_v12_1_real_arms", "build_trex_v12_1_assembled_at_phase", "v12.1"),
-        ("worker_ralph.cad.build_trex_v12_0_true_balance", "build_trex_v12_0_assembled_at_phase", "v12.0"),
-        ("worker_ralph.cad.build_trex_v11_1_thick_final", "build_trex_v11_1_assembled_at_phase", "v11.1"),
-        ("worker_ralph.cad.build_trex_v11_0_thick_apex", "build_trex_v11_0_assembled_at_phase", "v11.0"),
-        ("worker_ralph.cad.build_trex_v10_1_living_sculpted", "build_trex_v10_1_assembled_at_phase", "v10.1"),
-        ("worker_ralph.cad.build_trex_v10_0_living_apex", "build_trex_v10_0_assembled_at_phase", "v10.0"),
-        ("worker_ralph.cad.build_trex_v9_2_pleo_apex", "build_trex_v9_2_assembled_at_phase", "v9.2"),
-        ("worker_ralph.cad.build_trex_v9_1_pleo_organic", "build_trex_v9_1_assembled_at_phase", "v9.1"),
-        ("worker_ralph.cad.build_trex_v9_0_pleo_shrouded", "build_trex_v9_0_assembled_at_phase", "v9.0"),
-        ("worker_ralph.cad.build_trex_v8_3_museum_fluid", "build_trex_v8_3_assembled_at_phase", "v8.3"),
-        ("worker_ralph.cad.build_trex_v8_2_sculpted_fluid", "build_trex_v8_2_assembled_at_phase", "v8.2"),
-        ("worker_ralph.cad.build_trex_v8_1_proportions_fluid", "build_trex_v8_1_assembled_at_phase", "v8.1"),
-        ("worker_ralph.cad.build_trex_v8_c07arex_leg", "build_trex_v8_assembled_at_phase", "v8.0"),
-    ]
+    ver_tag = ed_key
+    if ed_key == "compact_m1":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_compact_m1_65pct", "build_trex_compact_m1_assembled_at_phase", "compact_m1"),
+        ]
+    elif ed_key == "micro_m2":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_micro_m2_48pct", "build_trex_micro_m2_assembled_at_phase", "micro_m2"),
+        ]
+    else:
+        _candidates = [
+            ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_assembled_at_phase", "v15.2"),
+            ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
+            ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_assembled_at_phase", "v15.0"),
+            ("worker_ralph.cad.build_trex_v14_1_real_foot45", "build_trex_v14_1_assembled_at_phase", "v14.1"),
+            ("worker_ralph.cad.build_trex_v14_0_foot45_steady", "build_trex_v14_0_assembled_at_phase", "v14.0"),
+            ("worker_ralph.cad.build_trex_v13_1_true_swivel", "build_trex_v13_1_assembled_at_phase", "v13.1"),
+            ("worker_ralph.cad.build_trex_v13_0_functional_swivel", "build_trex_v13_0_assembled_at_phase", "v13.0"),
+            ("worker_ralph.cad.build_trex_v12_1_real_arms", "build_trex_v12_1_assembled_at_phase", "v12.1"),
+            ("worker_ralph.cad.build_trex_v12_0_true_balance", "build_trex_v12_0_assembled_at_phase", "v12.0"),
+            ("worker_ralph.cad.build_trex_v11_1_thick_final", "build_trex_v11_1_assembled_at_phase", "v11.1"),
+            ("worker_ralph.cad.build_trex_v11_0_thick_apex", "build_trex_v11_0_assembled_at_phase", "v11.0"),
+            ("worker_ralph.cad.build_trex_v10_1_living_sculpted", "build_trex_v10_1_assembled_at_phase", "v10.1"),
+            ("worker_ralph.cad.build_trex_v10_0_living_apex", "build_trex_v10_0_assembled_at_phase", "v10.0"),
+            ("worker_ralph.cad.build_trex_v9_2_pleo_apex", "build_trex_v9_2_assembled_at_phase", "v9.2"),
+            ("worker_ralph.cad.build_trex_v9_1_pleo_organic", "build_trex_v9_1_assembled_at_phase", "v9.1"),
+            ("worker_ralph.cad.build_trex_v9_0_pleo_shrouded", "build_trex_v9_0_assembled_at_phase", "v9.0"),
+            ("worker_ralph.cad.build_trex_v8_3_museum_fluid", "build_trex_v8_3_assembled_at_phase", "v8.3"),
+            ("worker_ralph.cad.build_trex_v8_2_sculpted_fluid", "build_trex_v8_2_assembled_at_phase", "v8.2"),
+            ("worker_ralph.cad.build_trex_v8_1_proportions_fluid", "build_trex_v8_1_assembled_at_phase", "v8.1"),
+            ("worker_ralph.cad.build_trex_v8_c07arex_leg", "build_trex_v8_assembled_at_phase", "v8.0"),
+        ]
     for _mod_name, _fn_name, _tag in _candidates:
         try:
             _mod = importlib.import_module(_mod_name)
@@ -2160,15 +2183,15 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         except Exception:
             continue
     if _pose_builder is None:
-        raise HTTPException(status_code=500, detail="No T-Rex pose builder module available")
+        raise HTTPException(status_code=500, detail=f"No T-Rex pose builder module available for edition={ed_key}")
 
     slot = int(round((float(phase) % 1.0) * float(_TREX_POSE_SLOTS))) % _TREX_POSE_SLOTS
     sc = round(max(0.3, min(2.0, float(scale))), 3)
-    cache_key = f"{ver_tag}:{gait_mode}:{slot}:{sc}"
+    cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc}"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if ver_tag in ("compact_m1", "micro_m2", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
     else:
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)
@@ -2182,7 +2205,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
 
 
 _TREX_SERVO_TEST_CACHE: Dict[str, bytes] = {}
-_TREX_SERVO_TEST_CACHE_MAX = 64
+_TREX_SERVO_TEST_CACHE_MAX = 96
 
 
 @app.get("/api/trex_servo_test_stl")
@@ -2194,11 +2217,14 @@ def get_trex_servo_test_stl(
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
     scale: float = 1.0,
+    edition: str = "v15.2",
 ):
-    """Return binary STL bytes for an individual 6-servo bench-test T-Rex v15.1 pose (1-deg LRU cached)."""
+    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v15.2, compact_m1, and micro_m2 (1-deg LRU cached)."""
     from fastapi.responses import Response
     import importlib, io, sys
     from pathlib import Path
+
+    ed_key = _normalize_trex_edition(edition)
 
     repo_root = Path(__file__).resolve().parents[2]
     cad_dir = repo_root / "worker_ralph" / "cad"
@@ -2207,11 +2233,22 @@ def get_trex_servo_test_stl(
             sys.path.insert(0, p_str)
 
     _servo_builder = None
-    ver_tag = "v15.1"
-    for _mod_name, _fn_name, _tag in (
-        ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_servo_test", "v15.1"),
-        ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_servo_test", "v15.0"),
-    ):
+    ver_tag = ed_key
+    if ed_key == "compact_m1":
+        _servo_candidates = (
+            ("worker_ralph.cad.build_trex_compact_m1_65pct", "build_trex_compact_m1_servo_test", "compact_m1"),
+        )
+    elif ed_key == "micro_m2":
+        _servo_candidates = (
+            ("worker_ralph.cad.build_trex_micro_m2_48pct", "build_trex_micro_m2_servo_test", "micro_m2"),
+        )
+    else:
+        _servo_candidates = (
+            ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_servo_test", "v15.2"),
+            ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_servo_test", "v15.1"),
+            ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_servo_test", "v15.0"),
+        )
+    for _mod_name, _fn_name, _tag in _servo_candidates:
         try:
             _mod = importlib.import_module(_mod_name)
             _servo_builder = getattr(_mod, _fn_name)
@@ -2220,7 +2257,7 @@ def get_trex_servo_test_stl(
         except Exception:
             continue
     if _servo_builder is None:
-        raise HTTPException(status_code=500, detail="v15.1/v15.0 servo test builder unavailable")
+        raise HTTPException(status_code=500, detail=f"Servo test builder unavailable for edition={ed_key}")
 
     lh = int(round(max(-35.0, min(35.0, float(l_hip)))))
     rh = int(round(max(-35.0, min(35.0, float(r_hip)))))
@@ -2230,19 +2267,68 @@ def get_trex_servo_test_stl(
     ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
     sc = round(max(0.3, min(2.0, float(scale))), 3)
 
-    cache_key = f"{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{sc}"
+    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{sc}"
     if cache_key in _TREX_SERVO_TEST_CACHE:
         return Response(content=_TREX_SERVO_TEST_CACHE[cache_key], media_type="application/octet-stream")
 
-    res = _servo_builder(
-        l_hip_deg=float(lh),
-        r_hip_deg=float(rh),
-        neck_yaw_deg=float(ny),
-        neck_pitch_deg=float(np_deg),
-        jaw_deg=float(jw),
-        tail_yaw_deg=float(ty),
-        scale=sc,
-    )
+    # Thread-safe module-level raw-parts cache: builds manifold3d booleans ONCE per edition,
+    # dropping subsequent servo-bench pose latency from ~5,000 ms to ~40 ms and preventing thread-pool deadlock.
+    import threading
+    if not hasattr(get_trex_servo_test_stl, "_raw_lock"):
+        get_trex_servo_test_stl._raw_lock = threading.Lock()
+        get_trex_servo_test_stl._raw_cache = {}
+
+    raw_cache_key = f"{ed_key}:{ver_tag}"
+    raw_parts = get_trex_servo_test_stl._raw_cache.get(raw_cache_key)
+    if raw_parts is None:
+        with get_trex_servo_test_stl._raw_lock:
+            raw_parts = get_trex_servo_test_stl._raw_cache.get(raw_cache_key)
+            if raw_parts is None:
+                _raw_fn_map = {
+                    "v15.2": ("_build_v15_2_raw_parts", "DEFAULT_V15_2_PARAMS"),
+                    "v15.1": ("_build_v15_1_raw_parts", "DEFAULT_V15_1_PARAMS"),
+                    "v15.0": ("_build_v15_0_raw_parts", "DEFAULT_V15_0_PARAMS"),
+                    "compact_m1": ("_build_compact_m1_raw_parts", "DEFAULT_COMPACT_M1_PARAMS"),
+                    "micro_m2": ("_build_micro_m2_raw_parts", "DEFAULT_MICRO_M2_PARAMS"),
+                }
+                _fn_pair = _raw_fn_map.get(ver_tag)
+                if _fn_pair is not None:
+                    _raw_fn = getattr(_mod, _fn_pair[0], None)
+                    _def_params = getattr(_mod, _fn_pair[1], None)
+                    if callable(_raw_fn) and isinstance(_def_params, dict):
+                        raw_parts = _raw_fn(dict(_def_params))
+                        get_trex_servo_test_stl._raw_cache[raw_cache_key] = raw_parts
+
+    if ed_key == "micro_m2":
+        res = _servo_builder(
+            l_hip_deg=float(lh),
+            r_hip_deg=float(rh),
+            neck_yaw_deg=float(ny),
+            jaw_deg=float(jw),
+            scale=sc,
+            raw_cache=raw_parts,
+        )
+    elif ed_key == "compact_m1":
+        res = _servo_builder(
+            l_hip_deg=float(lh),
+            r_hip_deg=float(rh),
+            neck_yaw_deg=float(ny),
+            jaw_deg=float(jw),
+            tail_yaw_deg=float(ty),
+            scale=sc,
+            raw_cache=raw_parts,
+        )
+    else:
+        res = _servo_builder(
+            l_hip_deg=float(lh),
+            r_hip_deg=float(rh),
+            neck_yaw_deg=float(ny),
+            neck_pitch_deg=float(np_deg),
+            jaw_deg=float(jw),
+            tail_yaw_deg=float(ty),
+            scale=sc,
+            raw_cache=raw_parts,
+        )
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()

@@ -12,14 +12,33 @@
 (function () {
   "use strict";
 
+  const TREX_MODES = new Set([
+    "trex_walking_mech",
+    "trex_compact_m1",
+    "trex_micro_m2",
+  ]);
+
   const PRODUCT_MODES = new Set([
     "trex_walking_mech",
+    "trex_compact_m1",
+    "trex_micro_m2",
     "rc_engine_hoist",
     "dx8_stand",
     "techdeck_obstacles",
     "rc_crawler_garage",
     "custom_stl_studio",
   ]);
+
+  function isTrexProduct(buildReport) {
+    return Boolean(buildReport && TREX_MODES.has(buildReport.generator_mode));
+  }
+
+  function getTrexEdition(buildReport) {
+    const mode = buildReport && buildReport.generator_mode;
+    if (mode === "trex_compact_m1") return "compact_m1";
+    if (mode === "trex_micro_m2") return "micro_m2";
+    return "v15.2";
+  }
 
   const WALK_FRAME_COUNT = 24;
   const WALK_MODE_HZ = { walk: 1.5, run: 2.4 };
@@ -38,6 +57,7 @@
     walking3D: false,
     walkMode: "walk",
     walkFrameMode: null,
+    walkFrameEdition: null,
     walkFrames: [],
     walkFrameScale: null,
     origGeometry: null,
@@ -170,6 +190,7 @@
     addonState.walkFrames = [];
     addonState.walkFrameScale = null;
     addonState.walkFrameMode = null;
+    addonState.walkFrameEdition = null;
     addonState.walkIdx = 0;
     const btn = document.getElementById("toggle-walk-3d-btn");
     if (btn) {
@@ -199,9 +220,11 @@
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
     const activeMode = addonState.walkMode === "run" ? "run" : "walk";
+    const activeEdition = getTrexEdition(addonState.lastBuild);
     if (
       (addonState.walkFrameScale !== null && Math.abs(addonState.walkFrameScale - activeScale) > 0.01) ||
-      (addonState.walkFrameMode !== null && addonState.walkFrameMode !== activeMode)
+      (addonState.walkFrameMode !== null && addonState.walkFrameMode !== activeMode) ||
+      (addonState.walkFrameEdition !== null && addonState.walkFrameEdition !== activeEdition)
     ) {
       stopAndDisposeWalk3D();
     }
@@ -222,7 +245,7 @@
       for (let k = addonState.walkFrames.length; k < WALK_FRAME_COUNT; k++) {
         if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
         btn.textContent = `${activeMode === "run" ? "Run" : "Walk"} ${k + 1}/${WALK_FRAME_COUNT}…`;
-        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}&mode=${activeMode}`);
+        const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}&mode=${activeMode}&edition=${activeEdition}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const buf = await resp.arrayBuffer();
         if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
@@ -230,6 +253,7 @@
       }
       addonState.walkFrameScale = activeScale;
       addonState.walkFrameMode = activeMode;
+      addonState.walkFrameEdition = activeEdition;
     }
 
     if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
@@ -850,74 +874,205 @@
     return g;
   }
 
-  const SERVO_BENCH_DEFS = [
-    {
-      id: "l_hip",
-      label: "L-Hip",
-      model: "DS3218MG",
-      torque: "20 kg·cm",
-      drives: "Left Leg & 45° Cam-Slot Foot",
-      min: -30,
-      max: 30,
-      neutral: 0,
-      color: "#38bdf8",
+  const SERVO_BENCH_DEFS_BY_EDITION = {
+    "v15.2": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "DS3218MG",
+        torque: "20 kg·cm",
+        drives: "Left Leg & 45° Cam-Slot Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "DS3218MG",
+        torque: "20 kg·cm",
+        drives: "Right Leg & 45° Cam-Slot Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw",
+        model: "MG996R",
+        torque: "11 kg·cm",
+        drives: "Entire Neck + Head Left / Right",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "neck_pitch",
+        label: "Neck Pitch",
+        model: "MG996R",
+        torque: "11 kg·cm",
+        drives: "Entire Neck + Head Up / Down",
+        min: -15,
+        max: 15,
+        neutral: 0,
+        color: "#a78bfa",
+      },
+      {
+        id: "jaw",
+        label: "Jaw Bite",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Lower Jaw Open / Close",
+        min: 0,
+        max: 38,
+        neutral: 14,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Tail Sway",
+        model: "MG996R",
+        torque: "11 kg·cm",
+        drives: "Muscular Tail Left / Right",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
+    "compact_m1": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Left Leg & 45° Cam-Slot Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Right Leg & 45° Cam-Slot Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Entire Neck + Head Left / Right",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "jaw",
+        label: "Jaw Bite",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Lower Jaw Open / Close",
+        min: 0,
+        max: 38,
+        neutral: 14,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Tail Sway",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Muscular Tail Left / Right",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
+    "micro_m2": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Left Leg & 45° Articulated Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Right Leg & 45° Articulated Foot",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw",
+        model: "ES9051 4.3g",
+        torque: "0.8 kg·cm",
+        drives: "Entire Neck + Head Left / Right",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "jaw",
+        label: "Jaw Bite",
+        model: "ES9051 4.3g",
+        torque: "0.8 kg·cm",
+        drives: "Lower Jaw Open / Close",
+        min: 0,
+        max: 38,
+        neutral: 14,
+        color: "#22d3ee",
+      },
+    ],
+  };
+
+  const EDITION_META = {
+    "v15.2": {
+      badge: "v15.2",
+      servoCount: 6,
+      howItWorks:
+        "<strong>How It Works (v15.2):</strong> High-Lift Stride (40.5/44.4 mm) + ±42° Toe Curl + Gate 2D Verified · 2× DS3218MG Hips + MG996R Neck Yaw &amp; Pitch + MG90S Jaw + MG996R Tail Sway · 812.89 g Polymer",
     },
-    {
-      id: "r_hip",
-      label: "R-Hip",
-      model: "DS3218MG",
-      torque: "20 kg·cm",
-      drives: "Right Leg & 45° Cam-Slot Foot",
-      min: -30,
-      max: 30,
-      neutral: 0,
-      color: "#60a5fa",
+    "compact_m1": {
+      badge: "Compact M1 (~65%)",
+      servoCount: 5,
+      howItWorks:
+        "<strong>How It Works (Compact M1 ~65%):</strong> 5 Micro Servos: 2× MG92B Coaxial Hips (X=-8) + 3× MG90S (Neck Yaw X=+44, Jaw Bite, Tail Sway X=-52) + 2S 500mAh LiPo + Lemon Rx Micro · 324.3 g Polymer + 118 g RC",
     },
-    {
-      id: "neck_yaw",
-      label: "Neck Yaw",
-      model: "MG996R",
-      torque: "11 kg·cm",
-      drives: "Entire Neck + Head Left / Right",
-      min: -22,
-      max: 22,
-      neutral: 0,
-      color: "#f97316",
+    "micro_m2": {
+      badge: "Desktop Micro M2 (~48%)",
+      servoCount: 4,
+      howItWorks:
+        "<strong>How It Works (Micro M2 ~48%):</strong> 4 Micro/Sub-Micro Servos: 2× MG90S Coaxial Hips (X=-6) + 2× EMAX ES9051 4.3g (Neck Yaw X=+36, Jaw Bite) + 2S 300mAh LiPo + Lemon Rx Micro · 206.4 g Polymer + 66.4 g RC",
     },
-    {
-      id: "neck_pitch",
-      label: "Neck Pitch",
-      model: "MG996R",
-      torque: "11 kg·cm",
-      drives: "Entire Neck + Head Up / Down",
-      min: -15,
-      max: 15,
-      neutral: 0,
-      color: "#a78bfa",
-    },
-    {
-      id: "jaw",
-      label: "Jaw Bite",
-      model: "MG90S",
-      torque: "2.2 kg·cm",
-      drives: "Lower Jaw Open / Close",
-      min: 0,
-      max: 38,
-      neutral: 14,
-      color: "#22d3ee",
-    },
-    {
-      id: "tail_yaw",
-      label: "Tail Sway",
-      model: "MG996R",
-      torque: "11 kg·cm",
-      drives: "Muscular Tail Left / Right",
-      min: -20,
-      max: 20,
-      neutral: 0,
-      color: "#f59e0b",
-    },
-  ];
+  };
+
+  function getActiveServoBenchDefs() {
+    const ed = getTrexEdition(addonState.lastBuild);
+    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v15.2"];
+  }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
     const g = new THREE.Group();
@@ -1025,12 +1180,15 @@
     if (!items.length) return group;
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
+    const activeEdition = getTrexEdition(addonState.lastBuild);
+    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" ? 0.65 : 1.0);
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
+    const partScale = hwScale * editionVisualScale;
     addonState.hardwareScale = hwScale;
 
-    // Locate T-Rex hip pivot in bed-shifted Three.js coordinates (CAD X = -12.0 mm, Z = -6.0 mm)
+    // Locate T-Rex hip pivot in bed-shifted Three.js coordinates
     let pivotPos = null;
     const bearingItem = items.find((hw) => {
       const n = String(hw.name || "");
@@ -1039,7 +1197,7 @@
     if (bearingItem && Array.isArray(bearingItem.pos_mm) && bearingItem.pos_mm.length >= 3) {
       pivotPos = toThree(bearingItem.pos_mm[0], 0, bearingItem.pos_mm[2]);
     } else {
-      const hipItems = items.filter((hw) => String(hw.name || "").includes("DS3218MG") && Array.isArray(hw.pos_mm));
+      const hipItems = items.filter((hw) => String(hw.servo_id || "").includes("hip") || (String(hw.name || "").includes("DS3218MG") && Array.isArray(hw.pos_mm)));
       const srcItems = hipItems.length ? hipItems : items.filter((hw) => Array.isArray(hw.pos_mm));
       if (srcItems.length) {
         const sum = new THREE.Vector3();
@@ -1048,7 +1206,7 @@
         });
         pivotPos = sum.multiplyScalar(1.0 / srcItems.length);
       } else {
-        pivotPos = toThree(0, 0, 180 * hwScale);
+        pivotPos = toThree(0, 0, 180 * partScale);
       }
     }
 
@@ -1060,11 +1218,10 @@
     addonState.hardwarePivot = hardwarePivot;
     addonState.hardwarePivotBasePos = pivotPos.clone();
 
-    // v15.1 All 6 Servos Gate 2C/3C Verified: Neck Yaw pivot at CAD X = +66.0 mm (+78.0 mm ahead of hip shaft X = -12.0 mm)
-    const NECK_YAW_DX_MM = 78.0;
-    const NECK_PITCH_CLEVIS_DX_FROM_YAW_MM = 27.0; // X = +93.0 - +66.0
-    const NECK_PITCH_CLEVIS_DZ_FROM_HIP_MM = 15.0; // Z = +9.0 - (-6.0)
-    const TAIL_YAW_DX_MM = -64.0; // CAD X = -76.0 - (-12.0)
+    const NECK_YAW_DX_MM = activeEdition === "micro_m2" ? 42.0 : (activeEdition === "compact_m1" ? 52.0 : 78.0);
+    const NECK_PITCH_CLEVIS_DX_FROM_YAW_MM = 27.0 * editionVisualScale;
+    const NECK_PITCH_CLEVIS_DZ_FROM_HIP_MM = 15.0 * editionVisualScale;
+    const TAIL_YAW_DX_MM = activeEdition === "micro_m2" ? -32.0 : (activeEdition === "compact_m1" ? -44.0 : -64.0);
 
     const neckSwivelLocalPos = new THREE.Vector3(NECK_YAW_DX_MM * hwScale, 0, 0);
     const neckSwivelPivot = new THREE.Group();
@@ -1101,12 +1258,11 @@
       addonState.hardwareLabelAnchors.push({ key, title, color, pos: posVec.clone(), anchorObj });
     };
 
-    const mountNeckYawServo = (srcPosThree) => {
+    const mountNeckYawServo = (srcPosThree, labelText) => {
       const part = buildMG996RServo(THREE, { redHorn: true });
-      // Upright (+Y spline = CAD +Z); local +10 mm X spline sits coaxially at NECK_YAW_X = +66.0 mm
-      part.scale.setScalar(hwScale);
-      const yOff = srcPosThree ? (srcPosThree.y - pivotPos.y) : (20.0 * hwScale);
-      part.position.set((NECK_YAW_DX_MM - 10.4) * hwScale, yOff, 0);
+      part.scale.setScalar(partScale);
+      const yOff = srcPosThree ? (srcPosThree.y - pivotPos.y) : (20.0 * partScale);
+      part.position.set(NECK_YAW_DX_MM * hwScale - 10.4 * partScale, yOff, 0);
       hardwarePivot.add(part);
       addonState.servoRig.groups.neck_yaw = part;
       if (part.userData && part.userData.neckHorn) {
@@ -1114,30 +1270,29 @@
       }
       const arr = buildServoHighlightArrow(
         THREE,
-        new THREE.Vector3(NECK_YAW_DX_MM * hwScale, yOff + 25.0 * hwScale, 0),
+        new THREE.Vector3(NECK_YAW_DX_MM * hwScale, yOff + 25.0 * partScale, 0),
         new THREE.Vector3(1.0, 0.25, 0),
-        58 * hwScale,
+        58 * partScale,
         0xf59e0b
       );
       hardwarePivot.add(arr);
       addonState.servoRig.arrows.neck_yaw = arr;
       pushAnchor(
         "neck_yaw_servo",
-        "Neck Yaw MG996R (X=+66, ±22° Swivel)",
+        labelText || "Neck Yaw MG996R (X=+66, ±22° Swivel)",
         "#f97316",
-        pivotPos.clone().add(new THREE.Vector3(NECK_YAW_DX_MM * hwScale, yOff + 26.0 * hwScale, 0)),
+        pivotPos.clone().add(new THREE.Vector3(NECK_YAW_DX_MM * hwScale, yOff + 26.0 * partScale, 0)),
         hardwarePivot
       );
     };
 
-    const mountNeckPitchServo = (srcPosThree) => {
+    const mountNeckPitchServo = (srcPosThree, labelText) => {
       const part = buildMG996RServo(THREE, { redHorn: false });
-      // Horizontal tendon drum at CAD X = +16.5 mm (+28.5 mm ahead of hip); spline points laterally (+Y CAD = -Z Three)
       part.rotation.x = -Math.PI / 2;
-      part.scale.setScalar(hwScale);
+      part.scale.setScalar(partScale);
       const localPos = srcPosThree
         ? srcPosThree.clone().sub(pivotPos)
-        : new THREE.Vector3(28.5 * hwScale, 20.0 * hwScale, 0);
+        : new THREE.Vector3(28.5 * partScale, 20.0 * partScale, 0);
       part.position.copy(localPos);
       hardwarePivot.add(part);
       addonState.servoRig.groups.neck_pitch = part;
@@ -1146,29 +1301,28 @@
       }
       const arr = buildServoHighlightArrow(
         THREE,
-        localPos.clone().add(new THREE.Vector3(10.0 * hwScale, 0, -22.0 * hwScale)),
+        localPos.clone().add(new THREE.Vector3(10.0 * partScale, 0, -22.0 * partScale)),
         new THREE.Vector3(1.0, 0.28, 0.15),
-        62 * hwScale,
+        62 * partScale,
         0x22d3ee
       );
       hardwarePivot.add(arr);
       addonState.servoRig.arrows.neck_pitch = arr;
       pushAnchor(
         "neck_pitch_servo",
-        "Neck Pitch MG996R (X=+16.5, Tendon)",
+        labelText || "Neck Pitch MG996R (X=+15, Tendon)",
         "#a78bfa",
-        pivotPos.clone().add(localPos).add(new THREE.Vector3(6 * hwScale, 18 * hwScale, 0)),
+        pivotPos.clone().add(localPos).add(new THREE.Vector3(6 * partScale, 18 * partScale, 0)),
         hardwarePivot
       );
     };
 
-    const mountTailYawServo = (srcPosThree) => {
+    const mountTailYawServo = (srcPosThree, labelText) => {
       const part = buildMG996RServo(THREE, { redHorn: true });
-      // Rotate 180 deg around Y so local +10 mm X spline points aft onto TAIL_YAW_X = -76.0 mm
       part.rotation.y = Math.PI;
-      part.scale.setScalar(hwScale);
-      const yOff = srcPosThree ? (srcPosThree.y - pivotPos.y) : (20.0 * hwScale);
-      part.position.set((TAIL_YAW_DX_MM + 10.4) * hwScale, yOff, 0);
+      part.scale.setScalar(partScale);
+      const yOff = srcPosThree ? (srcPosThree.y - pivotPos.y) : (20.0 * partScale);
+      part.position.set(TAIL_YAW_DX_MM * hwScale + 10.4 * partScale, yOff, 0);
       hardwarePivot.add(part);
       addonState.servoRig.groups.tail_yaw = part;
       if (part.userData && part.userData.neckHorn) {
@@ -1176,18 +1330,18 @@
       }
       const arr = buildServoHighlightArrow(
         THREE,
-        new THREE.Vector3(TAIL_YAW_DX_MM * hwScale, yOff + 25.0 * hwScale, 0),
+        new THREE.Vector3(TAIL_YAW_DX_MM * hwScale, yOff + 25.0 * partScale, 0),
         new THREE.Vector3(-1.0, -0.12, 0),
-        68 * hwScale,
+        68 * partScale,
         0xf59e0b
       );
       hardwarePivot.add(arr);
       addonState.servoRig.arrows.tail_yaw = arr;
       pushAnchor(
         "tail_yaw_servo",
-        "Tail Sway MG996R (X=-76, ±20°)",
+        labelText || "Tail Sway MG996R (X=-76, ±20°)",
         "#f59e0b",
-        pivotPos.clone().add(new THREE.Vector3(TAIL_YAW_DX_MM * hwScale, yOff + 26.0 * hwScale, 0)),
+        pivotPos.clone().add(new THREE.Vector3(TAIL_YAW_DX_MM * hwScale, yOff + 26.0 * partScale, 0)),
         hardwarePivot
       );
     };
@@ -1213,8 +1367,8 @@
         const sid = isRight ? "r_hip" : "l_hip";
         part = buildHVHipServo(THREE, sideSign);
         part.rotation.x = sideSign * (Math.PI / 2);
-        const lateralZ = Math.abs(p.z - pivotPos.z) > 1.0 ? (p.z - pivotPos.z) : (sideSign * 21.8 * hwScale);
-        customPos = new THREE.Vector3(-10.0 * hwScale, 0.0, lateralZ);
+        const lateralZ = Math.abs(p.z - pivotPos.z) > 1.0 ? (p.z - pivotPos.z) : (sideSign * 21.8 * partScale);
+        customPos = new THREE.Vector3(-10.0 * partScale, 0.0, lateralZ);
         addonState.servoRig.groups[sid] = part;
         if (part.userData && part.userData.hornGroup) {
           if (sideSign < 0) addonState.servoRig.hipHornL = part.userData.hornGroup;
@@ -1222,39 +1376,44 @@
         }
         const arr = buildServoHighlightArrow(
           THREE,
-          new THREE.Vector3(0, 0, lateralZ + sideSign * 6.0 * hwScale),
+          new THREE.Vector3(0, 0, lateralZ + sideSign * 6.0 * partScale),
           new THREE.Vector3(0.22, -1.0, sideSign * 0.14),
-          64 * hwScale,
+          64 * partScale,
           0x22d3ee
         );
         hardwarePivot.add(arr);
         addonState.servoRig.arrows[sid] = arr;
+        const hipLabel =
+          activeEdition === "micro_m2"
+            ? "L/R Hip MG90S (Coaxial X=-6, 2.2 kg·cm)"
+            : activeEdition === "compact_m1"
+            ? "L/R Hip MG92B (Coaxial X=-8, 3.5 kg·cm)"
+            : "L/R Hip DS3218MG (Coaxial X=-12, 1-DOF)";
         pushAnchor(
           "hip_servos",
-          "L/R Hip DS3218MG (Coaxial X=-12, 1-DOF)",
+          hipLabel,
           "#3b82f6",
-          pivotPos.clone().add(new THREE.Vector3(0, 18 * hwScale, lateralZ)),
+          pivotPos.clone().add(new THREE.Vector3(0, 18 * partScale, lateralZ)),
           hardwarePivot
         );
       } else if (servoId === "neck_yaw" || (name.includes("MG996R") && (lowerName.includes("neck yaw") || lowerName.includes("swivel")))) {
         hasNeckYaw = true;
-        mountNeckYawServo(p);
+        mountNeckYawServo(p, name);
         return;
       } else if (servoId === "neck_pitch" || (name.includes("MG996R") && lowerName.includes("pitch"))) {
         hasNeckPitch = true;
-        mountNeckPitchServo(p);
+        mountNeckPitchServo(p, name);
         return;
       } else if (servoId === "tail_yaw" || (name.includes("MG996R") && lowerName.includes("tail"))) {
         hasTailYaw = true;
-        mountTailYawServo(p);
+        mountTailYawServo(p, name);
         return;
       } else if (name.includes("MG996R")) {
         hasNeckPitch = true;
-        mountNeckPitchServo(p);
+        mountNeckPitchServo(p, name);
         return;
       } else if (servoId === "jaw" || name.includes("MG90S")) {
         part = buildMG90SMicroServo(THREE);
-        // Mounted inside neckPitchPivot (child of neckSwivelPivot at X=+66) so jaw servo & callout swivel & pitch WITH neck!
         targetParent = neckPitchPivot;
         part.rotation.x = Math.PI / 2;
         addonState.servoRig.groups.jaw = part;
@@ -1265,36 +1424,36 @@
         const jawLocal = p.clone().sub(pivotPos).sub(neckSwivelLocalPos).sub(neckPitchLocalPos);
         const arr = buildServoHighlightArrow(
           THREE,
-          jawLocal.clone().add(new THREE.Vector3(5.0 * hwScale, 0, 8.0 * hwScale)),
+          jawLocal.clone().add(new THREE.Vector3(5.0 * partScale, 0, 8.0 * partScale)),
           new THREE.Vector3(0.55, -0.85, 0),
-          46 * hwScale,
+          46 * partScale,
           0x22d3ee
         );
         neckPitchPivot.add(arr);
         addonState.servoRig.arrows.jaw = arr;
         pushAnchor(
           "jaw_servo",
-          "Jaw MG90S (Inside 01_skull_upper)",
+          name || "Jaw MG90S (Inside Skull)",
           "#22d3ee",
-          p.clone().add(new THREE.Vector3(6 * hwScale, 12 * hwScale, 0)),
+          p.clone().add(new THREE.Vector3(6 * partScale, 12 * partScale, 0)),
           neckPitchPivot
         );
       } else if (name.includes("LiPo")) {
         part = buildLiPoBattery(THREE);
         pushAnchor(
           "lipo_battery",
-          "2S 1500mAh LiPo (7.4V) + XT60",
+          name || "2S LiPo Battery",
           "#eab308",
-          p.clone().add(new THREE.Vector3(0, -6 * hwScale, 0)),
+          p.clone().add(new THREE.Vector3(0, -6 * partScale, 0)),
           hardwarePivot
         );
-      } else if (name.includes("UBEC") || name.includes("Rx") || name.includes("IMU")) {
+      } else if (name.includes("UBEC") || name.includes("BEC") || name.includes("Rx") || name.includes("IMU")) {
         part = buildRxUbecImu(THREE);
         pushAnchor(
           "rx_ubec_imu",
-          "Lemon Rx + 8A UBEC + 6-Axis IMU",
+          name || "Lemon Rx + UBEC",
           "#4ade80",
-          p.clone().add(new THREE.Vector3(0, 4 * hwScale, 0)),
+          p.clone().add(new THREE.Vector3(0, 4 * partScale, 0)),
           hardwarePivot
         );
       } else if (name.includes("608ZZ") || name.includes("Bearing")) {
@@ -1305,9 +1464,9 @@
         }
         pushAnchor(
           "hip_axle_bearings",
-          "Ø8mm Steel Hip Axle + 608ZZ Bearings",
+          name || "Steel Hip Axle + Bearings",
           "#e2e8f0",
-          p.clone().add(new THREE.Vector3(0, 0, -34 * hwScale)),
+          p.clone().add(new THREE.Vector3(0, 0, -34 * partScale)),
           hardwarePivot
         );
       } else {
@@ -1316,7 +1475,7 @@
           new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.85 })
         );
       }
-      part.scale.setScalar(hwScale);
+      part.scale.setScalar(partScale);
       if (customPos) {
         part.position.copy(customPos);
       } else if (targetParent === neckPitchPivot) {
@@ -1329,10 +1488,12 @@
       targetParent.add(part);
     });
 
-    // Guarantee all 3 MG996R auxiliary servos are always present on v15.1 T-Rex
-    if (!hasNeckYaw) mountNeckYawServo(null);
-    if (!hasNeckPitch) mountNeckPitchServo(null);
-    if (!hasTailYaw) mountTailYawServo(null);
+    // Guarantee all 3 MG996R auxiliary servos are always present on full-size v15.2 T-Rex only
+    if (activeEdition === "v15.2") {
+      if (!hasNeckYaw) mountNeckYawServo(null);
+      if (!hasNeckPitch) mountNeckPitchServo(null);
+      if (!hasTailYaw) mountTailYawServo(null);
+    }
 
     return group;
   }
@@ -1491,6 +1652,7 @@
     const activeScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
+    const activeEdition = getTrexEdition(addonState.lastBuild);
     const lh = Math.round(Number(values.l_hip) || 0);
     const rh = Math.round(Number(values.r_hip) || 0);
     const ny = Math.round(Number(values.neck_yaw) || 0);
@@ -1498,7 +1660,7 @@
     const jw = Math.round(Number(values.jaw) || 14);
     const ty = Math.round(Number(values.tail_yaw) || 0);
     const sc = activeScale.toFixed(3);
-    const cacheKey = `${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${sc}`;
+    const cacheKey = `${activeEdition}:${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${sc}`;
 
     if (cacheKey === bench.lastFetchedKey && !immediate) return;
 
@@ -1523,7 +1685,7 @@
     const controller = new AbortController();
     bench.abortController = controller;
 
-    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&scale=${sc}`;
+    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&scale=${sc}&edition=${activeEdition}`;
     const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
     const statusEl = document.getElementById("ps-sb-status");
     if (statusEl) statusEl.textContent = "Updating 3D pose…";
@@ -1612,7 +1774,7 @@
   }
 
   function startSingleServoSweep(servoId) {
-    const def = SERVO_BENCH_DEFS.find((d) => d.id === servoId);
+    const def = getActiveServoBenchDefs().find((d) => d.id === servoId);
     if (!def) return;
     const bench = addonState.servoBench;
     if (bench.testingServoId === servoId) {
@@ -1673,7 +1835,8 @@
   function resetAllServoBench() {
     const bench = addonState.servoBench;
     stopServoBenchTest(true);
-    SERVO_BENCH_DEFS.forEach((def) => {
+    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0 };
+    getActiveServoBenchDefs().forEach((def) => {
       bench.values[def.id] = def.neutral;
       updateServoBenchRowUI(def.id, def.neutral);
     });
@@ -1782,6 +1945,74 @@
     if (ctx && ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
   }
 
+  function renderServoBenchForEdition(legendCard) {
+    if (!legendCard) return;
+    const ed = getTrexEdition(addonState.lastBuild);
+    const meta = EDITION_META[ed] || EDITION_META["v15.2"];
+    const defs = getActiveServoBenchDefs();
+
+    const hdrBadge = legendCard.querySelector("#ps-fb-edition-title");
+    if (hdrBadge) hdrBadge.textContent = `🔧 FULL BUILD X-RAY · ${meta.badge}`;
+    const sbHdrLabel = legendCard.querySelector("#ps-sb-hdr-label");
+    if (sbHdrLabel) sbHdrLabel.innerHTML = `🎛️ ${meta.servoCount}-SERVO TEST BENCH <small id="ps-sb-status">Ready</small>`;
+    const howEl = legendCard.querySelector("#ps-fb-howitworks-body");
+    if (howEl) howEl.innerHTML = meta.howItWorks;
+
+    const listEl = legendCard.querySelector("#ps-servo-bench-list");
+    if (!listEl) return;
+    listEl.innerHTML = defs.map((d) => {
+      const initVal = addonState.servoBench.values[d.id] ?? d.neutral;
+      const prefix = d.id === "jaw" ? "" : (initVal > 0 ? "+" : "");
+      return `
+        <div class="ps-sb-row" data-servo-id="${d.id}">
+          <div class="ps-sb-row-top">
+            <div class="ps-sb-title">
+              <span class="ps-fb-dot" style="background:${d.color}"></span>
+              <strong>${d.label}</strong>
+              <span class="ps-sb-model">${d.model} · ${d.torque}</span>
+            </div>
+            <div class="ps-sb-ctrl">
+              <span class="ps-sb-val" id="ps-sb-val-${d.id}">${prefix}${initVal}°</span>
+              <button type="button" class="ps-sb-test-btn" id="ps-sb-test-${d.id}" data-servo-id="${d.id}" title="Sweep ${d.label} back-and-forth and watch the 3D dinosaur move in real time">▶ Test</button>
+            </div>
+          </div>
+          <div class="ps-sb-drives">Drives → ${d.drives}</div>
+          <input type="range" class="ps-sb-slider" id="ps-sb-slider-${d.id}" data-servo-id="${d.id}" min="${d.min}" max="${d.max}" step="1" value="${initVal}" />
+        </div>
+      `;
+    }).join("");
+
+    defs.forEach((def) => {
+      const sl = listEl.querySelector(`#ps-sb-slider-${def.id}`);
+      if (sl) {
+        sl.addEventListener("input", () => {
+          if (addonState.walking3D) {
+            const walkBtn = document.getElementById("toggle-walk-3d-btn");
+            if (walkBtn) walkBtn.click();
+          }
+          stopServoDemoLoop();
+          if (addonState.servoBench.testingServoId) {
+            stopServoBenchTest(false);
+          }
+          const val = Number(sl.value);
+          addonState.servoBench.values[def.id] = val;
+          updateServoBenchRowUI(def.id, val);
+          setServoHighlight(def.id);
+          applyServoRigAngles(addonState.servoBench.values, false);
+          const ctx = window.__STUDIO_THREE__;
+          if (ctx && ctx.renderer && ctx.scene && ctx.camera) {
+            ctx.renderer.render(ctx.scene, ctx.camera);
+          }
+          scheduleServoBenchFetch(120);
+        });
+      }
+      const testBtn = listEl.querySelector(`#ps-sb-test-${def.id}`);
+      if (testBtn) {
+        testBtn.addEventListener("click", () => startSingleServoSweep(def.id));
+      }
+    });
+  }
+
   function ensureFullBuildDOM() {
     const container = document.getElementById("canvas-container");
     if (!container) return { labelsLayer: null, legendCard: null };
@@ -1800,34 +2031,13 @@
       legendCard = document.createElement("div");
       legendCard.id = "ps-full-build-legend";
       legendCard.style.display = "none";
-      const benchRowsHtml = SERVO_BENCH_DEFS.map((d) => {
-        const initVal = addonState.servoBench.values[d.id] ?? d.neutral;
-        const prefix = d.id === "jaw" ? "" : (initVal > 0 ? "+" : "");
-        return `
-          <div class="ps-sb-row" data-servo-id="${d.id}">
-            <div class="ps-sb-row-top">
-              <div class="ps-sb-title">
-                <span class="ps-fb-dot" style="background:${d.color}"></span>
-                <strong>${d.label}</strong>
-                <span class="ps-sb-model">${d.model} · ${d.torque}</span>
-              </div>
-              <div class="ps-sb-ctrl">
-                <span class="ps-sb-val" id="ps-sb-val-${d.id}">${prefix}${initVal}°</span>
-                <button type="button" class="ps-sb-test-btn" id="ps-sb-test-${d.id}" data-servo-id="${d.id}" title="Sweep ${d.label} back-and-forth and watch the 3D dinosaur move in real time">▶ Test</button>
-              </div>
-            </div>
-            <div class="ps-sb-drives">Drives → ${d.drives}</div>
-            <input type="range" class="ps-sb-slider" id="ps-sb-slider-${d.id}" data-servo-id="${d.id}" min="${d.min}" max="${d.max}" step="1" value="${initVal}" />
-          </div>
-        `;
-      }).join("");
 
       legendCard.innerHTML = `
         <div class="ps-fb-legend-hdr">
-          <span>🔧 FULL BUILD X-RAY · v15.1</span>
+          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v15.2</span>
           <div class="ps-fb-hdr-actions">
-            <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive 6-Servo Test Bench drawer">🎛️ Servo Test Bench</button>
-            <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep all 6 3D servo horns">▶ Demo</button>
+            <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive Servo Test Bench drawer">🎛️ Servo Test Bench</button>
+            <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep active 3D servo horns">▶ Demo</button>
             <button type="button" id="ps-fb-labels-toggle" class="ps-fb-mini-btn active" title="Toggle 3D hardware callout labels">🏷 Labels</button>
           </div>
         </div>
@@ -1837,12 +2047,10 @@
         </div>
         <div class="ps-sb-drawer" id="ps-servo-bench-drawer">
           <div class="ps-sb-hdr">
-            <span>🎛️ 6-SERVO TEST BENCH <small id="ps-sb-status">Ready</small></span>
-            <button type="button" id="ps-sb-reset-all" class="ps-fb-mini-btn" title="Reset all 6 servos to neutral">↺ Reset All</button>
+            <span id="ps-sb-hdr-label">🎛️ 6-SERVO TEST BENCH <small id="ps-sb-status">Ready</small></span>
+            <button type="button" id="ps-sb-reset-all" class="ps-fb-mini-btn" title="Reset all servos to neutral">↺ Reset All</button>
           </div>
-          <div class="ps-sb-list" id="ps-servo-bench-list">
-            ${benchRowsHtml}
-          </div>
+          <div class="ps-sb-list" id="ps-servo-bench-list"></div>
         </div>
         <div class="ps-fb-slider-row">
           <div class="ps-fb-slider-meta">
@@ -1852,9 +2060,7 @@
           <input type="range" id="ps-fb-opacity-slider" min="15" max="100" step="1" value="34" />
           <div class="ps-fb-slider-ends"><span>15% X-Ray</span><span>100% Solid Cover</span></div>
         </div>
-        <div class="ps-fb-howitworks">
-          <strong>How It Works (v15.1):</strong> All 6 Servos Gate 2C/3C Verified + Coaxial L/R DS3218MG Hips (X=-12) + Neck Yaw MG996R (X=+66) + Neck Pitch MG996R (X=+15) + Jaw MG90S + Tail Sway MG996R (X=-76) + 45° Cam-Slot Feet
-        </div>
+        <div class="ps-fb-howitworks" id="ps-fb-howitworks-body"></div>
       `;
       container.appendChild(legendCard);
 
@@ -1873,35 +2079,7 @@
         resetAllBtn.addEventListener("click", () => resetAllServoBench());
       }
 
-      SERVO_BENCH_DEFS.forEach((def) => {
-        const sl = legendCard.querySelector(`#ps-sb-slider-${def.id}`);
-        if (sl) {
-          sl.addEventListener("input", () => {
-            if (addonState.walking3D) {
-              const walkBtn = document.getElementById("toggle-walk-3d-btn");
-              if (walkBtn) walkBtn.click();
-            }
-            stopServoDemoLoop();
-            if (addonState.servoBench.testingServoId) {
-              stopServoBenchTest(false);
-            }
-            const val = Number(sl.value);
-            addonState.servoBench.values[def.id] = val;
-            updateServoBenchRowUI(def.id, val);
-            setServoHighlight(def.id);
-            applyServoRigAngles(addonState.servoBench.values, false);
-            const ctx = window.__STUDIO_THREE__;
-            if (ctx && ctx.renderer && ctx.scene && ctx.camera) {
-              ctx.renderer.render(ctx.scene, ctx.camera);
-            }
-            scheduleServoBenchFetch(120);
-          });
-        }
-        const testBtn = legendCard.querySelector(`#ps-sb-test-${def.id}`);
-        if (testBtn) {
-          testBtn.addEventListener("click", () => startSingleServoSweep(def.id));
-        }
-      });
+      renderServoBenchForEdition(legendCard);
 
       const demoBtn = legendCard.querySelector("#ps-fb-demo-servos");
       if (demoBtn) {
@@ -2124,6 +2302,7 @@
 
       // Show legend card & 3D-projected callouts
       if (legendCard) {
+        renderServoBenchForEdition(legendCard);
         legendCard.style.display = "block";
         const pct = Math.round(addonState.fullBuildCoverOpacity * 100);
         const opSlider = legendCard.querySelector("#ps-fb-opacity-slider");
@@ -2233,9 +2412,11 @@
     );
     updateAnimatedServos(initPhase, addonState.walkMode);
 
-    const isTrex = Boolean(buildReport && buildReport.generator_mode === "trex_walking_mech");
+    const isTrex = isTrexProduct(buildReport);
     if (addonState.fullBuildMode) {
       if (isTrex) {
+        const { legendCard } = ensureFullBuildDOM();
+        renderServoBenchForEdition(legendCard);
         applyFullBuildCoverOpacity(addonState.fullBuildCoverOpacity);
         rebuildFullBuildCalloutNodes();
         if (addonState.fullBuildShowLabels) startFullBuildLabelLoop();
@@ -2610,7 +2791,7 @@
     if (p1sBedBtn) p1sBedBtn.style.display = isProd ? "" : "none";
     const physOverlayBtn = document.getElementById("toggle-physics-overlay");
     if (physOverlayBtn) physOverlayBtn.style.display = isProd ? "" : "none";
-    const isTrex = isProd && buildReport && buildReport.generator_mode === "trex_walking_mech";
+    const isTrex = isProd && isTrexProduct(buildReport);
     const walk3dBtnEl = document.getElementById("toggle-walk-3d-btn");
     if (walk3dBtnEl) walk3dBtnEl.style.display = isTrex ? "" : "none";
     const walkSpeedBtnEl = document.getElementById("toggle-walk-speed-btn");
@@ -2703,7 +2884,7 @@
 
     const trexBox = panel.querySelector("#ps-trex-sliders");
     if (trexBox) {
-      trexBox.style.display = buildReport.generator_mode === "trex_walking_mech" ? "block" : "none";
+      trexBox.style.display = isTrex ? "block" : "none";
       setVal("#ps-gait-slider", p.gait_phase ?? 0.12);
       panel.querySelector("#ps-val-gait").textContent = Number(p.gait_phase ?? 0.12).toFixed(2);
       setVal("#ps-jaw-slider", p.jaw_open_deg ?? 24);
@@ -2740,12 +2921,30 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v15_1_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v15.1 Preview";
-      if (bpName) bpName.textContent = "trex_v15_1_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v15.1 (All 6 Servos Gate 2C/3C Verified · Full Neck Swivel · 6-Servo Test Bench · 45° Feet · UNTESTED)";
+      bpImg.src = "/uploads/trex_v15_2_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v15.2 Preview";
+      if (bpName) bpName.textContent = "trex_v15_2_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v15.2 (High-Lift 40.5/44.4 mm · ±42° Toe Curl · Gate 2D Verified · 812.89 g · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v15_1_preview") || o.value.includes("trex_v15_0_preview") || o.value.includes("trex_v14_1_preview") || o.value.includes("trex_v13_1_preview") || o.value.includes("trex_v12_1_preview") || o.value.includes("trex_v12_0_preview") || o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v15_2_preview") || o.value.includes("trex_v15_1_preview") || o.value.includes("trex_v15_0_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && buildReport.generator_mode === "trex_compact_m1") {
+      bpImg.src = "/uploads/trex_compact_m1_preview.png";
+      bpImg.alt = "T-Rex Compact M1 (~65%) Preview";
+      if (bpName) bpName.textContent = "trex_compact_m1_preview.png";
+      if (bpArch) bpArch.textContent = "T-Rex Compact M1 (~65% · 2× MG92B + 3× MG90S · 324.3 g Print + 118 g RC · UNTESTED)";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_compact_m1_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && buildReport.generator_mode === "trex_micro_m2") {
+      bpImg.src = "/uploads/trex_micro_m2_preview.png";
+      bpImg.alt = "T-Rex Desktop Micro M2 (~48%) Preview";
+      if (bpName) bpName.textContent = "trex_micro_m2_preview.png";
+      if (bpArch) bpArch.textContent = "T-Rex Desktop Micro M2 (~48% · 2× MG90S + 2× ES9051 4.3g · 206.4 g Print + 66.4 g RC · UNTESTED)";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_micro_m2_preview"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {

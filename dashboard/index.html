@@ -164,7 +164,9 @@
     <div class="switcher">
       <button class="nav-btn" onclick="stepModel(-1)">◀</button>
       <select id="modelSelect" onchange="switchModel()">
-        <option value="006">🦖 #006 All-6-Servos Verified Muscular T-Rex v15.1 (15/15 .stl/.3mf @ 100% DFM · max OH45 8.35% · 815.68 g / 1,246.08 g RC · Gate 2B/2C/3B/3C/4B PASS · 64/64 OPEN · 20/20 STABLE Walk +12.47 mm &amp; Run +6.06 mm RC · UNTESTED)</option>
+        <option value="006">🦖 #006 High-Lift &amp; Deep-Curl T-Rex v15.2 (15/15 .stl/.3mf @ 100% DFM · max OH45 8.35% · 812.89 g + 430.4 g RC · Gate 2D +Y swept 0.000000 mm³ · Walk 40.52 mm lift / ±42° curl / +12.26 mm RC · Run 44.40 mm lift / ±44° curl / +6.00 mm RC · 0 P0/P1/P2 · UNTESTED)</option>
+        <option value="009A">🦖 #009A T-Rex Compact M1 ~65% (473.4×115.7×176.1 mm · 324.30 g + 118.0 g RC · 9/9 @ 100% DFM · max OH45 6.01% · Gate 2B/2C/2D/3B/3C/4B PASS · Walk 27.58 mm / +11.07 mm RC · Run 30.93 mm / +3.17 mm RC · UNTESTED)</option>
+        <option value="009B">🦖 #009B T-Rex Desktop Micro M2 ~48% (373.3×108.0×142.2 mm · 206.95 g + 11.25 g coupon + 66.4 g RC · 8/8 @ 100% DFM · max OH45 6.63% · 0.000000 mm³ dynamic jaw-vs-ES9051 · Walk 24.66 mm / +5.84 mm RC · Run 28.21 mm / +3.26 mm RC · 4.02× SF · UNTESTED)</option>
         <option value="007">🏗️ #007 1/10 RC Articulated Engine Hoist (v1.2)</option>
         <option value="008">⛰️ #008 1/10 RC Crawler Flex Ramp &amp; Bridge (v1.0)</option>
         <option value="004">◈ #004 Parametric Sculpted Ring (US 9)</option>
@@ -205,7 +207,7 @@
 
   <nav class="tabs">
     <button class="active" onclick="openTab('controls', this)">◈ Controls &amp; Zones</button>
-    <button onclick="openTab('registry', this)">Designs (8)</button>
+    <button onclick="openTab('registry', this)">Designs (10)</button>
     <button onclick="openTab('kanban', this)">7-Stage Kanban</button>
     <button onclick="openTab('history', this)">History &amp; Diffs</button>
     <button onclick="openTab('notes', this)">Ref Lab &amp; Specs</button>
@@ -240,11 +242,11 @@
 
     <section id="history" class="pane">
       <div class="card">
-        <h3>#006 All-6-Servos Verified Muscular T-Rex — Parameter Diff (v1.0 → v15.0 FAIL → v15.1 · SPEC v004)</h3>
-        <div class="diff-row"><span>All 6 Real Servos &amp; Bench Sweep Verified</span><span style="color:var(--ok);">Gate 2C = 0.0000 mm³ (all 6 servos + ears + horns + lateral neck tendons) · Gate 3C = 0.000000 mm³ across 13 extreme 6-servo bench poses incl. jaw = 0°..38° · 64/64 OPEN bores</span></div>
-        <div class="diff-row"><span>Rigid Muscular Torso, Dual-Shear Neck Swivel &amp; Solid Arc-Slot</span><span style="color:var(--ok);">Rigid unified muscular torso (+18.5% depth, 161.4 mm &lt;= 165 mm width) + dual-shear neck swivel (±22°) w/ telescoping cervical collar · Gate 2B = 0.0000 mm³ (69×35×18 mm LiPo under 48.4° gabled roof) · Gate 3B = 0.000000 mm &amp; Gate 4B solid arc walls · pelvis_x_p2p = 0.000000 mm</span></div>
-        <div class="diff-row"><span>100% Support-Free DFM &amp; Dual-Gait Stability</span><span style="color:var(--ok);">15/15 .stl &amp; .3mf @ 100.0% DFM (max OH45 8.35%) · 815.68 g polymer / 1,246.08 g RC-loaded (0.0000 g drift) · 0.000000 mm³ Walk &amp; Run collision · 20/20 STABLE Walk (+12.47 mm RC) &amp; Run (+6.06 mm RC)</span></div>
-        <div class="diff-row"><span>Self-Improving Ralph Loop Status</span><span style="color:var(--accent-bright);">v15.0 Critic 84.5/100 FAIL → v15.1 SPEC v004 + Gate 2B/2C/3B/3C/4B PASS (REVISE · Coupon Ready · UNTESTED)</span></div>
+        <h3>3-Size T-Rex Family — Verified Parameter Diff (#006 v15.2 · #009A ~65% · #009B ~48% · SPEC v004)</h3>
+        <div class="diff-row"><span>#006 Full-Scale v15.2 (740.7×161.4×258.6 mm)</span><span style="color:var(--ok);">812.89 g polymer + 430.4 g RC · 15/15 .stl/.3mf @ 100.0% DFM (max OH45 8.35%) · Gate 2D +Y swept insertion = 0.000000 mm³ · Walk 40.52 mm lift / -42°..+42° curl / +12.26 mm RC · Run 44.40 mm lift / -44°..+44° curl / +6.00 mm RC · 0 P0/P1/P2 · UNTESTED</span></div>
+        <div class="diff-row"><span>#009A Compact M1 ~65% (473.4×115.7×176.1 mm)</span><span style="color:var(--ok);">324.30 g polymer + 118.0 g RC (2× MG92B + 3× MG90S + 2S 500mAh LiPo + Lemon Rx Micro) · 9/9 .stl/.3mf @ 100.0% DFM (max OH45 6.01%) · Gate 2B/2C/2D/3B/3C/4B ALL PASS (min_wall 1.9 mm) · Walk 27.58 mm lift / -40°..+39.1° curl / +11.07 mm RC · Run 30.93 mm lift / -42°..+39.3° curl / +3.17 mm RC · UNTESTED</span></div>
+        <div class="diff-row"><span>#009B Desktop Micro M2 ~48% (373.3×108.0×142.2 mm)</span><span style="color:var(--ok);">206.95 g polymer + 11.25 g coupon + 66.4 g RC (2× MG90S + 2× EMAX ES9051 4.3g + 2S 300mAh LiPo + Lemon Rx Micro) · 8/8 .stl/.3mf @ 100.0% DFM (max OH45 6.63%) · Gate 2B/2C/2D/3B/3C/4B ALL PASS incl. 0.000000 mm³ dynamic jaw-vs-ES9051 0..38° · Walk 24.66 mm / -40°..+40° / +5.84 mm RC · Run 28.21 mm / -42°..+42° / +3.26 mm RC · 4.02× SF · UNTESTED</span></div>
+        <div class="diff-row"><span>Self-Improving Ralph Loop Round 11 Status</span><span style="color:var(--accent-bright);">All 3 sizes rebuilt after Independent Critic catches → SPEC v004 + Gate 2B/2C/2D/3B/3C/4B PASS (REVISE · Coupon Ready · strictly UNTESTED)</span></div>
         <div class="diff-row"><span>Studio &amp; Meta-Ralph QA</span><span style="color:var(--cyan);">Live Animated 3D Servos + 🔧 Full Build X-Ray · 24-FPS Walk/Run 3D · Meta-Critic 10/10 (100.0%) · SPEC v004</span></div>
       </div>
     </section>
@@ -284,7 +286,9 @@ resizer.addEventListener('pointermove', e => {
 });
 
 const DESIGNS = [
-  { id:"006", title:"All-6-Servos Verified Muscular T-Rex v15.1", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (v15.1)", status:"UNTESTED", est:"815.68 g polymer / 1,246.08 g RC (15/15 .stl/.3mf @ 100% DFM, max OH45 8.35%, rigid muscular torso +18.5% depth & 161.4 mm W + dual-shear neck swivel ±22°, Gate 2C 0.0000 mm³ all 6 servos, Gate 3C 0.000000 mm³ 13 extreme poses incl. jaw 0..38°, Gate 2B LiPo 0.0000 mm³, Gate 3B/4B solid arc walls, 64/64 OPEN, pelvis_x_p2p 0.000000 mm, 20/20 STABLE Walk +12.47 mm & Run +6.06 mm RC)" },
+  { id:"006", title:"High-Lift & Deep-Curl Muscular T-Rex v15.2", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (v15.2)", status:"UNTESTED", est:"812.89 g polymer + 430.4 g RC (15/15 .stl/.3mf @ 100% DFM, max OH45 8.35%, Gate 2D +Y swept 0.000000 mm³, Walk 40.52 mm lift / -42°..+42° curl / +12.26 mm RC, Run 44.40 mm lift / -44°..+44° curl / +6.00 mm RC, 0 P0/P1/P2)" },
+  { id:"009A", title:"T-Rex Compact M1 (~65% Micro-Servo)", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (009A)", status:"UNTESTED", est:"324.30 g polymer + 118.0 g RC (473.4×115.7×176.1 mm, 9/9 .stl/.3mf @ 100% DFM, max OH45 6.01%, 2× MG92B + 3× MG90S + 2S 500mAh LiPo, Gate 2B/2C/2D/3B/3C/4B PASS, Walk 27.58 mm / +11.07 mm RC, Run 30.93 mm / +3.17 mm RC)" },
+  { id:"009B", title:"T-Rex Desktop Micro M2 (~48% Sub-Micro)", stage:"04_test_print", verdict:"REVISE", score:"SPEC PASS (009B)", status:"UNTESTED", est:"206.95 g polymer + 11.25 g coupon + 66.4 g RC (373.3×108.0×142.2 mm, 8/8 .stl/.3mf @ 100% DFM, max OH45 6.63%, 2× MG90S + 2× ES9051 + 2S 300mAh LiPo, 0.000000 mm³ dynamic jaw-vs-ES9051 0..38°, Walk 24.66 mm / +5.84 mm RC, Run 28.21 mm / +3.26 mm RC, 4.02× SF)" },
   { id:"007", title:"1/10 RC Articulated Engine Hoist v1.2", stage:"04_test_print", verdict:"REVISE", score:"88.5/100", status:"UNTESTED", est:"122.2 g hoist / 141.2 g w/ coupon (3/3 wt, 0.0000 mm³)" },
   { id:"003", title:"Tech Deck Obstacles v1.2", stage:"04_test_print", verdict:"REVISE", score:"83.0/100", status:"UNTESTED", est:"~223.8 g (4 STLs, bowtie)" },
   { id:"002", title:"1/10 RC Crawler Garage v1.3", stage:"04_test_print", verdict:"REVISE", score:"82.5/100", status:"UNTESTED", est:"198.93 g (183.48 g excl. coupon, 5 STLs)" },

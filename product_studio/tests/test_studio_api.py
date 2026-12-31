@@ -180,12 +180,14 @@ def test_02_get_state_seeded_p1s_products(client: TestClient):
     p1s_tab_ids = {t["tab_id"] for t in p1s_tabs}
     expected_p1s_tabs = {
         "p1s-trex-walking-mech",
+        "p1s-trex-compact-m1",
+        "p1s-trex-micro-m2",
         "p1s-rc-engine-hoist",
         "p1s-dx8-stand",
         "p1s-techdeck-obstacles",
         "p1s-rc-crawler-garage",
     }
-    assert len(p1s_tabs) == 5
+    assert len(p1s_tabs) == 7
     assert p1s_tab_ids == expected_p1s_tabs
 
 
@@ -200,6 +202,8 @@ def test_03_get_product_catalog(client: TestClient):
 
     expected_modes = {
         "trex_walking_mech",
+        "trex_compact_m1",
+        "trex_micro_m2",
         "rc_engine_hoist",
         "dx8_stand",
         "techdeck_obstacles",
@@ -224,6 +228,8 @@ def test_03_get_product_catalog(client: TestClient):
 @pytest.mark.parametrize(
     "tab_id,expect_product",
     [
+        ("p1s-trex-compact-m1", True),
+        ("p1s-trex-micro-m2", True),
         ("p1s-rc-engine-hoist", True),
         ("p1s-dx8-stand", True),
         ("p1s-techdeck-obstacles", True),
@@ -626,6 +632,7 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     assert app_main._TREX_POSE_SLOTS == 24
     assert app_main._TREX_POSE_CACHE_MAX >= 72
     src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v152 = src.find("build_trex_v15_2_assembled_at_phase")
     idx_v151 = src.find("build_trex_v15_1_assembled_at_phase")
     idx_v150 = src.find("build_trex_v15_0_assembled_at_phase")
     idx_v141 = src.find("build_trex_v14_1_assembled_at_phase")
@@ -643,7 +650,9 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     idx_v90 = src.find("build_trex_v9_0_assembled_at_phase")
     idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
     idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
+    assert idx_v152 != -1, "get_trex_pose_stl must reference v15.2 pose builder"
     assert idx_v151 != -1, "get_trex_pose_stl must reference v15.1 pose builder"
+    assert idx_v152 < idx_v151, "get_trex_pose_stl must prefer v15.2 over v15.1"
     if idx_v151 != -1 and idx_v150 != -1:
         assert idx_v151 < idx_v150, "get_trex_pose_stl must prefer v15.1 over v15.0"
     assert idx_v150 != -1, "get_trex_pose_stl must reference v15.0 pose builder"
@@ -681,19 +690,20 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     if idx_v83 != -1 and idx_v82 != -1:
         assert idx_v83 < idx_v82, "get_trex_pose_stl must prefer v8.3 over v8.2"
 
-    for gait_mode in ("walk", "run"):
-        url = f"/api/trex_pose_stl?phase=0.125&scale=1.0&mode={gait_mode}"
-        resp = _timed(f"GET {url}", client.get, url)
-        assert resp.status_code == 200, f"mode={gait_mode}: {resp.text}"
-        assert len(resp.content) > 84, f"mode={gait_mode}: expected binary STL (>84 bytes), got {len(resp.content)}"
-        mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
-        assert len(mesh.faces) > 0, f"mode={gait_mode}: loaded STL has 0 faces"
+    for edition in ("v15.2", "compact_m1", "micro_m2"):
+        for gait_mode in ("walk", "run"):
+            url = f"/api/trex_pose_stl?phase=0.125&scale=1.0&mode={gait_mode}&edition={edition}"
+            resp = _timed(f"GET {url}", client.get, url)
+            assert resp.status_code == 200, f"edition={edition} mode={gait_mode}: {resp.text}"
+            assert len(resp.content) > 84, f"edition={edition} mode={gait_mode}: expected binary STL (>84 bytes), got {len(resp.content)}"
+            mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+            assert len(mesh.faces) > 0, f"edition={edition} mode={gait_mode}: loaded STL has 0 faces"
 
 
 def test_trex_servo_test_stl_endpoint(client: TestClient):
     """
-    Verify GET /api/trex_servo_test_stl?neck_yaw=18&jaw=30 returns HTTP 200
-    with a valid non-empty binary STL and caches identical 1-deg rounded poses.
+    Verify GET /api/trex_servo_test_stl across v15.2, compact_m1, and micro_m2 returns
+    HTTP 200 with valid non-empty binary STLs and caches identical 1-deg rounded poses.
     """
     url = "/api/trex_servo_test_stl?neck_yaw=18&jaw=30"
     resp = _timed(f"GET {url}", client.get, url)
@@ -706,4 +716,14 @@ def test_trex_servo_test_stl_endpoint(client: TestClient):
     resp2 = _timed("GET /api/trex_servo_test_stl (cache hit)", client.get, "/api/trex_servo_test_stl?neck_yaw=18.2&jaw=29.9")
     assert resp2.status_code == 200
     assert resp2.content == resp.content
+
+    for ed_url in (
+        "/api/trex_servo_test_stl?edition=compact_m1&neck_yaw=18",
+        "/api/trex_servo_test_stl?edition=micro_m2&jaw=28",
+    ):
+        r_ed = _timed(f"GET {ed_url}", client.get, ed_url)
+        assert r_ed.status_code == 200, f"{ed_url}: {r_ed.text}"
+        assert len(r_ed.content) > 84, f"{ed_url}: expected binary STL (>84 bytes), got {len(r_ed.content)}"
+        m_ed = trimesh.load(io.BytesIO(r_ed.content), file_type="stl")
+        assert len(m_ed.faces) > 0, f"{ed_url}: loaded STL has 0 faces"
 

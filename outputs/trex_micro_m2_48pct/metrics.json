@@ -1,0 +1,530 @@
+{
+  "version": "trex_micro_m2_48pct",
+  "edition": "#009B T-Rex Desktop Micro M2 (~48-50% Scale)",
+  "mass_source": "product_studio/app/dfm_engine.py (PLA, 3 walls, 15% infill, reloaded STLs)",
+  "total_dfm_printed_grams": 206.95,
+  "rc_hardware_mass_g": 66.4,
+  "total_loaded_mass_g": 273.35,
+  "mass_drift_g": 0.0,
+  "assembled_bbox_mm": [
+    373.3,
+    108.0,
+    142.2
+  ],
+  "assembled_tris": 82178,
+  "plates": [
+    {
+      "file": "trex_micro_m2_00_coupon_varABC.stl",
+      "file_3mf": "trex_micro_m2_00_coupon_varABC.3mf",
+      "expected_components": 3,
+      "actual_components": 3,
+      "tris": 1944,
+      "bbox_mm": [
+        156.0,
+        20.0,
+        4.6
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 12.14,
+      "dfm_printed_grams": 11.25,
+      "dfm_print_hours_p1s": 0.64,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 2731.2,
+      "min_component_bed_mm2": 906.6,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_01_head_and_neck.stl",
+      "file_3mf": "trex_micro_m2_01_head_and_neck.3mf",
+      "expected_components": 5,
+      "actual_components": 5,
+      "tris": 57128,
+      "bbox_mm": [
+        111.5,
+        81.65,
+        64.37
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 41.51,
+      "dfm_printed_grams": 36.02,
+      "dfm_print_hours_p1s": 2.26,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.86,
+      "oh60_pct": 3.58,
+      "bed_flat_mm2": 1562.7,
+      "min_component_bed_mm2": 151.3,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_02_chassis_and_belly.stl",
+      "file_3mf": "trex_micro_m2_02_chassis_and_belly.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 4988,
+      "bbox_mm": [
+        140.5,
+        96.0,
+        45.0
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 125.39,
+      "dfm_printed_grams": 68.14,
+      "dfm_print_hours_p1s": 3.97,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 6.63,
+      "oh60_pct": 4.3,
+      "bed_flat_mm2": 2601.1,
+      "min_component_bed_mm2": 348.4,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_03_torso_and_arms.stl",
+      "file_3mf": "trex_micro_m2_03_torso_and_arms.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 4852,
+      "bbox_mm": [
+        118.23,
+        56.98,
+        83.0
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 26.13,
+      "dfm_printed_grams": 31.38,
+      "dfm_print_hours_p1s": 2.08,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.26,
+      "oh60_pct": 1.46,
+      "bed_flat_mm2": 461.5,
+      "min_component_bed_mm2": 87.3,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_04_legs_bones.stl",
+      "file_3mf": "trex_micro_m2_04_legs_bones.3mf",
+      "expected_components": 6,
+      "actual_components": 6,
+      "tris": 1888,
+      "bbox_mm": [
+        142.51,
+        111.55,
+        4.8
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 17.81,
+      "dfm_printed_grams": 16.4,
+      "dfm_print_hours_p1s": 0.93,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.62,
+      "oh60_pct": 0.62,
+      "bed_flat_mm2": 4117.0,
+      "min_component_bed_mm2": 241.9,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_05_linkages_and_couplers.stl",
+      "file_3mf": "trex_micro_m2_05_linkages_and_couplers.3mf",
+      "expected_components": 16,
+      "actual_components": 16,
+      "tris": 5316,
+      "bbox_mm": [
+        184.15,
+        70.72,
+        2.8
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 5.71,
+      "dfm_printed_grams": 7.08,
+      "dfm_print_hours_p1s": 0.4,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.11,
+      "oh60_pct": 0.11,
+      "bed_flat_mm2": 2355.9,
+      "min_component_bed_mm2": 72.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_06_feet_45deg.stl",
+      "file_3mf": "trex_micro_m2_06_feet_45deg.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5186,
+      "bbox_mm": [
+        80.2,
+        80.17,
+        22.85
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 20.6,
+      "dfm_printed_grams": 16.94,
+      "dfm_print_hours_p1s": 1.03,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.26,
+      "oh60_pct": 1.84,
+      "bed_flat_mm2": 3029.1,
+      "min_component_bed_mm2": 448.6,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "trex_micro_m2_07_tail_segments.stl",
+      "file_3mf": "trex_micro_m2_07_tail_segments.3mf",
+      "expected_components": 7,
+      "actual_components": 7,
+      "tris": 2874,
+      "bbox_mm": [
+        136.35,
+        78.75,
+        26.24
+      ],
+      "fits_200mm": true,
+      "volume_cm3": 57.64,
+      "dfm_printed_grams": 30.99,
+      "dfm_print_hours_p1s": 1.83,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.42,
+      "oh60_pct": 4.42,
+      "bed_flat_mm2": 2547.6,
+      "min_component_bed_mm2": 136.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    }
+  ],
+  "drivetrain_status": {
+    "edition": "#009B T-Rex Desktop Micro M2 (~48-50% Scale, 100% Spektrum DX8 Compatible)",
+    "active_servo_count": 4,
+    "real_rc_hardware_mass_g": 66.4,
+    "drive_architecture": "Rigid Unified Zero-Play Micro Torso Chassis (04a_chassis_core) + 4 Real Off-The-Shelf Micro/Sub-Micro Servos (Gate 2C == 0.0000 mm^3): 2x Coaxial TowerPro MG90S Hips (22.8x12.2x28.5 mm, 2.2 kg*cm, \u00d84 mm steel shaft + MR84ZZ bearings + 20T->\u00d84 D-flat couplers) + 1x Vertical Dual-Shear EMAX ES9051 4.3g Neck Yaw Swivel (+-22 deg, upper horn + lower M2 thrust strap) + 1x Internal Cranium EMAX ES9051 4.3g Jaw Servo (0..38 deg zero-collision bite) + Real 2S 300mAh LiPo (45.0x20.0x11.5 mm, 18 g) in Organic Boat-Hull Underbelly + Lemon Rx DSMX Micro (24x16x7 mm, 4 g) + Mini 5V 3A BEC (18x11x5 mm, 4 g)",
+    "coaxial_hip_servos": {
+      "model": "2x TowerPro MG90S Metal-Gear Micro Servo (2.2 kg*cm @ 6V, 13.4 g, 20T)",
+      "body_mm": [
+        22.8,
+        12.2,
+        28.5
+      ],
+      "ears_mm": [
+        32.5,
+        12.2,
+        2.5
+      ],
+      "shaft_and_bearings": "\u00d84 mm steel shaft + MR84ZZ (4x8x3 mm) bearings + stepped 20T->\u00d84 D-flat couplers",
+      "body_center_xyz_mm": [
+        -11.9,
+        15.45,
+        -3.0
+      ],
+      "output_spline_xyz_mm": [
+        -6.0,
+        29.7,
+        -3.0
+      ]
+    },
+    "neck_yaw_swivel": {
+      "model": "1x EMAX ES9051 / SG51R 4.3g Sub-Micro Servo (0.8 kg*cm, 4.3 g)",
+      "body_mm": [
+        19.6,
+        8.0,
+        19.6
+      ],
+      "ears_mm": [
+        27.8,
+        8.0,
+        2.0
+      ],
+      "hinge_axis_x_mm": 36.0,
+      "bench_sweep_deg": [
+        -22.0,
+        22.0
+      ]
+    },
+    "jaw_servo": {
+      "model": "1x EMAX ES9051 4.3g Sub-Micro Servo (0.8 kg*cm, 4.3 g)",
+      "body_mm": [
+        19.6,
+        8.0,
+        19.6
+      ],
+      "location": "01_skull_upper internal cranium bay",
+      "bench_sweep_deg": [
+        0.0,
+        38.0
+      ]
+    },
+    "power_and_radio": {
+      "battery": "2S 300mAh LiPo (45.0 x 20.0 x 11.5 mm, 18.0 g, JST/PH2.0)",
+      "receiver": "Lemon Rx DSMX Micro (24.0 x 16.0 x 7.0 mm, 4.0 g, Spektrum DX8)",
+      "bec": "Mini 5V 3A BEC (18.0 x 11.0 x 5.0 mm, 4.0 g)",
+      "verified_lipo_center_body_mm": [
+        -12.5,
+        0.0,
+        -21.5
+      ]
+    },
+    "real_physical_foot_45deg_actuation": {
+      "arc_slot_center_xz_mm": [
+        -6.0,
+        -3.0
+      ],
+      "arc_slot_radius_mm": 14.3003,
+      "arc_slot_span_deg": [
+        -15.0,
+        48.0
+      ],
+      "foot_pitch_range_deg": [
+        -12.0,
+        45.0
+      ],
+      "toe_curl_range_deg": [
+        -42.0,
+        42.0
+      ],
+      "pelvis_x_surge_mm": 0.0
+    }
+  },
+  "audit": {
+    "all_gates_pass": true,
+    "gate1_dfm": {
+      "plate_count": 8,
+      "plates_at_100_pct_dfm": 8,
+      "all_watertight": true,
+      "all_le_200mm": true,
+      "sealed_voids": 0,
+      "floating_components": 0,
+      "exact_component_counts": true,
+      "min_component_bed_mm2": 72.0,
+      "max_plate_oh45_pct": 6.63,
+      "assembled_bbox_mm": [
+        373.3,
+        108.0,
+        142.2
+      ],
+      "bbox_in_target_range": true,
+      "total_print_hours_p1s": 13.14
+    },
+    "gate2_negative_cutter_collision": {
+      "max_vol_mm3": 0.0,
+      "bay_count": 6,
+      "collisions": []
+    },
+    "gate2b_lipo_300mah_fit": {
+      "lipo_box_mm": [
+        45.0,
+        20.0,
+        11.5
+      ],
+      "lipo_center_body_mm": [
+        -12.5,
+        0.0,
+        -21.5
+      ],
+      "lipo_fit_collision_mm3": 0.0,
+      "pass": true
+    },
+    "gate2c_real_micro_servos_fit": {
+      "max_collision_mm3": 0.0,
+      "hit_count": 0,
+      "hits": [],
+      "per_hardware_checks": {
+        "l_hip_mg90s": {
+          "body_ears_vs_04a_chassis_core": 0.0,
+          "body_ears_vs_04b_neck_swivel_yoke": 0.0,
+          "body_ears_vs_04c_neck_thrust_strap": 0.0,
+          "body_ears_vs_05_torso_clamshell_l": 0.0,
+          "body_ears_vs_05_torso_clamshell_r": 0.0,
+          "horn_vs_04a_chassis_core": 0.0,
+          "horn_vs_04b_neck_swivel_yoke": 0.0,
+          "horn_vs_04c_neck_thrust_strap": 0.0,
+          "horn_vs_05_torso_clamshell_l": 0.0,
+          "horn_vs_05_torso_clamshell_r": 0.0
+        },
+        "r_hip_mg90s": {
+          "body_ears_vs_04a_chassis_core": 0.0,
+          "body_ears_vs_04b_neck_swivel_yoke": 0.0,
+          "body_ears_vs_04c_neck_thrust_strap": 0.0,
+          "body_ears_vs_05_torso_clamshell_l": 0.0,
+          "body_ears_vs_05_torso_clamshell_r": 0.0,
+          "horn_vs_04a_chassis_core": 0.0,
+          "horn_vs_04b_neck_swivel_yoke": 0.0,
+          "horn_vs_04c_neck_thrust_strap": 0.0,
+          "horn_vs_05_torso_clamshell_l": 0.0,
+          "horn_vs_05_torso_clamshell_r": 0.0
+        },
+        "neck_yaw_es9051": {
+          "body_ears_vs_04a_chassis_core": 0.0,
+          "body_ears_vs_04b_neck_swivel_yoke": 0.0,
+          "body_ears_vs_04c_neck_thrust_strap": 0.0,
+          "body_ears_vs_05_torso_clamshell_l": 0.0,
+          "body_ears_vs_05_torso_clamshell_r": 0.0,
+          "horn_vs_04a_chassis_core": 0.0,
+          "horn_vs_04c_neck_thrust_strap": 0.0,
+          "horn_vs_05_torso_clamshell_l": 0.0,
+          "horn_vs_05_torso_clamshell_r": 0.0
+        },
+        "jaw_es9051": {
+          "body_ears_vs_01_skull_upper": 0.0,
+          "body_ears_vs_02_jaw_lower_0deg": 0.0,
+          "body_ears_vs_02_jaw_lower_14deg": 0.0,
+          "body_ears_vs_02_jaw_lower_25deg": 0.0,
+          "body_ears_vs_02_jaw_lower_38deg": 0.0
+        },
+        "lemon_rx_dsmx": {
+          "body_ears_vs_04a_chassis_core": 0.0,
+          "body_ears_vs_04b_neck_swivel_yoke": 0.0,
+          "body_ears_vs_04c_neck_thrust_strap": 0.0,
+          "body_ears_vs_05_torso_clamshell_l": 0.0,
+          "body_ears_vs_05_torso_clamshell_r": 0.0
+        },
+        "mini_5v_bec": {
+          "body_ears_vs_04a_chassis_core": 0.0,
+          "body_ears_vs_04b_neck_swivel_yoke": 0.0,
+          "body_ears_vs_04c_neck_thrust_strap": 0.0,
+          "body_ears_vs_05_torso_clamshell_l": 0.0,
+          "body_ears_vs_05_torso_clamshell_r": 0.0
+        }
+      },
+      "pass": true
+    },
+    "gate2d_thin_wall_audit": {
+      "min_wall_mm": 1.3,
+      "walls_mm": {
+        "mg90s_lipo_floor_mm": 2.2,
+        "neck_turret_front_corner_l_mm": 2.4,
+        "neck_turret_front_corner_r_mm": 2.4,
+        "neck_turret_rear_ear_web_mm": 1.3,
+        "neck_turret_front_ear_web_mm": 1.3,
+        "skull_clevis_wall_l_mm": 1.6,
+        "skull_clevis_wall_r_mm": 1.6,
+        "skull_roof_over_jaw_es9051_mm": 2.115
+      },
+      "pass": true
+    },
+    "gate3_positive_assembled_collision": {
+      "walk_max_vol_mm3": 0.0,
+      "run_max_vol_mm3": 0.0,
+      "walk_hits": [],
+      "run_hits": [],
+      "max_linkage_closure_err_mm": 0.0
+    },
+    "gate3b_arc_slot_closure": {
+      "slot_radius_mm": 14.3003,
+      "slot_span_deg": [
+        -15.0,
+        48.0
+      ],
+      "radial_err_mm": 0.0,
+      "observed_theta_para_deg": [
+        -13.657,
+        44.812
+      ],
+      "pass": true
+    },
+    "gate3c_4servo_bench_sweep": {
+      "poses_tested": [
+        "neutral_jaw14",
+        "l_hip_m28",
+        "l_hip_p25",
+        "r_hip_m28",
+        "r_hip_p25",
+        "neck_yaw_p22",
+        "neck_yaw_m22",
+        "jaw_closed_0",
+        "jaw_open_38"
+      ],
+      "max_collision_mm3": 0.0,
+      "hits": [],
+      "pass": true
+    },
+    "gate4_raycast_bores": {
+      "open_count": 23,
+      "total_checked": 23,
+      "pct_open": 100.0,
+      "blocked": []
+    },
+    "gate4b_arc_slot_walls_and_channel": {
+      "outer_wall_mm3": 70.6101,
+      "inner_wall_mm3": 49.9544,
+      "rear_stop_mm3": 11.9662,
+      "front_stop_mm3": 12.7807,
+      "open_channel_mm3": 0.0,
+      "pass": true
+    },
+    "gate5_stability_and_kinematics": {
+      "walk_bare_stable": "20/20",
+      "walk_rc_stable": "20/20",
+      "walk_rc_min_margin_mm": 5.84,
+      "walk_rc_mean_margin_mm": 12.53,
+      "run_bare_stable": "20/20",
+      "run_rc_stable": "20/20",
+      "run_rc_min_margin_mm": 3.26,
+      "run_rc_mean_margin_mm": 9.1,
+      "pelvis_x_p2p_mm": {
+        "walk": 0.0,
+        "run": 0.0
+      },
+      "max_swing_lift_mm": {
+        "walk": 24.66,
+        "run": 28.21
+      },
+      "foot_pitch_deg": {
+        "walk": [
+          -12.0,
+          45.0
+        ],
+        "run": [
+          -12.0,
+          45.0
+        ]
+      },
+      "toe_curl_deg": {
+        "walk": [
+          -40.0,
+          40.0
+        ],
+        "run": [
+          -42.0,
+          42.0
+        ]
+      }
+    },
+    "gate6_mass_and_torque": {
+      "total_polymer_mass_g": 206.95,
+      "coupon_mass_g": 11.25,
+      "rc_hardware_mass_g": 66.4,
+      "total_loaded_mass_g": 273.35,
+      "drift_g": 0.0,
+      "mg90s_torque_safety_factor": 4.02
+    }
+  }
+}
