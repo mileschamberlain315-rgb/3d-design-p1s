@@ -1609,12 +1609,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v11_0_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v11.0 Preview";
-      if (bpName) bpName.textContent = "trex_v11_0_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v11.0 (Thick Apex — 15/15 100% DFM, Walk + Run)";
+      bpImg.src = "/uploads/trex_v11_1_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v11.1 Preview";
+      if (bpName) bpName.textContent = "trex_v11_1_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v11.1 (Thick Apex Final — 15/15 100% DFM, Arched Skull, Walk + Run)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v11_1_preview") || o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -1724,7 +1724,7 @@
           modeBtn.type = "button";
           modeBtn.className = physBtn.className;
           modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v11.0 Dual-Gait mode: 🚶 Walk (1.5 Hz, -3.81 mm/f stride) ↔ 🏃 Run (2.4 Hz, -4.90 mm/f sprint)";
+          modeBtn.title = "Toggle T-Rex v11.1 Dual-Gait mode: 🚶 Walk (1.5 Hz, -3.81 mm/f stride) ↔ 🏃 Run (2.4 Hz, -4.90 mm/f sprint)";
           modeBtn.addEventListener("click", () => {
             const wasPlaying = addonState.walking3D;
             addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";
