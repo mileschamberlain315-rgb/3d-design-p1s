@@ -2115,16 +2115,16 @@ _TREX_POSE_SLOTS = 24
 
 
 def _normalize_trex_edition(edition: str) -> str:
-    ed = str(edition or "v15.2").strip().lower()
-    if ed in ("compact_m1", "trex_compact_m1", "m1", "65pct"):
+    ed = str(edition or "v16.0").strip().lower()
+    if ed in ("compact_m1", "trex_compact_m1", "m1", "m1.1", "65pct"):
         return "compact_m1"
-    if ed in ("micro_m2", "trex_micro_m2", "m2", "48pct"):
+    if ed in ("micro_m2", "trex_micro_m2", "m2", "m2.1", "48pct"):
         return "micro_m2"
-    return "v15.2"
+    return "v16.0"
 
 
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v15.2"):
+def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v16.0"):
     """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (24-slot LRU-cached, Walk/Run, multi-size)."""
     from fastapi.responses import Response
     import io, sys
@@ -2153,6 +2153,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         ]
     else:
         _candidates = [
+            ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_assembled_at_phase", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_assembled_at_phase", "v15.2"),
             ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
             ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_assembled_at_phase", "v15.0"),
@@ -2191,7 +2192,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     if cache_key in _TREX_POSE_CACHE:
         return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
 
-    if ver_tag in ("compact_m1", "micro_m2", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if ver_tag in ("compact_m1", "micro_m2", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc, gait_mode=gait_mode)
     else:
         res = _pose_builder(phase=slot / float(_TREX_POSE_SLOTS), scale=sc)
@@ -2217,9 +2218,9 @@ def get_trex_servo_test_stl(
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
     scale: float = 1.0,
-    edition: str = "v15.2",
+    edition: str = "v16.0",
 ):
-    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v15.2, compact_m1, and micro_m2 (1-deg LRU cached)."""
+    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v16.0, compact_m1, and micro_m2 (1-deg LRU cached)."""
     from fastapi.responses import Response
     import importlib, io, sys
     from pathlib import Path
@@ -2244,6 +2245,7 @@ def get_trex_servo_test_stl(
         )
     else:
         _servo_candidates = (
+            ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_servo_test", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_servo_test", "v15.2"),
             ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_servo_test", "v15.1"),
             ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_servo_test", "v15.0"),
@@ -2285,6 +2287,7 @@ def get_trex_servo_test_stl(
             raw_parts = get_trex_servo_test_stl._raw_cache.get(raw_cache_key)
             if raw_parts is None:
                 _raw_fn_map = {
+                    "v16.0": ("_build_v16_0_raw_parts", "DEFAULT_V16_0_PARAMS"),
                     "v15.2": ("_build_v15_2_raw_parts", "DEFAULT_V15_2_PARAMS"),
                     "v15.1": ("_build_v15_1_raw_parts", "DEFAULT_V15_1_PARAMS"),
                     "v15.0": ("_build_v15_0_raw_parts", "DEFAULT_V15_0_PARAMS"),
@@ -2304,6 +2307,7 @@ def get_trex_servo_test_stl(
             l_hip_deg=float(lh),
             r_hip_deg=float(rh),
             neck_yaw_deg=float(ny),
+            neck_pitch_deg=float(np_deg),
             jaw_deg=float(jw),
             scale=sc,
             raw_cache=raw_parts,
@@ -2313,6 +2317,7 @@ def get_trex_servo_test_stl(
             l_hip_deg=float(lh),
             r_hip_deg=float(rh),
             neck_yaw_deg=float(ny),
+            neck_pitch_deg=float(np_deg),
             jaw_deg=float(jw),
             tail_yaw_deg=float(ty),
             scale=sc,

@@ -632,6 +632,7 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     assert app_main._TREX_POSE_SLOTS == 24
     assert app_main._TREX_POSE_CACHE_MAX >= 72
     src = inspect.getsource(app_main.get_trex_pose_stl)
+    idx_v160 = src.find("build_trex_v16_0_assembled_at_phase")
     idx_v152 = src.find("build_trex_v15_2_assembled_at_phase")
     idx_v151 = src.find("build_trex_v15_1_assembled_at_phase")
     idx_v150 = src.find("build_trex_v15_0_assembled_at_phase")
@@ -650,8 +651,10 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     idx_v90 = src.find("build_trex_v9_0_assembled_at_phase")
     idx_v83 = src.find("build_trex_v8_3_assembled_at_phase")
     idx_v82 = src.find("build_trex_v8_2_assembled_at_phase")
+    assert idx_v160 != -1, "get_trex_pose_stl must reference v16.0 pose builder"
     assert idx_v152 != -1, "get_trex_pose_stl must reference v15.2 pose builder"
     assert idx_v151 != -1, "get_trex_pose_stl must reference v15.1 pose builder"
+    assert idx_v160 < idx_v152, "get_trex_pose_stl must prefer v16.0 over v15.2"
     assert idx_v152 < idx_v151, "get_trex_pose_stl must prefer v15.2 over v15.1"
     if idx_v151 != -1 and idx_v150 != -1:
         assert idx_v151 < idx_v150, "get_trex_pose_stl must prefer v15.1 over v15.0"
@@ -690,7 +693,7 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
     if idx_v83 != -1 and idx_v82 != -1:
         assert idx_v83 < idx_v82, "get_trex_pose_stl must prefer v8.3 over v8.2"
 
-    for edition in ("v15.2", "compact_m1", "micro_m2"):
+    for edition in ("v16.0", "compact_m1", "micro_m2"):
         for gait_mode in ("walk", "run"):
             url = f"/api/trex_pose_stl?phase=0.125&scale=1.0&mode={gait_mode}&edition={edition}"
             resp = _timed(f"GET {url}", client.get, url)
@@ -702,10 +705,11 @@ def test_trex_pose_stl_24_slot_v8_3(client: TestClient):
 
 def test_trex_servo_test_stl_endpoint(client: TestClient):
     """
-    Verify GET /api/trex_servo_test_stl across v15.2, compact_m1, and micro_m2 returns
-    HTTP 200 with valid non-empty binary STLs and caches identical 1-deg rounded poses.
+    Verify GET /api/trex_servo_test_stl across v16.0, compact_m1, and micro_m2 with
+    bilateral 2-axis neck_pitch=12&neck_yaw=18 returns HTTP 200 with valid non-empty
+    binary STLs and caches identical 1-deg rounded poses.
     """
-    url = "/api/trex_servo_test_stl?neck_yaw=18&jaw=30"
+    url = "/api/trex_servo_test_stl?edition=v16.0&neck_pitch=12&neck_yaw=18&jaw=30"
     resp = _timed(f"GET {url}", client.get, url)
     assert resp.status_code == 200, resp.text
     assert len(resp.content) > 84, f"Expected binary STL (>84 bytes), got {len(resp.content)}"
@@ -713,13 +717,18 @@ def test_trex_servo_test_stl_endpoint(client: TestClient):
     assert len(mesh.faces) > 0, "Servo test STL has 0 faces"
 
     # Second request with 1-deg-equivalent value should hit LRU cache and return identical bytes
-    resp2 = _timed("GET /api/trex_servo_test_stl (cache hit)", client.get, "/api/trex_servo_test_stl?neck_yaw=18.2&jaw=29.9")
+    resp2 = _timed(
+        "GET /api/trex_servo_test_stl (cache hit)",
+        client.get,
+        "/api/trex_servo_test_stl?edition=v16.0&neck_pitch=11.9&neck_yaw=18.2&jaw=29.9",
+    )
     assert resp2.status_code == 200
     assert resp2.content == resp.content
 
     for ed_url in (
-        "/api/trex_servo_test_stl?edition=compact_m1&neck_yaw=18",
-        "/api/trex_servo_test_stl?edition=micro_m2&jaw=28",
+        "/api/trex_servo_test_stl?edition=v16.0&neck_pitch=12&neck_yaw=18",
+        "/api/trex_servo_test_stl?edition=compact_m1&neck_pitch=12&neck_yaw=18",
+        "/api/trex_servo_test_stl?edition=micro_m2&neck_pitch=12&neck_yaw=18",
     ):
         r_ed = _timed(f"GET {ed_url}", client.get, ed_url)
         assert r_ed.status_code == 200, f"{ed_url}: {r_ed.text}"

@@ -1,13 +1,39 @@
-# Design #006 — Walking T-Rex Mech (`v15.2` High-Lift Stride + Deep Raptorial Toe Curl + Swept-Insertion Verified 6-Servo Torso)
+# Design #006 — Walking T-Rex Mech (`v16.0` True Bilateral 2-Axis Differential Gimbal Neck + Real 3D Pushrods + Live 3D Cloth Skin)
 
-- **ID:** `006_walking_trex_mech` *(parent spec: [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md); sibling compact sizes: [`#009A Compact M1 (~65%)`](./009a_trex_compact_m1.md) & [`#009B Micro M2 (~48%)`](./009b_trex_micro_m2.md); prior build guide: [`006_trex_v12_0_complete_build_guide.md`](./006_trex_v12_0_complete_build_guide.md))*
-- **Version:** `v15.2` (`outputs/trex_v15_2_high_lift_curl/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
-- **Verified Telemetry Source:** [`outputs/trex_v15_2_high_lift_curl/metrics.json`](../outputs/trex_v15_2_high_lift_curl/metrics.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
-- **Self-Improving Loop History:** `v15.0` (`84.5 FAIL`) → `v15.1` ([`93.5/100 PASS — CAD VERIFIED`](../critic_ralph/reviews/006_trex_v15_1_all6_servos_verified_critic.md), `2` minor P2s) → `v15.2` initial ([`91.5/100 FAIL`](../critic_ralph/reviews/006_trex_v15_2_high_lift_curl_critic.md) — caught P0 "ship-in-a-bottle" trap on `Neck Pitch MG996R`) → **`v15.2` rebuilt with `+Y` swept insertion (`Gate 2D = 0.000000 mm³`), `0` P0/P1/P2, passing ALL `SPEC v004` + `Gate 2B/2C/2D/3B/3C/4B` gates**.
+- **ID:** `006_walking_trex_mech` *(parent spec: [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md); sibling compact sizes: [`#009A Compact M1.1 (~65%)`](./009a_trex_compact_m1.md) & [`#009B Micro M2.1 (~48%)`](./009b_trex_micro_m2.md); prior build guide: [`006_trex_v12_0_complete_build_guide.md`](./006_trex_v12_0_complete_build_guide.md))*
+- **Version:** `v16.0` (`outputs/trex_v16_0_bilateral_2axis/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
+- **Verified Telemetry Source:** [`outputs/trex_v16_0_bilateral_2axis/trex_v16_0_manifest.json`](../outputs/trex_v16_0_bilateral_2axis/trex_v16_0_manifest.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
+- **Self-Improving Loop History:** `v15.1` ([`93.5/100 PASS`](../critic_ralph/reviews/006_trex_v15_1_all6_servos_verified_critic.md)) → `v15.2` ([`91.5 FAIL` → rebuilt `0` P0/P1/P2](../critic_ralph/reviews/006_trex_v15_2_high_lift_curl_critic.md)) → **`v16.0` Bilateral 2-Axis Differential Gimbal Neck (`12/12` gates PASS, `0` collisions, `0.000000 mm` bilateral pushrod closure, strictly `UNTESTED`)**.
 
 ---
 
-## `v15.2` High-Lift Stride + Deep Toe Curl + Swept-Insertion Verified 6-Servo Torso (`0` P0/P1/P2)
+## `v16.0` Bilateral 2-Axis Differential Gimbal Neck + Real 3D Pushrods + Live 3D Cloth Skin
+
+### Bilateral 2-Axis Differential Neck Architecture & Spektrum DX8 V-Tail Mix
+- **Symmetrical Anterior Thorax Servos:** `2×` mirrored `MG996R` servos (`L-Neck +Y` & `R-Neck -Y`) seated at `X = +36.0, |Y| = 18.5, Z = +26.0 mm` (splines at `[46.0, ±34.5, 26.0]`, `R_horn = 22.0 mm`, `8/8` solid M2.5 bores @ `385.09 mm³` PLA each, bilateral `+Y`/`-Y` swept insertion `Gate 2D = 0.000000 mm³`).
+- **Central 2-DOF Cardan Cross-Pin Universal Joint:** `04b_neck_gimbal_yoke` (yaw axis `X = +66.0 mm`, `±22.0°`) + flat bolt-on `04c_neck_thrust_strap` (`608ZZ`/M4 lower pivot) + `neck_0_swashplate_collar` (pitch axis `X = +96.5, Z = +9.0 mm`, `±18.0°`).
+- **Physical 3D Bilateral Pushrods:** `neck_pushrod_l` & `neck_pushrod_r` (`L = 59.0304 mm`) printed on `09_c07arex_linkages_plate` (`15` components, `0.00%` OH45), achieving **`0.000000 mm`** closure error across all 8 Walk/Run phases and all 17 bench poses.
+- **Spektrum DX8 V-Tail / Elevon Differential Mixing:**
+  - `L_neck_servo_deg = neck_pitch_deg + neck_yaw_deg` (CH4/CH6 V-Tail Mix A)
+  - `R_neck_servo_deg = neck_pitch_deg - neck_yaw_deg` (CH4/CH6 V-Tail Mix B)
+  - Simultaneous pitch + yaw diagonal sweeps (`±22°` yaw + `±15°` pitch) verified at `0.000000 mm³` collision + Live 3D Cloth Skin drape verification.
+
+### Verified 12-Gate Metrics (`outputs/trex_v16_0_bilateral_2axis/trex_v16_0_manifest.json`)
+- **Gate 1 (DFM):** **`15 / 15` `.stl` & `.3mf` plates @ `100.0%` DFM**, `55` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 228.5 mm` (`safe_240_margin`), **`max_oh45 = 8.35%`** (`02_jaw_lower`), `min_component_bed = 174.6 mm²`; `04_chassis_core` (`3` comps, `6.55%` OH45, `0 mm²` flat cantilevers); assembled envelope **`740.7 × 161.4 × 258.6 mm`** (`126,984` tris).
+- **Gate 2 / 2B (Cutters & LiPo):** **`0.0000 mm³`** negative cutters (`7` bays); **`0.0000 mm³`** `2S 1500mAh LiPo` (`69×35×18 mm`) under `48.4°` gabled roof (`12_belly_tray`, `1.28%` OH45).
+- **Gate 2C (All 6 Servos + 8× M2.5 + Extreme Yaw):** **`0.0000 mm³`** across all 6 servos (`2× DS3218MG` coaxial hips, `2× MG996R` bilateral neck, `1× MG996R` dual-shear tail sway, `1× MG90S` cranium jaw); **`8/8` solid M2.5 bores (`385.09 mm³` each)**; **`0.0000 mm³` extreme-yaw ear clearance** (`04b` `±22°` & `tail_0` `±20°`).
+- **Gate 2D (Bilateral Swept Insertion):** **`0.000000 mm³`** across `12` steps (`0..70 mm`) on BOTH `+Y` (L-Neck) and `-Y` (R-Neck) axes.
+- **Gate 3 / 3B / 3C (Kinematics & 17-Pose Bench Sweep):** **`0.000000 mm³`** 8-phase Walk & Run collision (`0.000000 mm` linkage & bilateral pushrod closure); **`Gate 3B = 0.000000 mm`** hip crank arc-slot closure (`R = 25.6125 mm`, `[-13.688°, +44.538°]`); **`Gate 3C = 0.000000 mm³`** across **`17` extreme 6-servo bench poses** (incl. 4 diagonal `±22°/±15°` neck combos & `jaw = 0°..38°`).
+- **Gate 4 / 4B (Through-Bores & Arc-Slot Walls):** **`62 / 62` (`100.0%`) OPEN bores**; solid arc walls (`outer = 276.40 mm³`, `inner = 206.62 mm³`, `stops = 52.30 mm³`, `open_channel = 0.0000 mm³`).
+- **Gate 5 (Dual-Gait Stability & High-Lift/Deep-Curl):**
+  - **Walk:** **`40.52 mm`** swing lift, **`-42.0°..+42.0°`** toe curl, `-12.0°..+45.0°` foot pitch, **`20 / 20` STABLE (`+12.34 mm` RC)**.
+  - **Run:** **`44.40 mm`** swing lift, **`-44.0°..+44.0°`** toe curl, `-12.0°..+45.0°` foot pitch, **`20 / 20` STABLE (`+5.97 mm` RC)**.
+  - **`pelvis_x_p2p = 0.000000 mm`** (Walk & Run); bench neck span **`50.73°`** yaw / **`29.98°`** pitch.
+- **Gate 6 (Mass Truth):** **`790.49 g`** polymer (`0.0000 g` drift) + **`430.40 g`** RC hardware = **`1,220.89 g`** RC-loaded · **`46.42 h`** total across `15` P1S `.stl` & `.3mf` plates.
+
+---
+
+## Prior Baseline: `v15.2` High-Lift Stride + Deep Toe Curl (`0` P0/P1/P2)
 
 ### Verified Key Metrics (`outputs/trex_v15_2_high_lift_curl/metrics.json`)
 - **Mass & Print Time:** **`812.89 g`** polymer (`0.0000 g` drift) + **`430.40 g`** RC hardware (6 servos + LiPo + Rx/UBEC/IMU) = **`1,243.29 g`** RC-loaded · **`47.68 h`** total across **`15 / 15` P1S `.stl` & `.3mf` plates** (`53` watertight shells, `0` sealed voids, `0` floating parts, all `≤ 232.5 mm`).

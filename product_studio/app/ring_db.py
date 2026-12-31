@@ -438,8 +438,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Walking T-Rex Mech v15.2",
-            "High-Lift Stride (40.5/44.4 mm) · ±42° Toe Curl · Gate 2D Verified · 812.89 g · 64/64 OPEN · UNTESTED",
+            "Walking T-Rex Mech v16.0",
+            "Bilateral 2-Axis Differential Gimbal Neck · High-Lift Stride (40.5/44.4 mm) · ±42° Toe Curl · 790.49 g · 62/62 OPEN · UNTESTED",
             "trex_walking_mech",
             "assembled",
             -7,
@@ -447,8 +447,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-trex-compact-m1",
-            "T-Rex Compact M1 (~65% · MG92B/MG90S)",
-            "Compact ~65% Scale · 2× MG92B + 3× MG90S · 324.3 g Print + 118 g RC · 9 Plates · UNTESTED",
+            "T-Rex Compact M1.1 (~65% · 2-Axis Neck)",
+            "Compact M1.1 ~65% Scale · 2× MG92B + 4× MG90S (Bilateral L/R Neck) · 316.67 g Print + 131.4 g RC · 9 Plates · UNTESTED",
             "trex_compact_m1",
             "assembled",
             -6,
@@ -456,8 +456,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-trex-micro-m2",
-            "T-Rex Desktop Micro M2 (~48% · MG90S/ES9051)",
-            "Desktop Micro ~48% Scale · 2× MG90S + 2× ES9051 · 206.4 g Print + 66.4 g RC · 7 Plates · UNTESTED",
+            "T-Rex Desktop Micro M2.1 (~48% · 2-Axis Neck)",
+            "Desktop Micro M2.1 ~48% Scale · 2× MG90S + 3× ES9051 (Bilateral L/R Neck) · 199.40 g Print + 70.7 g RC · 8 Plates · UNTESTED",
             "trex_micro_m2",
             "assembled",
             -5,
@@ -514,7 +514,18 @@ def _ensure_p1s_product_tabs_seeded(
                 or "v14." in str(existing["title"])
                 or "v15.0" in str(existing["title"])
                 or "v15.1" in str(existing["title"])
+                or "v15.2" in str(existing["title"])
             ):
+                conn.execute(
+                    "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
+                    (title, subtitle, sort_ord, now, tab_id),
+                )
+            elif tab_id == "p1s-trex-compact-m1" and "M1.1" not in str(existing["title"]):
+                conn.execute(
+                    "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
+                    (title, subtitle, sort_ord, now, tab_id),
+                )
+            elif tab_id == "p1s-trex-micro-m2" and "M2.1" not in str(existing["title"]):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
                     (title, subtitle, sort_ord, now, tab_id),

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
-build_trex_compact_m1_65pct.py — #009A T-Rex Compact M1 (~65% Scale Working Edition)
-(~460-490 mm long x ~115-125 mm wide x ~175-190 mm tall, ~280-360 g PLA, ~118 g real RC!)
+build_trex_compact_m1_65pct.py — #009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck Edition)
+(~460-490 mm long x ~115-125 mm wide x ~175-190 mm tall, ~280-360 g PLA, ~131 g real RC!)
 
 Engineered from first principles for REAL off-the-shelf micro RC hardware (100% Spektrum DX8):
   1. L/R Hip Drive Servos (2x): TowerPro MG92B Metal-Gear Micro Servo
      (22.8 x 12.2 x 31.0 mm body, 32.5 x 12.2 x 2.5 mm ears, 3.5 kg.cm @ 6V, 13.8 g, 20T spline)
      mounted coaxially on Ø5 mm steel hip shaft (MR105ZZ 5x10x4 mm bearings) with stepped
      20T -> Ø5 mm D-flat hip drive couplers (>3.5x hip torque safety factor!).
-  2. Neck Swivel Yaw Servo (1x): MG90S Metal-Gear Micro Servo
-     (22.8 x 12.2 x 28.5 mm body, 32.5 x 12.2 x 2.5 mm ears, 2.2 kg.cm, 13.4 g)
-     mounted vertically at neck base with real dual-shear pivot (upper 20T horn + lower M3/MR83ZZ).
+  2. Bilateral 2-Axis Differential Gimbal Neck Servos (2x): Symmetrical L-Neck (+Y) & R-Neck (-Y)
+     MG90S Metal-Gear Micro Servos (22.8 x 12.2 x 28.5 mm body, 32.5 x 12.2 x 2.5 mm ears, 13.4 g ea)
+     mounted on BOTH sides of the anterior thorax with 90-deg horns + bilateral 3D pushrods
+     (`neck_pushrod_l`, `neck_pushrod_r`) driving a Central 2-DOF Cardan Universal Joint
+     (Yaw +-22 deg, Pitch +-15 deg; V-Tail differential mix: l_neck = pitch + yaw, r_neck = pitch - yaw).
   3. Jaw Bite Servo (1x): SG90 / MG90S Micro Servo (22.8 x 12.2 x 28.5 mm, 13.4 g)
      mounted cleanly inside 01_skull_upper cranium bay driving lower jaw 0..38 deg (0.000000 mm^3).
   4. Tail Counter-Sway Servo (1x): MG90S Metal-Gear Micro Servo (22.8 x 12.2 x 28.5 mm, 13.4 g)
@@ -119,13 +121,30 @@ MG92B_BODY_CENTER_X_M1 = HIP_SHAFT_X_M1 - 5.5  # -13.5 mm (spline 5.5 mm forward
 MG92B_BODY_CENTER_Y_M1 = 16.5                  # |Y| = [1.0, 32.0] -> spline exits at |Y| = 32.0!
 MG92B_EARS_CENTER_Y_M1 = 22.75                 # |Y| = [21.5, 24.0] -> bolts into chassis shelf!
 
-# 2. Neck Yaw MG90S Micro Servo (22.8 x 12.2 x 28.5 mm body, 32.5 x 12.2 x 2.5 mm ears, upright +Z)
-NECK_YAW_X_M1 = 44.0
-NECK_YAW_SERVO_CENTER_X_M1 = NECK_YAW_X_M1 - 5.5  # +38.5 mm (body X=[27.1, 49.9], ears X=[22.25, 54.75])
-NECK_YAW_WALK_AMP_DEG = 13.0
-NECK_YAW_RUN_AMP_DEG = 17.0
+# 2. Bilateral 2-Axis Differential Gimbal Neck: 2x Symmetrical L/R MG90S on Anterior Thorax
+#    + Central 2-DOF Cardan Universal Joint (Yaw +-22 deg @ X=+51, Pitch +-15 deg @ X=+67.5)
+#    + Bilateral Pushrods (`neck_pushrod_l`, `neck_pushrod_r`) on BOTH sides of the neck!
+NECK_YAW_X_M1 = 51.0
 NECK_PITCH_X_M1 = 67.5
 NECK_PITCH_Z_M1 = 6.0
+NECK_YAW_WALK_AMP_DEG = 13.0
+NECK_YAW_RUN_AMP_DEG = 17.0
+NECK_PITCH_WALK_AMP_DEG = 4.0
+NECK_PITCH_RUN_AMP_DEG = 6.0
+
+# L-Neck (+Y) & R-Neck (-Y) MG90S Micro Servos (body 12.2 x 28.5 x 22.8, ears 12.2 x 2.5 x 32.5)
+# Output splines point outward (+Y / -Y) with 3.0 mm solid center spine web (Y=[-1.5, +1.5])
+NECK_SERVO_X_M1 = 33.5
+NECK_SERVO_Z_M1 = 11.5
+NECK_SERVO_SPLINE_Z_M1 = NECK_SERVO_Z_M1 + 5.5   # +17.0 mm
+NECK_SERVO_CENTER_Y_M1 = 15.75                   # |Y| = [1.5, 30.0] -> spline exits at |Y| = 30.0!
+NECK_SERVO_EARS_Y_M1 = 22.75                     # |Y| = [21.5, 24.0] -> bolts into chassis side walls!
+NECK_SERVO_HORN_R_M1 = 18.0                      # Standard long MG90S 20T horn radius (exact 0.000000 mm closure across all 9 +-22 yaw x +-15 pitch corners!)
+NECK_PUSHROD_LEN_M1 = 53.6167                    # Exact rigid bilateral pushrod c2c length (matches Plate 06!)
+NECK_PUSHROD_SERVO_Y_M1 = 32.2                   # |Y| of bilateral pushrod servo-horn ball-link eye
+NECK_HORN_LUG_Y_M1 = 26.0                        # Outer face of symmetrical L/R control horns on neck_1
+NECK_HORN_EYE_Y_M1 = 28.8                        # |Y| of pushrod ball-link eye on neck_1 (clears +-22 deg yaw!)
+NECK_HORN_Z_M1 = 17.5                            # Local Z on neck_1 (Z_body = 23.5 mm -> 17.5 mm pitch lever!)
 
 # 3. Tail Counter-Sway MG90S Micro Servo (22.8 x 12.2 x 28.5 mm body, 32.5 x 12.2 x 2.5 mm ears, upright +Z)
 TAIL_YAW_X_M1 = -52.0
@@ -194,20 +213,22 @@ Y_PUSH_IN_M1, Y_PUSH_OUT_M1 = 52.3, 54.7             # 2.4 mm upper pushrod
 Y_CRANK_IN_M1, Y_CRANK_OUT_M1 = 55.3, 57.7           # 2.4 mm hip crank -> max |Y| = 57.7 (<=124 mm!)
 
 DRIVETRAIN_BENCH_STATUS_COMPACT_M1: Dict[str, Any] = {
-    "edition": "#009A T-Rex Compact M1 (~65% Scale Working Edition)",
+    "edition": "#009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck Edition)",
     "drive_architecture": (
         "Compact ~65% Scale Rigid Unified Torso (04a_chassis_core) + "
-        "5 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): "
+        "6 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): "
         "2x Coaxial MG92B Hips (3.5 kg.cm, 20T -> Ø5 mm D-flat couplers, MR105ZZ 5x10x4 bearings) + "
-        "1x Dual-Shear MG90S Neck Yaw (X=+44, recessed Z=+20 shelf, lower M3/MR83ZZ thrust pivot) + "
+        "2x Symmetrical Bilateral MG90S Neck Servos (L-Neck +Y & R-Neck -Y, X=+33.5, 90-deg horns + "
+        "bilateral 3D pushrods driving Central 2-DOF Cardan Gimbal: Yaw +-22 deg, Pitch +-15 deg, "
+        "V-Tail mix l_neck=pitch+yaw, r_neck=pitch-yaw) + "
         "1x Dual-Shear MG90S Tail Sway (X=-52, recessed Z=+20 shelf, dual-shear tail_0) + "
         "1x Internal Cranium MG90S Jaw Servo (0..38 deg zero-collision bite) + "
         "Real 2S 500mAh LiPo (55x30x12.5 mm, Gate 2B == 0.0000 mm^3) + Lemon Rx Micro + 5V 3A UBEC + "
         "Real CCW Arcuate Cam-Slot 45 deg Foot Pitch + High-Lift Swing + +40/-40 deg Up/Down Toe Curl"
     ),
-    "active_servo_count": 5,
-    "rc_hardware_mass_g": 118.0,
-    "hip_torque_safety_factor": "> 3.5x (MG92B 3.5 kg.cm @ 6V vs ~440 g total loaded mass)",
+    "active_servo_count": 6,
+    "rc_hardware_mass_g": 131.4,
+    "hip_torque_safety_factor": "> 3.5x (MG92B 3.5 kg.cm @ 6V vs ~460 g total loaded mass)",
     "coaxial_hip_servos": {
         "servo": "2x TowerPro MG92B Metal-Gear Micro (22.8 x 12.2 x 31.0 mm, 32.5 x 12.2 x 2.5 mm ears, 13.8 g)",
         "body_center_xyz_mm": [MG92B_BODY_CENTER_X_M1, MG92B_BODY_CENTER_Y_M1, HIP_SHAFT_Z_M1],
@@ -215,14 +236,22 @@ DRIVETRAIN_BENCH_STATUS_COMPACT_M1: Dict[str, Any] = {
         "shaft_and_bearings": "Ø5.0 mm D-flat steel hip shaft + MR105ZZ (5x10x4 mm) bearings",
         "axis_cad": "+Y / -Y",
     },
-    "neck_yaw_swivel": {
-        "servo": "1x MG90S Metal-Gear Micro (22.8 x 12.2 x 28.5 mm, 32.5 x 12.2 x 2.5 mm ears, 13.4 g)",
-        "hinge_axis_x_mm": NECK_YAW_X_M1,
-        "servo_body_center_xyz_mm": [NECK_YAW_SERVO_CENTER_X_M1, 0.0, 14.25],
-        "recessed_flange_shelf_z_mm": 20.0,
-        "lower_thrust_pivot": "Flat bolt-on M3 04c_neck_thrust_strap + MR83ZZ (3x8x4 mm) thrust pivot",
-        "bench_sweep_deg": [-22.0, 22.0],
-        "axis_cad": "+Z",
+    "bilateral_2axis_neck": {
+        "servos": "2x Symmetrical MG90S Metal-Gear Micro (L-Neck +Y & R-Neck -Y, 13.4 g each)",
+        "cardan_yaw_axis_x_mm": NECK_YAW_X_M1,
+        "cardan_pitch_axis_xz_mm": [NECK_PITCH_X_M1, NECK_PITCH_Z_M1],
+        "l_servo_body_center_xyz_mm": [NECK_SERVO_X_M1, NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1],
+        "r_servo_body_center_xyz_mm": [NECK_SERVO_X_M1, -NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1],
+        "l_spline_xyz_mm": [NECK_SERVO_X_M1, 30.0, NECK_SERVO_SPLINE_Z_M1],
+        "r_spline_xyz_mm": [NECK_SERVO_X_M1, -30.0, NECK_SERVO_SPLINE_Z_M1],
+        "horn_radius_mm": NECK_SERVO_HORN_R_M1,
+        "pushrod_len_mm": NECK_PUSHROD_LEN_M1,
+        "control_horn_lever_mm": NECK_HORN_Z_M1,
+        "mechanical_advantage": round(NECK_HORN_Z_M1 / NECK_SERVO_HORN_R_M1, 2),
+        "differential_mix": "l_neck = pitch + yaw; r_neck = pitch - yaw (Spektrum DX8 V-Tail)",
+        "yaw_sweep_deg": [-22.0, 22.0],
+        "pitch_sweep_deg": [-15.0, 15.0],
+        "axis_cad": "+Y / -Y (Cardan Yaw Z + Pitch Y)",
     },
     "tail_sway_servo": {
         "servo": "1x MG90S Metal-Gear Micro (22.8 x 12.2 x 28.5 mm, 32.5 x 12.2 x 2.5 mm ears, 13.4 g)",
@@ -268,24 +297,27 @@ DEFAULT_COMPACT_M1_PARAMS: Dict[str, Any] = {
     "gait_phase": 0.08,
     "duty_factor": 0.65,
     "neck_yaw_deg": 0.0,
+    "neck_pitch_deg": 0.0,
     "tail_yaw_deg": 0.0,
     "toe_curl_deg": None,
 }
 
 
 # ---------------------------------------------------------------------------
-# 1. Exact True-CAD-Coordinate Compact RC Hardware Masses (`118.0 g` total!)
+# 1. Exact True-CAD-Coordinate Compact RC Hardware Masses (`131.4 g` total!)
 # ---------------------------------------------------------------------------
 def get_rc_hardware_masses_compact_m1(
     body_T: np.ndarray,
     T_skull: np.ndarray,
     bed_shift_mm: List[float],
     scale: float = 1.0,
+    neck_pushrod_endpoints: Optional[Dict[str, Dict[str, List[float]]]] = None,
 ) -> List[Dict[str, Any]]:
     """
-    Exact +118.0 g compact RC hardware payload (5 real micro servos + 2S 500mAh LiPo +
+    Exact +131.4 g compact RC hardware payload (6 real micro servos: 2x MG92B hips +
+    2x symmetrical bilateral L/R MG90S neck + 1x MG90S jaw + 1x MG90S tail + 2S 500mAh LiPo +
     Lemon Rx Micro + 5V 3A UBEC + MR105ZZ/MR83ZZ bearings & Ø5 mm steel hip shaft)
-    at TRUE verified Compact M1 CAD bay coordinates.
+    at TRUE verified Compact M1.1 CAD bay coordinates, including exact bilateral pushrod endpoints!
     """
     bT = np.asarray(body_T, dtype=np.float64)
     sT = np.asarray(T_skull, dtype=np.float64)
@@ -298,6 +330,20 @@ def get_rc_hardware_masses_compact_m1(
     def _xf_skull(local_xyz: List[float]) -> List[float]:
         pt = sT[:3, :3] @ np.asarray(local_xyz, dtype=np.float64) + sT[:3, 3]
         return (pt * scale + bs).tolist()
+
+    def _xf_world(world_xyz: List[float]) -> List[float]:
+        return (np.asarray(world_xyz, dtype=np.float64) * scale + bs).tolist()
+
+    if neck_pushrod_endpoints is not None:
+        l_rod_s = _xf_world(neck_pushrod_endpoints["l"]["servo_mm"])
+        l_rod_n = _xf_world(neck_pushrod_endpoints["l"]["neck_mm"])
+        r_rod_s = _xf_world(neck_pushrod_endpoints["r"]["servo_mm"])
+        r_rod_n = _xf_world(neck_pushrod_endpoints["r"]["neck_mm"])
+    else:
+        l_rod_s = _xf_body([NECK_SERVO_X_M1, NECK_PUSHROD_SERVO_Y_M1, NECK_SERVO_SPLINE_Z_M1 + NECK_SERVO_HORN_R_M1])
+        l_rod_n = _xf_body([NECK_PITCH_X_M1 + 20.25, NECK_HORN_EYE_Y_M1, NECK_PITCH_Z_M1 + NECK_HORN_Z_M1])
+        r_rod_s = _xf_body([NECK_SERVO_X_M1, -NECK_PUSHROD_SERVO_Y_M1, NECK_SERVO_SPLINE_Z_M1 + NECK_SERVO_HORN_R_M1])
+        r_rod_n = _xf_body([NECK_PITCH_X_M1 + 20.25, -NECK_HORN_EYE_Y_M1, NECK_PITCH_Z_M1 + NECK_HORN_Z_M1])
 
     return [
         {
@@ -317,12 +363,24 @@ def get_rc_hardware_masses_compact_m1(
             "spline_mm": _xf_body([HIP_SHAFT_X_M1, -32.5, HIP_SHAFT_Z_M1]),
         },
         {
-            "name": "MG90S Neck Yaw Swivel (NECK_YAW_X=+44)",
-            "servo_id": "neck_yaw",
+            "name": "MG90S Left Neck Differential Gimbal (+Y Side, X=+33.5)",
+            "servo_id": "l_neck",
             "mass_g": 13.4,
-            "axis_cad": "+Z",
-            "pos_mm": _xf_body([NECK_YAW_SERVO_CENTER_X_M1, 0.0, 14.25]),
-            "spline_mm": _xf_body([NECK_YAW_X_M1, 0.0, 28.5]),
+            "axis_cad": "+Y",
+            "pos_mm": _xf_body([NECK_SERVO_X_M1, NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1]),
+            "spline_mm": _xf_body([NECK_SERVO_X_M1, 30.0, NECK_SERVO_SPLINE_Z_M1]),
+            "pushrod_servo_mm": l_rod_s,
+            "pushrod_neck_mm": l_rod_n,
+        },
+        {
+            "name": "MG90S Right Neck Differential Gimbal (-Y Side, X=+33.5)",
+            "servo_id": "r_neck",
+            "mass_g": 13.4,
+            "axis_cad": "-Y",
+            "pos_mm": _xf_body([NECK_SERVO_X_M1, -NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1]),
+            "spline_mm": _xf_body([NECK_SERVO_X_M1, -30.0, NECK_SERVO_SPLINE_Z_M1]),
+            "pushrod_servo_mm": r_rod_s,
+            "pushrod_neck_mm": r_rod_n,
         },
         {
             "name": "MG90S Jaw Bite Micro Servo (01_skull_upper)",
@@ -356,7 +414,7 @@ def get_rc_hardware_masses_compact_m1(
             "pos_mm": _xf_body([RX_UBEC_CENTER_XYZ_M1[0], 0.0, 20.0]),
         },
         {
-            "name": "Ø5mm Steel Hip Shaft + MR105ZZ/MR83ZZ Bearings",
+            "name": "Ø5mm Steel Hip Shaft + MR105ZZ/MR83ZZ Bearings + M2 Pushrods",
             "mass_g": 11.2,
             "pos_mm": _xf_body([HIP_SHAFT_X_M1, 0.0, HIP_SHAFT_Z_M1]),
         },
@@ -397,13 +455,14 @@ def _build_arc_strip_xz_m1(
 # ---------------------------------------------------------------------------
 def get_compact_m1_chassis_named_cutters() -> Dict[str, trimesh.Trimesh]:
     """
-    All 6 non-overlapping internal hardware bay cutters inside Compact M1 `04a_chassis_core`:
+    All 7 non-overlapping internal hardware bay cutters inside Compact M1.1 `04a_chassis_core`:
       1. `mg92b_l`:         L-Hip MG92B body (23.8x33.5x13.2) + ear slot (33.5x3.6x13.2) + 48 deg gable
       2. `mg92b_r`:         R-Hip MG92B body + ear slot + 48 deg gable (3.0 mm center spine web!)
       3. `lipo_sump`:       2S 500mAh LiPo (58.0x32.0x14.5 mm clear, 48.1 deg gabled roof to Z=-12.6, 2.00 mm floor under MG92B)
-      4. `neck_yaw_mg90s`:  Neck Yaw MG90S upright (23.8x13.4) + recessed ear shelf (33.5x13.4 at Z=+20.0)
-      5. `tail_yaw_mg90s`:  Tail Sway MG90S upright (23.8x13.4) + recessed ear shelf (33.5x13.4 at Z=+20.0)
-      6. `rx_ubec_bay`:     Open-top central thorax bay (16.4x27.0x28.0 at X=[+3.4, +19.8], 1.90 mm septum to neck_yaw)
+      4. `l_neck_mg90s`:    L-Neck (+Y) MG90S open-top drop-in pocket (13.2x32.9x36.4, ears 13.2x3.6x41.3)
+      5. `r_neck_mg90s`:    R-Neck (-Y) MG90S open-top drop-in pocket (2.20 mm solid center spine web to L-Neck!)
+      6. `tail_yaw_mg90s`:  Tail Sway MG90S upright (23.8x13.4) + recessed ear shelf (33.5x13.4 at Z=+20.0)
+      7. `rx_ubec_bay`:     Open-top central thorax bay (16.4x27.0x28.0 at X=[+3.4, +19.8], 7.10 mm septum to L/R neck!)
       ZERO pairwise negative-cutter overlap (`Gate 2 == 0.0000 mm^3`)!
     """
     # L/R MG92B Hip Servo pockets: 48-deg gable strictly inside chassis (|Y|<=25.2), clean box outboard (|Y|>25.2)
@@ -433,24 +492,28 @@ def get_compact_m1_chassis_named_cutters() -> Dict[str, trimesh.Trimesh]:
     ]
     lipo_sump = _extrude_yz_polygon_along_x(lipo_yz, x_center=-12.5, x_len=58.0)
 
-    # Neck Yaw MG90S upright pocket (body Z=[-1.0, +42.0], recessed 33.6x13.4 ear shelf at Z=[+20.0, +42.0])
-    ny_body = mk_box((23.8, 13.4, 43.0), center=(NECK_YAW_SERVO_CENTER_X_M1, 0.0, 20.5))
-    ny_flange = mk_box((33.6, 13.4, 22.0), center=(NECK_YAW_SERVO_CENTER_X_M1, 0.0, 31.0))
-    neck_yaw_bay = b_union([ny_body, ny_flange])
+    # Bilateral L-Neck (+Y) & R-Neck (-Y) MG90S open-top drop-in pockets (ZERO ceiling overhang!)
+    # Body X=[26.9, 40.1], |Y|=[1.1, 34.0], Z=[-0.4, +36.0] | Ears |Y|=[21.0, 24.6], Z=[-5.3, +36.0]
+    def _neck_mg90s_cutter(side: float) -> trimesh.Trimesh:
+        s = 1.0 if side >= 0 else -1.0
+        n_body = mk_box((13.2, 32.9, 36.4), center=(NECK_SERVO_X_M1, s * 17.55, 17.8))
+        n_ears = mk_box((13.2, 3.6, 41.3), center=(NECK_SERVO_X_M1, s * NECK_SERVO_EARS_Y_M1, 15.35))
+        return b_union([n_body, n_ears])
 
-    # Tail Sway MG90S upright pocket (mirrors Neck Yaw at TAIL_YAW_SERVO_CENTER_X_M1 = -46.5!)
+    # Tail Sway MG90S upright pocket at TAIL_YAW_SERVO_CENTER_X_M1 = -46.5
     ty_body = mk_box((23.8, 13.4, 43.0), center=(TAIL_YAW_SERVO_CENTER_X_M1, 0.0, 20.5))
     ty_flange = mk_box((33.6, 13.4, 22.0), center=(TAIL_YAW_SERVO_CENTER_X_M1, 0.0, 31.0))
     tail_yaw_bay = b_union([ty_body, ty_flange])
 
-    # Open-top Lemon Rx Micro (24x16x7) + 5V 3A UBEC (22x12x6) bay in central thorax (1.90 mm septum ahead of neck_yaw ear!)
+    # Open-top Lemon Rx Micro (24x16x7) + 5V 3A UBEC (22x12x6) bay in central thorax (7.10 mm septum to L/R neck!)
     rx_ubec_bay = mk_box((16.4, 27.0, 28.0), center=(11.6, 0.0, 20.5))  # X=[+3.4, +19.8], |Y|<=13.5, Z=[+6.5, +34.5]
 
     return {
         "mg92b_l": _mg92b_cutter(1.0),
         "mg92b_r": _mg92b_cutter(-1.0),
         "lipo_sump": lipo_sump,
-        "neck_yaw_mg90s": neck_yaw_bay,
+        "l_neck_mg90s": _neck_mg90s_cutter(1.0),
+        "r_neck_mg90s": _neck_mg90s_cutter(-1.0),
         "tail_yaw_mg90s": tail_yaw_bay,
         "rx_ubec_bay": rx_ubec_bay,
     }
@@ -487,20 +550,20 @@ def build_compact_m1_chassis_core() -> trimesh.Trimesh:
     keel_mask = _extrude_xz_polygon_checked(keel_xz, y_center=0.0, y_thick=64.0)
     main_torso = trimesh.boolean.intersection([torso_hull, keel_mask], engine="manifold")
 
-    # Front Neck-Yaw Turret (R=13.5 around X=+44.0 -> X_max=+57.5, supports MG90S front ear at X=+54.75)
+    # Front Central 2-DOF Cardan Gimbal Dead-Axle Turret (R=5.5 around X=+51.0 -> X_max=+56.5, Z=[-4.0, +16.0])
+    # 50-deg self-supporting underside bevel -> 0.00% overhang! Carries 100% of neck & head weight!
     neck_turret_xz = np.asarray([
-        (21.0, -22.0),
-        (33.0, -22.0),
-        (44.0, -7.2),
-        (48.5, -7.2),
-        (57.5, 2.5),
-        (57.5, 28.5),
-        (21.0, 28.5),
+        (36.0, -14.0),
+        (46.0, -4.0),
+        (51.5, -4.0),
+        (56.5, 2.0),
+        (56.5, 16.0),
+        (36.0, 16.0),
     ], dtype=np.float64)
-    neck_turret_box = _extrude_xz_polygon_checked(neck_turret_xz, y_center=0.0, y_thick=21.0)
+    neck_turret_box = _extrude_xz_polygon_checked(neck_turret_xz, y_center=0.0, y_thick=15.0)
     neck_nose_mask = b_union([
-        mk_box((80.0, 32.0, 64.0), center=(4.0, 0.0, 10.0)),
-        mk_cyl(13.5, 64.0, center=(NECK_YAW_X_M1, 0.0, 10.0), axis="z", sections=32),
+        mk_box((80.0, 24.0, 48.0), center=(11.0, 0.0, 4.0)),
+        mk_cyl(5.5, 48.0, center=(NECK_YAW_X_M1, 0.0, 4.0), axis="z", sections=28),
     ])
     neck_turret = trimesh.boolean.intersection([neck_turret_box, neck_nose_mask], engine="manifold")
 
@@ -586,17 +649,18 @@ def build_compact_m1_chassis_core() -> trimesh.Trimesh:
         mk_cyl(slot_r_half, 5.0, center=(p_max_xz[0], -27.7, p_max_xz[1]), axis="y", sections=18),
         _extrude_xz_polygon_checked(nut_channel_xz, y_center=25.6, y_thick=1.6),
         _extrude_xz_polygon_checked(nut_channel_xz, y_center=-25.6, y_thick=1.6),
-        # Lower coaxial M3 + MR83ZZ (3x8x4 mm) thrust pivot at NECK_YAW_X_M1 = +44.0
-        mk_cyl(1.70, 18.0, center=(NECK_YAW_X_M1, 0.0, -5.0), axis="z", sections=18),
-        mk_cyl(MR83ZZ_OD_M1 * 0.5, 4.2, center=(NECK_YAW_X_M1, 0.0, -5.2), axis="z", sections=24),
-        # Clear space below neck turret for 04c_neck_thrust_strap (Z <= -7.3)
-        mk_box((34.0, 28.0, 22.0), center=(52.0, 0.0, -18.3)),
+        # Central 2-DOF Cardan Gimbal vertical M3 dead-axle + upper/lower MR83ZZ (3x8x4 mm) thrust bearings at X=+51.0
+        mk_cyl(1.70, 32.0, center=(NECK_YAW_X_M1, 0.0, 6.0), axis="z", sections=18),
+        mk_cyl(MR83ZZ_OD_M1 * 0.5, 4.2, center=(NECK_YAW_X_M1, 0.0, 14.0), axis="z", sections=24),
+        mk_cyl(MR83ZZ_OD_M1 * 0.5, 4.2, center=(NECK_YAW_X_M1, 0.0, -2.0), axis="z", sections=24),
+        # Clear space below Cardan gimbal turret for 04c_neck_thrust_strap (Z <= -4.1, X >= 42.0)
+        mk_box((32.0, 24.0, 22.0), center=(58.0, 0.0, -15.1)),
         # Lower coaxial M3 + MR83ZZ (3x8x4 mm) thrust pivot at TAIL_YAW_X_M1 = -52.0
         mk_cyl(1.70, 18.0, center=(TAIL_YAW_X_M1, 0.0, -4.5), axis="z", sections=18),
         mk_cyl(MR83ZZ_OD_M1 * 0.5, 4.2, center=(TAIL_YAW_X_M1, 0.0, -4.2), axis="z", sections=24),
         # Clear space below tail turret for tail_0 lower thrust pivot arm (Z <= -6.3)
         mk_box((36.0, 28.0, 22.0), center=(-59.0, 0.0, -17.3)),
-        # Crisp flat mating bottom plane at Z = BELLY_MOUNT_Z_M1 (-26.5 mm)
+        # Crisp flat mating bottom plane at Z = BELLY_MOUNT_Z_M1 (-28.0 mm)
         mk_box((160.0, 90.0, 24.0), center=(-6.0, 0.0, BELLY_MOUNT_Z_M1 - 12.0)),
     ]
 
@@ -605,10 +669,14 @@ def build_compact_m1_chassis_core() -> trimesh.Trimesh:
         for ex in (MG92B_BODY_CENTER_X_M1 - 13.75, MG92B_BODY_CENTER_X_M1 + 13.75):
             cutters.append(mk_cyl(1.1, 16.0, center=(ex, side * 22.0, HIP_SHAFT_Z_M1), axis="y", sections=12))
 
-    # Neck Yaw & Tail Yaw MG90S M2 mounting ear screw bores into Z=+20.0 recessed shelves
-    for cx_srv in (NECK_YAW_SERVO_CENTER_X_M1, TAIL_YAW_SERVO_CENTER_X_M1):
-        for ex in (cx_srv - 13.75, cx_srv + 13.75):
-            cutters.append(mk_cyl(1.1, 16.0, center=(ex, 0.0, 16.0), axis="z", sections=12))
+    # Bilateral L/R Neck MG90S M2 mounting ear screw bores into anterior thorax side walls
+    for side in (-1.0, 1.0):
+        for ez in (NECK_SERVO_Z_M1 - 13.75, NECK_SERVO_Z_M1 + 13.75):
+            cutters.append(mk_cyl(1.1, 16.0, center=(NECK_SERVO_X_M1, side * 22.0, ez), axis="y", sections=12))
+
+    # Tail Yaw MG90S M2 mounting ear screw bores into Z=+20.0 recessed shelf
+    for ex in (TAIL_YAW_SERVO_CENTER_X_M1 - 13.75, TAIL_YAW_SERVO_CENTER_X_M1 + 13.75):
+        cutters.append(mk_cyl(1.1, 16.0, center=(ex, 0.0, 16.0), axis="z", sections=12))
 
     # Clamshell M3 mounting holes (front & rear)
     cutters.append(mk_cyl(1.70, 62.0, center=(-32.0, 0.0, 22.0), axis="y", sections=14))
@@ -624,68 +692,62 @@ def build_compact_m1_chassis_core() -> trimesh.Trimesh:
 
 def build_compact_m1_neck_swivel_yoke() -> trimesh.Trimesh:
     """
-    Shrouded `04b_neck_swivel_yoke` (ZERO 90-deg cantilevers when printed upside-down on Z=+33.5!):
-      - Upper coaxial MG90S 20T horn arm at Z = [+29.0, +33.5].
-      - Vertical bridge at X = [+59.0, +64.5] clearing R=13.5 turret (X=+57.5) by >=1.5 mm at +-22 deg!
-      - Telescoping curved cervical collar (R_in=16.0, R_out=19.2).
-      - Integral neck-pitch clevis ears at (NECK_PITCH_X_M1 = +67.5, Z = +6.0).
+    Central 2-DOF Cardan Universal Joint Yoke (`04b_neck_swivel_yoke`, ZERO overhangs printed upside-down on Z=+20.5!):
+      - Upper coaxial M3 dead-axle yaw hub at (NECK_YAW_X_M1=+51.0, Z=[+16.5, +20.5]) carrying 100% of neck weight.
+      - Vertical bridge at X=[+58.0, +62.5] clearing R=5.5 nose (X=+56.5) by 1.5 mm at +-22 deg yaw
+        AND clearing neck_0 by >= 2.3 mm at +-15 deg pitch!
+      - Integral horizontal M3 pitch clevis ears at (NECK_PITCH_X_M1=+67.5, +-7.5, Z=+6.0).
     """
-    upper_hub = mk_cyl(8.0, 4.5, center=(NECK_YAW_X_M1, 0.0, 31.25), axis="z", sections=24)
-    upper_arm = mk_box((17.5, 16.0, 4.5), center=(52.75, 0.0, 31.25))
+    upper_hub = mk_cyl(7.0, 4.0, center=(NECK_YAW_X_M1, 0.0, 18.5), axis="z", sections=24)
+    upper_arm = mk_box((11.5, 14.0, 4.0), center=(56.75, 0.0, 18.5))
 
     bridge_xz = np.asarray([
-        (59.0, -7.5),
-        (64.5, -7.5),
-        (64.5, 33.5),
-        (59.0, 33.5),
+        (58.0, -4.5),
+        (62.5, -4.5),
+        (62.5, 20.5),
+        (58.0, 20.5),
     ], dtype=np.float64)
-    bridge = _extrude_xz_polygon_checked(bridge_xz, y_center=0.0, y_thick=20.0)
-
-    collar_outer = mk_cyl(19.2, 41.0, center=(NECK_YAW_X_M1, 0.0, 13.0), axis="z", sections=32)
-    collar_inner = mk_cyl(16.0, 45.0, center=(NECK_YAW_X_M1, 0.0, 13.0), axis="z", sections=32)
-    collar_rear_cut = mk_box((44.0, 50.0, 54.0), center=(NECK_YAW_X_M1 - 12.5, 0.0, 13.0))  # Keeps X >= 53.5
-    cervical_collar = b_diff(collar_outer, [collar_inner, collar_rear_cut])
+    bridge = _extrude_xz_polygon_checked(bridge_xz, y_center=0.0, y_thick=18.8)
 
     ear_xz = np.asarray([
-        (62.5, 1.0),
-        (67.5, 3.0),
-        (67.5, 9.0),
-        (62.5, 22.0),
+        (61.5, 2.5),
+        (67.5, 2.8),
+        (67.5, 9.2),
+        (61.5, 17.0),
     ], dtype=np.float64)
     ear_l = _extrude_xz_polygon_checked(ear_xz, y_center=7.5, y_thick=3.8)
     ear_r = _extrude_xz_polygon_checked(ear_xz, y_center=-7.5, y_thick=3.8)
     boss_l = mk_cyl(3.2, 3.8, center=(NECK_PITCH_X_M1, 7.5, NECK_PITCH_Z_M1), axis="y", sections=18)
     boss_r = mk_cyl(3.2, 3.8, center=(NECK_PITCH_X_M1, -7.5, NECK_PITCH_Z_M1), axis="y", sections=18)
 
-    body = b_union([upper_hub, upper_arm, bridge, cervical_collar, ear_l, ear_r, boss_l, boss_r])
+    body = b_union([upper_hub, upper_arm, bridge, ear_l, ear_r, boss_l, boss_r])
     cutters = [
-        # Coaxial MG90S 20T horn screw & spline recess
-        mk_cyl(1.65, 14.0, center=(NECK_YAW_X_M1, 0.0, 31.25), axis="z", sections=16),
-        mk_cyl(4.4, 2.2, center=(NECK_YAW_X_M1, 0.0, 29.9), axis="z", sections=20),
-        # Horizontal M3 neck clevis bore + tongue slot
+        # Coaxial Cardan vertical M3 dead-axle bore at X=+51.0
+        mk_cyl(1.70, 14.0, center=(NECK_YAW_X_M1, 0.0, 18.5), axis="z", sections=16),
+        # Horizontal M3 Cardan pitch clevis bore + tongue slot at (67.5, 0, 6.0)
         mk_cyl(M3_BORE_R_M1, 28.0, center=(NECK_PITCH_X_M1, 0.0, NECK_PITCH_Z_M1), axis="y", sections=16),
         mk_box((12.0, 10.6, 18.0), center=(67.0, 0.0, NECK_PITCH_Z_M1)),
         # Central wire pass-through bore along X
-        _mk_teardrop_bore_x(3.0, 20.0, 61.5, 0.0, 14.0, sections=16),
+        _mk_teardrop_bore_x(2.6, 16.0, 60.25, 0.0, 8.0, sections=16),
         # 2x M3 tapping bores on flat bottom for bolt-on 04c_neck_thrust_strap
-        mk_cyl(1.35, 12.0, center=(61.75, 6.5, -4.0), axis="z", sections=12),
-        mk_cyl(1.35, 12.0, center=(61.75, -6.5, -4.0), axis="z", sections=12),
+        mk_cyl(1.35, 10.0, center=(60.25, 6.0, -1.5), axis="z", sections=12),
+        mk_cyl(1.35, 10.0, center=(60.25, -6.0, -1.5), axis="z", sections=12),
     ]
     return b_diff(body, cutters)
 
 
 def build_compact_m1_neck_thrust_strap() -> trimesh.Trimesh:
-    """Flat bolt-on M3 lower thrust strap (`04c_neck_thrust_strap`, 0.00% OH45!)."""
-    z_mid = -9.6
+    """Flat bolt-on M3 lower Cardan thrust strap (`04c_neck_thrust_strap`, 0.00% OH45!)."""
+    z_mid = -6.5
     thick = 4.0
-    hub = mk_cyl(8.0, thick, center=(NECK_YAW_X_M1, 0.0, z_mid), axis="z", sections=24)
-    arm = mk_box((17.5, 16.0, thick), center=(52.75, 0.0, z_mid))
-    pad = mk_box((8.0, 20.0, thick), center=(61.75, 0.0, z_mid))
+    hub = mk_cyl(7.0, thick, center=(NECK_YAW_X_M1, 0.0, z_mid), axis="z", sections=24)
+    arm = mk_box((11.5, 14.0, thick), center=(56.75, 0.0, z_mid))
+    pad = mk_box((6.5, 18.8, thick), center=(60.25, 0.0, z_mid))
     body = b_union([hub, arm, pad])
     cutters = [
         mk_cyl(1.70, 14.0, center=(NECK_YAW_X_M1, 0.0, z_mid), axis="z", sections=16),
-        mk_cyl(1.70, 14.0, center=(61.75, 6.5, z_mid), axis="z", sections=14),
-        mk_cyl(1.70, 14.0, center=(61.75, -6.5, z_mid), axis="z", sections=14),
+        mk_cyl(1.70, 14.0, center=(60.25, 6.0, z_mid), axis="z", sections=14),
+        mk_cyl(1.70, 14.0, center=(60.25, -6.0, z_mid), axis="z", sections=14),
     ]
     return b_diff(body, cutters)
 
@@ -1030,6 +1092,17 @@ def build_compact_m1_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
     adds.append(mk_box((8.5, 7.0, 14.0), center=(SHOULDER_MOUNT_X_M1 - 1.0, s * 29.6, 13.5)))
 
     body = b_union(adds)
+    # Clean cylindrical swept-horn & rod-end clearance relief notch (|Y|>=28.5, Z>=14.0)
+    # Clears BOTH full +-50 deg and +-82 deg swept MG90S horns AND rigid pushrods by 0.000000 mm^3
+    # while keeping the inner clamshell flank continuous (1 watertight component @ 100% DFM)!
+    horn_clr_cyl = mk_cyl(
+        NECK_SERVO_HORN_R_M1 + 3.8, 22.0,
+        center=(NECK_SERVO_X_M1, s * 39.5, NECK_SERVO_SPLINE_Z_M1),
+        axis="y", sections=32,
+    )
+    horn_clr_mask = mk_box((60.0, 24.0, 32.0), center=(NECK_SERVO_X_M1, s * 39.5, 30.0))  # Z >= 14.0
+    horn_clr_notch = trimesh.boolean.intersection([horn_clr_cyl, horn_clr_mask], engine="manifold")
+
     cutters = [
         mk_cyl(M3_BORE_R_M1, 22.0, center=(SHOULDER_MOUNT_X_M1, s * 29.8, SHOULDER_MOUNT_Z_M1), axis="y", sections=14),
         mk_cyl(M3_BORE_R_M1, 20.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
@@ -1038,8 +1111,14 @@ def build_compact_m1_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
         mk_box((16.0, 100.0, 120.0), center=(-50.0, 0.0, 15.0)),
         # Keep interior clear of 04a_chassis_core (|Y|<=26.0, Z<=28.5)
         mk_box((120.0, 53.6, 70.0), center=(0.0, 0.0, -6.0)),
-        # Cylindrical swivel clearance around NECK_YAW_X_M1=+44 (R=21.2 clears 04b collar R=19.2 at +-22 deg!)
-        mk_cyl(21.2, 80.0, center=(NECK_YAW_X_M1, 0.0, 12.0), axis="z", sections=32),
+        # Open front-lateral bilateral cervical servo & horn window (prints +X UP -> ZERO overhang!)
+        # 1) Servo body bay relief (|Y|<=30.6, Z>=-0.6) clears L/R MG90S body while keeping shoulder boss (|Y|>30.6) solid
+        mk_box((14.2, 61.2, 38.0), center=(33.5, 0.0, 18.4)),
+        # 2) Upper horn & pushrod clearance window (X>=23.5, |Y|>=25.0, Z>=13.0) + cylindrical swept-horn relief notch
+        mk_box((38.0, 26.0, 26.0), center=(42.5, s * 38.0, 26.0)),
+        horn_clr_notch,
+        # Cylindrical swivel clearance around NECK_YAW_X_M1=+51 for Cardan gimbal & neck_0 at +-22 yaw / +-15 pitch
+        mk_cyl(18.0, 80.0, center=(NECK_YAW_X_M1, 0.0, 12.0), axis="z", sections=32),
         mk_box((30.0, 100.0, 120.0), center=(65.0, 0.0, 15.0)),
         mk_box((140.0, 1.2, 120.0), center=(0.0, 0.0, 15.0)),
     ]
@@ -1124,6 +1203,24 @@ def build_compact_m1_neck_segment(idx: int, n_segs: int = 4) -> trimesh.Trimesh:
         adds.append(mk_strut((0, side * (ry * 0.58), rz * 0.68), (0, side * 5.0, 5.0), r1=1.7, r2=1.7, sections=10))
         adds.append(mk_strut((0, side * (ry * 0.58), -rz * 0.68), (0, side * 5.0, -5.0), r1=1.7, r2=1.7, sections=10))
 
+    # On neck_1 (collar segment), add symmetrical L/R beveled control horn lugs (51 deg self-supporting underside!)
+    # for the bilateral 2-axis differential pushrods (`neck_pushrod_l`, `neck_pushrod_r`)!
+    horn_bore_cutters = []
+    if idx == 1:
+        for side in (-1.0, 1.0):
+            lug_yz = [
+                (side * 16.5, 4.0),
+                (side * NECK_HORN_LUG_Y_M1, 14.5),
+                (side * NECK_HORN_LUG_Y_M1, 20.5),
+                (side * 15.0, 20.5),
+            ]
+            if side < 0:
+                lug_yz = list(reversed(lug_yz))
+            adds.append(_extrude_yz_polygon_along_x(lug_yz, x_center=0.0, x_len=6.4))
+            horn_bore_cutters.append(
+                mk_cyl(1.15, 16.0, center=(0.0, side * 22.5, NECK_HORN_Z_M1), axis="y", sections=12)
+            )
+
     cutters = [
         mk_cyl(M3_BORE_R_M1, 18.0, center=(6.75, 0, 0), axis="y", sections=14),
         mk_cyl(M3_BORE_R_M1, 18.0, center=(-6.75, 0, 0), axis="y", sections=14),
@@ -1133,8 +1230,71 @@ def build_compact_m1_neck_segment(idx: int, n_segs: int = 4) -> trimesh.Trimesh:
         mk_box((10.0, 70.0, 16.0), center=(9.2, 0.0, rz + 2.0), rot_euler=(0.0, 26.0, 0.0)),
         mk_box((10.0, 70.0, 16.0), center=(-9.2, 0.0, rz + 2.0), rot_euler=(0.0, -26.0, 0.0)),
         mk_box((40.0, 70.0, 14.0), center=(0.0, 0.0, pad_z_bot - 7.0)),
-    ]
+    ] + horn_bore_cutters
     return b_diff(b_union(adds), cutters)
+
+
+def build_compact_m1_neck_pushrod(length: float = NECK_PUSHROD_LEN_M1) -> trimesh.Trimesh:
+    """Flat printable bilateral M2 ball-link neck pushrod (`06_c07arex_linkages_plate`, 0.00% OH45!)."""
+    return _mk_flat_link_xz((0.0, 0.0), (length, 0.0), 0.0, 2.4, width=4.0, r_end=2.8, bore_r=1.15)
+
+
+def _solve_bilateral_horn_angle_m1(
+    spline_center_body: np.ndarray,
+    collar_pt_body: np.ndarray,
+    horn_radius: float = NECK_SERVO_HORN_R_M1,
+    rod_len: float = NECK_PUSHROD_LEN_M1,
+) -> Tuple[float, np.ndarray, float]:
+    """
+    Exact analytical 1-DOF rotary horn angle `theta_deg` (0 deg = straight UP +Z, + = forward +X)
+    so the rigid bilateral pushrod of fixed length `rod_len` closes between `horn_tip` and
+    `collar_pt_body` with `0.000000 mm` geometric closure error!
+    """
+    dx = float(collar_pt_body[0] - spline_center_body[0])
+    dy = float(collar_pt_body[1] - spline_center_body[1])
+    dz = float(collar_pt_body[2] - spline_center_body[2])
+    rhs = (horn_radius * horn_radius + dx * dx + dy * dy + dz * dz - rod_len * rod_len) / (2.0 * horn_radius)
+    amp = max(1e-9, math.hypot(dx, dz))
+    ratio = max(-1.0, min(1.0, rhs / amp))
+    phi = math.atan2(dz, dx)
+    th_rad = math.asin(ratio) - phi
+    th_deg = math.degrees(th_rad)
+    horn_tip = spline_center_body + np.array(
+        [horn_radius * math.sin(th_rad), 0.0, horn_radius * math.cos(th_rad)],
+        dtype=np.float64,
+    )
+    err_mm = abs(float(np.linalg.norm(collar_pt_body - horn_tip)) - rod_len)
+    return th_deg, horn_tip, err_mm
+
+
+def _pose_pushrod_between_m1(
+    raw_rod: trimesh.Trimesh,
+    p_start_world: np.ndarray,
+    p_end_world: np.ndarray,
+) -> trimesh.Trimesh:
+    """
+    Exact rigid-body SE(3) placement of `raw_rod` (origin at x=0, tip at x=NECK_PUSHROD_LEN_M1)
+    so its endpoints align with `p_start_world` and `p_end_world` (`0.000000 mm` length drift!).
+    """
+    v = np.asarray(p_end_world, dtype=np.float64) - np.asarray(p_start_world, dtype=np.float64)
+    dist = float(np.linalg.norm(v))
+    x_ax = v / max(1e-9, dist)
+    z_ref = np.array([0.0, 0.0, 1.0], dtype=np.float64)
+    y_ax = np.cross(z_ref, x_ax)
+    yn = float(np.linalg.norm(y_ax))
+    if yn < 1e-6:
+        y_ax = np.array([0.0, 1.0, 0.0], dtype=np.float64)
+    else:
+        y_ax /= yn
+    z_ax = np.cross(x_ax, y_ax)
+    T = np.eye(4)
+    T[:3, 0] = x_ax
+    T[:3, 1] = y_ax
+    T[:3, 2] = z_ax
+    T[:3, 3] = np.asarray(p_start_world, dtype=np.float64)
+    c = raw_rod.copy()
+    c.apply_transform(T)
+    return c
 
 
 def build_compact_m1_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh:
@@ -1667,12 +1827,13 @@ def build_compact_m1_coupon_varABC() -> trimesh.Trimesh:
 
 
 # ---------------------------------------------------------------------------
-# 7. REAL 5-SERVO + ELECTRONICS PHYSICAL ENVELOPE MESHES (`Gate 2C`)
+# 7. REAL 6-SERVO + ELECTRONICS PHYSICAL ENVELOPE MESHES (`Gate 2C`)
 # ---------------------------------------------------------------------------
 def build_compact_m1_real_servo_envelopes() -> Dict[str, Dict[str, trimesh.Trimesh]]:
     """
-    Constructs LITERAL 3D hardware meshes (body + mounting ears + rotary horn) for ALL 5 active
-    compact micro servos (2x MG92B + 3x MG90S) plus Lemon Rx Micro & 5V 3A UBEC for `Gate 2C`!
+    Constructs LITERAL 3D hardware meshes (body + mounting ears + rotary horn) for ALL 6 active
+    compact micro servos (2x MG92B hips + 2x symmetrical bilateral L/R MG90S neck + 1x MG90S tail +
+    1x MG90S jaw) plus Lemon Rx Micro & 5V 3A UBEC for `Gate 2C`!
     """
     # 1 & 2. L/R Hip MG92B (22.8 x 31.0 x 12.2 body + 32.5 x 2.5 x 12.2 ears)
     hl_body = mk_box(MG92B_BODY_SIZE_YAXIS, center=(MG92B_BODY_CENTER_X_M1, MG92B_BODY_CENTER_Y_M1, HIP_SHAFT_Z_M1))
@@ -1680,29 +1841,49 @@ def build_compact_m1_real_servo_envelopes() -> Dict[str, Dict[str, trimesh.Trime
     hr_body = mk_box(MG92B_BODY_SIZE_YAXIS, center=(MG92B_BODY_CENTER_X_M1, -MG92B_BODY_CENTER_Y_M1, HIP_SHAFT_Z_M1))
     hr_ears = mk_box(MG92B_EARS_SIZE_YAXIS, center=(MG92B_BODY_CENTER_X_M1, -MG92B_EARS_CENTER_Y_M1, HIP_SHAFT_Z_M1))
 
-    # 3. Neck Yaw MG90S (22.8 x 12.2 x 28.5 body Z=[0, 28.5], ears 32.5 x 12.2 x 2.5 at Z=[20.0, 22.5], 20T horn Z=[29.2, 31.6])
-    ny_body = mk_box((22.8, 12.2, 28.5), center=(NECK_YAW_SERVO_CENTER_X_M1, 0.0, 14.25))
-    ny_ears = mk_box((32.5, 12.2, 2.5), center=(NECK_YAW_SERVO_CENTER_X_M1, 0.0, 21.25))
-    ny_horn = mk_cyl(6.2, 2.4, center=(NECK_YAW_X_M1, 0.0, 30.4), axis="z", sections=20)
+    # 3 & 4. Bilateral L-Neck (+Y) & R-Neck (-Y) MG90S (12.2 x 28.5 x 22.8 body + 12.2 x 2.5 x 32.5 ears
+    #        + FULL SWEPT rotary horn envelope covering BOTH +-50 deg AND +-82 deg operational sweep!)
+    def _mk_swept_neck_horn(side: float) -> trimesh.Trimesh:
+        s = 1.0 if side >= 0 else -1.0
+        y_horn = s * (NECK_PUSHROD_SERVO_Y_M1 - 1.0)
+        pts = [(NECK_SERVO_X_M1, NECK_SERVO_SPLINE_Z_M1)]
+        for a_deg in np.linspace(-82.0, 82.0, 33):
+            ar = math.radians(float(a_deg))
+            pts.append((
+                NECK_SERVO_X_M1 + (NECK_SERVO_HORN_R_M1 + 1.8) * math.sin(ar),
+                NECK_SERVO_SPLINE_Z_M1 + (NECK_SERVO_HORN_R_M1 + 1.8) * math.cos(ar),
+            ))
+        wedge = _extrude_xz_polygon_checked(np.asarray(pts, dtype=np.float64), y_center=y_horn, y_thick=2.4)
+        hub = mk_cyl(4.0, 2.4, center=(NECK_SERVO_X_M1, y_horn, NECK_SERVO_SPLINE_Z_M1), axis="y", sections=20)
+        return b_union([wedge, hub])
 
-    # 4. Tail Sway MG90S (22.8 x 12.2 x 28.5 body Z=[0, 28.5], ears 32.5 x 12.2 x 2.5 at Z=[20.0, 22.5], 20T horn Z=[29.2, 31.6])
+    nl_body = mk_box((12.2, 28.5, 22.8), center=(NECK_SERVO_X_M1, NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1))
+    nl_ears = mk_box((12.2, 2.5, 32.5), center=(NECK_SERVO_X_M1, NECK_SERVO_EARS_Y_M1, NECK_SERVO_Z_M1))
+    nl_horn = _mk_swept_neck_horn(1.0)
+
+    nr_body = mk_box((12.2, 28.5, 22.8), center=(NECK_SERVO_X_M1, -NECK_SERVO_CENTER_Y_M1, NECK_SERVO_Z_M1))
+    nr_ears = mk_box((12.2, 2.5, 32.5), center=(NECK_SERVO_X_M1, -NECK_SERVO_EARS_Y_M1, NECK_SERVO_Z_M1))
+    nr_horn = _mk_swept_neck_horn(-1.0)
+
+    # 5. Tail Sway MG90S (22.8 x 12.2 x 28.5 body Z=[0, 28.5], ears 32.5 x 12.2 x 2.5 at Z=[20.0, 22.5], 20T horn Z=[29.2, 31.6])
     ty_body = mk_box((22.8, 12.2, 28.5), center=(TAIL_YAW_SERVO_CENTER_X_M1, 0.0, 14.25))
     ty_ears = mk_box((32.5, 12.2, 2.5), center=(TAIL_YAW_SERVO_CENTER_X_M1, 0.0, 21.25))
     ty_horn = mk_cyl(6.2, 2.4, center=(TAIL_YAW_X_M1, 0.0, 30.4), axis="z", sections=20)
 
-    # 5. Jaw MG90S inside 01_skull_upper (22.8 x 12.2 x 28.5 body + 32.5 x 12.2 x 2.5 ears!)
+    # 6. Jaw MG90S inside 01_skull_upper (22.8 x 12.2 x 28.5 body + 32.5 x 12.2 x 2.5 ears!)
     jx, jy, jz = JAW_MG90S_SCALED_CENTER_M1
     jaw_body = mk_box((22.8, 12.2, 28.5), center=(jx, jy, jz))
     jaw_ears = mk_box((32.5, 12.2, 2.5), center=(jx, jy, JAW_MG90S_EARS_SCALED_Z_M1))
 
-    # 6. Lemon Rx Micro (16x24x7) + 5V 3A UBEC (12x22x6) inside thorax bay (X=[+3.4, +19.8])
+    # 7. Lemon Rx Micro (16x24x7) + 5V 3A UBEC (12x22x6) inside thorax bay (X=[+3.4, +19.8])
     rx_box = mk_box((16.0, 24.0, 7.0), center=(11.6, 0.0, 11.0))
     ubec_box = mk_box((12.0, 22.0, 6.0), center=(11.6, 0.0, 19.5))
 
     return {
         "l_hip_mg92b": {"body_ears": b_union([hl_body, hl_ears])},
         "r_hip_mg92b": {"body_ears": b_union([hr_body, hr_ears])},
-        "neck_yaw_mg90s": {"body_ears": b_union([ny_body, ny_ears]), "horn": ny_horn},
+        "l_neck_mg90s": {"body_ears": b_union([nl_body, nl_ears]), "horn": nl_horn},
+        "r_neck_mg90s": {"body_ears": b_union([nr_body, nr_ears]), "horn": nr_horn},
         "tail_yaw_mg90s": {"body_ears": b_union([ty_body, ty_ears]), "horn": ty_horn},
         "jaw_mg90s": {"body_ears": b_union([jaw_body, jaw_ears])},
         "rx_and_ubec": {"body_ears": b_union([rx_box, ubec_box])},
@@ -1920,6 +2101,8 @@ def _build_compact_m1_raw_parts(p: Dict[str, Any]) -> Dict[str, Any]:
         "upper_para_link_r": build_compact_m1_pushrod_or_para(TIBIA_LEN_M1 * ls, Y_PARA_IN_M1, Y_PARA_OUT_M1, -1.0),
         "lower_para_link_l": build_compact_m1_pushrod_or_para(META_LEN_M1 * ls, Y_PARA_IN_M1, Y_PARA_OUT_M1, 1.0),
         "lower_para_link_r": build_compact_m1_pushrod_or_para(META_LEN_M1 * ls, Y_PARA_IN_M1, Y_PARA_OUT_M1, -1.0),
+        "neck_pushrod_l": build_compact_m1_neck_pushrod(NECK_PUSHROD_LEN_M1),
+        "neck_pushrod_r": build_compact_m1_neck_pushrod(NECK_PUSHROD_LEN_M1),
         "m3_spacer_sprue": build_compact_m1_m3_spacer_sprue(),
         "foot_hub_l": build_compact_m1_foot_hub(1.0, fw, ls),
         "foot_hub_r": build_compact_m1_foot_hub(-1.0, fw, ls),
@@ -1949,6 +2132,7 @@ def _pose_compact_m1_from_state(
     leg_kin: Dict[str, Tuple[float, float, float, float, float, bool, float]],
     arm_pitches: Dict[str, float],
     gait_mode: str = "walk",
+    neck_pitch_deg: float = 0.0,
 ) -> Tuple[Dict[str, trimesh.Trimesh], Dict[str, Any]]:
     ls = float(p["leg_scale"])
     neck_n = len(raw["neck_segs"])
@@ -1989,19 +2173,50 @@ def _pose_compact_m1_from_state(
         T_arm = body_T @ trimesh.transformations.translation_matrix([SHOULDER_MOUNT_X_M1, side * SHOULDER_MOUNT_Y_M1, SHOULDER_MOUNT_Z_M1]) @ R_arm
         posed[name] = xf(arm, T_arm)
 
-    cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_M1, 0.0, NECK_PITCH_Z_M1])
+    R_np = np.eye(4)
+    R_np[:3, :3] = Rotation.from_euler("y", -neck_pitch_deg, degrees=True).as_matrix()
+    cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_M1, 0.0, NECK_PITCH_Z_M1]) @ R_np
     s_base = [-1.5, +1.5, +2.8, +3.6] if not is_run else [-1.0, +1.2, +2.4, +3.2]
     if neck_n != 4:
         s_base = list(np.linspace(s_base[0], s_base[-1], neck_n))
     counter_roll = ((-0.75 if is_run else -0.70) * body_roll_deg) / neck_n
     yaw_follow = (0.15 * neck_yaw_deg) / neck_n
 
+    T_neck1 = cur_T.copy()
     for i, nseg in enumerate(raw["neck_segs"]):
         R_n = np.eye(4)
         R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
         cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
         posed[f"neck_{i}"] = xf(nseg, cur_T)
+        if i == 1:
+            T_neck1 = cur_T.copy()
         cur_T = cur_T @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
+
+    # Bilateral 2-Axis Differential Pushrods (`neck_pushrod_l`, `neck_pushrod_r`) on BOTH sides of the neck!
+    # Exact analytical 1-DOF rotary horn IK solver -> 0.000000 mm rigid-length drift across ALL +-22 yaw x +-15 pitch poses!
+    l_neck_servo_deg = float(neck_pitch_deg + neck_yaw_deg)
+    r_neck_servo_deg = float(neck_pitch_deg - neck_yaw_deg)
+    body_T_inv = np.linalg.inv(body_T)
+    T_neck1_body = body_T_inv @ T_neck1
+    neck_pushrod_endpoints: Dict[str, Dict[str, Any]] = {}
+    neck_pushrod_closure_errs: List[float] = []
+    horn_solved_deg: Dict[str, float] = {}
+    for suffix, side in [("l", 1.0), ("r", -1.0)]:
+        spline_body = np.array([NECK_SERVO_X_M1, side * NECK_PUSHROD_SERVO_Y_M1, NECK_SERVO_SPLINE_Z_M1], dtype=np.float64)
+        ball_body = T_neck1_body[:3, :3] @ np.array([0.0, side * NECK_HORN_EYE_Y_M1, NECK_HORN_Z_M1], dtype=np.float64) + T_neck1_body[:3, 3]
+        h_ang_deg, horn_tip_body, rod_err_mm = _solve_bilateral_horn_angle_m1(spline_body, ball_body)
+        horn_solved_deg[suffix] = round(float(h_ang_deg), 2)
+        neck_pushrod_closure_errs.append(float(rod_err_mm))
+        p_servo_w = body_T[:3, :3] @ horn_tip_body + body_T[:3, 3]
+        p_neck_w = body_T[:3, :3] @ ball_body + body_T[:3, 3]
+        posed[f"neck_pushrod_{suffix}"] = _pose_pushrod_between_m1(raw[f"neck_pushrod_{suffix}"], p_servo_w, p_neck_w)
+        neck_pushrod_endpoints[suffix] = {
+            "servo_mm": [round(float(v), 4) for v in p_servo_w],
+            "neck_mm": [round(float(v), 4) for v in p_neck_w],
+            "horn_solved_deg": round(float(h_ang_deg), 2),
+            "length_err_mm": round(float(rod_err_mm), 6),
+        }
+    max_neck_pushrod_err_mm = float(max(neck_pushrod_closure_errs))
 
     R_sk = np.eye(4)
     R_sk[:3, :3] = Rotation.from_euler("y", -1.5, degrees=True).as_matrix()
@@ -2039,7 +2254,7 @@ def _pose_compact_m1_from_state(
     toe_curls: Dict[str, float] = {}
     theta_paras: Dict[str, float] = {}
     slot_radial_errs: List[float] = []
-    closure_errs: List[float] = []
+    closure_errs: List[float] = list(neck_pushrod_closure_errs)
 
     for suffix, side in [("l", 1.0), ("r", -1.0)]:
         hip_ang, knee_rel_ang, meta_ang, f_pitch, t_curl, _, _ = leg_kin[suffix]
@@ -2128,6 +2343,13 @@ def _pose_compact_m1_from_state(
         "body_pitch_deg": body_pitch_deg,
         "body_roll_deg": body_roll_deg,
         "neck_yaw_deg": round(neck_yaw_deg, 2),
+        "neck_pitch_deg": round(neck_pitch_deg, 2),
+        "l_neck_servo_deg": round(l_neck_servo_deg, 2),
+        "r_neck_servo_deg": round(r_neck_servo_deg, 2),
+        "l_horn_solved_deg": horn_solved_deg["l"],
+        "r_horn_solved_deg": horn_solved_deg["r"],
+        "max_neck_pushrod_closure_err_mm": round(max_neck_pushrod_err_mm, 6),
+        "neck_pushrod_endpoints": neck_pushrod_endpoints,
         "jaw_deg": round(jaw_deg, 2),
         "tail_yaw_deg": round(tail_yaw_deg, 2),
         "pelvis_hip_x_world_mm": round(float(hip_world_pt[0]), 6),
@@ -2164,14 +2386,15 @@ def build_compact_m1_posed_parts(
 
     if is_run:
         hip_z = 125.0 * ls
-        base_pitch_deg = 1.2
+        base_pitch_deg = 0.4
         body_pitch_deg = base_pitch_deg + 1.5 * math.sin(4.0 * math.pi * (ph01 - 0.05))
         body_bob_z = -2.8 * math.cos(4.0 * math.pi * (ph01 - 0.075))
         # Plateau-shaped lateral weight shift keeps CG cleanly centered over stance foot across single-support!
         th_sw = 2.0 * math.pi * (ph01 - 0.270)
         sway = -math.cos(th_sw) + 0.26 * math.cos(3.0 * th_sw)
-        body_roll_deg = 17.5 * sway
+        body_roll_deg = 17.8 * sway
         gait_neck_yaw = NECK_YAW_RUN_AMP_DEG * math.sin(2.0 * math.pi * ph01 + 0.10)
+        gait_neck_pitch = NECK_PITCH_RUN_AMP_DEG * math.sin(4.0 * math.pi * ph01 - 0.30)
         gait_tail_yaw = -15.0 * math.sin(2.0 * math.pi * ph01 + 0.10)
     else:
         hip_z = 129.0 * ls
@@ -2182,11 +2405,15 @@ def build_compact_m1_posed_parts(
         sway = -math.cos(th_sw) + 0.22 * math.cos(3.0 * th_sw)
         body_roll_deg = 13.0 * sway
         gait_neck_yaw = NECK_YAW_WALK_AMP_DEG * math.sin(2.0 * math.pi * ph01 + 0.10)
+        gait_neck_pitch = NECK_PITCH_WALK_AMP_DEG * math.sin(4.0 * math.pi * ph01 - 0.30)
         gait_tail_yaw = -12.0 * math.sin(2.0 * math.pi * ph01 + 0.10)
 
     neck_yaw_deg = float(p.get("neck_yaw_deg", 0.0))
     if "neck_yaw_deg" not in (params or {}):
         neck_yaw_deg = gait_neck_yaw
+    neck_pitch_deg = float(p.get("neck_pitch_deg", 0.0))
+    if "neck_pitch_deg" not in (params or {}):
+        neck_pitch_deg = gait_neck_pitch
     tail_yaw_deg = float(p.get("tail_yaw_deg", 0.0))
     if "tail_yaw_deg" not in (params or {}):
         tail_yaw_deg = gait_tail_yaw
@@ -2216,11 +2443,12 @@ def build_compact_m1_posed_parts(
     return _pose_compact_m1_from_state(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
+        neck_pitch_deg=neck_pitch_deg,
     )
 
 
 # ---------------------------------------------------------------------------
-# 10. INDIVIDUAL 5-SERVO BENCH TEST API (`build_trex_compact_m1_servo_test`)
+# 10. INDIVIDUAL 6-SERVO BENCH TEST API (`build_trex_compact_m1_servo_test`)
 # ---------------------------------------------------------------------------
 def build_trex_compact_m1_servo_test(
     l_hip_deg: float = 0.0,
@@ -2228,6 +2456,7 @@ def build_trex_compact_m1_servo_test(
     neck_yaw_deg: float = 0.0,
     jaw_deg: float = 14.0,
     tail_yaw_deg: float = 0.0,
+    neck_pitch_deg: float = 0.0,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -2235,6 +2464,7 @@ def build_trex_compact_m1_servo_test(
     l_hip = max(-35.0, min(35.0, float(l_hip_deg)))
     r_hip = max(-35.0, min(35.0, float(r_hip_deg)))
     n_yaw = max(-22.0, min(22.0, float(neck_yaw_deg)))
+    n_pitch = max(-15.0, min(15.0, float(neck_pitch_deg)))
     j_deg = max(0.0, min(38.0, float(jaw_deg)))
     t_yaw = max(-20.0, min(20.0, float(tail_yaw_deg)))
 
@@ -2263,6 +2493,7 @@ def build_trex_compact_m1_servo_test(
     posed, meta = _pose_compact_m1_from_state(
         raw, p, body_T, 0.0, 0.0, 0.0, hip_z,
         n_yaw, j_deg, t_yaw, leg_kin, {"l": 2.0, "r": 2.0}, gait_mode="bench_test",
+        neck_pitch_deg=n_pitch,
     )
 
     full = trimesh.util.concatenate(list(posed.values()))
@@ -2279,15 +2510,25 @@ def build_trex_compact_m1_servo_test(
             "l_hip_deg": l_hip,
             "r_hip_deg": r_hip,
             "neck_yaw_deg": n_yaw,
+            "neck_pitch_deg": n_pitch,
+            "l_neck_servo_deg": meta["l_neck_servo_deg"],
+            "r_neck_servo_deg": meta["r_neck_servo_deg"],
             "jaw_deg": j_deg,
             "tail_yaw_deg": t_yaw,
         },
         "skull_world_yaw_deg": round(meta["skull_world_yaw_deg"], 2),
+        "skull_world_pitch_deg": round(meta["skull_world_pitch_deg"], 2),
         "foot_pitches_deg": meta["foot_pitches_deg"],
         "toe_curls_deg": meta["toe_curls_deg"],
         "max_slot_radial_err_mm": meta["max_slot_radial_err_mm"],
         "max_linkage_closure_err_mm": meta["max_linkage_closure_err_mm"],
-        "hardware_masses": get_rc_hardware_masses_compact_m1(meta["body_T"], meta["T_skull"], bed_shift_mm, scale=scale),
+        "max_neck_pushrod_closure_err_mm": meta["max_neck_pushrod_closure_err_mm"],
+        "l_horn_solved_deg": meta["l_horn_solved_deg"],
+        "r_horn_solved_deg": meta["r_horn_solved_deg"],
+        "hardware_masses": get_rc_hardware_masses_compact_m1(
+            meta["body_T"], meta["T_skull"], bed_shift_mm, scale=scale,
+            neck_pushrod_endpoints=meta["neck_pushrod_endpoints"],
+        ),
     }
 
 
@@ -2337,6 +2578,7 @@ def render_compact_m1_preview_png(
         "foot_hub": (92, 118, 92),
         "toe_rack": (64, 148, 112),
         "chassis_core": (58, 70, 58),
+        "neck_pushrod": (56, 189, 248),
         "neck_swivel_yoke": (86, 112, 92),
         "neck_thrust_strap": (118, 132, 122),
         "belly_tray": (96, 118, 88),
@@ -2420,27 +2662,31 @@ def render_compact_m1_preview_png(
 
     p1 = _panel(
         posed_swing, shift_swing, 700, 760,
-        f"1. T-REX COMPACT M1 (65% SCALE: {bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
-        "High-Lift Mid-Swing + -40 deg Curled Claw | 2x MG92B + 3x MG90S + 2S 500mAh LiPo (118g RC)",
+        f"1. T-REX COMPACT M1.1 (65% SCALE: {bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
+        "High-Lift Swing + -40 deg Curl | 2x MG92B + 4x MG90S (Bilateral Neck) + 2S LiPo (131g RC)",
         rot_cam=None, draw_ground=True,
     )
     R_top34 = Rotation.from_euler("xz", [44.0, -22.0], degrees=True).as_matrix()
     p2 = _panel(
         posed_swivel, shift_swivel, 700, 760,
-        "2. FULL NECK SWIVEL (+20 DEG) + DUAL-SHEAR TAIL SWAY (-18 DEG)",
-        "Real MG90S Dual-Shear Vertical Pivots | 5-Servo Spektrum DX8 Bench Verified",
+        "2. BILATERAL 2-AXIS NECK (YAW +18 / PITCH +12) + BOTH L/R PUSHRODS",
+        "Symmetrical L/R MG90S (Cyan Pushrods BOTH Sides) + Cardan Gimbal + Tail Sway (-18 deg)",
         rot_cam=R_top34, draw_ground=False,
     )
-    R_head34 = Rotation.from_euler("xz", [12.0, -22.0], degrees=True).as_matrix()
+    R_head34 = Rotation.from_euler("xz", [58.0, -18.0], degrees=True).as_matrix()
     head_parts = {
         k: posed_swivel[k]
-        for k in ("skull", "jaw", "neck_0", "neck_1", "neck_2", "neck_3", "neck_swivel_yoke", "neck_thrust_strap")
+        for k in (
+            "skull", "jaw", "neck_0", "neck_1", "neck_2", "neck_3",
+            "neck_swivel_yoke", "neck_thrust_strap", "neck_pushrod_l", "neck_pushrod_r",
+            "chassis_core",
+        )
         if k in posed_swivel
     }
     p3 = _panel(
         head_parts, shift_swivel, 600, 380,
-        "3. COMPACT SKULL (MG90S JAW BAY) + SHROUDED CERVICAL COLLAR",
-        "True Unshrunk MG90S Cranium Pocket | 0..38 deg Zero-Collision Overbite",
+        "3. BILATERAL L/R NECK PUSHRODS + CARDAN GIMBAL + MG90S SKULL",
+        "V-Tail Mix (L=Pitch+Yaw, R=Pitch-Yaw) | Real Pushrods on BOTH Sides of Neck",
         rot_cam=R_head34, draw_ground=False,
     )
     fh_flat = posed_flat["foot_hub_l"].copy()
@@ -2534,6 +2780,8 @@ def assemble_compact_m1_walker(
             raw["upper_para_link_r"].copy().apply_transform(rot_x_pos),
             raw["knee_bellcrank_r"].copy().apply_transform(rot_x_pos),
             raw["lower_para_link_r"].copy().apply_transform(rot_x_pos),
+            raw["neck_pushrod_l"].copy().apply_transform(rot_x_neg),
+            raw["neck_pushrod_r"].copy().apply_transform(rot_x_pos),
             raw["m3_spacer_sprue"].copy(),
         ]
 
@@ -2570,7 +2818,7 @@ def assemble_compact_m1_walker(
                 raw["metatarsus_l"].copy().apply_transform(rot_x_neg),
                 raw["metatarsus_r"].copy().apply_transform(rot_x_pos),
             ], gap=8.0, cols=3)),
-            ("trex_compact_m1_06_c07arex_linkages_plate.stl", 13, pack_row(linkage_kit, gap=6.0, cols=4)),
+            ("trex_compact_m1_06_c07arex_linkages_plate.stl", 15, pack_row(linkage_kit, gap=6.0, cols=4)),
             ("trex_compact_m1_07_feet_pair.stl", 4, pack_row([
                 raw["foot_hub_l"].copy(),
                 raw["foot_hub_r"].copy(),
@@ -2620,7 +2868,7 @@ def assemble_compact_m1_walker(
         full_sw = trimesh.util.concatenate(list(posed_swing.values()))
         shift_sw = [REF_SHIFT_X_M1, REF_SHIFT_Y_M1, -float(full_sw.bounds[0][2])]
 
-        bench_swivel = build_trex_compact_m1_servo_test(l_hip_deg=10.0, r_hip_deg=-10.0, neck_yaw_deg=20.0, jaw_deg=18.0, tail_yaw_deg=-18.0, raw_cache=raw)
+        bench_swivel = build_trex_compact_m1_servo_test(l_hip_deg=10.0, r_hip_deg=-10.0, neck_yaw_deg=18.0, neck_pitch_deg=12.0, jaw_deg=18.0, tail_yaw_deg=-18.0, raw_cache=raw)
         posed_flat, _ = build_compact_m1_posed_parts({"gait_mode": "walk", "gait_phase": 0.25, "neck_yaw_deg": 0.0, "tail_yaw_deg": 0.0}, raw_cache=raw)
         full_fl = trimesh.util.concatenate(list(posed_flat.values()))
         shift_fl = [REF_SHIFT_X_M1, REF_SHIFT_Y_M1, -float(full_fl.bounds[0][2])]
@@ -2652,6 +2900,10 @@ def assemble_compact_m1_walker(
         "bed_shift_mm": [round(float(v), 4) for v in bed_shift_mm],
         "pelvis_x_world_mm": round(float(pelvis_x_after), 6),
         "neck_yaw_deg": meta["neck_yaw_deg"],
+        "neck_pitch_deg": meta["neck_pitch_deg"],
+        "l_neck_servo_deg": meta["l_neck_servo_deg"],
+        "r_neck_servo_deg": meta["r_neck_servo_deg"],
+        "neck_pushrod_endpoints": meta["neck_pushrod_endpoints"],
         "tail_yaw_deg": meta["tail_yaw_deg"],
         "foot_pitches_deg": meta["foot_pitches_deg"],
         "toe_curls_deg": meta["toe_curls_deg"],
@@ -2677,7 +2929,7 @@ def _mesh_inter_vol(a: trimesh.Trimesh, b: trimesh.Trimesh) -> float:
 
 
 def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
-    print("\n--- Running STRICT Compact M1 Verification (Gate 1, 2, 2B, 2C, 2D, 3, 3B, 3C, 4, 4B, 5, 6) ---")
+    print("\n--- Running STRICT Compact M1.1 Verification (Gate 1, 2, 2B, 2C, 2D, 3, 3B, 3C, 4, 4B, 5, 6) ---")
     plates = res_export["plates"]
     raw0 = res_export["raw"]
     bbox = res_export["bbox_mm"]
@@ -2709,7 +2961,7 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             if vol > 1e-4:
                 neg_hits.append({"pair": [c_names[i], c_names[j]], "vol_mm3": vol})
     neg_max = max((c["vol_mm3"] for c in neg_hits), default=0.0)
-    print(f"[GATE 2] Negative-Cutter Collision (6 Bays in 04a): {neg_max:.4f} mm^3 ({len(neg_hits)} hits)")
+    print(f"[GATE 2] Negative-Cutter Collision (7 Bays in 04a): {neg_max:.4f} mm^3 ({len(neg_hits)} hits)")
     for nc in neg_hits:
         print(f"   NEG HIT: {nc}")
 
@@ -2722,7 +2974,7 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     lipo_fit_mm3 = _mesh_inter_vol(lipo_box, chassis_belly)
     print(f"[GATE 2B] Rigid 2S 500mAh LiPo (55.0x30.0x12.5 mm) Fit Collision: {lipo_fit_mm3:.4f} mm^3")
 
-    # GATE 2C: ALL 5 REAL MICRO SERVOS + EARS + HORNS + RX/UBEC FIT!
+    # GATE 2C: ALL 6 REAL MICRO SERVOS + EARS + HORNS + RX/UBEC FIT!
     servos_3d = build_compact_m1_real_servo_envelopes()
     body_shells_all = {
         "04a_chassis_core": raw0["chassis_core"],
@@ -2731,7 +2983,6 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         "05_torso_clamshell_l": raw0["rib_l"],
         "05_torso_clamshell_r": raw0["rib_r"],
     }
-    body_shells_no_04b = {k: v for k, v in body_shells_all.items() if k != "04b_neck_swivel_yoke"}
 
     g2c_hits = []
     for sname, sdict in servos_3d.items():
@@ -2745,17 +2996,16 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             if vol > 1e-4:
                 g2c_hits.append({"servo": sname, "part": "body_ears", "target": sh_name, "vol_mm3": vol})
         if "horn" in sdict:
-            targets = body_shells_no_04b if sname == "neck_yaw_mg90s" else body_shells_all
-            for sh_name, sh_mesh in targets.items():
+            for sh_name, sh_mesh in body_shells_all.items():
                 vol = _mesh_inter_vol(sdict["horn"], sh_mesh)
                 if vol > 1e-4:
                     g2c_hits.append({"servo": sname, "part": "horn", "target": sh_name, "vol_mm3": vol})
     g2c_max = max((h["vol_mm3"] for h in g2c_hits), default=0.0)
-    print(f"[GATE 2C] ALL 5 Real Micro Servos + Ears + Horns + Rx/UBEC Fit: {g2c_max:.4f} mm^3 ({len(g2c_hits)} hits)")
+    print(f"[GATE 2C] ALL 6 Real Micro Servos + Ears + Horns + Rx/UBEC Fit: {g2c_max:.4f} mm^3 ({len(g2c_hits)} hits)")
     for h in g2c_hits:
         print(f"   GATE 2C HIT: {h}")
 
-    # GATE 2D: Automated Partition Wall Thickness Audit (>= 1.2 mm PLA; MG92B<->lipo >= 1.8 mm, rx<->neck_yaw >= 1.5 mm)
+    # GATE 2D: Automated Partition Wall Thickness Audit (>= 1.2 mm PLA; MG92B<->lipo >= 1.8 mm, rx<->neck >= 1.5 mm, L<->R neck spine >= 1.5 mm)
     def _measure_solid_wall_mm(
         mesh_obj: trimesh.Trimesh,
         probe_box: trimesh.Trimesh,
@@ -2777,19 +3027,33 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             floor_samples.append(_measure_solid_wall_mm(chassis_raw, probe, axis_idx=2, cross_area_mm2=0.04))
     g2d_mg92b_lipo_floor_mm = min(floor_samples) if floor_samples else 0.0
 
-    # 2) Vertical septum between rx_ubec_bay (X_max = +19.80) and neck_yaw_mg90s rear ear (X_min = +21.70)
+    # 2) Vertical septum between rx_ubec_bay (X_max = +19.80) and L/R neck MG90S (X_min = +26.90)
     septum_samples = []
-    for py in (-4.0, 0.0, 4.0):
-        for pz in (21.5, 24.0, 26.5):
-            probe = mk_box((6.0, 0.2, 0.2), center=(21.0, py, pz))  # X=[+18.0, +24.0]
+    for py in (-8.0, 0.0, 8.0):
+        for pz in (12.0, 18.0, 24.0):
+            probe = mk_box((10.0, 0.2, 0.2), center=(23.35, py, pz))  # X=[+18.35, +28.35]
             septum_samples.append(_measure_solid_wall_mm(chassis_raw, probe, axis_idx=0, cross_area_mm2=0.04))
     g2d_rx_neck_septum_mm = min(septum_samples) if septum_samples else 0.0
 
-    g2d_min_wall_mm = min(g2d_mg92b_lipo_floor_mm, g2d_rx_neck_septum_mm)
-    g2d_pass = (g2d_mg92b_lipo_floor_mm >= 1.8) and (g2d_rx_neck_septum_mm >= 1.5) and (g2d_min_wall_mm >= 1.2)
+    # 3) Center spine web between L-Neck MG90S (Y_min = +1.10) and R-Neck MG90S (Y_max = -1.10)
+    neck_spine_samples = []
+    for px in (30.0, 33.5, 37.0):
+        for pz in (6.0, 14.0, 22.0):
+            probe = mk_box((0.2, 6.0, 0.2), center=(px, 0.0, pz))  # Y=[-3.0, +3.0]
+            neck_spine_samples.append(_measure_solid_wall_mm(chassis_raw, probe, axis_idx=1, cross_area_mm2=0.04))
+    g2d_neck_spine_mm = min(neck_spine_samples) if neck_spine_samples else 0.0
+
+    g2d_min_wall_mm = min(g2d_mg92b_lipo_floor_mm, g2d_rx_neck_septum_mm, g2d_neck_spine_mm)
+    g2d_pass = (
+        (g2d_mg92b_lipo_floor_mm >= 1.8)
+        and (g2d_rx_neck_septum_mm >= 1.5)
+        and (g2d_neck_spine_mm >= 1.5)
+        and (g2d_min_wall_mm >= 1.2)
+    )
     print(
         f"[GATE 2D] Partition Walls (>= 1.2 mm PLA): MG92B<->lipo_sump floor={g2d_mg92b_lipo_floor_mm:.2f} mm (>=1.8) | "
-        f"rx_ubec<->neck_yaw septum={g2d_rx_neck_septum_mm:.2f} mm (>=1.5) | PASS={g2d_pass}"
+        f"rx_ubec<->neck septum={g2d_rx_neck_septum_mm:.2f} mm (>=1.5) | "
+        f"L<->R neck spine={g2d_neck_spine_mm:.2f} mm (>=1.5) | PASS={g2d_pass}"
     )
 
     # GATE 4B: Solid Arc Walls & Hard Stops (> 10 mm^3) AND Open Channel (== 0.0000 mm^3)
@@ -2836,26 +3100,34 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     for h in (pos_walk + pos_run)[:12]:
         print(f"   GATE 3 HIT: {h}")
 
-    # GATE 3C: ALL 5-Servo Bench Sweep Extreme Poses!
+    # GATE 3C: ALL 6-Servo Bench Sweep Extreme Poses (incl. Bilateral Pitch +-15 deg + Combined Pitch+Yaw!)
     bench_poses = [
-        ("neutral",      dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("l_hip_m28",    dict(l_hip_deg=-28.0, r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("l_hip_p25",    dict(l_hip_deg=25.0,  r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("r_hip_m28",    dict(l_hip_deg=0.0,   r_hip_deg=-28.0, neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("r_hip_p25",    dict(l_hip_deg=0.0,   r_hip_deg=25.0,  neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("neck_yaw_p22", dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=22.0,  jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("neck_yaw_m22", dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=-22.0, jaw_deg=14.0, tail_yaw_deg=0.0)),
-        ("jaw_closed_0", dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=0.0,  tail_yaw_deg=0.0)),
-        ("jaw_open_38",  dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=38.0, tail_yaw_deg=0.0)),
-        ("tail_yaw_p20", dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=20.0)),
-        ("tail_yaw_m20", dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=-20.0)),
+        ("neutral",            dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("l_hip_m28",          dict(l_hip_deg=-28.0, r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("l_hip_p25",          dict(l_hip_deg=25.0,  r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("r_hip_m28",          dict(l_hip_deg=0.0,   r_hip_deg=-28.0, neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("r_hip_p25",          dict(l_hip_deg=0.0,   r_hip_deg=25.0,  neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_yaw_p22",       dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=22.0,  neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_yaw_m22",       dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=-22.0, neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_pitch_p15",     dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=15.0,  jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_pitch_m15",     dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=-15.0, jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_combo_up_l",    dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=22.0,  neck_pitch_deg=15.0,  jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_combo_up_r",    dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=-22.0, neck_pitch_deg=15.0,  jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_combo_dn_l",    dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=22.0,  neck_pitch_deg=-15.0, jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("neck_combo_dn_r",    dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=-22.0, neck_pitch_deg=-15.0, jaw_deg=14.0, tail_yaw_deg=0.0)),
+        ("jaw_closed_0",       dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=0.0,  tail_yaw_deg=0.0)),
+        ("jaw_open_38",        dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=38.0, tail_yaw_deg=0.0)),
+        ("tail_yaw_p20",       dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=20.0)),
+        ("tail_yaw_m20",       dict(l_hip_deg=0.0,   r_hip_deg=0.0,   neck_yaw_deg=0.0,   neck_pitch_deg=0.0,   jaw_deg=14.0, tail_yaw_deg=-20.0)),
     ]
     g3c_hits = []
+    g3c_max_pushrod_err = 0.0
     for pname, kw in bench_poses:
         bres = build_trex_compact_m1_servo_test(**kw, raw_cache=raw0)
+        g3c_max_pushrod_err = max(g3c_max_pushrod_err, float(bres["max_neck_pushrod_closure_err_mm"]))
         g3c_hits.extend(_pairwise(bres["posed"], pname))
     g3c_max = max((h["vol_mm3"] for h in g3c_hits), default=0.0)
-    print(f"[GATE 3C] 5-Servo Bench Sweep Collisions ({len(bench_poses)} poses): max={g3c_max:.6f} mm^3 ({len(g3c_hits)} hits)")
+    print(f"[GATE 3C] 6-Servo Bench Sweep Collisions ({len(bench_poses)} poses, ALL 9 +-22 Yaw x +-15 Pitch corners): max={g3c_max:.6f} mm^3 ({len(g3c_hits)} hits) | pushrod_length_err={g3c_max_pushrod_err:.6f} mm")
     for h in g3c_hits[:12]:
         print(f"   GATE 3C HIT: {h}")
 
@@ -2875,13 +3147,15 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         ("chassis_arc_slot_l_0", raw0["chassis_core"], [arc_p_0[0], 25.5, arc_p_0[1]], [0, 1, 0]),
         ("chassis_arc_slot_l_45", raw0["chassis_core"], [arc_p_45[0], 25.5, arc_p_45[1]], [0, 1, 0]),
         ("chassis_arc_slot_r_45", raw0["chassis_core"], [arc_p_45[0], -25.5, arc_p_45[1]], [0, -1, 0]),
-        ("yoke_04b_20t_z", raw0["neck_swivel_yoke"], [NECK_YAW_X_M1, 0.0, 20.0], [0, 0, 1]),
+        ("yoke_04b_cardan_yaw_z", raw0["neck_swivel_yoke"], [NECK_YAW_X_M1, 0.0, 10.0], [0, 0, 1]),
         ("yoke_04b_neck_clevis", raw0["neck_swivel_yoke"], [NECK_PITCH_X_M1, -20.0, NECK_PITCH_Z_M1], [0, 1, 0]),
         ("strap_04c_m3_z", raw0["neck_thrust_strap"], [NECK_YAW_X_M1, 0.0, -20.0], [0, 0, 1]),
         ("clamshell_l_m3_rear", raw0["rib_l"], [-32.0, 18.0, 22.0], [0, 1, 0]),
         ("clamshell_l_m3_front", raw0["rib_l"], [26.0, 18.0, 22.0], [0, 1, 0]),
         ("arm_l_shoulder_m3", raw0["arm_l"], [0.0, -12.0, 0.0], [0, 1, 0]),
         ("neck_0_wire_bore", raw0["neck_segs"][0], [-20.0, 0.0, -0.5], [1, 0, 0]),
+        ("neck_1_horn_l_m2", raw0["neck_segs"][1], [0.0, 15.0, NECK_HORN_Z_M1], [0, 1, 0]),
+        ("neck_1_horn_r_m2", raw0["neck_segs"][1], [0.0, -15.0, NECK_HORN_Z_M1], [0, -1, 0]),
         ("tail_0_dual_shear_z", raw0["tail_segs"][0], [x_piv0, 0.0, -35.0], [0, 0, 1]),
         ("coupler_l_20t_5mm_bore", raw0["hip_drive_coupler_l"], [HIP_SHAFT_X_M1, 20.0, HIP_SHAFT_Z_M1], [0, 1, 0]),
         ("bcap_l_5mm_bore", raw0["hip_bearing_cap_l"], [0.0, 35.0, 0.0], [0, 1, 0]),
@@ -2962,9 +3236,9 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         f"[GATE 3B] Arc Slot Closure: err={slot_err_max:.6f} mm | span=[{min(slot_angs):+.2f}, {max(slot_angs):+.2f}] deg | PASS={g3b_pass}\n"
         f"[GATE 5] Stability + High Lift + 45 deg Foot + +40/-40 deg Toe Curl:\n"
         f"   WALK Bare:    {w_bare_s}/20 | min={min(w_bare):+.2f} mm\n"
-        f"   WALK +118g:   {w_rc_s}/20 | min={w_rc_min:+.2f} mm (>=+6.0) | max_lift={w_lift_max:.2f} mm (>=24.0)\n"
+        f"   WALK +131g:   {w_rc_s}/20 | min={w_rc_min:+.2f} mm (>=+6.0) | max_lift={w_lift_max:.2f} mm (>=24.0)\n"
         f"   RUN  Bare:    {r_bare_s}/20 | min={min(r_bare):+.2f} mm\n"
-        f"   RUN  +118g:   {r_rc_s}/20 | min={r_rc_min:+.2f} mm (>=+3.0) | max_lift={r_lift_max:.2f} mm (>=30.0)\n"
+        f"   RUN  +131g:   {r_rc_s}/20 | min={r_rc_min:+.2f} mm (>=+3.0) | max_lift={r_lift_max:.2f} mm (>=30.0)\n"
         f"   STEADY BODY:  pelvis_x_p2p WALK={w_px_p2p:.6f} mm | RUN={r_px_p2p:.6f} mm\n"
         f"   FOOT/TOE:     pitch=[{min(w_fp):+.1f}, {max(w_fp):+.1f}] / [{min(r_fp):+.1f}, {max(r_fp):+.1f}] deg | "
         f"toe=[{min(w_tc):+.1f}, {max(w_tc):+.1f}] / [{min(r_tc):+.1f}, {max(r_tc):+.1f}] deg"
@@ -2977,11 +3251,11 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
     all_pass = (
         g1_wt and g1_220 and g1_voids == 0 and g1_float == 0 and g1_comp
-        and g1_max_oh45 <= 9.5 and dfm100_cnt == len(plates)
+        and g1_max_oh45 <= 9.0 and dfm100_cnt == len(plates)
         and (455.0 <= bbox[0] <= 495.0) and (bbox[1] <= 125.0) and (175.0 <= bbox[2] <= 195.0)
         and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2d_pass
         and pos_walk_max == 0.0 and pos_run_max == 0.0 and g3c_max == 0.0
-        and max_closure < 1e-4 and g3b_pass and g4b_pass
+        and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3b_pass and g4b_pass
         and open_cnt == len(bore_res)
         and w_bare_s == 20 and w_rc_s == 20 and w_rc_min >= 6.0
         and r_bare_s == 20 and r_rc_s == 20 and r_rc_min >= 3.0
@@ -3007,25 +3281,26 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         },
         "gate2_negative_cutters": {"max_vol_mm3": neg_max, "hits": neg_hits},
         "gate2b_lipo_55x30x12_5": {"lipo_fit_collision_mm3": lipo_fit_mm3, "pass": lipo_fit_mm3 == 0.0},
-        "gate2c_5_micro_servos_and_rx": {"max_collision_mm3": g2c_max, "hits": g2c_hits, "pass": g2c_max == 0.0},
+        "gate2c_6_micro_servos_and_rx": {"max_collision_mm3": g2c_max, "hits": g2c_hits, "pass": g2c_max == 0.0},
         "gate2d_partition_walls": {
             "mg92b_to_lipo_floor_mm": g2d_mg92b_lipo_floor_mm,
-            "rx_to_neck_yaw_septum_mm": g2d_rx_neck_septum_mm,
+            "rx_to_neck_septum_mm": g2d_rx_neck_septum_mm,
+            "l_to_r_neck_spine_mm": g2d_neck_spine_mm,
             "min_partition_wall_mm": g2d_min_wall_mm,
             "pass": g2d_pass,
         },
         "gate3_walk_run_collisions": {"walk_max_mm3": pos_walk_max, "run_max_mm3": pos_run_max, "closure_err_mm": round(max_closure, 6)},
         "gate3b_arc_slot_closure": {"radial_err_mm": slot_err_max, "angle_range_deg": [round(min(slot_angs), 2), round(max(slot_angs), 2)], "pass": g3b_pass},
-        "gate3c_5servo_bench_sweep": {"max_collision_mm3": g3c_max, "poses_tested": len(bench_poses), "hits": g3c_hits, "pass": g3c_max == 0.0},
+        "gate3c_6servo_bench_sweep": {"max_collision_mm3": g3c_max, "max_pushrod_length_err_mm": round(g3c_max_pushrod_err, 6), "poses_tested": len(bench_poses), "hits": g3c_hits, "pass": (g3c_max == 0.0 and g3c_max_pushrod_err <= 0.001)},
         "gate4_raycast_bores": {"open_count": open_cnt, "total": len(bore_res), "blocked": [b for b in bore_res if not b["open"]]},
         "gate4b_arc_slot_walls": {"outer_mm3": g4b_outer, "inner_mm3": g4b_inner, "rear_mm3": g4b_rear, "front_mm3": g4b_front, "open_channel_mm3": g4b_chan, "pass": g4b_pass},
         "gate5_gait_and_stability": {
             "walk_bare_stable": f"{w_bare_s}/20",
-            "walk_rc_118g_stable": f"{w_rc_s}/20",
+            "walk_rc_131g_stable": f"{w_rc_s}/20",
             "walk_rc_min_margin_mm": w_rc_min,
             "walk_max_swing_lift_mm": w_lift_max,
             "run_bare_stable": f"{r_bare_s}/20",
-            "run_rc_118g_stable": f"{r_rc_s}/20",
+            "run_rc_131g_stable": f"{r_rc_s}/20",
             "run_rc_min_margin_mm": r_rc_min,
             "run_max_swing_lift_mm": r_lift_max,
             "pelvis_x_p2p_mm": {"walk": w_px_p2p, "run": r_px_p2p},
@@ -3043,13 +3318,13 @@ def run_compact_m1_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
 def main() -> None:
     t0 = time.time()
-    print("Building #009A T-Rex Compact M1 (~65% Scale Working Edition: 2x MG92B + 3x MG90S + 2S 500mAh LiPo)...")
+    print("Building #009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck: 2x MG92B + 4x MG90S + 2S 500mAh LiPo)...")
     res = assemble_compact_m1_walker(DEFAULT_COMPACT_M1_PARAMS, export_plates=True)
     audit = run_compact_m1_verification(res)
 
     payload = {
-        "version": "compact_m1_65pct",
-        "edition": "#009A T-Rex Compact M1 (~65% Scale Working Edition)",
+        "version": "compact_m1_1_65pct",
+        "edition": "#009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck Edition)",
         "total_dfm_printed_grams": audit["gate6_mass_sync"]["total_polymer_mass_g"],
         "rc_hardware_mass_g": audit["gate6_mass_sync"]["rc_hardware_mass_g"],
         "assembled_bbox_mm": res["bbox_mm"],
