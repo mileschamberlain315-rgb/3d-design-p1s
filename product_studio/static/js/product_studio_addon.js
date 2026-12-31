@@ -29,6 +29,12 @@
     showP1SBed: true,
     showPhysicsOverlay: true,
     showHardwareOverlay: true,
+    fullBuildMode: false,
+    fullBuildCoverOpacity: 0.34,
+    fullBuildShowLabels: true,
+    fullBuildRafId: null,
+    fullBuildSavedMaterial: null,
+    hardwareLabelAnchors: [],
     walking3D: false,
     walkMode: "walk",
     walkFrameMode: null,
@@ -321,82 +327,770 @@
     return group;
   }
 
+  function addPwmLead(THREE, parent, basePts, radius) {
+    const wireColors = [0x78350f, 0xdc2626, 0xf97316]; // brown, red, orange
+    const r = radius || 0.7;
+    wireColors.forEach((hex, idx) => {
+      const offsetZ = (idx - 1) * (r * 2.05);
+      const curvePts = basePts.map((pt) => new THREE.Vector3(pt[0], pt[1], pt[2] + offsetZ));
+      const curve = new THREE.CatmullRomCurve3(curvePts);
+      const tubeGeo = new THREE.TubeGeometry(curve, 12, r, 6, false);
+      const tubeMat = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.55, metalness: 0.08 });
+      parent.add(new THREE.Mesh(tubeGeo, tubeMat));
+    });
+  }
+
+  function buildHVHipServo(THREE, sideSign) {
+    // Realistic HV Brushless / DS3218MG servo (40.0 x 40.5 x 20.5 mm)
+    const g = new THREE.Group();
+    const darkCapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.18 });
+    const botCapMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7, metalness: 0.15 });
+    const finMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.24, metalness: 0.80 });
+    const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.30, metalness: 0.78 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.25, metalness: 0.88 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.20, metalness: 0.90 });
+    const hornRedMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.22, metalness: 0.82 });
+
+    // Lower cap, anodized center heatsink core, upper gear cap
+    const lowerCap = new THREE.Mesh(new THREE.BoxGeometry(40.0, 9.5, 20.5), botCapMat);
+    lowerCap.position.y = -15.5;
+    g.add(lowerCap);
+
+    const midCore = new THREE.Mesh(new THREE.BoxGeometry(39.4, 20.0, 19.6), finMat);
+    midCore.position.y = -0.5;
+    g.add(midCore);
+
+    // Ribbed aluminum heatsink fins along left/right faces
+    for (let i = -3; i <= 3; i++) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(40.6, 1.35, 21.1), gunmetalMat);
+      fin.position.y = -0.5 + i * 2.75;
+      g.add(fin);
+    }
+
+    const upperCap = new THREE.Mesh(new THREE.BoxGeometry(40.0, 11.0, 20.5), darkCapMat);
+    upperCap.position.y = 14.8;
+    g.add(upperCap);
+
+    // Mounting flanges with 4 screw bosses
+    const flange = new THREE.Mesh(new THREE.BoxGeometry(54.0, 2.8, 20.5), darkCapMat);
+    flange.position.y = 9.5;
+    g.add(flange);
+    [-23.8, 23.8].forEach((fx) => {
+      [-5.2, 5.2].forEach((fz) => {
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 3.8, 8), steelMat);
+        bolt.position.set(fx, 9.8, fz);
+        g.add(bolt);
+      });
+    });
+
+    // Output spline turret (brass + steel 25T spline)
+    const turretBase = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.8, 4.0, 18), darkCapMat);
+    turretBase.position.set(10.0, 21.6, 0);
+    g.add(turretBase);
+
+    const spline = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 4.6, 16), brassMat);
+    spline.position.set(10.0, 24.4, 0);
+    g.add(spline);
+
+    // Red anodized 25T aluminum servo horn extending outboard/forward
+    const hornGroup = new THREE.Group();
+    hornGroup.position.set(10.0, 25.8, sideSign * 1.2);
+    const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 3.2, 16), hornRedMat);
+    hornGroup.add(hornHub);
+    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(20.0, 2.8, 6.0), hornRedMat);
+    hornArm.position.set(9.0, 0, 0);
+    hornGroup.add(hornArm);
+    const hornScrew = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 3.8, 12), steelMat);
+    hornGroup.add(hornScrew);
+    [6.5, 11.5, 16.5].forEach((hx) => {
+      const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 3.2, 10), botCapMat);
+      hole.position.set(hx, 0, 0);
+      hornGroup.add(hole);
+    });
+    g.add(hornGroup);
+
+    // 3-wire braided PWM lead (brown/red/orange) exiting grommet toward Rx bay
+    addPwmLead(THREE, g, [
+      [19.5, -13.0, 0],
+      [27.0, -16.5, -sideSign * 4.0],
+      [34.0, -21.0, -sideSign * 9.5],
+      [40.0, -24.0, -sideSign * 14.0],
+    ], 0.72);
+
+    return g;
+  }
+
+  function buildMG996RServo(THREE) {
+    // Classic black MG996R neck/sway servo (40.7 x 42.9 x 19.7 mm)
+    const g = new THREE.Group();
+    const blackBodyMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.62, metalness: 0.16 });
+    const seamMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.35 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.25, metalness: 0.85 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.88 });
+    const whiteHornMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.38, metalness: 0.05 });
+
+    const body = new THREE.Mesh(new THREE.BoxGeometry(40.7, 38.0, 19.7), blackBodyMat);
+    g.add(body);
+
+    // Molded seam band + label badge
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(41.1, 1.4, 20.1), seamMat);
+    seam.position.y = 8.5;
+    g.add(seam);
+
+    // Mounting tabs + 4 screws
+    const tabs = new THREE.Mesh(new THREE.BoxGeometry(54.2, 2.6, 19.7), blackBodyMat);
+    tabs.position.y = 10.0;
+    g.add(tabs);
+    [-24.0, 24.0].forEach((tx) => {
+      [-5.0, 5.0].forEach((tz) => {
+        const scr = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 3.6, 8), steelMat);
+        scr.position.set(tx, 10.2, tz);
+        g.add(scr);
+      });
+    });
+
+    // Silver/brass spline shaft + white servo horn
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.2, 3.8, 16), blackBodyMat);
+    boss.position.set(10.0, 20.5, 0);
+    g.add(boss);
+    const spline = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 4.5, 16), brassMat);
+    spline.position.set(10.0, 23.4, 0);
+    g.add(spline);
+
+    const hornHub = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 2.6, 14), whiteHornMat);
+    hornHub.position.set(10.0, 25.2, 0);
+    g.add(hornHub);
+    const hornArm = new THREE.Mesh(new THREE.BoxGeometry(18.5, 2.2, 5.2), whiteHornMat);
+    hornArm.position.set(18.0, 25.2, 0);
+    g.add(hornArm);
+
+    addPwmLead(THREE, g, [
+      [-19.5, -12.0, 0],
+      [-26.0, -18.0, 3.0],
+      [-28.0, -28.0, 4.5],
+    ], 0.65);
+
+    return g;
+  }
+
+  function buildMG90SMicroServo(THREE) {
+    // Realistic translucent-blue MG90S micro servo (22.8 x 28.5 x 12.2 mm)
+    const g = new THREE.Group();
+    const blueClearMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      roughness: 0.22,
+      metalness: 0.12,
+      transparent: true,
+      opacity: 0.72,
+    });
+    const nylonCapMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.42, metalness: 0.05 });
+    const brassGearMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.28, metalness: 0.88 });
+
+    const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(22.8, 22.5, 12.2), blueClearMat);
+    g.add(caseMesh);
+
+    // Visible internal miniature metal gear stack inside translucent housing
+    [-3.0, 2.5, 6.2].forEach((gx, idx) => {
+      const gear = new THREE.Mesh(new THREE.CylinderGeometry(2.8 - idx * 0.25, 2.8 - idx * 0.25, 3.0, 12), brassGearMat);
+      gear.position.set(gx, 6.5 - idx * 1.1, 0);
+      g.add(gear);
+    });
+
+    // Mounting ears + white nylon gear cap
+    const ears = new THREE.Mesh(new THREE.BoxGeometry(32.2, 2.2, 12.2), blueClearMat);
+    ears.position.y = 4.5;
+    g.add(ears);
+
+    const gearCap = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.0, 3.4, 14), nylonCapMat);
+    gearCap.position.set(5.5, 12.8, 0);
+    g.add(gearCap);
+
+    // White micro servo arm
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(14.0, 1.8, 3.8), nylonCapMat);
+    arm.position.set(11.0, 15.2, 0);
+    g.add(arm);
+    const armHub = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 2.2, 12), nylonCapMat);
+    armHub.position.set(5.5, 15.2, 0);
+    g.add(armHub);
+
+    addPwmLead(THREE, g, [
+      [-11.0, -7.5, 0],
+      [-18.0, -11.0, 2.0],
+      [-26.0, -14.0, 3.0],
+    ], 0.45);
+
+    return g;
+  }
+
+  function buildLiPoBattery(THREE) {
+    // 2S 1500mAh LiPo pack (72 x 18 x 35 mm) + yellow XT60 + 14AWG leads + white 3-pin JST-XH
+    const g = new THREE.Group();
+    const wrapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.50, metalness: 0.22 });
+    const stripeMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.35, metalness: 0.25 });
+    const xt60Mat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.15 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.25, metalness: 0.88 });
+    const redLeadMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.48, metalness: 0.08 });
+    const blkLeadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.08 });
+    const jstWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4, metalness: 0.05 });
+
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(72.0, 18.0, 35.0), wrapMat);
+    g.add(pack);
+
+    // Spec band around center of LiPo pack
+    const band = new THREE.Mesh(new THREE.BoxGeometry(24.0, 18.4, 35.4), stripeMat);
+    g.add(band);
+
+    // Heavy-gauge red & black silicone power leads to yellow XT60 plug
+    const redCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(35.5, 2.0, 6.0),
+      new THREE.Vector3(44.0, 3.0, 7.5),
+      new THREE.Vector3(50.5, 2.0, 5.5),
+    ]);
+    const blkCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(35.5, 2.0, -6.0),
+      new THREE.Vector3(44.0, 3.0, -7.5),
+      new THREE.Vector3(50.5, 2.0, -5.5),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(redCurve, 12, 1.85, 8, false), redLeadMat));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(blkCurve, 12, 1.85, 8, false), blkLeadMat));
+
+    // Yellow XT60 connector block + brass bullet terminals
+    const xt60 = new THREE.Mesh(new THREE.BoxGeometry(14.5, 8.2, 15.8), xt60Mat);
+    xt60.position.set(57.5, 2.0, 0);
+    g.add(xt60);
+    [-3.6, 3.6].forEach((bz) => {
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 3.2, 12), brassMat);
+      pin.rotation.z = Math.PI / 2;
+      pin.position.set(65.0, 2.0, bz);
+      g.add(pin);
+    });
+
+    // White 3-pin JST-XH balance plug + thin leads
+    const balCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(35.5, -3.5, -12.0),
+      new THREE.Vector3(42.0, -4.5, -16.5),
+      new THREE.Vector3(47.5, -4.0, -18.5),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(balCurve, 10, 0.75, 6, false), jstWhiteMat));
+    const jstPlug = new THREE.Mesh(new THREE.BoxGeometry(7.2, 5.2, 9.5), jstWhiteMat);
+    jstPlug.position.set(50.5, -4.0, -19.5);
+    g.add(jstPlug);
+
+    return g;
+  }
+
+  function buildRxUbecImu(THREE) {
+    // Green Lemon Rx PCB + glowing LED + black antenna + finned 8A UBEC + purple/blue 6-Axis IMU
+    const g = new THREE.Group();
+    const pcbGreenMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45, metalness: 0.18 });
+    const icDarkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.25 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.25, metalness: 0.90 });
+    const ubecFinMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.30, metalness: 0.80 });
+    const imuPurpleMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.38, metalness: 0.25 });
+
+    // Lemon Rx green PCB
+    const rxPcb = new THREE.Mesh(new THREE.BoxGeometry(30.0, 3.6, 20.0), pcbGreenMat);
+    rxPcb.position.set(-4.0, 0, -4.0);
+    g.add(rxPcb);
+
+    const rxIc = new THREE.Mesh(new THREE.BoxGeometry(8.5, 2.2, 8.5), icDarkMat);
+    rxIc.position.set(-6.0, 2.6, -4.0);
+    g.add(rxIc);
+
+    // Gold servo header pins
+    for (let i = 0; i < 6; i++) {
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 5.0, 6), goldMat);
+      pin.position.set(6.5, 3.4, -10.5 + i * 2.5);
+      g.add(pin);
+    }
+
+    // Glowing status LED + subtle halo
+    const led = new THREE.Mesh(new THREE.SphereGeometry(2.1, 12, 12), new THREE.MeshBasicMaterial({ color: 0x4ade80 }));
+    led.position.set(4.0, 3.2, 2.5);
+    g.add(led);
+    const ledHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(3.8, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.28 })
+    );
+    ledHalo.position.copy(led.position);
+    g.add(ledHalo);
+
+    // Black receiver antenna stub
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.1, 24.0, 10), icDarkMat);
+    ant.position.set(-16.5, 12.0, -11.5);
+    ant.rotation.z = 0.22;
+    g.add(ant);
+
+    // Finned 8A UBEC regulator module beside Rx
+    const ubecBase = new THREE.Mesh(new THREE.BoxGeometry(24.0, 6.5, 14.0), ubecFinMat);
+    ubecBase.position.set(2.0, 1.2, 15.0);
+    g.add(ubecBase);
+    for (let f = -2; f <= 2; f++) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(24.2, 3.2, 1.2), ubecFinMat);
+      fin.position.set(2.0, 5.4, 15.0 + f * 2.7);
+      g.add(fin);
+    }
+
+    // Small blue/purple BNO085/MPU6050 6-Axis IMU breakout board
+    const imuPcb = new THREE.Mesh(new THREE.BoxGeometry(14.5, 2.2, 12.0), imuPurpleMat);
+    imuPcb.position.set(-18.0, 2.4, 11.0);
+    g.add(imuPcb);
+    const imuChip = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 4.2), icDarkMat);
+    imuChip.position.set(-18.0, 4.0, 11.0);
+    g.add(imuChip);
+
+    return g;
+  }
+
+  function buildDrivetrainHardware(THREE) {
+    // Ø8 mm chrome steel hip axle + 4× 608ZZ ball bearings + 2× M3×200mm stainless tie-rods + Pleo braided tendons
+    const g = new THREE.Group();
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.14, metalness: 0.94 });
+    const raceMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.88 });
+    const shieldMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.32, metalness: 0.78 });
+    const steelRodMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.22, metalness: 0.90 });
+    const tendonMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, metalness: 0.35 });
+
+    // Ø8 mm steel hip axle spanning L <-> R (Three Z axis)
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 98.0, 20), chromeMat);
+    axle.rotation.x = Math.PI / 2;
+    g.add(axle);
+
+    // 4× steel 608ZZ ball bearings (2 inner journals ±24 mm, 2 outer haunch shroud seats ±42 mm)
+    [-42, -24, 24, 42].forEach((zOff) => {
+      const bGrp = new THREE.Group();
+      bGrp.position.set(0, 0, zOff);
+
+      const outerRace = new THREE.Mesh(new THREE.TorusGeometry(9.5, 2.2, 12, 24), raceMat);
+      bGrp.add(outerRace);
+
+      const innerRace = new THREE.Mesh(new THREE.TorusGeometry(5.2, 1.3, 10, 20), chromeMat);
+      bGrp.add(innerRace);
+
+      const shield = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 9.2, 3.0, 20), shieldMat);
+      shield.rotation.x = Math.PI / 2;
+      bGrp.add(shield);
+
+      g.add(bGrp);
+    });
+
+    // 2× M3 × 200 mm stainless tie-rods with hex nuts (spanning front-to-back along X)
+    [-16, 16].forEach((zRod) => {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 148.0, 10), steelRodMat);
+      rod.rotation.z = Math.PI / 2;
+      rod.position.set(8.0, 14.0, zRod);
+      g.add(rod);
+
+      [-64.0, 80.0].forEach((nx) => {
+        const nut = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 2.8, 6), chromeMat);
+        nut.rotation.z = Math.PI / 2;
+        nut.position.set(nx, 14.0, zRod);
+        g.add(nut);
+      });
+    });
+
+    // Braided Pleo neck & tail tendon lines
+    const neckTendon = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(38.0, 16.0, 0),
+      new THREE.Vector3(74.0, 32.0, 0),
+      new THREE.Vector3(106.0, 50.0, 0),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(neckTendon, 16, 0.9, 6, false), tendonMat));
+
+    const tailTendon = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-24.0, 8.0, 0),
+      new THREE.Vector3(-72.0, 12.0, 0),
+      new THREE.Vector3(-124.0, 18.0, 0),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(tailTendon, 16, 0.9, 6, false), tendonMat));
+
+    return g;
+  }
+
   function buildHardwareOverlay(THREE, physics) {
     const group = new THREE.Group();
     group.name = "trex_3d_hardware_overlay";
+    addonState.hardwareLabelAnchors = [];
+
     const items = (physics && physics.mass && Array.isArray(physics.mass.hardware_breakdown))
       ? physics.mass.hardware_breakdown
       : (physics && Array.isArray(physics.hardware_masses) ? physics.hardware_masses : []);
     if (!items.length) return group;
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
+    const hwScale = Number(
+      (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
+    );
+    const seenLabelKeys = new Set();
+    const pushAnchor = (key, title, color, posVec) => {
+      if (seenLabelKeys.has(key)) return;
+      seenLabelKeys.add(key);
+      addonState.hardwareLabelAnchors.push({ key, title, color, pos: posVec.clone() });
+    };
 
     items.forEach((hw) => {
       const name = String(hw.name || "");
       const pos = Array.isArray(hw.pos_mm) ? hw.pos_mm : [0, 0, 20];
       const p = toThree(pos[0], pos[1], pos[2]);
 
-      let mesh;
+      let part;
       if (name.includes("DS3218MG")) {
-        // 40.0 x 20.5 x 40.5 mm (CAD X, Y, Z -> Three X, Z, Y)
-        mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(40.0, 40.5, 20.5),
-          new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.88 })
+        const sideSign = name.toLowerCase().includes("right") ? 1 : -1;
+        part = buildHVHipServo(THREE, sideSign);
+        pushAnchor(
+          "hip_servos",
+          "L/R Hip HV Brushless Servo (35 kg·cm)",
+          "#3b82f6",
+          p.clone().add(new THREE.Vector3(0, 18 * hwScale, 0))
         );
       } else if (name.includes("MG996R")) {
-        mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(40.7, 42.9, 19.7),
-          new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.35, roughness: 0.45, transparent: true, opacity: 0.88 })
+        part = buildMG996RServo(THREE);
+        pushAnchor(
+          "neck_servo",
+          "MG996R Neck / Sway Servo",
+          "#94a3b8",
+          p.clone().add(new THREE.Vector3(6 * hwScale, 18 * hwScale, 0))
         );
       } else if (name.includes("MG90S")) {
-        mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(22.8, 28.5, 12.2),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4, transparent: true, opacity: 0.90 })
+        part = buildMG90SMicroServo(THREE);
+        pushAnchor(
+          "jaw_servo",
+          "MG90S Jaw / Arm Servos",
+          "#38bdf8",
+          p.clone().add(new THREE.Vector3(6 * hwScale, 10 * hwScale, 0))
         );
       } else if (name.includes("LiPo")) {
-        mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(72.0, 18.0, 35.0),
-          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.25, roughness: 0.6, transparent: true, opacity: 0.90 })
+        part = buildLiPoBattery(THREE);
+        pushAnchor(
+          "lipo_battery",
+          "2S 1500mAh LiPo (7.4V) + XT60",
+          "#eab308",
+          p.clone().add(new THREE.Vector3(0, -6 * hwScale, 0))
         );
       } else if (name.includes("UBEC") || name.includes("Rx")) {
-        const g = new THREE.Group();
-        const box = new THREE.Mesh(
-          new THREE.BoxGeometry(34.0, 12.0, 24.0),
-          new THREE.MeshStandardMaterial({ color: 0x15803d, metalness: 0.2, roughness: 0.55, transparent: true, opacity: 0.92 })
+        part = buildRxUbecImu(THREE);
+        pushAnchor(
+          "rx_ubec_imu",
+          "Lemon Rx + 8A UBEC + 6-Axis IMU",
+          "#4ade80",
+          p.clone().add(new THREE.Vector3(0, 4 * hwScale, 0))
         );
-        g.add(box);
-        const led = new THREE.Mesh(
-          new THREE.SphereGeometry(2.6, 12, 12),
-          new THREE.MeshBasicMaterial({ color: 0x4ade80 })
-        );
-        led.position.set(12, 7, 8);
-        g.add(led);
-        g.position.copy(p);
-        group.add(g);
-        return;
       } else if (name.includes("608ZZ") || name.includes("Bearing")) {
-        const g = new THREE.Group();
-        [-38, 38].forEach((sideY) => {
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(9.0, 3.0, 12, 24),
-            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 })
-          );
-          ring.position.set(0, 0, -sideY);
-          g.add(ring);
-        });
-        g.position.copy(p);
-        group.add(g);
-        return;
+        part = buildDrivetrainHardware(THREE);
+        pushAnchor(
+          "hip_axle_bearings",
+          "Ø8mm Steel Hip Axle + 608ZZ Bearings",
+          "#e2e8f0",
+          p.clone().add(new THREE.Vector3(0, 0, -34 * hwScale))
+        );
       } else {
-        mesh = new THREE.Mesh(
+        part = new THREE.Mesh(
           new THREE.BoxGeometry(16, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.8 })
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.85 })
         );
       }
-      mesh.position.copy(p);
-      group.add(mesh);
+      part.scale.setScalar(hwScale);
+      part.position.copy(p);
+      group.add(part);
     });
     return group;
+  }
+
+  function applyFullBuildCoverOpacity(opacityVal) {
+    const ctx = window.__STUDIO_THREE__;
+    const mesh = ctx && ctx.ringMesh;
+    if (!mesh || !mesh.material) return;
+    const mat = mesh.material;
+    if (!addonState.fullBuildSavedMaterial || addonState.fullBuildSavedMaterial.mat !== mat) {
+      addonState.fullBuildSavedMaterial = {
+        mat,
+        transparent: Boolean(mat.transparent),
+        opacity: typeof mat.opacity === "number" ? mat.opacity : 1.0,
+        depthWrite: typeof mat.depthWrite === "boolean" ? mat.depthWrite : true,
+      };
+    }
+    const clamped = Math.max(0.15, Math.min(1.0, Number(opacityVal)));
+    const isTranslucent = clamped < 0.99;
+    mat.transparent = isTranslucent;
+    mat.opacity = clamped;
+    mat.depthWrite = !isTranslucent;
+    mat.needsUpdate = true;
+    if (ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
+  }
+
+  function restoreFullBuildCoverMaterial() {
+    const ctx = window.__STUDIO_THREE__;
+    const mesh = ctx && ctx.ringMesh;
+    const saved = addonState.fullBuildSavedMaterial;
+    if (mesh && mesh.material) {
+      const mat = mesh.material;
+      if (saved && saved.mat === mat) {
+        mat.transparent = saved.transparent;
+        mat.opacity = saved.opacity;
+        mat.depthWrite = saved.depthWrite;
+      } else {
+        mat.transparent = false;
+        mat.opacity = 1.0;
+        mat.depthWrite = true;
+      }
+      mat.needsUpdate = true;
+    }
+    addonState.fullBuildSavedMaterial = null;
+    if (ctx && ctx.renderer && ctx.scene && ctx.camera) ctx.renderer.render(ctx.scene, ctx.camera);
+  }
+
+  function ensureFullBuildDOM() {
+    const container = document.getElementById("canvas-container");
+    if (!container) return { labelsLayer: null, legendCard: null };
+
+    let labelsLayer = document.getElementById("ps-full-build-labels-layer");
+    if (!labelsLayer) {
+      labelsLayer = document.createElement("div");
+      labelsLayer.id = "ps-full-build-labels-layer";
+      labelsLayer.style.display = "none";
+      labelsLayer.innerHTML = `<svg id="ps-full-build-svg" class="ps-fb-svg"></svg><div id="ps-full-build-pills"></div>`;
+      container.appendChild(labelsLayer);
+    }
+
+    let legendCard = document.getElementById("ps-full-build-legend");
+    if (!legendCard) {
+      legendCard = document.createElement("div");
+      legendCard.id = "ps-full-build-legend";
+      legendCard.style.display = "none";
+      legendCard.innerHTML = `
+        <div class="ps-fb-legend-hdr">
+          <span>🔧 FULL BUILD X-RAY</span>
+          <button type="button" id="ps-fb-labels-toggle" class="ps-fb-mini-btn active" title="Toggle 3D hardware callout labels">🏷 Labels: ON</button>
+        </div>
+        <div class="ps-fb-slider-row">
+          <div class="ps-fb-slider-meta">
+            <span>Cover Opacity</span>
+            <strong id="ps-fb-opacity-val">34% X-Ray</strong>
+          </div>
+          <input type="range" id="ps-fb-opacity-slider" min="15" max="100" step="1" value="34" />
+          <div class="ps-fb-slider-ends"><span>15% X-Ray</span><span>100% Solid Cover</span></div>
+        </div>
+        <div class="ps-fb-howitworks">
+          <strong>How It Works:</strong> HV Brushless Servos → 2:1 Shifted Gears inside Haunch Shroud → @c07arex Triple-Parallelogram Z-Shin → Zero-Skate Dewclaw Feet
+        </div>
+      `;
+      container.appendChild(legendCard);
+
+      const opSlider = legendCard.querySelector("#ps-fb-opacity-slider");
+      const opVal = legendCard.querySelector("#ps-fb-opacity-val");
+      if (opSlider) {
+        opSlider.addEventListener("input", () => {
+          const pct = parseInt(opSlider.value, 10) || 34;
+          addonState.fullBuildCoverOpacity = pct / 100.0;
+          if (opVal) opVal.textContent = pct >= 99 ? "100% Solid" : `${pct}% X-Ray`;
+          if (addonState.fullBuildMode) applyFullBuildCoverOpacity(addonState.fullBuildCoverOpacity);
+        });
+      }
+
+      const lblBtn = legendCard.querySelector("#ps-fb-labels-toggle");
+      if (lblBtn) {
+        lblBtn.addEventListener("click", () => {
+          addonState.fullBuildShowLabels = !addonState.fullBuildShowLabels;
+          lblBtn.classList.toggle("active", addonState.fullBuildShowLabels);
+          lblBtn.textContent = addonState.fullBuildShowLabels ? "🏷 Labels: ON" : "🏷 Labels: OFF";
+          const layer = document.getElementById("ps-full-build-labels-layer");
+          if (layer) layer.style.display = (addonState.fullBuildMode && addonState.fullBuildShowLabels) ? "block" : "none";
+          if (addonState.fullBuildMode && addonState.fullBuildShowLabels) {
+            startFullBuildLabelLoop();
+          } else {
+            stopFullBuildLabelLoop();
+          }
+        });
+      }
+    }
+
+    return { labelsLayer, legendCard };
+  }
+
+  function rebuildFullBuildCalloutNodes() {
+    const { labelsLayer } = ensureFullBuildDOM();
+    if (!labelsLayer) return;
+    const svg = labelsLayer.querySelector("#ps-full-build-svg");
+    const pillsHost = labelsLayer.querySelector("#ps-full-build-pills");
+    if (!svg || !pillsHost) return;
+
+    svg.innerHTML = "";
+    pillsHost.innerHTML = "";
+
+    const ns = "http://www.w3.org/2000/svg";
+    addonState.hardwareLabelAnchors.forEach((anchor, idx) => {
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("class", "ps-fb-leader");
+      line.setAttribute("stroke", anchor.color || "#38bdf8");
+      line.setAttribute("stroke-width", "1.4");
+      line.setAttribute("stroke-dasharray", "3 2");
+      line.dataset.idx = String(idx);
+      svg.appendChild(line);
+
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("r", "3.6");
+      dot.setAttribute("fill", anchor.color || "#38bdf8");
+      dot.setAttribute("stroke", "#0f172a");
+      dot.setAttribute("stroke-width", "1.2");
+      dot.dataset.idx = String(idx);
+      svg.appendChild(dot);
+
+      const pill = document.createElement("div");
+      pill.className = "ps-fb-callout";
+      pill.dataset.idx = String(idx);
+      pill.innerHTML = `<span class="ps-fb-dot" style="background:${anchor.color || "#38bdf8"}"></span><span>${anchor.title}</span>`;
+      pillsHost.appendChild(pill);
+    });
+  }
+
+  function stopFullBuildLabelLoop() {
+    if (addonState.fullBuildRafId !== null) {
+      cancelAnimationFrame(addonState.fullBuildRafId);
+      addonState.fullBuildRafId = null;
+    }
+  }
+
+  function updateFullBuildLabelsOnce() {
+    const ctx = window.__STUDIO_THREE__;
+    const container = document.getElementById("canvas-container");
+    const labelsLayer = document.getElementById("ps-full-build-labels-layer");
+    if (!ctx || !ctx.camera || !container || !labelsLayer) return;
+
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    if (w <= 0 || h <= 0) return;
+
+    const svg = labelsLayer.querySelector("#ps-full-build-svg");
+    const pillsHost = labelsLayer.querySelector("#ps-full-build-pills");
+    if (!svg || !pillsHost) return;
+
+    const lines = svg.querySelectorAll("line.ps-fb-leader");
+    const dots = svg.querySelectorAll("circle");
+    const pills = pillsHost.querySelectorAll(".ps-fb-callout");
+    if (!pills.length) return;
+
+    // Project 3D anchors into 2D viewport pixel coordinates
+    const proj = addonState.hardwareLabelAnchors.map((anchor, idx) => {
+      const v = anchor.pos.clone().project(ctx.camera);
+      const sx = (v.x * 0.5 + 0.5) * w;
+      const sy = (-v.y * 0.5 + 0.5) * h;
+      const inFront = v.z >= -1 && v.z <= 1;
+      return { idx, sx, sy, inFront, side: sx < w * 0.5 ? "left" : "right" };
+    });
+
+    // Separate left and right columns vertically so callouts never overlap
+    const minTop = 76;
+    const minGap = 28;
+    const layoutColumn = (list, maxBot) => {
+      list.sort((a, b) => a.sy - b.sy);
+      let prevY = minTop - minGap;
+      list.forEach((item) => {
+        let ly = Math.max(minTop, item.sy);
+        if (ly < prevY + minGap) ly = prevY + minGap;
+        item.ly = ly;
+        prevY = ly;
+      });
+      // Push upward if last item overflows bottom margin
+      if (list.length > 0 && list[list.length - 1].ly > maxBot) {
+        let nextY = maxBot;
+        for (let i = list.length - 1; i >= 0; i--) {
+          if (list[i].ly > nextY) list[i].ly = nextY;
+          nextY = list[i].ly - minGap;
+        }
+      }
+    };
+
+    const leftCol = proj.filter((p) => p.inFront && p.side === "left");
+    const rightCol = proj.filter((p) => p.inFront && p.side === "right");
+    layoutColumn(leftCol, Math.max(minTop + 40, h - 72));
+    layoutColumn(rightCol, Math.max(minTop + 40, h - 148)); // Leave space for bottom-right legend card
+
+    const padX = 12;
+    proj.forEach((item) => {
+      const line = lines[item.idx];
+      const dot = dots[item.idx];
+      const pill = pills[item.idx];
+      if (!line || !dot || !pill) return;
+
+      if (!item.inFront) {
+        line.style.display = "none";
+        dot.style.display = "none";
+        pill.style.display = "none";
+        return;
+      }
+
+      line.style.display = "";
+      dot.style.display = "";
+      pill.style.display = "inline-flex";
+
+      const isLeft = item.side === "left";
+      const pillW = pill.offsetWidth || 175;
+      const lx = isLeft ? padX : Math.max(padX, w - padX - pillW);
+      const ly = Math.max(minTop, Math.min(h - 26, item.ly));
+      const anchorEdgeX = isLeft ? lx + pillW : lx;
+
+      pill.style.transform = `translate3d(${Math.round(lx)}px, ${Math.round(ly - 11)}px, 0)`;
+      dot.setAttribute("cx", item.sx.toFixed(1));
+      dot.setAttribute("cy", item.sy.toFixed(1));
+      line.setAttribute("x1", item.sx.toFixed(1));
+      line.setAttribute("y1", item.sy.toFixed(1));
+      line.setAttribute("x2", anchorEdgeX.toFixed(1));
+      line.setAttribute("y2", ly.toFixed(1));
+    });
+  }
+
+  function startFullBuildLabelLoop() {
+    stopFullBuildLabelLoop();
+    if (!addonState.fullBuildMode || !addonState.fullBuildShowLabels) return;
+    const tick = () => {
+      if (!addonState.fullBuildMode || !addonState.fullBuildShowLabels) {
+        addonState.fullBuildRafId = null;
+        return;
+      }
+      updateFullBuildLabelsOnce();
+      addonState.fullBuildRafId = requestAnimationFrame(tick);
+    };
+    addonState.fullBuildRafId = requestAnimationFrame(tick);
+  }
+
+  function setFullBuildMode(active) {
+    const next = Boolean(active);
+    addonState.fullBuildMode = next;
+
+    const fbBtn = document.getElementById("toggle-full-build-btn");
+    if (fbBtn) fbBtn.classList.toggle("active", next);
+
+    const { labelsLayer, legendCard } = ensureFullBuildDOM();
+
+    if (next) {
+      // Force realistic 3D hardware overlay visible
+      addonState.showHardwareOverlay = true;
+      const hwBtn = document.getElementById("toggle-hardware-overlay");
+      if (hwBtn) hwBtn.classList.add("active");
+      if (addonState.hardwareGroup) addonState.hardwareGroup.visible = true;
+
+      // Apply semi-transparent X-ray cover opacity
+      applyFullBuildCoverOpacity(addonState.fullBuildCoverOpacity);
+
+      // Show legend card & 3D-projected callouts
+      if (legendCard) {
+        legendCard.style.display = "block";
+        const pct = Math.round(addonState.fullBuildCoverOpacity * 100);
+        const opSlider = legendCard.querySelector("#ps-fb-opacity-slider");
+        const opVal = legendCard.querySelector("#ps-fb-opacity-val");
+        if (opSlider) opSlider.value = String(pct);
+        if (opVal) opVal.textContent = pct >= 99 ? "100% Solid" : `${pct}% X-Ray`;
+      }
+      rebuildFullBuildCalloutNodes();
+      if (labelsLayer) labelsLayer.style.display = addonState.fullBuildShowLabels ? "block" : "none";
+      if (addonState.fullBuildShowLabels) startFullBuildLabelLoop();
+    } else {
+      // Cleanly restore 100% opaque solid cover, hide labels & legend, stop RAF loop
+      stopFullBuildLabelLoop();
+      restoreFullBuildCoverMaterial();
+      if (labelsLayer) labelsLayer.style.display = "none";
+      if (legendCard) legendCard.style.display = "none";
+    }
   }
 
   function updateThreeOverlays(buildReport) {
@@ -427,8 +1121,19 @@
     scene.add(addonState.physicsGroup);
 
     addonState.hardwareGroup = buildHardwareOverlay(THREE, buildReport.physics);
-    addonState.hardwareGroup.visible = addonState.showHardwareOverlay;
+    addonState.hardwareGroup.visible = addonState.showHardwareOverlay || addonState.fullBuildMode;
     scene.add(addonState.hardwareGroup);
+
+    const isTrex = Boolean(buildReport && buildReport.generator_mode === "trex_walking_mech");
+    if (addonState.fullBuildMode) {
+      if (isTrex) {
+        applyFullBuildCoverOpacity(addonState.fullBuildCoverOpacity);
+        rebuildFullBuildCalloutNodes();
+        if (addonState.fullBuildShowLabels) startFullBuildLabelLoop();
+      } else {
+        setFullBuildMode(false);
+      }
+    }
 
     if (renderer && scene && camera) renderer.render(scene, camera);
   }
@@ -788,6 +1493,11 @@
     if (walkModeBtnEl) walkModeBtnEl.style.display = isTrex ? "" : "none";
     const hwOverlayBtnEl = document.getElementById("toggle-hardware-overlay");
     if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
+    const fullBuildBtnEl = document.getElementById("toggle-full-build-btn");
+    if (fullBuildBtnEl) fullBuildBtnEl.style.display = isTrex ? "" : "none";
+    if (!isTrex && addonState.fullBuildMode) {
+      setFullBuildMode(false);
+    }
 
     // Restore Ring labels / ROI controls when switching back to a Ring tab
     const dsLabelsAll = document.querySelectorAll(".dropship-metrics .ds-label");
@@ -899,12 +1609,12 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v10_1_preview.png";
-      bpImg.alt = "Walking T-Rex Mech v10.1 Preview";
-      if (bpName) bpName.textContent = "trex_v10_1_preview.png";
-      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v10.1 (Living Apex — 15/15 100% DFM, Walk + Run)";
+      bpImg.src = "/uploads/trex_v11_0_preview.png";
+      bpImg.alt = "Walking T-Rex Mech v11.0 Preview";
+      if (bpName) bpName.textContent = "trex_v11_0_preview.png";
+      if (bpArch) bpArch.textContent = "Walking T-Rex Mech v11.0 (Thick Apex — 15/15 100% DFM, Walk + Run)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v11_0_preview") || o.value.includes("trex_v10_1_preview") || o.value.includes("trex_v10_0_preview") || o.value.includes("trex_v9_2_preview") || o.value.includes("trex_v9_1_preview") || o.value.includes("trex_v9_0_preview") || o.value.includes("trex_v8_3_preview") || o.value.includes("trex_v8_2_preview") || o.value.includes("trex_v8_1_preview") || o.value.includes("trex_cutaway_body_ref") || o.value.includes("trex_v4_render"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "rc_engine_hoist") {
@@ -922,14 +1632,30 @@
   // Wire P1S Bed & Physics Overlay Toolbar Buttons + responsive tab strip polish
   document.addEventListener("DOMContentLoaded", () => {
     // Ensure tab strip always has >=260px breathing room alongside folder pills on 1280px displays
+    // + Scoped styling for Full Build X-Ray 3D callout labels & floating legend card
     const st = document.createElement("style");
     st.textContent = [
       ".ring-folders-strip { max-width: 52%; overflow-x: auto; scrollbar-width: none; }",
       ".ring-tabs-scroll { min-width: 240px; flex: 1 1 240px; }",
+      "#ps-full-build-labels-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }",
+      ".ps-fb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }",
+      ".ps-fb-callout { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(56, 189, 248, 0.42); color: #f1f5f9; font-size: 10.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.45); backdrop-filter: blur(5px); will-change: transform; }",
+      ".ps-fb-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }",
+      "#ps-full-build-legend { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 278px; max-width: calc(100% - 24px); padding: 9px 11px; border-radius: 9px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.42); color: #e2e8f0; font-size: 10.5px; line-height: 1.38; backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,0.45); pointer-events: auto; }",
+      ".ps-fb-legend-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 10.5px; letter-spacing: 0.05em; color: #38bdf8; }",
+      ".ps-fb-mini-btn { cursor: pointer; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(148,163,184,0.35); background: rgba(30,41,59,0.85); color: #cbd5e1; }",
+      ".ps-fb-mini-btn.active { border-color: rgba(56,189,248,0.65); color: #38bdf8; background: rgba(14,165,233,0.16); }",
+      ".ps-fb-slider-row { margin-bottom: 6px; }",
+      ".ps-fb-slider-meta { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 2px; color: #cbd5e1; }",
+      ".ps-fb-slider-meta strong { color: #38bdf8; }",
+      "#ps-fb-opacity-slider { width: 100%; accent-color: #38bdf8; cursor: pointer; margin: 1px 0; }",
+      ".ps-fb-slider-ends { display: flex; justify-content: space-between; font-size: 9px; color: #94a3b8; }",
+      ".ps-fb-howitworks { padding-top: 6px; border-top: 1px solid rgba(148,163,184,0.22); font-size: 9.8px; color: #cbd5e1; }",
+      ".ps-fb-howitworks strong { color: #34d399; }",
     ].join("\n");
     document.head.appendChild(st);
 
-    // Inject "🔩 3D Servos" & "🚶 Walk 3D" buttons into the 3D viewport toolbar
+    // Inject "🔩 3D Servos", "🔧 Full Build" & "🚶 Walk 3D" buttons into the 3D viewport toolbar
     const physBtn = document.getElementById("toggle-physics-overlay");
     if (physBtn && !document.getElementById("toggle-hardware-overlay")) {
       const hwBtn = document.createElement("button");
@@ -947,6 +1673,19 @@
       });
       physBtn.insertAdjacentElement("afterend", hwBtn);
     }
+    if (physBtn && !document.getElementById("toggle-full-build-btn")) {
+      const fbBtn = document.createElement("button");
+      fbBtn.id = "toggle-full-build-btn";
+      fbBtn.type = "button";
+      fbBtn.className = physBtn.className;
+      fbBtn.textContent = "🔧 Full Build";
+      fbBtn.title = "Toggle Fully-Built X-Ray + Labeled Hardware Inspector (translucent cover, realistic internal servos/axle/LiPo/Rx/IMU, live 3D callouts & opacity slider)";
+      fbBtn.addEventListener("click", () => {
+        setFullBuildMode(!addonState.fullBuildMode);
+      });
+      const anchorHw = document.getElementById("toggle-hardware-overlay") || physBtn;
+      anchorHw.insertAdjacentElement("afterend", fbBtn);
+    }
     if (physBtn && !document.getElementById("toggle-walk-3d-btn")) {
       const walk3dBtn = document.createElement("button");
       walk3dBtn.id = "toggle-walk-3d-btn";
@@ -962,7 +1701,7 @@
           addonState.walking3D = false;
         });
       });
-      const anchor3d = document.getElementById("toggle-hardware-overlay") || physBtn;
+      const anchor3d = document.getElementById("toggle-full-build-btn") || document.getElementById("toggle-hardware-overlay") || physBtn;
       anchor3d.insertAdjacentElement("afterend", walk3dBtn);
 
       if (!document.getElementById("toggle-walk-speed-btn")) {
@@ -985,7 +1724,7 @@
           modeBtn.type = "button";
           modeBtn.className = physBtn.className;
           modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v10.1 Dual-Gait mode: 🚶 Walk (1.5 Hz upright stride) ↔ 🏃 Run (2.4 Hz predator sprint)";
+          modeBtn.title = "Toggle T-Rex v11.0 Dual-Gait mode: 🚶 Walk (1.5 Hz, -3.81 mm/f stride) ↔ 🏃 Run (2.4 Hz, -4.90 mm/f sprint)";
           modeBtn.addEventListener("click", () => {
             const wasPlaying = addonState.walking3D;
             addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";
