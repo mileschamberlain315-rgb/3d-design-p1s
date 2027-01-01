@@ -438,8 +438,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Adult Apex T-Rex v17.0 (Reworked Neck & Skull)",
-            "Reworked Neck & Skull · 859.37 g PLA + 430.4 g RC · 15/15 Plates · 60/60 OPEN · Gate 5B COM +11.89 mm · UNTESTED",
+            "Adult Apex T-Rex v18.1 (Clean Organic Spine)",
+            "Clean Organic Internal Spine · 889.68 g PLA + 430.4 g RC · 15/15 Plates · 53/53 OPEN · Gate 5B COM +10.26 mm · UNTESTED",
             "trex_walking_mech",
             "assembled",
             -10,
@@ -544,6 +544,8 @@ def _ensure_p1s_product_tabs_seeded(
                 or "v15.2" in str(existing["title"])
                 or "v16.0" in str(existing["title"])
                 or "v16.1" in str(existing["title"])
+                or "v17." in str(existing["title"])
+                or "v18.0" in str(existing["title"])
             ):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",

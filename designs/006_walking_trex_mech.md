@@ -1,13 +1,62 @@
-# Design #006 — Adult Apex Walking & Running T-Rex (`v17.0` Intellisaurus Nested 2-Stage Neck + Museum-Grade Skull + Gate 5B Mass-Moment Balance)
+# Design #006 — Adult Apex Walking & Running T-Rex (`v18.1` Clean Organic Internal Spine — Apex Final)
 
 - **ID:** `006_walking_trex_mech` *(parent spec: [`006_animatronic_trex_dx8.md`](./006_animatronic_trex_dx8.md); sibling theropods: [`#009A Compact M1.1 (~65%)`](./009a_trex_compact_m1.md), [`#009B Micro M2.1 (~48%)`](./009b_trex_micro_m2.md), [`#009C Cute Baby Hatchling`](./009c_trex_baby_hatchling.md), [`#010 Utahraptor v1.0`](./010_utahraptor.md) & [`#011 Allosaurus v1.0`](./011_allosaurus.md); prior build guide: [`006_trex_v12_0_complete_build_guide.md`](./006_trex_v12_0_complete_build_guide.md))*
-- **Version:** `v17.0` (`outputs/trex_v17_0_intellisaurus_neck/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
-- **Verified Telemetry Source:** [`outputs/trex_v17_0_intellisaurus_neck/trex_v17_0_manifest.json`](../outputs/trex_v17_0_intellisaurus_neck/trex_v17_0_manifest.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
-- **Self-Improving Loop History:** `v15.1` ([`93.5/100 PASS`](../critic_ralph/reviews/006_trex_v15_1_all6_servos_verified_critic.md)) → `v15.2` ([`91.5 FAIL` → rebuilt `0` P0/P1/P2](../critic_ralph/reviews/006_trex_v15_2_high_lift_curl_critic.md)) → `v16.0` (`12/12` gates PASS) → `v16.1` ([`006_v16_1_and_009c_baby_hatchling_critic.md`](../critic_ralph/reviews/006_v16_1_and_009c_baby_hatchling_critic.md)) → **`v17.0` Seamless Intellisaurus Nested 2-Stage Muscular Neck + Museum-Grade Skull + Gate 5B Mass-Moment Balance (`13/13` gates PASS, `0` collisions, `0.000000 mm` pushrod/tie-bar & 9-corner SVD drift, `|COM_x - hip_x| = 11.889 mm <= 18.0 mm`, `60/60` OPEN bores, strictly `UNTESTED`)**.
+- **Version:** `v18.1` (`worker_ralph/cad/build_trex_v18_1_apex_final.py`, `outputs/trex_v18_1_apex_final/`) | **Stage:** `04_test_print` | **Print Status:** **`UNTESTED`** *(never `SHIP` without physical P1S print logged in [`idea-to-print/07_track/TRACKER.md`](../idea-to-print/07_track/TRACKER.md))*
+- **Independent Critic Sign-Off #2:** **`92.0 / 100` — `READY_FOR_TEST_PRINT`** (`0` P0, `0` P1; [`critic_ralph/reviews/006_trex_v18_1_apex_final_critic.md`](../critic_ralph/reviews/006_trex_v18_1_apex_final_critic.md))
+- **Verified Telemetry Source:** [`outputs/trex_v18_1_apex_final/audit_v18_1.json`](../outputs/trex_v18_1_apex_final/audit_v18_1.json) (`product_studio/app/dfm_engine.py`, PLA, 3 walls, 15% infill, reloaded STLs)
+- **Self-Improving Loop History:** `v15.1` ([`93.5/100 PASS`](../critic_ralph/reviews/006_trex_v15_1_all6_servos_verified_critic.md)) → `v15.2` ([`91.5 FAIL` → rebuilt `0` P0/P1/P2](../critic_ralph/reviews/006_trex_v15_2_high_lift_curl_critic.md)) → `v16.0` (`12/12` gates PASS) → `v16.1` ([`006_v16_1_and_009c_baby_hatchling_critic.md`](../critic_ralph/reviews/006_v16_1_and_009c_baby_hatchling_critic.md)) → `v17.0` (`13/13` gates PASS) → `v18.0` ([`84.0/100 REVISE`](../critic_ralph/reviews/006_trex_v18_0_clean_organic_critic.md) — 2 P0, 4 P1, 1 P2 caught) → **`v18.1` Clean Organic Internal Spine (`Apex Final`: [`92.0 / 100 READY_FOR_TEST_PRINT`](../critic_ralph/reviews/006_trex_v18_1_apex_final_critic.md), ALL 7 Critic #1 findings resolved, `15/15` `.stl`/`.3mf` @ `100.0%` DFM, `0.000000 mm³` collision, `53/53` OPEN bores, strictly `UNTESTED`)**.
 
 ---
 
-## `v17.0` Seamless Intellisaurus Nested 2-Stage Neck + Museum-Grade Skull + Gate 5B COM Balance
+## `v18.1` Clean Organic Internal Spine (`Apex Final` — Critic #2 `92.0 / 100 READY_FOR_TEST_PRINT`)
+
+### Clean Organic Architecture & Spektrum DX8 6-Channel Map
+- **Hinge-Free 6-Segment Overlapping Organic Neck (`03_neck_pack.stl`):** `6` interlocking ball-and-socket cervical segments (`neck_seg_0..5`, `14.0 mm` pitch, `84.0 mm` total spine, **`0` exterior hinges/pushrods/tie-bars**) with flared overlapping dorsal & ventral scale collars (`+6.25 mm` to `+7.88 mm` collar overlap across all 5 junctions, `0.000000 mm³` 4-corner `±22° × ±16°` collision).
+- **Bell-Mouthed Internal Tendon Fairleads (`04b_neck_swivel_yoke`):** Bilateral internal fairleads `(66.0, ±18.0, 24.9) -> (103.5, ±7.2, 15.2) mm` independently raycast-verified at `Ø4.0+ mm` (`0` hits, `0.000 mm` solid PLA obstruction) across **`53 / 53` (`100.0%`) OPEN bores**.
+- **Coherent 11-Segment Tail Whip Wave (`11_tail_segments.stl`):** Exact **`-9.17°/segment`** progressive phase lag across `tail_seg_0..10` (`[96.9° -> 5.2°]`, **ZERO `180°` sign-inversion jump**) with a subtle natural dorsal arch (`Z_max = 243.81 -> 196.68 mm`).
+- **Muscular Shrouded Legs, Smooth Torso Tapers & Refined Skull:** Outer leg fairing shrouds cut lateral linkage protrusion by **`-62.2%` average** (`hip_crank +9.5 mm`, `upper_pushrod +4.7 mm`, `upper_para +2.1 mm`, `lower_para +5.1 mm`; neutral **`Y_total = 151.40 mm <= 165.0 mm`**). Smooth shoulder & caudal torso tapers (`237.21 mm` front / `240.65 mm` rear) + lower flank skirt + continuous lofted dorsal spine ridge + chiseled premaxilla snout & rear jaw cheek-flap (`19.515 mm` cranial roof wall above `MG90S`, `>= 2.0 mm` PASS).
+- **Spektrum DX8 6-Channel Independent Coaxial Servo Map (`v18.1`):**
+  - **CH1/CH2 (L/R Hips):** `2×` coaxial `DS3218MG` (`body [-22.0, ±21.8, -6.0]`, splines `[-12.0, ±24.0, -6.0]`, `0.0 mm` fore-aft gap) + `45°` concentric pelvis arcuate cam-slot feet (`R = 25.6125 mm`).
+  - **CH3 (Jaw Roar):** `1×` internal cranium `MG90S` (`0.0°..38.0°`, `0.000000 mm³` collision).
+  - **CH4 (Neck Yaw):** `1×` upright dual-shear `MG996R` at `X = +66.0 mm` (`±22.0°` bench; `±12.41°` Walk / `±15.885°` Run) with recessed `Z = +32.0 mm` flange shelf + bolt-on `04c_neck_thrust_strap` (`608ZZ`/M4).
+  - **CH5 (Neck Pitch):** `1×` central thorax `MG996R` tendon drum at `X = +15.0 mm` (`±16.0°` bench; `±1.432°` Walk / `±1.611°` Run) routed through `04b` bell-mouthed fairleads (`4/4` solid M2.5 bores `262.79–265.68 mm³`, `Gate 2D` `+Y` swept = `0.000000 mm³`).
+  - **CH6 (Tail Counter-Sway):** `1×` upright dual-shear `MG996R` at `X = -76.0 mm` (`±20.0°` bench; `±12.41°` Walk / `±15.389°` Run).
+- **1:1 CAD-to-Viewer Telemetry (`X-Trex-Pose-Telemetry`):** Exact 17-key servo telemetry verified via SVD rigid-transform recovery across 12 Walk + 12 Run phases (`<= 0.0043°` / `<= 0.000302 mm` error; `0.0000°` on extreme bench poses).
+
+### Verified `SPEC v005` Metrics (`outputs/trex_v18_1_apex_final/audit_v18_1.json`)
+- **Gate 1 (DFM):** **`15 / 15` `.stl` & `.3mf` plates @ `100.0%` DFM**, `55` watertight shells, `0` degenerate tris, `0` sealed voids, `0` floating parts, all **`≤ 232.54 mm`** (`safe_240_margin`), **`max_oh45 = 10.06% <= 12.0%`** (`08_tibia_metatarsus_pair.stl`), `min_component_bed = 161.1 mm²` (**recommend `5 mm` outer brim in Bambu Studio on `03_neck_pack.stl`**); neutral `Y_total = 151.40 mm`, posed envelope `738.3 × 176.4 × 261.8 mm` (`150,324` tris).
+- **Gate 2 / 2B / 2C / 2D (Cutters, LiPo, All 6 Servos & Swept Insertion):** **`0.0000 mm³`** across `7` negative cutters, `2S 1500mAh LiPo` (`69×35×18 mm` under `48.4°` gabled roof in `12_belly_tray.stl`), all 6 real servos + ears + horns, extreme yaw (`04b ±22°`, `tail_0 ±20°`), and `12`-step swept insertion (`neck_pitch +Y`, `neck_yaw +Z`, `tail_yaw +Z`).
+- **Gate 3 / 3B / 3C (Kinematics & 17-Pose Bench Sweep):** **`0.000000 mm³`** 8-phase Walk & Run collision (`0.000000 mm` linkage & `Gate 3B` arc-slot closure); **`0.000000 mm³`** across all **`17` extreme 6-servo bench poses**.
+- **Gate 4 / 4B (Through-Bores & Arc-Slot Walls):** **`53 / 53` (`100.0%`) OPEN bores** (incl. `04b` bell-mouthed fairleads `0` hits at `r <= 2.0 mm`); solid arc walls (`outer = 276.40 mm³`, `inner = 206.62 mm³`, `stops = 52.30 mm³`, `open_channel = 0.0000 mm³`).
+- **Gate 5 & Gate 5B (Gait, Live Sway Stability & Mass-Moment Balance):**
+  - **Walk (live sway active):** **`43.64 mm`** swing lift, `±42.0°` toe curl, `-12.0°..+45.0°` foot pitch, **`20 / 20` STABLE (`+13.93 mm` RC)**, `pelvis_x_p2p = 0.000000 mm`.
+  - **Run (live sway active):** **`48.08 mm`** swing lift, `±44.0°` toe curl, `-12.0°..+45.0°` foot pitch, **`20 / 20` STABLE (`+7.18 mm` RC)**, `pelvis_x_p2p = 0.000000 mm`.
+  - **Gate 5B (Mass-Moment COM Audit):** `hip_shaft_x = -12.0 mm`, anterior `53,645.31 g·mm` vs tail `40,274.48 g·mm` (`0.7508` ratio), **`|COM_x - hip_x| = 10.263 mm <= 18.0 mm` PASS**.
+- **Gate 6 (Mass Truth):** **`889.68 g`** polymer (`0.00 g` drift) + **`430.40 g`** RC hardware = **`1,320.08 g`** ready-to-walk · **`52.07 h`** total across `15` P1S `.stl` & `.3mf` plates.
+
+### 15-Plate `v18.1` P1S Print Table (`outputs/trex_v18_1_apex_final/`)
+| Plate File | Comps | BBox (`mm`) | Mass (`g`) | Time (`h`) | `OH45` | Min Bed (`mm²`) | Slicing Note |
+| :--- | :---: | :--- | ---: | ---: | ---: | ---: | :--- |
+| `trex_v18_1_00_coupon_varABC.stl` | 1 | `96.0 × 36.0 × 18.0` | `17.26` | `1.03` | `0.76%` | `3456.0` | Print first (varA/B/C) |
+| `trex_v18_1_01_skull_upper.stl` | 1 | `69.2 × 91.9 × 120.5` | `86.97` | `5.32` | `4.79%` | `2315.2` | Support-free |
+| `trex_v18_1_02_jaw_lower.stl` | 1 | `105.0 × 60.6 × 26.1` | `23.21` | `1.40` | `7.26%` | `2612.2` | Support-free |
+| `trex_v18_1_03_neck_pack.stl` | 6 | `75.9 × 149.8 × 88.9` | `97.77` | `5.79` | `5.10%` | `161.1` | **`5 mm` outer brim** |
+| `trex_v18_1_04_chassis_core.stl` *(04a+04b+04c)* | 3 | `232.5 × 122.0 × 83.5` | `221.51` | `12.65` | `6.33%` | `820.6` | Support-free |
+| `trex_v18_1_05_torso_clamshells_L_R.stl` | 2 | `232.5 × 49.8 × 144.0` | `94.33` | `5.82` | `3.80%` | `233.0` | Support-free |
+| `trex_v18_1_06_forearms_pair.stl` | 2 | `87.5 × 49.2 × 7.0` | `5.80` | `0.35` | `0.00%` | `605.6` | Support-free |
+| `trex_v18_1_07_thighs_pair.stl` | 2 | `137.3 × 89.6 × 23.2` | `57.46` | `3.29` | `6.02%` | `3641.8` | Support-free |
+| `trex_v18_1_08_tibia_metatarsus_pair.stl` | 4 | `111.4 × 139.6 × 23.0` | `29.58` | `1.74` | `10.06%` | `785.3` | Support-free |
+| `trex_v18_1_09_internal_linkages_plate.stl` | 13 | `186.9 × 151.9 × 5.0` | `25.67` | `1.45` | `0.00%` | `174.6` | Support-free |
+| `trex_v18_1_10_feet_pair.stl` | 4 | `134.6 × 134.2 × 35.0` | `52.54` | `3.06` | `4.02%` | `1155.4` | Support-free |
+| `trex_v18_1_11_tail_segments.stl` | 11 | `207.7 × 189.0 × 45.4` | `151.83` | `8.63` | `7.63%` | `238.7` | Support-free |
+| `trex_v18_1_12_belly_tray.stl` | 1 | `87.0 × 51.0 × 10.5` | `16.51` | `0.96` | `1.28%` | `2859.1` | Support-free |
+| `trex_v18_1_13_hip_drive_couplers.stl` | 2 | `46.8 × 18.4 × 9.0` | `3.48` | `0.23` | `2.69%` | `208.8` | 5 walls PLA+/PETG |
+| `trex_v18_1_14_hip_bearing_caps.stl` | 2 | `68.4 × 29.2 × 7.2` | `5.76` | `0.35` | `0.00%` | `410.7` | Support-free |
+| **TOTAL (`15 / 15` `.stl` & `.3mf`)** | **55** | **All `≤ 232.54 mm`** | **`889.68 g`** | **`52.07 h`** | **Max `10.06%`** | **Min `161.1`** | **`15/15` @ `100%` DFM** |
+
+---
+
+## Prior Baseline: `v17.0` Seamless Intellisaurus Nested 2-Stage Neck + Museum-Grade Skull + Gate 5B COM Balance
 
 ### Intellisaurus Nested 2-Stage Neck, Museum Skull & Spektrum DX8 V-Tail Mix
 - **Seamless Nested 2-Stage Muscular Neck:** **Stage 1** (`04b_neck_gimbal_yoke` Muscular Cervical Base Shroud + Cardan Gimbal: `yaw X = +66.0 mm, ±22°` & `pitch [96.5, 9.0] mm, ±16°`) + **Stage 2** (Thick `+22%` Overlapping Muscular Cervical Collars `neck_0..3` at `[5.5, ±38.8, 10.0] mm`) + **`2` Body-Side Hinges** (`[63.0, ±29.0, 9.0] mm`) + **`2` Head-Side Occipital Hinges** (`[-24.0, ±35.5, 32.0] mm` unscaled) + flush bilateral **`neck_pushrod_l/r`** (`58.8174 mm`) & **`head_tiebar_l/r`** (`67.4042 mm`) on `09_c07arex_linkages_plate` (`17` components, `0.00%` OH45) achieving **`0.000000 mm` closure & 9-corner SVD drift** across `±22°` yaw × `±16°` pitch.

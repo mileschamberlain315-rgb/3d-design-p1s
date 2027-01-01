@@ -2110,9 +2110,12 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     }
 
 
-_TREX_POSE_CACHE: Dict[str, bytes] = {}
+_TREX_POSE_CACHE: Dict[str, Any] = {}
 _TREX_POSE_CACHE_MAX = 144
 _TREX_POSE_SLOTS = 36
+
+_TREX_WALK_TELEM_CACHE: Dict[str, List[Dict[str, Any]]] = {}
+_TREX_WALK_TELEM_CACHE_MAX = 36
 
 _TREX_RAW_PARTS_LOCK = threading.Lock()
 _TREX_RAW_PARTS_CACHE: Dict[str, Any] = {}
@@ -2130,6 +2133,7 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
         if raw_parts is not None:
             return raw_parts
         _raw_fn_map = {
+            "v18.1": ("_build_v18_1_raw_parts", "DEFAULT_V18_1_PARAMS"),
             "v17.0": ("_build_v17_0_raw_parts", "DEFAULT_V17_0_PARAMS"),
             "v16.1": ("_build_v16_1_raw_parts", "DEFAULT_V16_1_PARAMS"),
             "v16.0": ("_build_v16_0_raw_parts", "DEFAULT_V16_0_PARAMS"),
@@ -2153,7 +2157,7 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
 
 
 def _normalize_trex_edition(edition: str) -> str:
-    ed = str(edition or "v17.0").strip().lower()
+    ed = str(edition or "v18.1").strip().lower()
     if ed in ("utahraptor", "utahraptor_v1_0", "raptor", "010"):
         return "utahraptor"
     if ed in ("allosaurus", "allosaurus_v1_0", "allo", "011"):
@@ -2164,12 +2168,82 @@ def _normalize_trex_edition(edition: str) -> str:
         return "compact_m1"
     if ed in ("micro_m2", "trex_micro_m2", "m2", "m2.1", "48pct"):
         return "micro_m2"
-    return "v17.0"
+    if ed in ("v18.1", "v18.0", "v17.0", "adult", "trex_walking_mech", ""):
+        return "v18.1"
+    return "v18.1"
+
+
+def _resolve_trex_pose_builder(ed_key: str):
+    """Resolve (pose_builder_fn, module, ver_tag) for any dinosaur edition."""
+    import importlib
+    import sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[2]
+    cad_dir = repo_root / "worker_ralph" / "cad"
+    for p_str in (str(repo_root), str(cad_dir)):
+        if p_str not in sys.path:
+            sys.path.insert(0, p_str)
+
+    if ed_key == "utahraptor":
+        _candidates = [
+            ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_assembled_at_phase", "utahraptor"),
+        ]
+    elif ed_key == "allosaurus":
+        _candidates = [
+            ("worker_ralph.cad.build_allosaurus_v1_0", "build_allosaurus_v1_0_assembled_at_phase", "allosaurus"),
+        ]
+    elif ed_key == "baby_hatchling":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_baby_hatchling", "build_trex_baby_hatchling_assembled_at_phase", "baby_hatchling"),
+        ]
+    elif ed_key == "compact_m1":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_compact_m1_65pct", "build_trex_compact_m1_assembled_at_phase", "compact_m1"),
+        ]
+    elif ed_key == "micro_m2":
+        _candidates = [
+            ("worker_ralph.cad.build_trex_micro_m2_48pct", "build_trex_micro_m2_assembled_at_phase", "micro_m2"),
+        ]
+    else:
+        _candidates = [
+            ("worker_ralph.cad.build_trex_v18_1_apex_final", "build_trex_v18_1_assembled_at_phase", "v18.1"),
+            ("worker_ralph.cad.build_trex_v17_0_intellisaurus_neck", "build_trex_v17_0_assembled_at_phase", "v17.0"),
+            ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_assembled_at_phase", "v16.1"),
+            ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_assembled_at_phase", "v16.0"),
+            ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_assembled_at_phase", "v15.2"),
+            ("worker_ralph.cad.build_trex_v15_1_all6_servos_verified", "build_trex_v15_1_assembled_at_phase", "v15.1"),
+            ("worker_ralph.cad.build_trex_v15_0_neck_swivel_muscle", "build_trex_v15_0_assembled_at_phase", "v15.0"),
+            ("worker_ralph.cad.build_trex_v14_1_real_foot45", "build_trex_v14_1_assembled_at_phase", "v14.1"),
+            ("worker_ralph.cad.build_trex_v14_0_foot45_steady", "build_trex_v14_0_assembled_at_phase", "v14.0"),
+            ("worker_ralph.cad.build_trex_v13_1_true_swivel", "build_trex_v13_1_assembled_at_phase", "v13.1"),
+            ("worker_ralph.cad.build_trex_v13_0_functional_swivel", "build_trex_v13_0_assembled_at_phase", "v13.0"),
+            ("worker_ralph.cad.build_trex_v12_1_real_arms", "build_trex_v12_1_assembled_at_phase", "v12.1"),
+            ("worker_ralph.cad.build_trex_v12_0_true_balance", "build_trex_v12_0_assembled_at_phase", "v12.0"),
+            ("worker_ralph.cad.build_trex_v11_1_thick_final", "build_trex_v11_1_assembled_at_phase", "v11.1"),
+            ("worker_ralph.cad.build_trex_v11_0_thick_apex", "build_trex_v11_0_assembled_at_phase", "v11.0"),
+            ("worker_ralph.cad.build_trex_v10_1_living_sculpted", "build_trex_v10_1_assembled_at_phase", "v10.1"),
+            ("worker_ralph.cad.build_trex_v10_0_living_apex", "build_trex_v10_0_assembled_at_phase", "v10.0"),
+            ("worker_ralph.cad.build_trex_v9_2_pleo_apex", "build_trex_v9_2_assembled_at_phase", "v9.2"),
+            ("worker_ralph.cad.build_trex_v9_1_pleo_organic", "build_trex_v9_1_assembled_at_phase", "v9.1"),
+            ("worker_ralph.cad.build_trex_v9_0_pleo_shrouded", "build_trex_v9_0_assembled_at_phase", "v9.0"),
+            ("worker_ralph.cad.build_trex_v8_3_museum_fluid", "build_trex_v8_3_assembled_at_phase", "v8.3"),
+            ("worker_ralph.cad.build_trex_v8_2_sculpted_fluid", "build_trex_v8_2_assembled_at_phase", "v8.2"),
+            ("worker_ralph.cad.build_trex_v8_1_proportions_fluid", "build_trex_v8_1_assembled_at_phase", "v8.1"),
+            ("worker_ralph.cad.build_trex_v8_c07arex_leg", "build_trex_v8_assembled_at_phase", "v8.0"),
+        ]
+    for _mod_name, _fn_name, _tag in _candidates:
+        try:
+            _mod = importlib.import_module(_mod_name)
+            return getattr(_mod, _fn_name), _mod, _tag
+        except Exception:
+            continue
+    return None, None, ed_key
 
 
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v17.0"):
-    """Return binary STL bytes for an exact posed Walking Dinosaur frame (36-slot LRU-cached, Walk/Run, 6-dino roster)."""
+def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v18.1"):
+    """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, Walk/Run, 6-dino roster)."""
     from fastapi.responses import Response
     import inspect, io, sys
     from pathlib import Path
@@ -2210,6 +2284,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         ]
     else:
         _candidates = [
+            ("worker_ralph.cad.build_trex_v18_1_apex_final", "build_trex_v18_1_assembled_at_phase", "v18.1"),
             ("worker_ralph.cad.build_trex_v17_0_intellisaurus_neck", "build_trex_v17_0_assembled_at_phase", "v17.0"),
             ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_assembled_at_phase", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_assembled_at_phase", "v16.0"),
@@ -2250,12 +2325,20 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     sc = round(max(0.3, min(2.0, float(scale))), 3)
     cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc}"
     if cache_key in _TREX_POSE_CACHE:
-        return Response(content=_TREX_POSE_CACHE[cache_key], media_type="application/octet-stream")
+        cached_raw, cached_telem = _TREX_POSE_CACHE[cache_key]
+        return Response(
+            content=cached_raw,
+            media_type="application/octet-stream",
+            headers={
+                "X-Trex-Pose-Telemetry": cached_telem,
+                "Access-Control-Expose-Headers": "X-Trex-Pose-Telemetry",
+            },
+        )
 
     raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
     _sig_params = inspect.signature(_pose_builder).parameters
     _kwargs: Dict[str, Any] = {"phase": slot / float(_TREX_POSE_SLOTS), "scale": sc}
-    if "gait_mode" in _sig_params or ver_tag in ("utahraptor", "allosaurus", "baby_hatchling", "compact_m1", "micro_m2", "v17.0", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if "gait_mode" in _sig_params or ver_tag in ("utahraptor", "allosaurus", "baby_hatchling", "compact_m1", "micro_m2", "v18.1", "v17.0", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         _kwargs["gait_mode"] = gait_mode
     if raw_parts is not None and "raw_cache" in _sig_params:
         _kwargs["raw_cache"] = raw_parts
@@ -2263,13 +2346,75 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
+    telem_dict = res.get("telemetry") or {}
+    telemetry_json = json.dumps(telem_dict, separators=(",", ":"))
     if len(_TREX_POSE_CACHE) >= _TREX_POSE_CACHE_MAX:
         _TREX_POSE_CACHE.pop(next(iter(_TREX_POSE_CACHE)))
-    _TREX_POSE_CACHE[cache_key] = raw
-    return Response(content=raw, media_type="application/octet-stream")
+    _TREX_POSE_CACHE[cache_key] = (raw, telemetry_json)
+    return Response(
+        content=raw,
+        media_type="application/octet-stream",
+        headers={
+            "X-Trex-Pose-Telemetry": telemetry_json,
+            "Access-Control-Expose-Headers": "X-Trex-Pose-Telemetry",
+        },
+    )
 
 
-_TREX_SERVO_TEST_CACHE: Dict[str, bytes] = {}
+@app.get("/api/trex_walk_telemetry")
+def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.1", frames: int = 36):
+    """Return exact 1:1 CAD gait telemetry for all N frames of a Walk/Run cycle across all 6 dinosaurs."""
+    import inspect
+
+    gait_mode = "run" if str(mode or "walk").strip().lower() == "run" else "walk"
+    ed_key = _normalize_trex_edition(edition)
+    n_frames = max(1, min(120, int(frames)))
+
+    _pose_builder, _pose_mod, ver_tag = _resolve_trex_pose_builder(ed_key)
+    if _pose_builder is None:
+        raise HTTPException(status_code=500, detail=f"No T-Rex pose builder module available for edition={ed_key}")
+
+    t_cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{n_frames}"
+    if t_cache_key in _TREX_WALK_TELEM_CACHE:
+        return {
+            "edition": ed_key,
+            "mode": gait_mode,
+            "frames": _TREX_WALK_TELEM_CACHE[t_cache_key],
+        }
+
+    raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
+    _sig_params = inspect.signature(_pose_builder).parameters
+    telem_frames: List[Dict[str, Any]] = []
+    for k in range(n_frames):
+        ph = k / float(n_frames)
+        # Fast-path reuse from _TREX_POSE_CACHE when frame aligns with 36-slot scale=1.0 cache
+        if n_frames == _TREX_POSE_SLOTS:
+            pk = f"{ed_key}:{ver_tag}:{gait_mode}:{k}:1.0"
+            if pk in _TREX_POSE_CACHE:
+                try:
+                    telem_frames.append(json.loads(_TREX_POSE_CACHE[pk][1]))
+                    continue
+                except Exception:
+                    pass
+        _kwargs: Dict[str, Any] = {"phase": ph, "scale": 1.0}
+        if "gait_mode" in _sig_params:
+            _kwargs["gait_mode"] = gait_mode
+        if raw_parts is not None and "raw_cache" in _sig_params:
+            _kwargs["raw_cache"] = raw_parts
+        res = _pose_builder(**_kwargs)
+        telem_frames.append(res.get("telemetry") or {})
+
+    if len(_TREX_WALK_TELEM_CACHE) >= _TREX_WALK_TELEM_CACHE_MAX:
+        _TREX_WALK_TELEM_CACHE.pop(next(iter(_TREX_WALK_TELEM_CACHE)))
+    _TREX_WALK_TELEM_CACHE[t_cache_key] = telem_frames
+    return {
+        "edition": ed_key,
+        "mode": gait_mode,
+        "frames": telem_frames,
+    }
+
+
+_TREX_SERVO_TEST_CACHE: Dict[str, Any] = {}
 _TREX_SERVO_TEST_CACHE_MAX = 96
 
 
@@ -2282,9 +2427,9 @@ def get_trex_servo_test_stl(
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
     scale: float = 1.0,
-    edition: str = "v17.0",
+    edition: str = "v18.1",
 ):
-    """Return binary STL bytes for an individual servo bench-test pose across v17.0, utahraptor, allosaurus, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
+    """Return binary STL bytes + exact 1:1 CAD telemetry header for an individual servo bench-test pose across v18.1, utahraptor, allosaurus, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
     from fastapi.responses import Response
     import importlib, io, sys
     from pathlib import Path
@@ -2321,6 +2466,7 @@ def get_trex_servo_test_stl(
         )
     else:
         _servo_candidates = (
+            ("worker_ralph.cad.build_trex_v18_1_apex_final", "build_trex_v18_1_servo_test", "v18.1"),
             ("worker_ralph.cad.build_trex_v17_0_intellisaurus_neck", "build_trex_v17_0_servo_test", "v17.0"),
             ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_servo_test", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_servo_test", "v16.0"),
@@ -2350,7 +2496,15 @@ def get_trex_servo_test_stl(
 
     cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{sc}"
     if cache_key in _TREX_SERVO_TEST_CACHE:
-        return Response(content=_TREX_SERVO_TEST_CACHE[cache_key], media_type="application/octet-stream")
+        cached_raw, cached_telem = _TREX_SERVO_TEST_CACHE[cache_key]
+        return Response(
+            content=cached_raw,
+            media_type="application/octet-stream",
+            headers={
+                "X-Trex-Pose-Telemetry": cached_telem,
+                "Access-Control-Expose-Headers": "X-Trex-Pose-Telemetry",
+            },
+        )
 
     raw_parts = _get_trex_raw_parts_cached(_mod, ed_key, ver_tag)
 
@@ -2389,10 +2543,19 @@ def get_trex_servo_test_stl(
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
+    telem_dict = res.get("telemetry") or {}
+    telemetry_json = json.dumps(telem_dict, separators=(",", ":"))
     if len(_TREX_SERVO_TEST_CACHE) >= _TREX_SERVO_TEST_CACHE_MAX:
         _TREX_SERVO_TEST_CACHE.pop(next(iter(_TREX_SERVO_TEST_CACHE)))
-    _TREX_SERVO_TEST_CACHE[cache_key] = raw
-    return Response(content=raw, media_type="application/octet-stream")
+    _TREX_SERVO_TEST_CACHE[cache_key] = (raw, telemetry_json)
+    return Response(
+        content=raw,
+        media_type="application/octet-stream",
+        headers={
+            "X-Trex-Pose-Telemetry": telemetry_json,
+            "Access-Control-Expose-Headers": "X-Trex-Pose-Telemetry",
+        },
+    )
 
 
 if __name__ == "__main__":

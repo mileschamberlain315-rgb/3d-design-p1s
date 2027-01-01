@@ -46,7 +46,7 @@
     if (mode === "trex_baby_hatchling") return "baby_hatchling";
     if (mode === "trex_compact_m1") return "compact_m1";
     if (mode === "trex_micro_m2") return "micro_m2";
-    return "v17.0";
+    return "v18.1";
   }
 
   const WALK_FRAME_COUNT = 36;
@@ -68,6 +68,7 @@
     walkFrameMode: null,
     walkFrameEdition: null,
     walkFrames: [],
+    walkFrameTelemetry: [],
     walkFrameScale: null,
     origGeometry: null,
     walkMesh: null,
@@ -533,6 +534,7 @@
       if (g && typeof g.dispose === "function") g.dispose();
     });
     addonState.walkFrames = [];
+    addonState.walkFrameTelemetry = [];
     addonState.walkFrameScale = null;
     addonState.walkFrameMode = null;
     addonState.walkFrameEdition = null;
@@ -592,9 +594,21 @@
         btn.textContent = `${activeMode === "run" ? "Run" : "Walk"} ${k + 1}/${WALK_FRAME_COUNT}…`;
         const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}&mode=${activeMode}&edition=${activeEdition}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const tHdr = resp.headers && typeof resp.headers.get === "function"
+          ? resp.headers.get("X-Trex-Pose-Telemetry")
+          : null;
+        let parsedTelem = null;
+        if (tHdr) {
+          try {
+            parsedTelem = JSON.parse(tHdr);
+          } catch (_) {
+            parsedTelem = null;
+          }
+        }
         const buf = await resp.arrayBuffer();
         if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
         addonState.walkFrames[k] = parseBinaryStlToBufferGeo(THREE, buf);
+        addonState.walkFrameTelemetry[k] = parsedTelem;
       }
       addonState.walkFrameScale = activeScale;
       addonState.walkFrameMode = activeMode;
@@ -626,7 +640,11 @@
         const frameIdx = addonState.walkIdx % walkTotalFrames;
         const geo = addonState.walkFrames[frameIdx];
         addonState.walkIdx = (addonState.walkIdx + 1) % walkTotalFrames;
-        updateAnimatedServos(frameIdx / walkTotalFrames, addonState.walkMode);
+        updateAnimatedServos(
+          frameIdx / walkTotalFrames,
+          addonState.walkMode,
+          addonState.walkFrameTelemetry[frameIdx] || null
+        );
         if (geo && addonState.walkMesh) {
           addonState.walkMesh.geometry = geo;
           syncActiveMeshSkin(addonState.walkMesh);
@@ -1398,6 +1416,74 @@
   }
 
   const SERVO_BENCH_DEFS_BY_EDITION = {
+    "v18.1": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "DS3218MG",
+        torque: "20 kg·cm",
+        drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Left Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "DS3218MG",
+        torque: "20 kg·cm",
+        drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Right Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw (Internal Spine)",
+        model: "MG996R Coaxial",
+        torque: "11 kg·cm",
+        drives: "Concealed Chest Coaxial Horn → 04b Swivel Yoke → 6-Seg Organic Internal Spine",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "neck_pitch",
+        label: "Neck Pitch (Internal Tendon)",
+        model: "MG996R Thorax",
+        torque: "11 kg·cm",
+        drives: "Concealed Thorax Tendon Drum → Bell-Mouthed 04b Fairleads → 6-Seg Organic Spine",
+        min: -16,
+        max: 16,
+        neutral: 0,
+        color: "#a78bfa",
+      },
+      {
+        id: "jaw",
+        label: "Jaw Bite",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Skull Micro Horn → Metallic Jaw Pushrod → Lower Jaw Pivot Crank",
+        min: 0,
+        max: 38,
+        neutral: 14,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Tail Whip-Wave",
+        model: "MG996R",
+        torque: "11 kg·cm",
+        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → 11-Seg Arched Tail",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
     "v17.0": [
       {
         id: "l_hip",
@@ -1798,6 +1884,12 @@
   };
 
   const EDITION_META = {
+    "v18.1": {
+      badge: "v18.1 (Clean Organic Internal Spine)",
+      servoCount: 6,
+      howItWorks:
+        "<strong>How It Works (Adult Apex v18.1 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>Concealed Internal MG996R Neck Yaw (+66mm) &amp; Pitch (+15mm)</strong> driving a <strong>Hinge-Free 6-Seg Organic Internal Spine</strong> via bell-mouthed 04b fairleads · MG90S Jaw Pushrod · MG996R 11-Seg Whip-Wave Tail · Gate 5B COM +10.26 mm",
+    },
     "v17.0": {
       badge: "v17.0 (Reworked Neck & Skull)",
       servoCount: 6,
@@ -1838,7 +1930,7 @@
 
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
-    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v17.0"];
+    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.1"];
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
@@ -1961,6 +2053,10 @@
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
     const activeEdition = getTrexEdition(addonState.lastBuild);
+    const buildParams = (addonState.lastBuild && addonState.lastBuild.parameters) || {};
+    const isCleanInternalSpine =
+      activeEdition === "v18.1" || buildParams.neck_style === "clean_internal_spine";
+    addonState.servoRig.neckStyle = isCleanInternalSpine ? "clean_internal_spine" : "bilateral_pushrods";
     const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0);
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
@@ -2034,10 +2130,13 @@
     hardwarePivot.add(neckSwivelPivot);
     addonState.neckSwivelPivot = neckSwivelPivot;
 
-    // Central 2-DOF Cardan Universal Joint (metallic cross-pin gimbal) visually mounted right at the neck base
-    const cardanJoint = buildCardanUniversalJoint(THREE);
-    cardanJoint.scale.setScalar(partScale);
-    neckSwivelPivot.add(cardanJoint);
+    // Central 2-DOF Cardan Universal Joint (metallic cross-pin gimbal) only on exterior bilateral-pushrod editions;
+    // v18.1 clean_internal_spine uses concealed internal coaxial yaw + pitch chest servos (zero exterior hinges/pushrods).
+    if (!isCleanInternalSpine) {
+      const cardanJoint = buildCardanUniversalJoint(THREE);
+      cardanJoint.scale.setScalar(partScale);
+      neckSwivelPivot.add(cardanJoint);
+    }
 
     const neckPitchLocalPos = new THREE.Vector3(0, 0, 0);
     const neckPitchPivot = new THREE.Group();
@@ -2061,6 +2160,71 @@
       anchorObj.position.copy(posVec).sub(localOrigin);
       parentObj.add(anchorObj);
       addonState.hardwareLabelAnchors.push({ key, title, color, pos: posVec.clone(), anchorObj });
+    };
+
+    // Mount clean concealed internal coaxial Neck Yaw + Pitch servos inside the chest for v18.1 (`clean_internal_spine`)
+    let internalNeckYawMounted = false;
+    let internalNeckPitchMounted = false;
+    const mountCleanInternalNeckServo = (sid, srcPosThree, labelText) => {
+      const localBase = srcPosThree ? srcPosThree.clone().sub(pivotPos) : neckCadLocal.clone();
+      if (sid === "neck_pitch") {
+        if (internalNeckPitchMounted) return;
+        internalNeckPitchMounted = true;
+        const pitchServo = buildMG996RServo(THREE, { redHorn: true });
+        pitchServo.scale.setScalar(partScale);
+        // CAD +Y tendon drum axis -> Three -Z axis (rotateX(-PI/2))
+        pitchServo.rotation.x = -Math.PI / 2;
+        pitchServo.position.copy(localBase);
+        hardwarePivot.add(pitchServo);
+        addonState.servoRig.groups.neck_pitch = pitchServo;
+        if (pitchServo.userData && pitchServo.userData.neckHorn) {
+          addonState.servoRig.neckPitchHorn = pitchServo.userData.neckHorn;
+        }
+        const pitchArr = buildServoHighlightArrow(
+          THREE,
+          new THREE.Vector3(localBase.x, localBase.y + 8.0 * partScale, localBase.z - 16.0 * partScale),
+          new THREE.Vector3(0.85, 0.52, 0),
+          52 * partScale,
+          0xa78bfa
+        );
+        hardwarePivot.add(pitchArr);
+        addonState.servoRig.arrows.neck_pitch = pitchArr;
+        pushAnchor(
+          "neck_pitch_internal_servo",
+          labelText || "Concealed Internal MG996R Neck Pitch (Thorax Tendon)",
+          "#a78bfa",
+          pivotPos.clone().add(new THREE.Vector3(localBase.x, localBase.y + 18.0 * partScale, localBase.z)),
+          hardwarePivot
+        );
+      } else {
+        if (internalNeckYawMounted) return;
+        internalNeckYawMounted = true;
+        const yawServo = buildMG996RServo(THREE, { redHorn: true });
+        yawServo.scale.setScalar(partScale);
+        // CAD +Z coaxial swivel axis -> Three +Y upright axis
+        yawServo.position.set(localBase.x - 10.0 * partScale, localBase.y, localBase.z);
+        hardwarePivot.add(yawServo);
+        addonState.servoRig.groups.neck_yaw = yawServo;
+        if (yawServo.userData && yawServo.userData.neckHorn) {
+          addonState.servoRig.neckYawHorn = yawServo.userData.neckHorn;
+        }
+        const yawArr = buildServoHighlightArrow(
+          THREE,
+          new THREE.Vector3(localBase.x, localBase.y + 26.0 * partScale, localBase.z),
+          new THREE.Vector3(0.95, 0.20, 0),
+          54 * partScale,
+          0xf97316
+        );
+        hardwarePivot.add(yawArr);
+        addonState.servoRig.arrows.neck_yaw = yawArr;
+        pushAnchor(
+          "neck_yaw_internal_servo",
+          labelText || "Concealed Coaxial MG996R Neck Yaw (Clean Internal Spine)",
+          "#f97316",
+          pivotPos.clone().add(new THREE.Vector3(localBase.x, localBase.y + 28.0 * partScale, localBase.z)),
+          hardwarePivot
+        );
+      }
     };
 
     // Mount Bilateral 2-Axis Neck Servos (L-Neck on +Y CAD / -Z Three.js, R-Neck on -Y CAD / +Z Three.js)
@@ -2261,7 +2425,12 @@
         servoId === "neck_r" ||
         lowerName.includes("neck")
       ) {
-        mountBilateralNeckSystem(p);
+        if (isCleanInternalSpine) {
+          const isPitch = servoId === "neck_pitch" || lowerName.includes("pitch");
+          mountCleanInternalNeckServo(isPitch ? "neck_pitch" : "neck_yaw", p, name);
+        } else {
+          mountBilateralNeckSystem(p);
+        }
         return;
       } else if (servoId === "tail_yaw" || lowerName.includes("tail")) {
         hasTailYaw = true;
@@ -2369,8 +2538,12 @@
       targetParent.add(part);
     });
 
-    // Guarantee bilateral 2-axis neck system is present on ALL 3 editions, and Tail Sway on full-size & Compact M1
-    if (!bilateralNeckMounted) {
+    // Guarantee neck servos are present on ALL editions (concealed internal spine on v18.1, bilateral on companions),
+    // and Tail Sway on all editions except Micro M2
+    if (isCleanInternalSpine) {
+      if (!internalNeckYawMounted) mountCleanInternalNeckServo("neck_yaw", null);
+      if (!internalNeckPitchMounted) mountCleanInternalNeckServo("neck_pitch", null);
+    } else if (!bilateralNeckMounted) {
       mountBilateralNeckSystem(null);
     }
     if (!hasTailYaw && activeEdition !== "micro_m2") {
@@ -2390,9 +2563,15 @@
     const tailYawDeg = Number(angles.tail_yaw ?? 0);
 
     // REAL DIFFERENTIAL V-TAIL / ELEVON MIXING FOR BILATERAL 2-AXIS NECK SERVOS:
-    //   Left pulls & Right pushes when Neck Yaw swivels; BOTH pull/push together when Neck Pitch tilts!
-    const lNeckDeg = neckPitchDeg + neckYawDeg;
-    const rNeckDeg = neckPitchDeg - neckYawDeg;
+    // Use exact CAD telemetry l_neck_servo_deg / r_neck_servo_deg when supplied, else analytical mixing.
+    const lNeckDeg =
+      angles.l_neck_servo_deg !== undefined && angles.l_neck_servo_deg !== null
+        ? Number(angles.l_neck_servo_deg)
+        : (neckPitchDeg + neckYawDeg);
+    const rNeckDeg =
+      angles.r_neck_servo_deg !== undefined && angles.r_neck_servo_deg !== null
+        ? Number(angles.r_neck_servo_deg)
+        : (neckPitchDeg - neckYawDeg);
 
     const pivot = addonState.hardwarePivot;
     const basePos = addonState.hardwarePivotBasePos;
@@ -2411,12 +2590,18 @@
     }
 
     const rig = addonState.servoRig;
+    const isCleanSpineRig = Boolean(rig && rig.neckStyle === "clean_internal_spine");
     if (rig) {
       // STRICT 1-DOF ROTARY SERVO RULE: Every servo horn spins PURELY around its own local spline axis (rotation.y)!
       if (rig.hipHornL) rig.hipHornL.rotation.y = -lHipDeg * DEG2RAD;
       if (rig.hipHornR) rig.hipHornR.rotation.y = rHipDeg * DEG2RAD;
-      if (rig.neckHornL) rig.neckHornL.rotation.y = lNeckDeg * DEG2RAD;
-      if (rig.neckHornR) rig.neckHornR.rotation.y = -rNeckDeg * DEG2RAD;
+      if (isCleanSpineRig) {
+        if (rig.neckYawHorn) rig.neckYawHorn.rotation.y = neckYawDeg * DEG2RAD;
+        if (rig.neckPitchHorn) rig.neckPitchHorn.rotation.y = neckPitchDeg * DEG2RAD;
+      } else {
+        if (rig.neckHornL) rig.neckHornL.rotation.y = lNeckDeg * DEG2RAD;
+        if (rig.neckHornR) rig.neckHornR.rotation.y = -rNeckDeg * DEG2RAD;
+      }
       const jawRad = (jawDeg - 14.0) * 1.15 * DEG2RAD;
       if (Array.isArray(rig.jawHorns) && rig.jawHorns.length > 0) {
         rig.jawHorns.forEach((jh) => {
@@ -2468,7 +2653,9 @@
     const fmtSigned = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}°`;
     const hipsEl = document.getElementById("ps-fb-telem-hips");
     if (hipsEl) {
-      hipsEl.textContent = `L-Hip: ${fmtSigned(lHipDeg)} | R-Hip: ${fmtSigned(rHipDeg)} | L-Neck: ${fmtSigned(lNeckDeg)} | R-Neck: ${fmtSigned(rNeckDeg)}`;
+      hipsEl.textContent = isCleanSpineRig
+        ? `L-Hip: ${fmtSigned(lHipDeg)} | R-Hip: ${fmtSigned(rHipDeg)} | Neck Yaw: ${fmtSigned(neckYawDeg)}`
+        : `L-Hip: ${fmtSigned(lHipDeg)} | R-Hip: ${fmtSigned(rHipDeg)} | L-Neck: ${fmtSigned(lNeckDeg)} | R-Neck: ${fmtSigned(rNeckDeg)}`;
     }
     const auxEl = document.getElementById("ps-fb-telem-aux");
     if (auxEl) {
@@ -2476,7 +2663,7 @@
     }
   }
 
-  function updateAnimatedServos(phase01, mode) {
+  function updateAnimatedServos(phase01, mode, telemetry) {
     const phase = (((Number(phase01) || 0) % 1) + 1) % 1;
     const activeMode = (mode || addonState.walkMode || "walk") === "run" ? "run" : "walk";
     const isRun = activeMode === "run";
@@ -2484,24 +2671,26 @@
 
     const DEG2RAD = Math.PI / 180;
     const twoPiPhase = 2.0 * Math.PI * phase;
+    const hasTelem = Boolean(telemetry && typeof telemetry === "object" && telemetry.l_hip_deg !== undefined);
 
-    // 1:1 EXACT CAD GAIT PHASE EQUATIONS (locked directly to displayed STL frame phase):
-    const hipLDeg = -24.0 * Math.sin(twoPiPhase);
-    const hipRDeg = -24.0 * Math.sin(2.0 * Math.PI * (phase + 0.5));
-    const neckYawDeg = (isRun ? 15.0 : 12.0) * Math.sin(twoPiPhase + 0.15);
-    const neckPitchDeg = (isRun ? 4.5 : 3.0) * Math.cos(4.0 * Math.PI * phase);
-    const jawCycleDeg = 14.0 + 5.0 * (0.5 + 0.5 * Math.sin(twoPiPhase));
-    const tailDeg = -(isRun ? 14.0 : 10.0) * Math.sin(twoPiPhase + 0.15);
+    // 1:1 EXACT CAD TELEMETRY SYNC (0.00 deg / 0.00 mm drift during Walk 3D / Run 3D),
+    // with analytical fallback when scrubbing sliders or running offline Demo All Servos.
+    const hipLDeg = hasTelem ? Number(telemetry.l_hip_deg) : (-24.0 * Math.sin(twoPiPhase));
+    const hipRDeg = hasTelem ? Number(telemetry.r_hip_deg) : (-24.0 * Math.sin(2.0 * Math.PI * (phase + 0.5)));
+    const neckYawDeg = hasTelem ? Number(telemetry.neck_yaw_deg) : ((isRun ? 15.0 : 12.0) * Math.sin(twoPiPhase + 0.15));
+    const neckPitchDeg = hasTelem ? Number(telemetry.neck_pitch_deg) : ((isRun ? 4.5 : 3.0) * Math.cos(4.0 * Math.PI * phase));
+    const jawCycleDeg = hasTelem ? Number(telemetry.jaw_deg) : (14.0 + 5.0 * (0.5 + 0.5 * Math.sin(twoPiPhase)));
+    const tailDeg = hasTelem ? Number(telemetry.tail_yaw_deg) : (-(isRun ? 14.0 : 10.0) * Math.sin(twoPiPhase + 0.15));
+    const heaveMm = hasTelem ? Number(telemetry.body_heave_mm) : (-2.2 * Math.cos(4.0 * Math.PI * phase));
+    const pitchDeg = hasTelem ? Number(telemetry.body_pitch_deg) : 0.0;
+    const rollDeg = hasTelem ? Number(telemetry.body_roll_deg) : (-5.0 * Math.cos(twoPiPhase));
 
-    // LOCK hardwarePivot.position.x and .z to ZERO drift (CAD pelvis_x_p2p = 0.000000 mm),
-    // applying ONLY the exact subtle vertical heave (±2.2 mm at 4π·phase) and gentle roll (±5° at 2π·phase).
+    // Apply exact CAD heaveMm, rollDeg, AND pitchDeg to hardwarePivot (1:1 tracking with 0.00 deg / 0.00 mm drift)
     const pivot = addonState.hardwarePivot;
     const basePos = addonState.hardwarePivotBasePos;
     if (pivot && basePos) {
       const hwScale = addonState.hardwareScale || 1.0;
       if (addonState.walking3D) {
-        const heaveMm = -2.2 * Math.cos(4.0 * Math.PI * phase);
-        const rollDeg = -5.0 * Math.cos(twoPiPhase);
         pivot.position.set(
           basePos.x,
           basePos.y + heaveMm * hwScale,
@@ -2510,7 +2699,7 @@
         pivot.rotation.set(
           rollDeg * DEG2RAD,
           0,
-          0
+          -pitchDeg * DEG2RAD
         );
       } else {
         pivot.position.copy(basePos);
@@ -2518,20 +2707,24 @@
       }
     }
 
-    const activeNeck = Boolean(addonState.walking3D || addonState.servoDemoActive);
-    applyServoRigAngles(
-      {
-        l_hip: hipLDeg,
-        r_hip: hipRDeg,
-        neck_yaw: activeNeck ? neckYawDeg : 0,
-        neck_pitch: activeNeck ? neckPitchDeg : 0,
-        jaw: jawCycleDeg,
-        tail_yaw: tailDeg,
-      },
-      Boolean(addonState.walking3D)
-    );
+    const activeNeck = Boolean(hasTelem || addonState.walking3D || addonState.servoDemoActive);
+    const rigAngles = {
+      l_hip: hipLDeg,
+      r_hip: hipRDeg,
+      neck_yaw: activeNeck ? neckYawDeg : 0,
+      neck_pitch: activeNeck ? neckPitchDeg : 0,
+      jaw: jawCycleDeg,
+      tail_yaw: tailDeg,
+    };
+    if (hasTelem && telemetry.l_neck_servo_deg !== undefined && telemetry.l_neck_servo_deg !== null) {
+      rigAngles.l_neck_servo_deg = Number(telemetry.l_neck_servo_deg);
+    }
+    if (hasTelem && telemetry.r_neck_servo_deg !== undefined && telemetry.r_neck_servo_deg !== null) {
+      rigAngles.r_neck_servo_deg = Number(telemetry.r_neck_servo_deg);
+    }
+    applyServoRigAngles(rigAngles, Boolean(addonState.walking3D));
 
-    return { hipLDeg, hipRDeg, neckYawDeg, neckPitchDeg, jawCycleDeg, tailDeg };
+    return { hipLDeg, hipRDeg, neckYawDeg, neckPitchDeg, jawCycleDeg, tailDeg, heaveMm, pitchDeg, rollDeg };
   }
 
   function updateServoBenchRowUI(servoId, valDeg) {
@@ -2855,7 +3048,7 @@
   function renderServoBenchForEdition(legendCard) {
     if (!legendCard) return;
     const ed = getTrexEdition(addonState.lastBuild);
-    const meta = EDITION_META[ed] || EDITION_META["v17.0"];
+    const meta = EDITION_META[ed] || EDITION_META["v18.1"];
     const defs = getActiveServoBenchDefs();
 
     const hdrBadge = legendCard.querySelector("#ps-fb-edition-title");
@@ -2941,7 +3134,7 @@
 
       legendCard.innerHTML = `
         <div class="ps-fb-legend-hdr">
-          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v17.0</span>
+          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v18.1</span>
           <div class="ps-fb-hdr-actions">
             <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive Servo Test Bench drawer">🎛️ Bench</button>
             <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep active 3D servo horns">▶ Demo</button>
@@ -3858,12 +4051,16 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v17_0_preview.png";
-      bpImg.alt = "Adult Apex T-Rex v17.0 (Reworked Neck & Skull) Preview";
-      if (bpName) bpName.textContent = "trex_v17_0_preview.png";
-      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v17.0 (Reworked Neck & Skull · 859.37 g PLA + 430.4 g RC · 15/15 Plates · 60/60 OPEN · Gate 5B COM +11.89 mm · UNTESTED)";
+      bpImg.src = "/uploads/trex_v18_1_preview.png";
+      bpImg.alt = "Adult Apex T-Rex v18.1 (Clean Organic Internal Spine) Preview";
+      if (bpName) bpName.textContent = "trex_v18_1_preview.png";
+      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v18.1 (Clean Organic Internal Spine · 889.68 g PLA + 430.4 g RC · 15/15 Plates · 53/53 OPEN · Gate 5B COM +10.26 mm · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v17_0_preview") || o.value.includes("trex_v16_1_preview") || o.value.includes("trex_v16_0_preview"));
+        const opts = Array.from(imgSelect.options);
+        const match =
+          opts.find((o) => o.value.includes("trex_v18_1_preview")) ||
+          opts.find((o) => o.value.includes("trex_v17_0_preview")) ||
+          opts.find((o) => o.value.includes("trex_v16_1_preview"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "utahraptor_v1_0") {

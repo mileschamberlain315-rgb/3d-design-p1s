@@ -128,9 +128,9 @@ NECK_YAW_X_M1 = 51.0
 NECK_PITCH_X_M1 = 67.5
 NECK_PITCH_Z_M1 = 6.0
 NECK_YAW_WALK_AMP_DEG = 13.0
-NECK_YAW_RUN_AMP_DEG = 17.0
-NECK_PITCH_WALK_AMP_DEG = 4.0
-NECK_PITCH_RUN_AMP_DEG = 6.0
+NECK_YAW_RUN_AMP_DEG = 16.0
+NECK_PITCH_WALK_AMP_DEG = 3.5
+NECK_PITCH_RUN_AMP_DEG = 5.0
 
 # L-Neck (+Y) & R-Neck (-Y) MG90S Micro Servos (body 12.2 x 28.5 x 22.8, ears 12.2 x 2.5 x 32.5)
 # Output splines point outward (+Y / -Y) with 3.0 mm solid center spine web (Y=[-1.5, +1.5])
@@ -296,9 +296,9 @@ DEFAULT_COMPACT_M1_PARAMS: Dict[str, Any] = {
     "gait_mode": "walk",
     "gait_phase": 0.08,
     "duty_factor": 0.65,
-    "neck_yaw_deg": 0.0,
-    "neck_pitch_deg": 0.0,
-    "tail_yaw_deg": 0.0,
+    "neck_yaw_deg": None,
+    "neck_pitch_deg": None,
+    "tail_yaw_deg": None,
     "toe_curl_deg": None,
 }
 
@@ -2231,6 +2231,9 @@ def _pose_compact_m1_from_state(
     posed["jaw"] = xf(raw["jaw"], T_jaw)
 
     t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_YAW_X_M1, 0.0, TAIL_YAW_Z_M1])
+    ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
+    use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
+    tail_wave_amp = 15.0 if is_run else 12.0
     for i, tseg in enumerate(raw["tail_segs"]):
         f = i / max(1, tail_n - 1)
         seg_l = 15.2 - f * 3.8
@@ -2241,7 +2244,10 @@ def _pose_compact_m1_from_state(
             posed[f"tail_{i}"] = xf(tseg, t_T)
             t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
         else:
-            sway_i = 0.08 * tail_yaw_deg * (1.0 + 0.5 * f)
+            if use_tail_wave:
+                sway_i = -tail_wave_amp * (0.08 * (1.0 + 0.5 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.70 * f)
+            else:
+                sway_i = 0.08 * tail_yaw_deg * (1.0 + 0.5 * f)
             droop_i = -0.60 - 0.14 * f
             R_t = np.eye(4)
             R_t[:3, :3] = Rotation.from_euler("yz", [droop_i, sway_i], degrees=True).as_matrix()
@@ -2333,6 +2339,26 @@ def _pose_compact_m1_from_state(
     tail0_z = float(posed["tail_0"].centroid[2]) - min_ground_z
     tail_end_z = float(posed[f"tail_{tail_n - 1}"].centroid[2]) - min_ground_z
 
+    telemetry = {
+        "l_hip_deg": float(round(float(leg_kin["l"][0]), 3)),
+        "r_hip_deg": float(round(float(leg_kin["r"][0]), 3)),
+        "neck_yaw_deg": float(round(float(neck_yaw_deg), 3)),
+        "neck_pitch_deg": float(round(float(neck_pitch_deg), 3)),
+        "l_neck_servo_deg": float(round(float(l_neck_servo_deg), 3)),
+        "r_neck_servo_deg": float(round(float(r_neck_servo_deg), 3)),
+        "jaw_deg": float(round(float(jaw_deg), 3)),
+        "tail_yaw_deg": float(round(float(tail_yaw_deg), 3)),
+        "body_heave_mm": float(round(float(body_bob_z), 3)),
+        "body_pitch_deg": float(round(float(body_pitch_deg), 3)),
+        "body_roll_deg": float(round(float(body_roll_deg), 3)),
+        "l_ankle_deg": float(foot_pitches["l"]),
+        "r_ankle_deg": float(foot_pitches["r"]),
+        "l_toe_curl_deg": float(toe_curls["l"]),
+        "r_toe_curl_deg": float(toe_curls["r"]),
+        "neck_style": "bilateral_2axis",
+        "mode": str(gait_mode),
+    }
+
     meta = {
         "parameters": p,
         "gait_mode": gait_mode,
@@ -2365,6 +2391,7 @@ def _pose_compact_m1_from_state(
         "max_slot_radial_err_mm": float(max(slot_radial_errs)),
         "swing_lift_mm": round(swing_lift_mm, 2),
         "max_linkage_closure_err_mm": float(max(closure_errs)),
+        "telemetry": telemetry,
     }
     return posed, meta
 
@@ -2408,15 +2435,9 @@ def build_compact_m1_posed_parts(
         gait_neck_pitch = NECK_PITCH_WALK_AMP_DEG * math.sin(4.0 * math.pi * ph01 - 0.30)
         gait_tail_yaw = -12.0 * math.sin(2.0 * math.pi * ph01 + 0.10)
 
-    neck_yaw_deg = float(p.get("neck_yaw_deg", 0.0))
-    if "neck_yaw_deg" not in (params or {}):
-        neck_yaw_deg = gait_neck_yaw
-    neck_pitch_deg = float(p.get("neck_pitch_deg", 0.0))
-    if "neck_pitch_deg" not in (params or {}):
-        neck_pitch_deg = gait_neck_pitch
-    tail_yaw_deg = float(p.get("tail_yaw_deg", 0.0))
-    if "tail_yaw_deg" not in (params or {}):
-        tail_yaw_deg = gait_tail_yaw
+    neck_yaw_deg = gait_neck_yaw if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+    neck_pitch_deg = gait_neck_pitch if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+    tail_yaw_deg = gait_tail_yaw if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
 
     R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
     hip_local = np.array([HIP_SHAFT_X_M1, 0.0, HIP_SHAFT_Z_M1], dtype=np.float64)
@@ -2437,8 +2458,12 @@ def build_compact_m1_posed_parts(
         "r": round(arm_base + arm_amp * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
     }
 
-    base_jaw = float(p["jaw_open_deg"]) + (4.0 if is_run else 0.0)
-    jaw_deg = base_jaw + 2.5 * math.sin(4.0 * math.pi * ph01 - 1.5) + 0.8 * math.sin(2.0 * math.pi * ph01)
+    if p.get("jaw_deg", None) is not None:
+        jaw_deg = float(p["jaw_deg"])
+    elif params is not None and "jaw_open_deg" in params and params["jaw_open_deg"] != DEFAULT_COMPACT_M1_PARAMS["jaw_open_deg"]:
+        jaw_deg = float(params["jaw_open_deg"])
+    else:
+        jaw_deg = 10.0 + 6.0 * (0.5 + 0.5 * math.sin(2.0 * math.pi * ph01))
 
     return _pose_compact_m1_from_state(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
@@ -2525,6 +2550,7 @@ def build_trex_compact_m1_servo_test(
         "max_neck_pushrod_closure_err_mm": meta["max_neck_pushrod_closure_err_mm"],
         "l_horn_solved_deg": meta["l_horn_solved_deg"],
         "r_horn_solved_deg": meta["r_horn_solved_deg"],
+        "telemetry": meta["telemetry"],
         "hardware_masses": get_rc_hardware_masses_compact_m1(
             meta["body_T"], meta["T_skull"], bed_shift_mm, scale=scale,
             neck_pushrod_endpoints=meta["neck_pushrod_endpoints"],
@@ -2913,6 +2939,7 @@ def assemble_compact_m1_walker(
         "hip_height_mm": meta["hip_height_mm"],
         "tail_drop_mm": meta["tail_drop_mm"],
         "max_linkage_closure_err_mm": meta["max_linkage_closure_err_mm"],
+        "telemetry": meta["telemetry"],
         "biomech": TREX_BIOMECH_CONSTANTS,
         "drivetrain_status": DRIVETRAIN_BENCH_STATUS_COMPACT_M1,
     }

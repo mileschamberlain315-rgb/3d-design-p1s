@@ -198,9 +198,9 @@ Y_CAP_IN_M2 = 42.4
 Y_CAP_OUT_M2 = 45.2
 
 NECK_YAW_WALK_AMP_M2 = 11.5
-NECK_YAW_RUN_AMP_M2 = 15.5
-NECK_PITCH_WALK_AMP_M2 = 4.0
-NECK_PITCH_RUN_AMP_M2 = 6.0
+NECK_YAW_RUN_AMP_M2 = 14.0
+NECK_PITCH_WALK_AMP_M2 = 3.5
+NECK_PITCH_RUN_AMP_M2 = 5.0
 
 DEFAULT_MICRO_M2_PARAMS: Dict[str, Any] = {
     "gait_mode": "walk",
@@ -209,8 +209,9 @@ DEFAULT_MICRO_M2_PARAMS: Dict[str, Any] = {
     "leg_scale": 1.0,
     "foot_width_scale": 1.0,
     "jaw_open_deg": 14.0,
-    "neck_yaw_deg": 0.0,
-    "neck_pitch_deg": 0.0,
+    "neck_yaw_deg": None,
+    "neck_pitch_deg": None,
+    "tail_yaw_deg": None,
     "neck_segments": 3,
     "tail_segments": 7,
     "rib_count": 7,
@@ -2060,6 +2061,7 @@ def _pose_micro_m2_from_state(
     arm_pitches: Dict[str, float],
     gait_mode: str = "walk",
     neck_pitch_deg: float = 0.0,
+    tail_yaw_deg: float = 0.0,
 ) -> Tuple[Dict[str, trimesh.Trimesh], Dict[str, Any]]:
     ls = float(p["leg_scale"])
     neck_n = len(raw["neck_segs"])
@@ -2155,14 +2157,23 @@ def _pose_micro_m2_from_state(
     T_jaw = T_skull @ T_jaw_piv @ R_jaw @ trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
     posed["jaw"] = xf(raw["jaw"], T_jaw)
 
-    # Rigidly-mounted muscular counterbalancing tail (7 segments, gentle natural predatory droop)
+    # Passive harmonic counterbalancing tail sway (7 segments, gentle natural predatory droop + smooth S-wave)
     t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_ROOT_X_M2, 0.0, TAIL_ROOT_Z_M2])
+    ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
+    use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
+    tail_wave_amp = 15.0 if is_run else 12.0
     for i, tseg in enumerate(raw["tail_segs"]):
         f = i / max(1, tail_n - 1)
         seg_l = 17.5 - f * 4.8
         droop_i = -0.85 - 0.15 * f
+        if i == 0:
+            sway_i = 0.45 * tail_yaw_deg
+        elif use_tail_wave:
+            sway_i = -tail_wave_amp * (0.14 * (1.0 + 0.45 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.70 * f)
+        else:
+            sway_i = 0.14 * tail_yaw_deg * (1.0 + 0.45 * f)
         R_t = np.eye(4)
-        R_t[:3, :3] = Rotation.from_euler("y", droop_i, degrees=True).as_matrix()
+        R_t[:3, :3] = Rotation.from_euler("yz", [droop_i, sway_i], degrees=True).as_matrix()
         t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.4), 0.0, 0.0])
         posed[f"tail_{i}"] = xf(tseg, t_T)
         t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.4), 0.0, 0.0])
@@ -2250,6 +2261,28 @@ def _pose_micro_m2_from_state(
     sk_eul = Rotation.from_matrix(T_skull[:3, :3]).as_euler("xyz", degrees=True)
     hip_world_pt = body_T[:3, :3] @ np.array([HIP_SHAFT_X_M2, 0.0, HIP_SHAFT_Z_M2]) + body_T[:3, 3]
 
+    l_neck_servo_deg = float(neck_pitch_deg + neck_yaw_deg)
+    r_neck_servo_deg = float(neck_pitch_deg - neck_yaw_deg)
+    telemetry = {
+        "l_hip_deg": float(round(float(leg_kin["l"][0]), 3)),
+        "r_hip_deg": float(round(float(leg_kin["r"][0]), 3)),
+        "neck_yaw_deg": float(round(float(neck_yaw_deg), 3)),
+        "neck_pitch_deg": float(round(float(neck_pitch_deg), 3)),
+        "l_neck_servo_deg": float(round(float(l_neck_servo_deg), 3)),
+        "r_neck_servo_deg": float(round(float(r_neck_servo_deg), 3)),
+        "jaw_deg": float(round(float(jaw_deg), 3)),
+        "tail_yaw_deg": float(round(float(tail_yaw_deg), 3)),
+        "body_heave_mm": float(round(float(body_bob_z), 3)),
+        "body_pitch_deg": float(round(float(body_pitch_deg), 3)),
+        "body_roll_deg": float(round(float(body_roll_deg), 3)),
+        "l_ankle_deg": float(foot_pitches["l"]),
+        "r_ankle_deg": float(foot_pitches["r"]),
+        "l_toe_curl_deg": float(toe_curls["l"]),
+        "r_toe_curl_deg": float(toe_curls["r"]),
+        "neck_style": "bilateral_2axis",
+        "mode": str(gait_mode),
+    }
+
     meta = {
         "parameters": p,
         "gait_mode": gait_mode,
@@ -2260,11 +2293,12 @@ def _pose_micro_m2_from_state(
         "T_skull": T_skull,
         "neck_yaw_deg": round(neck_yaw_deg, 2),
         "neck_pitch_deg": round(neck_pitch_deg, 2),
-        "l_neck_mix_deg": round(neck_pitch_deg + neck_yaw_deg, 2),
-        "r_neck_mix_deg": round(neck_pitch_deg - neck_yaw_deg, 2),
+        "l_neck_mix_deg": round(l_neck_servo_deg, 2),
+        "r_neck_mix_deg": round(r_neck_servo_deg, 2),
         "neck_horn_angles_deg": neck_horn_angles,
         "max_neck_pushrod_err_mm": float(max(neck_pushrod_errs)),
         "jaw_deg": round(jaw_deg, 2),
+        "tail_yaw_deg": round(tail_yaw_deg, 2),
         "pelvis_hip_x_world_mm": round(float(hip_world_pt[0]), 6),
         "skull_world_yaw_deg": float(sk_eul[2]),
         "skull_world_pitch_deg": float(sk_eul[1]),
@@ -2275,6 +2309,7 @@ def _pose_micro_m2_from_state(
         "max_linkage_closure_err_mm": float(max(linkage_closure_errors_mm + neck_pushrod_errs)),
         "swing_lift_mm": round(swing_lift_mm, 2),
         "hip_height_mm": round(float(hip_world_pt[2]) - min_ground_z, 2),
+        "telemetry": telemetry,
     }
     return posed, meta
 
@@ -2304,6 +2339,7 @@ def build_micro_m2_posed_parts(
         body_roll_deg = 14.5 * sway
         gait_neck_yaw = NECK_YAW_RUN_AMP_M2 * math.sin(2.0 * math.pi * ph01 + 0.10)
         gait_neck_pitch = NECK_PITCH_RUN_AMP_M2 * math.sin(4.0 * math.pi * ph01 - 0.35)
+        gait_tail_yaw = -15.0 * math.sin(2.0 * math.pi * ph01 + 0.10)
     else:
         hip_z = 97.5 * ls
         base_pitch_deg = -1.0
@@ -2314,13 +2350,11 @@ def build_micro_m2_posed_parts(
         body_roll_deg = 12.6 * sway
         gait_neck_yaw = NECK_YAW_WALK_AMP_M2 * math.sin(2.0 * math.pi * ph01 + 0.10)
         gait_neck_pitch = NECK_PITCH_WALK_AMP_M2 * math.sin(4.0 * math.pi * ph01 - 0.35)
+        gait_tail_yaw = -12.0 * math.sin(2.0 * math.pi * ph01 + 0.10)
 
-    neck_yaw_deg = float(p.get("neck_yaw_deg", 0.0))
-    if "neck_yaw_deg" not in (params or {}):
-        neck_yaw_deg = gait_neck_yaw
-    neck_pitch_deg = float(p.get("neck_pitch_deg", 0.0))
-    if "neck_pitch_deg" not in (params or {}):
-        neck_pitch_deg = gait_neck_pitch
+    neck_yaw_deg = gait_neck_yaw if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+    neck_pitch_deg = gait_neck_pitch if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+    tail_yaw_deg = gait_tail_yaw if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
 
     R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
     hip_local = np.array([HIP_SHAFT_X_M2, 0.0, HIP_SHAFT_Z_M2], dtype=np.float64)
@@ -2339,12 +2373,17 @@ def build_micro_m2_posed_parts(
         "l": round(3.0 - arm_amp * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
         "r": round(3.0 + arm_amp * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
     }
-    jaw_deg = float(p["jaw_open_deg"]) + (4.0 if is_run else 0.0) + 2.0 * math.sin(4.0 * math.pi * ph01 - 1.5)
+    if p.get("jaw_deg", None) is not None:
+        jaw_deg = float(p["jaw_deg"])
+    elif params is not None and "jaw_open_deg" in params and params["jaw_open_deg"] != DEFAULT_MICRO_M2_PARAMS["jaw_open_deg"]:
+        jaw_deg = float(params["jaw_open_deg"])
+    else:
+        jaw_deg = 10.0 + 6.0 * (0.5 + 0.5 * math.sin(2.0 * math.pi * ph01))
 
     return _pose_micro_m2_from_state(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, jaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
-        neck_pitch_deg=neck_pitch_deg,
+        neck_pitch_deg=neck_pitch_deg, tail_yaw_deg=tail_yaw_deg,
     )
 
 
@@ -2427,6 +2466,7 @@ def build_trex_micro_m2_servo_test(
         "max_slot_radial_err_mm": meta["max_slot_radial_err_mm"],
         "max_linkage_closure_err_mm": meta["max_linkage_closure_err_mm"],
         "max_neck_pushrod_err_mm": meta["max_neck_pushrod_err_mm"],
+        "telemetry": meta["telemetry"],
         "hardware_masses": get_rc_hardware_masses_micro_m2(
             meta["body_T"], meta["T_skull"], bed_shift_mm, scale=scale, neck_collar_T=meta["neck_collar_T"],
         ),
@@ -2841,6 +2881,8 @@ def assemble_micro_m2_walker(
         "max_linkage_closure_err_mm": meta["max_linkage_closure_err_mm"],
         "swing_lift_mm": meta["swing_lift_mm"],
         "hip_height_mm": meta["hip_height_mm"],
+        "tail_yaw_deg": meta["tail_yaw_deg"],
+        "telemetry": meta["telemetry"],
         "biomech": TREX_BIOMECH_CONSTANTS,
         "drivetrain_status": DRIVETRAIN_BENCH_STATUS_MICRO_M2,
     }
