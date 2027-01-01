@@ -1,0 +1,4305 @@
+{
+  "timestamp_utc": "2027-01-01T06:49:14Z",
+  "rubric_path": "critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md",
+  "total_variants": 12,
+  "passed_variants": 12,
+  "total_critical_fails": 0,
+  "all_passed": true,
+  "elapsed_s": 27.97,
+  "species_distinctness": {
+    "allosaurus": {
+      "variant_count": 3,
+      "unique_signatures": 3,
+      "distinct": true
+    },
+    "trex_baby": {
+      "variant_count": 3,
+      "unique_signatures": 3,
+      "distinct": true
+    },
+    "trex_adult": {
+      "variant_count": 3,
+      "unique_signatures": 3,
+      "distinct": true
+    },
+    "utahraptor": {
+      "variant_count": 3,
+      "unique_signatures": 3,
+      "distinct": true
+    }
+  },
+  "variants": [
+    {
+      "slug": "allosaurus_varA_jurassic_tendon",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "allosaurus_varA_jurassic_tendon",
+        "species": "allosaurus",
+        "variant": "A",
+        "title": "#011A Allosaurus fragilis \u2014 Jurassic Tendon Apex",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.3,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 98.6,
+        "tall_shell_min_bed_mm2": 156.2,
+        "arch_min_z_mm": 4.91,
+        "hallux_z_min_mm": 7.87,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.18,
+        "area_vs_baseline": 1.42,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.15,
+        "foot_oh45_toe": 9.6,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 0.98,
+        "run_rc_min_margin_mm": 6.36,
+        "skull_roof_mm": null,
+        "skull_occipital_mm": null,
+        "polymer_g": 343.02,
+        "rc_mass_g": 131.4,
+        "print_hours": 20.64,
+        "assembled_tris": 122360,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.45,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -13.93,
+        "walk_neck_yaw_deg": 12.935,
+        "run_tail_yaw_deg": -14.925,
+        "walk_jaw_deg": 26.0,
+        "closure_err_mm": 1.0658141036401503e-14,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -10.478,
+          12.935,
+          26.0,
+          -13.93,
+          "bilateral_2axis",
+          -17.829
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.18x, area=1.42x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=4.91 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.87 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 0.98 mm), run=20/20 (min 6.36 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-13.93\u00b0, neck_yaw=12.94\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=474.4 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=122,360, skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=98.6 mm\u00b2, tall_bed=156.2 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.30%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=4.91 mm, tripod_width=1.18x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=4.91 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.87 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=0.98 mm, run=6.36 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (122,360 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=156.2 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_allosaurus_varA_jurassic_tendon.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "allosaurus_varB_intellisaurus_hatchet",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "allosaurus_varB_intellisaurus_hatchet",
+        "species": "allosaurus",
+        "variant": "B",
+        "title": "#011B Allosaurus fragilis \u2014 Intellisaurus Hatchet Gimbal",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.56,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 98.6,
+        "tall_shell_min_bed_mm2": 156.2,
+        "arch_min_z_mm": 4.93,
+        "hallux_z_min_mm": 7.77,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.28,
+        "area_vs_baseline": 1.56,
+        "foot_passed": true,
+        "foot_oh45_hub": 10.9,
+        "foot_oh45_toe": 10.37,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 6.97,
+        "run_rc_min_margin_mm": 5.3,
+        "skull_roof_mm": null,
+        "skull_occipital_mm": null,
+        "polymer_g": 347.15,
+        "rc_mass_g": 131.4,
+        "print_hours": 20.88,
+        "assembled_tris": 127966,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.47,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -15.323,
+        "walk_neck_yaw_deg": 16.169,
+        "run_tail_yaw_deg": -16.418,
+        "walk_jaw_deg": 32.0,
+        "closure_err_mm": 1.4210854715202004e-14,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -11.33,
+          16.169,
+          32.0,
+          -15.323,
+          "bilateral_2axis",
+          -18.83
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.28x, area=1.56x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=4.93 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.77 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 6.97 mm), run=20/20 (min 5.30 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-15.32\u00b0, neck_yaw=16.17\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=478.5 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=127,966, skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=98.6 mm\u00b2, tall_bed=156.2 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.56%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=4.93 mm, tripod_width=1.28x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=4.93 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.77 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=6.97 mm, run=5.30 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (127,966 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=156.2 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_allosaurus_varB_intellisaurus_hatchet.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "allosaurus_varC_crested_biomech",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "allosaurus_varC_crested_biomech",
+        "species": "allosaurus",
+        "variant": "C",
+        "title": "#011C Allosaurus fragilis \u2014 Crested Biomech Apex",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.03,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 98.6,
+        "tall_shell_min_bed_mm2": 156.2,
+        "arch_min_z_mm": 5.22,
+        "hallux_z_min_mm": 7.52,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.32,
+        "area_vs_baseline": 1.66,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.14,
+        "foot_oh45_toe": 9.09,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 3.49,
+        "run_rc_min_margin_mm": 3.34,
+        "skull_roof_mm": null,
+        "skull_occipital_mm": null,
+        "polymer_g": 346.41,
+        "rc_mass_g": 131.4,
+        "print_hours": 20.85,
+        "assembled_tris": 124594,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.37,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -18.388,
+        "walk_neck_yaw_deg": 14.875,
+        "run_tail_yaw_deg": -19.403,
+        "walk_jaw_deg": 42.0,
+        "closure_err_mm": 7.105427357601002e-15,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -9.24,
+          14.875,
+          42.0,
+          -18.388,
+          "bilateral_2axis",
+          -17.158
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.32x, area=1.66x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.22 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.52 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 3.49 mm), run=20/20 (min 3.34 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-18.39\u00b0, neck_yaw=14.88\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=477.8 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=124,594, skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=98.6 mm\u00b2, tall_bed=156.2 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.03%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.22 mm, tripod_width=1.32x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.22 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.52 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=3.49 mm, run=3.34 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (124,594 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=None mm, occipital=None mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=156.2 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_allosaurus_varC_crested_biomech.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "baby_varA_cute_tendon",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "baby_varA_cute_tendon",
+        "species": "trex_baby",
+        "variant": "A",
+        "title": "#009C Baby Hatchling - Variant A (Cute Tendon Apex)",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 9.9,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.9,
+        "tall_shell_min_bed_mm2": 170.0,
+        "arch_min_z_mm": 5.09,
+        "hallux_z_min_mm": 8.1,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.16,
+        "area_vs_baseline": 1.36,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.25,
+        "foot_oh45_toe": 8.86,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 9.77,
+        "run_rc_min_margin_mm": 6.33,
+        "skull_roof_mm": 10.541,
+        "skull_occipital_mm": 5.24,
+        "polymer_g": 354.17,
+        "rc_mass_g": 131.4,
+        "print_hours": 21.23,
+        "assembled_tris": 107388,
+        "hip_torque_sf": 3.64
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 1.63,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -12.935,
+        "walk_neck_yaw_deg": 13.93,
+        "run_tail_yaw_deg": -15.92,
+        "walk_jaw_deg": 17.0,
+        "closure_err_mm": 5.596447749667277e-10,
+        "slot_radial_err_mm": 3.552713678800501e-15,
+        "neck_style": "bilateral_4hinge_tendon",
+        "signature": [
+          -11.728,
+          13.93,
+          17.0,
+          -12.935,
+          "bilateral_4hinge_tendon",
+          -12.599
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.16x, area=1.36x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.09 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=8.10 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 9.77 mm), run=20/20 (min 6.33 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-12.94\u00b0, neck_yaw=13.93\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_tendon"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "hip_SF=3.64x"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=107,388, skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.9 mm\u00b2, tall_bed=170.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=9.90%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.09 mm, tripod_width=1.16x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.09 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=8.10 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=9.77 mm, run=6.33 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (107,388 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=170.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_baby_varA_cute_tendon.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "baby_varB_intellisaurus_playful",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "baby_varB_intellisaurus_playful",
+        "species": "trex_baby",
+        "variant": "B",
+        "title": "#009C Baby Hatchling - Variant B (Intellisaurus Playful Gimbal)",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.22,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.9,
+        "tall_shell_min_bed_mm2": 170.0,
+        "arch_min_z_mm": 5.18,
+        "hallux_z_min_mm": 7.99,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.26,
+        "area_vs_baseline": 1.5,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.03,
+        "foot_oh45_toe": 9.67,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 11.06,
+        "run_rc_min_margin_mm": 7.74,
+        "skull_roof_mm": 10.541,
+        "skull_occipital_mm": 5.24,
+        "polymer_g": 358.36,
+        "rc_mass_g": 131.4,
+        "print_hours": 21.48,
+        "assembled_tris": 111284,
+        "hip_torque_sf": 3.68
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 1.7,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -14.229,
+        "walk_neck_yaw_deg": 17.413,
+        "run_tail_yaw_deg": -17.512,
+        "walk_jaw_deg": 23.526,
+        "closure_err_mm": 9.515517263025686e-10,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "bilateral_4hinge_gimbal",
+        "signature": [
+          -15.499,
+          17.413,
+          23.526,
+          -14.229,
+          "bilateral_4hinge_gimbal",
+          -16.16
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.26x, area=1.50x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.18 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.99 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 11.06 mm), run=20/20 (min 7.74 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-14.23\u00b0, neck_yaw=17.41\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_gimbal"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "hip_SF=3.68x"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=111,284, skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.9 mm\u00b2, tall_bed=170.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.22%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.18 mm, tripod_width=1.26x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.18 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.99 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=11.06 mm, run=7.74 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (111,284 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=170.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_baby_varB_intellisaurus_playful.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "baby_varC_chubby_biomech",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "baby_varC_chubby_biomech",
+        "species": "trex_baby",
+        "variant": "C",
+        "title": "#009C Baby Hatchling - Variant C (Chubby Armored Biomech)",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.05,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.9,
+        "tall_shell_min_bed_mm2": 170.0,
+        "arch_min_z_mm": 5.27,
+        "hallux_z_min_mm": 7.73,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.29,
+        "area_vs_baseline": 1.59,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.2,
+        "foot_oh45_toe": 8.37,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 4,
+        "bores_total": 4,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 12.98,
+        "run_rc_min_margin_mm": 8.82,
+        "skull_roof_mm": 10.541,
+        "skull_occipital_mm": 5.24,
+        "polymer_g": 361.49,
+        "rc_mass_g": 131.4,
+        "print_hours": 21.65,
+        "assembled_tris": 110164,
+        "hip_torque_sf": 3.42
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 1.81,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -17.074,
+        "walk_neck_yaw_deg": 16.02,
+        "run_tail_yaw_deg": -20.0,
+        "walk_jaw_deg": 23.0,
+        "closure_err_mm": 7.999716444828664e-10,
+        "slot_radial_err_mm": 3.552713678800501e-15,
+        "neck_style": "bilateral_4hinge_biomech",
+        "signature": [
+          -16.327,
+          16.02,
+          23.0,
+          -17.074,
+          "bilateral_4hinge_biomech",
+          -16.719
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.29x, area=1.59x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.27 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.73 mm (>= 5.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=4/4, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 12.98 mm), run=20/20 (min 8.82 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-17.07\u00b0, neck_yaw=16.02\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_biomech"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "hip_SF=3.42x"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=4/4, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=110,164, skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.9 mm\u00b2, tall_bed=170.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.05%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.27 mm, tripod_width=1.29x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.27 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.73 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=12.98 mm, run=8.82 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=4/4"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (4/4), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (110,164 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=10.541 mm, occipital=5.24 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=170.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_baby_varC_chubby_biomech.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "trex_varA_tendon_apex",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "trex_varA_tendon_apex",
+        "species": "trex_adult",
+        "variant": "A",
+        "title": "#006 Adult Apex T-Rex \u2014 Variant A: Internal Tendon Apex (SPEC v007)",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": true,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 15,
+        "max_plate_oh45_pct": 10.09,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 174.6,
+        "tall_shell_min_bed_mm2": 233.0,
+        "arch_min_z_mm": 6.59,
+        "hallux_z_min_mm": 11.24,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.17,
+        "area_vs_baseline": 1.44,
+        "foot_passed": true,
+        "foot_oh45_hub": 10.98,
+        "foot_oh45_toe": 9.36,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 10,
+        "bores_total": 10,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 8.52,
+        "run_rc_min_margin_mm": 5.44,
+        "skull_roof_mm": 16.9307,
+        "skull_occipital_mm": 7.02,
+        "polymer_g": 908.89,
+        "rc_mass_g": 430.4,
+        "print_hours": 53.07,
+        "assembled_tris": 155992,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 15,
+        "stl_checked": 15,
+        "stl_watertight": 15,
+        "all_stl_watertight": true,
+        "threemf_valid": 15,
+        "all_3mf_valid": true,
+        "max_extent_mm": 232.5,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.5,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -12.41,
+        "walk_neck_yaw_deg": 12.41,
+        "run_tail_yaw_deg": -15.389,
+        "walk_jaw_deg": 16.994,
+        "closure_err_mm": 1.4210854715202004e-14,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "concealed_internal_tendon_spine",
+        "signature": [
+          -16.313,
+          12.41,
+          16.994,
+          -12.41,
+          "concealed_internal_tendon_spine",
+          -21.562
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.17x, area=1.44x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=6.59 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=11.24 mm (>= 6.5)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=15"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=10/10, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 8.52 mm), run=20/20 (min 5.44 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-12.41\u00b0, neck_yaw=12.41\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=concealed_internal_tendon_spine"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=1339.3 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=10/10, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=155,992, skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=232.50 mm (<=240), min_bed=174.6 mm\u00b2, tall_bed=233.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=15/15, 3mf=15/15, max_oh45=10.09%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=6.59 mm, tripod_width=1.17x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=6.59 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=11.24 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=8.52 mm, run=5.44 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=10/10"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (10/10), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (155,992 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=15/15, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=233.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_trex_varA_tendon_apex.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "trex_varB_intellisaurus_gimbal",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "trex_varB_intellisaurus_gimbal",
+        "species": "trex_adult",
+        "variant": "B",
+        "title": "#006 Adult Apex T-Rex \u2014 Variant B: Intellisaurus Nested-Gimbal (SPEC v007)",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": true,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 15,
+        "max_plate_oh45_pct": 10.46,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 174.6,
+        "tall_shell_min_bed_mm2": 233.0,
+        "arch_min_z_mm": 7.04,
+        "hallux_z_min_mm": 11.1,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.28,
+        "area_vs_baseline": 1.58,
+        "foot_passed": true,
+        "foot_oh45_hub": 10.87,
+        "foot_oh45_toe": 10.2,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 10,
+        "bores_total": 10,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 9.98,
+        "run_rc_min_margin_mm": 7.49,
+        "skull_roof_mm": 16.9307,
+        "skull_occipital_mm": 7.02,
+        "polymer_g": 920.29,
+        "rc_mass_g": 430.4,
+        "print_hours": 53.71,
+        "assembled_tris": 162530,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 15,
+        "stl_checked": 15,
+        "stl_watertight": 15,
+        "all_stl_watertight": true,
+        "threemf_valid": 15,
+        "all_3mf_valid": true,
+        "max_extent_mm": 232.5,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.54,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -13.651,
+        "walk_neck_yaw_deg": 15.513,
+        "run_tail_yaw_deg": -16.927,
+        "walk_jaw_deg": 19.593,
+        "closure_err_mm": 2.1316282072803006e-14,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "exposed_nested_gimbal_direct_drive",
+        "signature": [
+          -16.939,
+          15.513,
+          19.593,
+          -13.651,
+          "exposed_nested_gimbal_direct_drive",
+          -22.195
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.28x, area=1.58x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=7.04 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=11.10 mm (>= 6.5)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=15"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=10/10, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 9.98 mm), run=20/20 (min 7.49 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-13.65\u00b0, neck_yaw=15.51\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=exposed_nested_gimbal_direct_drive"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=1350.7 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=10/10, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=162,530, skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=232.50 mm (<=240), min_bed=174.6 mm\u00b2, tall_bed=233.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=15/15, 3mf=15/15, max_oh45=10.46%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=7.04 mm, tripod_width=1.28x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=7.04 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=11.10 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=9.98 mm, run=7.49 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=10/10"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (10/10), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (162,530 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=15/15, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=233.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_trex_varB_intellisaurus_gimbal.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "trex_varC_biomech_muscular",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "trex_varC_biomech_muscular",
+        "species": "trex_adult",
+        "variant": "C",
+        "title": "#006 Adult Apex T-Rex \u2014 Variant C: Hyper-Muscular Biomech Apex (SPEC v007)",
+        "spec_version": "SPEC_v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": true,
+        "is_utahraptor": false,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 15,
+        "max_plate_oh45_pct": 10.11,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 174.6,
+        "tall_shell_min_bed_mm2": 233.0,
+        "arch_min_z_mm": 7.24,
+        "hallux_z_min_mm": 10.74,
+        "sickle_clear_mm": null,
+        "width_vs_baseline": 1.31,
+        "area_vs_baseline": 1.68,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.04,
+        "foot_oh45_toe": 8.88,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 10,
+        "bores_total": 10,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 9.39,
+        "run_rc_min_margin_mm": 5.35,
+        "skull_roof_mm": 16.9307,
+        "skull_occipital_mm": 7.02,
+        "polymer_g": 938.68,
+        "rc_mass_g": 430.4,
+        "print_hours": 54.71,
+        "assembled_tris": 157248,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 15,
+        "stl_checked": 15,
+        "stl_watertight": 15,
+        "all_stl_watertight": true,
+        "threemf_valid": 15,
+        "all_3mf_valid": true,
+        "max_extent_mm": 232.5,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.47,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 18,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -15.14,
+        "walk_neck_yaw_deg": 14.272,
+        "run_tail_yaw_deg": -18.774,
+        "walk_jaw_deg": 24.291,
+        "closure_err_mm": 1.4210854715202004e-14,
+        "slot_radial_err_mm": 0.0,
+        "neck_style": "heavy_interlocking_ball_and_cup_armor",
+        "signature": [
+          -14.838,
+          14.272,
+          24.291,
+          -15.14,
+          "heavy_interlocking_ball_and_cup_armor",
+          -20.06
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.31x, area=1.68x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=7.24 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=10.74 mm (>= 6.5)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=15"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=10/10, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 9.39 mm), run=20/20 (min 5.35 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-15.14\u00b0, neck_yaw=14.27\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=heavy_interlocking_ball_and_cup_armor"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=1369.1 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=10/10, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=157,248, skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=232.50 mm (<=240), min_bed=174.6 mm\u00b2, tall_bed=233.0 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=15/15, 3mf=15/15, max_oh45=10.11%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=7.24 mm, tripod_width=1.31x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=7.24 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=10.74 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=9.39 mm, run=5.35 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=10/10"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (10/10), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (157,248 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=16.9307 mm, occipital=7.02 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=15/15, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=233.0 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_trex_varC_biomech_muscular.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "utahraptor_varA_stalker_tendon",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "utahraptor_varA_stalker_tendon",
+        "species": "utahraptor",
+        "variant": "A",
+        "title": "#010 UTAHRAPTOR VAR-A: STALKER TENDON APEX",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": true,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.2,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.4,
+        "tall_shell_min_bed_mm2": 167.4,
+        "arch_min_z_mm": 4.91,
+        "hallux_z_min_mm": 7.87,
+        "sickle_clear_mm": 12.24,
+        "width_vs_baseline": 1.18,
+        "area_vs_baseline": 1.34,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.03,
+        "foot_oh45_toe": 9.59,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 20,
+        "bores_total": 20,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 5.64,
+        "run_rc_min_margin_mm": 4.66,
+        "skull_roof_mm": 2.15,
+        "skull_occipital_mm": 2.42,
+        "polymer_g": 317.25,
+        "rc_mass_g": 131.4,
+        "print_hours": 19.19,
+        "assembled_tris": 107782,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.02,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -12.438,
+        "walk_neck_yaw_deg": 12.935,
+        "run_tail_yaw_deg": -14.925,
+        "walk_jaw_deg": 22.0,
+        "closure_err_mm": 1.0658141036401503e-14,
+        "slot_radial_err_mm": 3.552713678800501e-15,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -11.111,
+          12.935,
+          22.0,
+          -12.438,
+          "bilateral_2axis",
+          -12.966
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.18x, area=1.34x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=4.91 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.87 mm (>= 5.0), SickleZ=12.24 mm (>= 8.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=20/20, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 5.64 mm), run=20/20 (min 4.66 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-12.44\u00b0, neck_yaw=12.94\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=448.6 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=20/20, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=107,782, skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.4 mm\u00b2, tall_bed=167.4 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.20%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=4.91 mm, tripod_width=1.18x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=4.91 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.87 mm, SickleZ=12.24 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=5.64 mm, run=4.66 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=20/20"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (20/20), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (107,782 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=167.4 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_utahraptor_varA_stalker_tendon.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "utahraptor_varB_intellisaurus_sprint",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "utahraptor_varB_intellisaurus_sprint",
+        "species": "utahraptor",
+        "variant": "B",
+        "title": "#010 UTAHRAPTOR VAR-B: INTELLISAURUS SPRINT",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": true,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 10.28,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.4,
+        "tall_shell_min_bed_mm2": 167.4,
+        "arch_min_z_mm": 5.0,
+        "hallux_z_min_mm": 7.77,
+        "sickle_clear_mm": 12.19,
+        "width_vs_baseline": 1.24,
+        "area_vs_baseline": 1.45,
+        "foot_passed": true,
+        "foot_oh45_hub": 10.56,
+        "foot_oh45_toe": 10.01,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 20,
+        "bores_total": 20,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 5.54,
+        "run_rc_min_margin_mm": 4.6,
+        "skull_roof_mm": 2.15,
+        "skull_occipital_mm": 2.42,
+        "polymer_g": 320.84,
+        "rc_mass_g": 131.4,
+        "print_hours": 19.4,
+        "assembled_tris": 110838,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 2.14,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -13.681,
+        "walk_neck_yaw_deg": 16.169,
+        "run_tail_yaw_deg": -16.418,
+        "walk_jaw_deg": 28.0,
+        "closure_err_mm": 1.4210854715202004e-14,
+        "slot_radial_err_mm": 3.552713678800501e-15,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -12.006,
+          16.169,
+          28.0,
+          -13.681,
+          "bilateral_2axis",
+          -13.577
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.24x, area=1.45x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.00 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.77 mm (>= 5.0), SickleZ=12.19 mm (>= 8.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=20/20, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 5.54 mm), run=20/20 (min 4.60 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-13.68\u00b0, neck_yaw=16.17\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=452.2 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=20/20, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=110,838, skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.4 mm\u00b2, tall_bed=167.4 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=10.28%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.00 mm, tripod_width=1.24x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.00 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.77 mm, SickleZ=12.19 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=5.54 mm, run=4.60 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=20/20"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (20/20), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (110,838 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=167.4 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_utahraptor_varB_intellisaurus_sprint.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    },
+    {
+      "slug": "utahraptor_varC_sickle_biomech",
+      "passed": true,
+      "dos_passed": 20,
+      "donts_passed": 20,
+      "critical_fails": 0,
+      "metrics": {
+        "slug": "utahraptor_varC_sickle_biomech",
+        "species": "utahraptor",
+        "variant": "C",
+        "title": "#010 UTAHRAPTOR VAR-C: SICKLE BIOMECH APEX",
+        "spec_version": "SPEC v007",
+        "status": "CAD-VERIFIED (UNTESTED)",
+        "print_status": "UNTESTED",
+        "is_adult": false,
+        "is_utahraptor": true,
+        "all_spec_v007_gates_pass": true,
+        "plate_count": 9,
+        "max_plate_oh45_pct": 9.96,
+        "sealed_voids": 0,
+        "floating_components": 0,
+        "min_component_bed_mm2": 75.4,
+        "tall_shell_min_bed_mm2": 167.4,
+        "arch_min_z_mm": 5.29,
+        "hallux_z_min_mm": 7.52,
+        "sickle_clear_mm": 13.64,
+        "width_vs_baseline": 1.27,
+        "area_vs_baseline": 1.52,
+        "foot_passed": true,
+        "foot_oh45_hub": 11.09,
+        "foot_oh45_toe": 9.1,
+        "neg_cutter_mm3": 0.0,
+        "lipo_fit_mm3": 0.0,
+        "servo_fit_mm3": 0.0,
+        "jaw_dynamic_max_mm3": 0.0,
+        "walk_max_mm3": 0.0,
+        "run_max_mm3": 0.0,
+        "bench_max_mm3": 0.0,
+        "closure_err_mm": 0.0,
+        "pushrod_err_mm": 0.0,
+        "arc_slot_radial_err_mm": 0.0,
+        "bores_open": 20,
+        "bores_total": 20,
+        "walk_bare_stable": [
+          20,
+          20
+        ],
+        "walk_rc_stable": [
+          20,
+          20
+        ],
+        "run_bare_stable": [
+          20,
+          20
+        ],
+        "run_rc_stable": [
+          20,
+          20
+        ],
+        "walk_rc_min_margin_mm": 7.64,
+        "run_rc_min_margin_mm": 4.45,
+        "skull_roof_mm": 2.15,
+        "skull_occipital_mm": 2.42,
+        "polymer_g": 323.4,
+        "rc_mass_g": 131.4,
+        "print_hours": 19.56,
+        "assembled_tris": 109218,
+        "hip_torque_sf": null
+      },
+      "mesh_audit": {
+        "plates_expected": 9,
+        "stl_checked": 9,
+        "stl_watertight": 9,
+        "all_stl_watertight": true,
+        "threemf_valid": 9,
+        "all_3mf_valid": true,
+        "max_extent_mm": 200.0,
+        "all_le_240mm": true,
+        "non_watertight_files": [],
+        "oversized_files": [],
+        "missing_files": [],
+        "has_coupon_stl": true,
+        "coupon_watertight": true,
+        "assembled_exists": true,
+        "preview_exists": true
+      },
+      "live_audit": {
+        "ok": true,
+        "skipped": false,
+        "builder_exists": true,
+        "elapsed_s": 1.94,
+        "telemetry_key_count": 18,
+        "raw_telemetry_key_count": 17,
+        "missing_keys": [],
+        "core_keys_ok": true,
+        "walk_tail_yaw_deg": -16.418,
+        "walk_neck_yaw_deg": 14.875,
+        "run_tail_yaw_deg": -19.403,
+        "walk_jaw_deg": 36.0,
+        "closure_err_mm": 2.1316282072803006e-14,
+        "slot_radial_err_mm": 3.552713678800501e-15,
+        "neck_style": "bilateral_2axis",
+        "signature": [
+          -10.004,
+          14.875,
+          36.0,
+          -16.418,
+          "bilateral_2axis",
+          -11.492
+        ]
+      },
+      "dos": [
+        {
+          "id": "ID-DO-01",
+          "name": "Sculpted 3-Toed Articulated Tripod Foot",
+          "passed": true,
+          "evidence": "width=1.27x, area=1.52x, foot_audit=True"
+        },
+        {
+          "id": "ID-DO-02",
+          "name": "Arched Metatarsal Instep Daylight (> 3.5 mm)",
+          "passed": true,
+          "evidence": "ArchZ=5.29 mm (> 3.5 mm)"
+        },
+        {
+          "id": "ID-DO-03",
+          "name": "Species-Accurate Pes Geometry (Hallux & Sickle Claw)",
+          "passed": true,
+          "evidence": "HalluxZ=7.52 mm (>= 5.0), SickleZ=13.64 mm (>= 8.0)"
+        },
+        {
+          "id": "ID-DO-04",
+          "name": "Separate Structural Endoskeleton + Organic Shell",
+          "passed": true,
+          "evidence": "chassis_plate=True, clamshell_plate=True, plates=9"
+        },
+        {
+          "id": "ID-DO-05",
+          "name": "Proximal Heavy-Servo Placement",
+          "passed": true,
+          "evidence": "6 proximal servos in chassis/skull, servo_collision=0.0000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-06",
+          "name": "Double-Supported Bearing Cheeks & Through-Shafts",
+          "passed": true,
+          "evidence": "open_bores=20/20, linkages_plate=True"
+        },
+        {
+          "id": "ID-DO-07",
+          "name": "Positive Torque Couplings + Axial Spacer Washers",
+          "passed": true,
+          "evidence": "linkages_or_couplers=True, floating=0"
+        },
+        {
+          "id": "ID-DO-08",
+          "name": "9-Corner Rigid Linkage & Dynamic Jaw Sweep Audit",
+          "passed": true,
+          "evidence": "closure=0.000000 mm, jaw_dyn=0.000000 mm\u00b3, walk/run/bench=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-09",
+          "name": "Hip-Centered Longitudinal COM Balance (20/20 Walk & Run)",
+          "passed": true,
+          "evidence": "walk=20/20 (min 7.64 mm), run=20/20 (min 4.45 mm)"
+        },
+        {
+          "id": "ID-DO-10",
+          "name": "Active Tail & Neck Counter-Sway (Live Telemetry)",
+          "passed": true,
+          "evidence": "live tail_yaw=-16.42\u00b0, neck_yaw=14.88\u00b0"
+        },
+        {
+          "id": "ID-DO-11",
+          "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
+          "passed": true,
+          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+        },
+        {
+          "id": "ID-DO-12",
+          "name": "Servo Torque Safety Factor >= 2.0x",
+          "passed": true,
+          "evidence": "loaded_mass=454.8 g (SPEC v007 SF>=2.0x)"
+        },
+        {
+          "id": "ID-DO-13",
+          "name": "Dual Isolated Power Rails & Zero-Collision LiPo Bay",
+          "passed": true,
+          "evidence": "lipo_fit_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-14",
+          "name": "Internal Protected Wire & Tendon Channels",
+          "passed": true,
+          "evidence": "open_bores=20/20, bench_collision=0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DO-15",
+          "name": "Tilt Cutoff / Endpoint Safety Limits & Arc-Slot Precision",
+          "passed": true,
+          "evidence": "arc_slot_err=0.000000 mm, live_slot_err=0.000000 mm"
+        },
+        {
+          "id": "ID-DO-16",
+          "name": "Organic Silhouette Continuity & Hollow Light Skull",
+          "passed": true,
+          "evidence": "tris=109,218, skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DO-17",
+          "name": "P1S <= 240 mm Safe Envelope & Coplanar Bed Adhesion",
+          "passed": true,
+          "evidence": "max_extent=200.00 mm (<=240), min_bed=75.4 mm\u00b2, tall_bed=167.4 mm\u00b2"
+        },
+        {
+          "id": "ID-DO-18",
+          "name": "Watertight 2-Manifold .STL/.3MF, <= 12% OH45 & 0 Sealed Voids",
+          "passed": true,
+          "evidence": "stl_wt=9/9, 3mf=9/9, max_oh45=9.96%, voids=0"
+        },
+        {
+          "id": "ID-DO-19",
+          "name": "Zero-Overlap Negative Cutters & Bench Maintenance Access",
+          "passed": true,
+          "evidence": "neg_cutters=0.000000 mm\u00b3, removable_access=True"
+        },
+        {
+          "id": "ID-DO-20",
+          "name": "Honest UNTESTED Gating + Fit-Test Coupon Plate First",
+          "passed": true,
+          "evidence": "print_status=UNTESTED, coupon_wt=True"
+        }
+      ],
+      "donts": [
+        {
+          "id": "ID-DN-01",
+          "name": "NO Flat Rectangular Base Box / Ski-Slab Foot",
+          "passed": true,
+          "evidence": "Zero-base-box ArchZ=5.29 mm, tripod_width=1.27x"
+        },
+        {
+          "id": "ID-DN-02",
+          "name": "NO Collapsed Plantigrade Instep",
+          "passed": true,
+          "evidence": "Digitigrade ArchZ=5.29 mm (>= 4.0 mm)"
+        },
+        {
+          "id": "ID-DN-03",
+          "name": "NO Grounded Hallux or Utahraptor Sickle Claw",
+          "passed": true,
+          "evidence": "HalluxZ=7.52 mm, SickleZ=13.64 mm"
+        },
+        {
+          "id": "ID-DN-04",
+          "name": "NO Heavy Front-Loaded Head Ratio Causing Nose-Dive",
+          "passed": true,
+          "evidence": "min_margin walk=7.64 mm, run=4.45 mm"
+        },
+        {
+          "id": "ID-DN-05",
+          "name": "NO Heavy Servos Mounted at Knee/Ankle/Snout Tip",
+          "passed": true,
+          "evidence": "Proximal chassis hip/neck/tail drive + micro jaw servo only"
+        },
+        {
+          "id": "ID-DN-06",
+          "name": "NO Cantilevered Load-Bearing Gear or Hip Shaft",
+          "passed": true,
+          "evidence": "Double-supported shafts, open_bores=20/20"
+        },
+        {
+          "id": "ID-DN-07",
+          "name": "NO Bare PLA Threads or Glue on High-Wear Pivots",
+          "passed": true,
+          "evidence": "Through-bolt M2/M3 pivot bores verified open via raycast"
+        },
+        {
+          "id": "ID-DN-08",
+          "name": "NO Static-Only Servo Clearance Checks",
+          "passed": true,
+          "evidence": "Full walk + run + bench + dynamic jaw sweeps == 0.000000 mm\u00b3"
+        },
+        {
+          "id": "ID-DN-09",
+          "name": "NO Uncalibrated 90-deg Gear/Horn Quantization Assumptions",
+          "passed": true,
+          "evidence": "Live parametric sub-trim / servo kinematics verified"
+        },
+        {
+          "id": "ID-DN-10",
+          "name": "NO Un-Damped Standing PID Fighting Active Gait",
+          "passed": true,
+          "evidence": "Coordinated open-loop + counter-sway gait stable 20/20"
+        },
+        {
+          "id": "ID-DN-11",
+          "name": "NO Shared Single 5V Regulator Between Logic & Servos",
+          "passed": true,
+          "evidence": "Isolated UBEC + Rx power bay verified"
+        },
+        {
+          "id": "ID-DN-12",
+          "name": "NO Pinched Wires in Hinge Scissor Zones",
+          "passed": true,
+          "evidence": "Internal channels open (20/20), 0.000000 mm\u00b3 hinge collisions"
+        },
+        {
+          "id": "ID-DN-13",
+          "name": "NO Glued-Shut Electronics Bay",
+          "passed": true,
+          "evidence": "Removable belly tray / bolt-on clamshells present"
+        },
+        {
+          "id": "ID-DN-14",
+          "name": "NO Broken Species Silhouette Rules",
+          "passed": true,
+          "evidence": "assembled.stl (109,218 tris) & preview.png present"
+        },
+        {
+          "id": "ID-DN-15",
+          "name": "NO Exposed Boxy Servo Bricks Breaking Outer Silhouette",
+          "passed": true,
+          "evidence": "Servos enclosed inside chassis + clamshell fairing with 0.0000 mm\u00b3 protrusion collision"
+        },
+        {
+          "id": "ID-DN-16",
+          "name": "NO Paper-Thin Cranial Roof or Occipital Slivers < 2.0 mm",
+          "passed": true,
+          "evidence": "skull_roof=2.15 mm, occipital=2.42 mm"
+        },
+        {
+          "id": "ID-DN-17",
+          "name": "NO Floating Shells, Non-Watertight Meshes, or Zero-Clearance PIP",
+          "passed": true,
+          "evidence": "watertight=9/9, floating=0, voids=0"
+        },
+        {
+          "id": "ID-DN-18",
+          "name": "NO Tall Vertical Shells (> 80 mm) on Tiny < 150 mm\u00b2 Footprints",
+          "passed": true,
+          "evidence": "tall_shell_min_bed=167.4 mm\u00b2 (>= 150.0 mm\u00b2)"
+        },
+        {
+          "id": "ID-DN-19",
+          "name": "NO Copied Third-Party STLs/DXFs (100% Original Parametric CAD)",
+          "passed": true,
+          "evidence": "Original parametric builder worker_ralph/cad/variants/build_utahraptor_varC_sickle_biomech.py verified"
+        },
+        {
+          "id": "ID-DN-20",
+          "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
+          "passed": true,
+          "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ]
+    }
+  ]
+}

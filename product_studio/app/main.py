@@ -1459,10 +1459,10 @@ def save_checkpoint_endpoint(req: CheckpointSaveRequest):
     rec["checkpoint_count"] = ckpt_num
     ckpt_label = (req.checkpoint_name or req.label or "").strip() or f"Ckpt #{ckpt_num}"
 
-    from app.generators.product_studio import PRODUCT_MODES
+    from app.generators.product_studio import PRODUCT_MODES, canonicalize_product_mode
 
     last_build = state.get("last_build") or {}
-    gen_mode = str(params.get("generator_mode") or last_build.get("generator_mode") or "")
+    gen_mode = canonicalize_product_mode(str(params.get("generator_mode") or last_build.get("generator_mode") or ""))
     is_product = bool(last_build.get("is_product_mode")) or (gen_mode in PRODUCT_MODES)
 
     if is_product:

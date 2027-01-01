@@ -246,6 +246,13 @@ PRODUCT_MODES = {
     "custom_stl_studio",
 }
 
+PRODUCT_MODE_LOWER_MAP: Dict[str, str] = {m.lower(): m for m in PRODUCT_MODES}
+
+
+def canonicalize_product_mode(mode: str) -> str:
+    raw = str(mode or "").strip()
+    return PRODUCT_MODE_LOWER_MAP.get(raw.lower(), raw)
+
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
         {"id": "assembled", "label": "Adult Apex T-Rex v18.2 (Organic Sculpt Spine · 935.93 g PLA + 430.4 g RC · 15/15 100% DFM · 53/53 OPEN · Gate 5B COM +9.45 mm · UNTESTED)"},
@@ -380,7 +387,9 @@ def generate_product_model(
     Generate or load any non-ring 3D product mesh, apply parametric edits & optional
     auto-orientation, and attach live 3D rigid-body physics + Bambu Lab P1S DFM diagnostics!
     """
+    mode = canonicalize_product_mode(mode)
     p = dict(params or {})
+    p["generator_mode"] = mode
     plate_id = str(p.get("product_plate", "assembled") or "assembled")
     filament = str(p.get("filament_type", "pla") or "pla").lower()
     walls = max(2, min(8, int(p.get("walls_count", 3))))

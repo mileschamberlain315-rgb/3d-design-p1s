@@ -390,9 +390,11 @@ def generate_ring_from_image(
                 "gemstone_spec": hr_params.get("gemstone_spec"),
             }
 
-    from app.generators.product_studio import PRODUCT_MODES, generate_product_model
+    from app.generators.product_studio import PRODUCT_MODES, canonicalize_product_mode, generate_product_model
 
+    mode = canonicalize_product_mode(mode)
     if mode in PRODUCT_MODES:
+        p["generator_mode"] = mode
         custom_stl = None
         if p.get("custom_stl_path"):
             cand = Path(str(p["custom_stl_path"]))
