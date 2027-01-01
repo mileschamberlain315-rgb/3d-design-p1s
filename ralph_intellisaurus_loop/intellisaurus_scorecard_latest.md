@@ -1,8 +1,8 @@
 # Intellisaurus Ralph Critic Loop — Machine-Verified Scorecard
 
-- **Timestamp (UTC):** `2027-01-01T06:59:53Z`
+- **Timestamp (UTC):** `2027-01-01T07:13:04Z`
 - **Rubric Gate:** `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` (`ID-DO-01..20` & `ID-DN-01..20`)
-- **Overall Verdict:** **PASS** (`12/12` variants passed, `0` critical fails, elapsed `25.83s`)
+- **Overall Verdict:** **PASS** (`12/12` variants passed, `0` critical fails, elapsed `25.71s`)
 
 ## Executive Summary (All Audited Variants)
 

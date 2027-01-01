@@ -1,14 +1,14 @@
 {
   "version": "allosaurus_v2_0_organic_sculpt",
   "edition": "#011 Allosaurus fragilis v2.0 (Organic Sculpt Edition)",
-  "total_dfm_printed_grams": 342.54,
+  "total_dfm_printed_grams": 340.05,
   "rc_hardware_mass_g": 131.4,
   "assembled_bbox_mm": [
     512.9,
-    115.7,
+    117.9,
     189.9
   ],
-  "assembled_tris": 120146,
+  "assembled_tris": 121478,
   "plates": [
     {
       "file": "allosaurus_v1_0_00_coupon_varABC.stl",
@@ -197,22 +197,22 @@
       "file_3mf": "allosaurus_v1_0_07_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5616,
+      "tris": 6948,
       "bbox_mm": [
-        97.49,
-        91.93,
-        24.32
+        102.91,
+        107.28,
+        24.4
       ],
       "fits_220mm": true,
-      "volume_cm3": 30.24,
-      "dfm_printed_grams": 21.77,
-      "dfm_print_hours_p1s": 1.31,
+      "volume_cm3": 20.79,
+      "dfm_printed_grams": 19.28,
+      "dfm_print_hours_p1s": 1.17,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.28,
-      "oh60_pct": 1.88,
-      "bed_flat_mm2": 3219.1,
-      "min_component_bed_mm2": 546.0,
+      "oh45_pct": 10.8,
+      "oh60_pct": 5.34,
+      "bed_flat_mm2": 1415.1,
+      "min_component_bed_mm2": 159.5,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -370,10 +370,10 @@
       "sealed_voids": 0,
       "floating_components": 0,
       "exact_components": true,
-      "max_plate_oh45_pct": 7.6,
+      "max_plate_oh45_pct": 10.8,
       "assembled_bbox_mm": [
         512.9,
-        115.7,
+        117.9,
         189.9
       ]
     },
@@ -443,14 +443,14 @@
     "gate5_gait_and_stability": {
       "walk_bare_stable": "20/20",
       "walk_rc_131g_stable": "20/20",
-      "walk_rc_min_margin_mm": 7.58,
-      "walk_max_swing_lift_mm": 30.94,
+      "walk_rc_min_margin_mm": 7.52,
+      "walk_max_swing_lift_mm": 30.24,
       "run_bare_stable": "20/20",
       "run_rc_131g_stable": "20/20",
-      "run_rc_min_margin_mm": 5.68,
-      "run_max_swing_lift_mm": 33.27,
-      "mean_com_x_offset_from_hip_mm": 8.31,
-      "max_abs_com_x_offset_from_hip_mm": 8.89,
+      "run_rc_min_margin_mm": 5.17,
+      "run_max_swing_lift_mm": 32.55,
+      "mean_com_x_offset_from_hip_mm": 8.57,
+      "max_abs_com_x_offset_from_hip_mm": 9.03,
       "com_balance_pass": true,
       "pelvis_x_p2p_mm": {
         "walk": 0.0,
@@ -477,10 +477,19 @@
         ]
       }
     },
+    "gate5b_zero_base_foot": {
+      "arch_min_z_l_mm": 4.91,
+      "arch_min_z_r_mm": 5.76,
+      "hallux_z_min_l_mm": 7.87,
+      "hallux_z_min_r_mm": 7.87,
+      "support_width_mm": 57.3,
+      "support_area_mm2": 3374.2,
+      "pass": true
+    },
     "gate6_mass_sync": {
-      "total_polymer_mass_g": 342.54,
+      "total_polymer_mass_g": 340.05,
       "rc_hardware_mass_g": 131.4,
-      "total_loaded_mass_g": 473.94,
+      "total_loaded_mass_g": 471.45,
       "drift_g": 0.0
     }
   }

@@ -1,14 +1,14 @@
 {
   "version": "baby_hatchling_009c_v2_0_organic_sculpt",
   "edition": "#009C T-Rex Baby Hatchling v2.0 (Organic Sculpt Edition)",
-  "total_dfm_printed_grams": 358.74,
+  "total_dfm_printed_grams": 354.87,
   "rc_hardware_mass_g": 131.4,
   "assembled_bbox_mm": [
     418.6,
-    118.4,
+    122.8,
     194.3
   ],
-  "assembled_tris": 104292,
+  "assembled_tris": 105414,
   "plates": [
     {
       "file": "trex_baby_hatchling_00_coupon_varABC.stl",
@@ -197,22 +197,22 @@
       "file_3mf": "trex_baby_hatchling_07_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5704,
+      "tris": 6826,
       "bbox_mm": [
-        104.52,
-        106.88,
-        24.72
+        124.52,
+        110.39,
+        24.8
       ],
       "fits_220mm": true,
-      "volume_cm3": 40.02,
-      "dfm_printed_grams": 26.66,
-      "dfm_print_hours_p1s": 1.58,
+      "volume_cm3": 27.42,
+      "dfm_printed_grams": 22.79,
+      "dfm_print_hours_p1s": 1.37,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.13,
-      "oh60_pct": 1.74,
-      "bed_flat_mm2": 4071.3,
-      "min_component_bed_mm2": 765.2,
+      "oh45_pct": 10.16,
+      "oh60_pct": 4.9,
+      "bed_flat_mm2": 1888.6,
+      "min_component_bed_mm2": 166.4,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -354,7 +354,7 @@
       "sealed_voids": 0,
       "floating_components": 0,
       "exact_components": true,
-      "max_plate_oh45_pct": 9.82,
+      "max_plate_oh45_pct": 10.16,
       "tall_shell_beds": [
         {
           "file": "trex_baby_hatchling_01_skull_and_jaw.stl",
@@ -379,7 +379,7 @@
       "tall_shell_bed_150_pass": true,
       "assembled_bbox_mm": [
         418.6,
-        118.4,
+        122.8,
         194.3
       ]
     },
@@ -454,12 +454,12 @@
     "gate5_gait_and_stability": {
       "walk_bare_stable": "20/20",
       "walk_rc_131g_stable": "20/20",
-      "walk_rc_min_margin_mm": 16.24,
-      "walk_max_swing_lift_mm": 32.49,
+      "walk_rc_min_margin_mm": 20.27,
+      "walk_max_swing_lift_mm": 30.01,
       "run_bare_stable": "20/20",
       "run_rc_131g_stable": "20/20",
-      "run_rc_min_margin_mm": 11.27,
-      "run_max_swing_lift_mm": 33.5,
+      "run_rc_min_margin_mm": 10.04,
+      "run_max_swing_lift_mm": 32.38,
       "pelvis_x_p2p_mm": {
         "walk": 0.0,
         "run": 0.0
@@ -485,10 +485,19 @@
         ]
       }
     },
+    "gate5b_zero_base_foot": {
+      "arch_min_z_l_mm": 5.09,
+      "arch_min_z_r_mm": 5.09,
+      "hallux_z_min_l_mm": 8.1,
+      "hallux_z_min_r_mm": 8.1,
+      "support_width_mm": 57.7,
+      "support_area_mm2": 3981.9,
+      "pass": true
+    },
     "gate6_mass_sync": {
-      "total_polymer_mass_g": 358.74,
+      "total_polymer_mass_g": 354.87,
       "rc_hardware_mass_g": 131.4,
-      "total_loaded_mass_g": 490.14,
+      "total_loaded_mass_g": 486.27,
       "drift_g": 0.0
     }
   }

@@ -1,13 +1,13 @@
 {
   "version": "v18.2",
   "title": "Adult Apex Walking & Running T-Rex v18.2 \u2014 Organic Sculpt (Flared Tail Scale Collars, >=185mm2 Neck Bed, Refined 3-Toed Talons & Ankle)",
-  "elapsed_s": 23.71,
+  "elapsed_s": 21.93,
   "bbox_mm": [
     738.3,
-    177.1,
-    261.8
+    183.3,
+    262.3
   ],
-  "tris": 155348,
+  "tris": 154330,
   "telemetry_sample": {
     "l_hip_deg": -25.383,
     "r_hip_deg": 15.584,
@@ -447,21 +447,21 @@
       "file_3mf": "trex_v18_2_10_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 8216,
+      "tris": 7198,
       "bbox_mm": [
-        140.07,
-        136.16,
+        166.87,
+        143.68,
         35.0
       ],
-      "volume_cm3": 95.26,
-      "dfm_printed_grams": 52.36,
-      "dfm_print_hours_p1s": 3.05,
+      "volume_cm3": 66.85,
+      "dfm_printed_grams": 45.24,
+      "dfm_print_hours_p1s": 2.66,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 4.17,
-      "oh60_pct": 2.2,
-      "bed_flat_mm2": 6729.0,
-      "min_component_bed_mm2": 1160.6,
+      "oh45_pct": 10.45,
+      "oh60_pct": 5.46,
+      "bed_flat_mm2": 3148.6,
+      "min_component_bed_mm2": 331.1,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -625,7 +625,7 @@
       "floating_components": 0,
       "exact_component_counts": true,
       "min_component_bed_mm2": 174.6,
-      "max_plate_oh45_pct": 10.06,
+      "max_plate_oh45_pct": 10.45,
       "skull_roof_wall_over_mg90s_mm": 16.9307,
       "skull_occipital_wall_behind_mg90s_mm": 7.02,
       "skull_roof_wall_pass": true,
@@ -669,7 +669,7 @@
       ],
       "tall_shell_min_bed_mm2": 233.0,
       "tall_shell_bed_150_pass": true,
-      "assembled_lateral_width_y_mm": 151.4,
+      "assembled_lateral_width_y_mm": 159.6,
       "plate01_skull_oh45_pct": 4.48,
       "plate02_jaw_oh45_pct": 6.81,
       "plate03_neck6_oh45_pct": 5.21,
@@ -680,7 +680,7 @@
       "plate07_thighs_oh45_pct": 6.02,
       "plate08_tibia_meta_oh45_pct": 10.06,
       "plate09_linkages_components": 13,
-      "plate10_45deg_feet_oh45_pct": 4.17,
+      "plate10_45deg_feet_oh45_pct": 10.45,
       "plate11_tail11_oh45_pct": 8.02,
       "plate12_organic_belly_oh45_pct": 1.28,
       "plate13_couplers_oh45_pct": 2.69,
@@ -829,12 +829,12 @@
     "gate5_stability_and_kinematics": {
       "walk_bare_stable_phases": 20,
       "walk_rc_stable_phases": 20,
-      "walk_rc_min_margin_mm": 13.08,
+      "walk_rc_min_margin_mm": 12.62,
       "run_bare_stable_phases": 20,
       "run_rc_stable_phases": 20,
-      "run_rc_min_margin_mm": 6.35,
-      "walk_max_swing_lift_mm": 43.48,
-      "run_max_swing_lift_mm": 47.89,
+      "run_rc_min_margin_mm": 9.87,
+      "walk_max_swing_lift_mm": 42.74,
+      "run_max_swing_lift_mm": 47.0,
       "walk_pelvis_x_p2p_mm": 0.0,
       "run_pelvis_x_p2p_mm": 0.0,
       "walk_foot_pitch_range_deg": [
@@ -860,18 +860,27 @@
     },
     "gate5b_mass_moment_com_audit": {
       "hip_shaft_x_body_mm": -12.0,
-      "anterior_moment_g_mm": 55831.86,
-      "tail_moment_g_mm": 43126.18,
-      "net_moment_g_mm": 12705.69,
-      "moment_balance_ratio": 0.7724,
-      "com_x_offset_from_hip_mm": 9.42,
+      "anterior_moment_g_mm": 56350.36,
+      "tail_moment_g_mm": 42963.62,
+      "net_moment_g_mm": 13386.73,
+      "moment_balance_ratio": 0.7624,
+      "com_x_offset_from_hip_mm": 9.978,
       "limit_mm": 18.0,
       "pass": true
     },
+    "gate5c_zero_base_foot": {
+      "arch_min_z_l_mm": 6.59,
+      "arch_min_z_r_mm": 6.59,
+      "hallux_z_min_l_mm": 11.24,
+      "hallux_z_min_r_mm": 11.24,
+      "support_width_mm": 78.0,
+      "support_area_mm2": 7462.6,
+      "pass": true
+    },
     "gate6_mass_truth": {
-      "total_polymer_mass_g": 935.65,
+      "total_polymer_mass_g": 928.53,
       "rc_hardware_mass_g": 430.4,
-      "total_ready_to_walk_mass_g": 1366.05
+      "total_ready_to_walk_mass_g": 1358.93
     }
   }
 }

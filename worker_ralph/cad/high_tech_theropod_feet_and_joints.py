@@ -269,6 +269,10 @@ SPECIES_FOOT_CONFIGS: Dict[str, Dict[str, Any]] = {
         "m3_bore_r": 1.75,
         "hub_pin_xz": (9.5, 2.3),
         "toe_pin_xz": (27.5, 2.3),
+        "heel_med_y_pos": 35.0,
+        "heel_med_x_pos": -29.0,
+        "heel_lat_x_pos": -25.5,
+        "hallux_knuckle_x_mult": -31.0,
         "base_toe_iii_len": 37.5,
         "base_toe_ii_len": 28.8,
         "base_toe_iv_len": 27.8,
@@ -310,6 +314,10 @@ SPECIES_FOOT_CONFIGS: Dict[str, Dict[str, Any]] = {
         "m3_bore_r": 1.70,
         "hub_pin_xz": (7.2, 2.2),
         "toe_pin_xz": (20.2, 2.2),
+        "heel_med_y_pos": 29.0,
+        "heel_med_x_pos": -14.0,
+        "toe_ii_splay_extra": 10.0,
+        "toe_iv_splay_extra": -6.0,
         "base_toe_iii_len": 29.0,
         "base_toe_ii_len": 23.2,
         "base_toe_iv_len": 21.8,
@@ -351,12 +359,15 @@ SPECIES_FOOT_CONFIGS: Dict[str, Dict[str, Any]] = {
         "m3_bore_r": 1.70,
         "hub_pin_xz": (6.8, 2.1),
         "toe_pin_xz": (19.0, 2.1),
-        "base_toe_iii_len": 26.5,
+        "heel_med_y_pos": 31.5,
+        "heel_med_x_pos": -16.5,
+        "toe_iv_splay_extra": -6.0,
+        "base_toe_iii_len": 23.0,
         "base_toe_ii_len": 20.5,
-        "base_toe_iv_len": 21.5,
+        "base_toe_iv_len": 18.5,
         "base_toe_w": 11.2,
         "base_toe_h": 9.8,
-        "base_claw_len": 13.0,
+        "base_claw_len": 11.2,
         "base_claw_r": 2.8,
         "is_raptor_sickle": True,
         "baseline_support_width_mm": 44.0,
@@ -392,12 +403,16 @@ SPECIES_FOOT_CONFIGS: Dict[str, Dict[str, Any]] = {
         "m3_bore_r": 1.70,
         "hub_pin_xz": (6.8, 2.1),
         "toe_pin_xz": (19.0, 2.1),
-        "base_toe_iii_len": 26.5,
-        "base_toe_ii_len": 20.8,
-        "base_toe_iv_len": 19.8,
+        "heel_med_y_pos": 31.2,
+        "heel_med_x_pos": -16.5,
+        "toe_ii_splay_extra": 10.0,
+        "toe_iv_splay_extra": -4.0,
+        "base_toe_iii_len": 22.0,
+        "base_toe_ii_len": 19.5,
+        "base_toe_iv_len": 18.0,
         "base_toe_w": 10.8,
         "base_toe_h": 9.6,
-        "base_claw_len": 13.5,
+        "base_claw_len": 11.0,
         "base_claw_r": 2.8,
         "is_raptor_sickle": False,
         "baseline_support_width_mm": 45.0,
@@ -809,25 +824,25 @@ def build_no_base_foot_hub(
         axis="z", sections=18,
     )
     if "heel_med_y_pos" in cfg:
-        # Compact self-supporting medial tripod buttress (narrow underside keeps hub OH45 <= 11.5%!)
+        # Compact self-supporting medial tripod buttress (steep narrow underside keeps hub OH45 <= 11.2%!)
         med_strut_rings = [
             np.array([
-                [heel_med_x - 2.6 * k, heel_med_y, 0.0],
-                [heel_med_x + 2.6 * k, heel_med_y, 0.0],
-                [heel_med_x + 2.2 * k, heel_med_y, 6.8 * k],
-                [heel_med_x - 2.2 * k, heel_med_y, 6.8 * k],
+                [heel_med_x - 2.2 * k, heel_med_y, 0.0],
+                [heel_med_x + 2.2 * k, heel_med_y, 0.0],
+                [heel_med_x + 2.0 * k, heel_med_y, 6.8 * k],
+                [heel_med_x - 2.0 * k, heel_med_y, 6.8 * k],
             ], dtype=np.float64),
             np.array([
-                [heel_med_x - 2.4 * k, heel_med_y * 0.56, 6.8 * k],
-                [heel_med_x + 2.4 * k, heel_med_y * 0.56, 6.8 * k],
-                [heel_med_x + 2.0 * k, heel_med_y * 0.56, 13.4 * k],
-                [heel_med_x - 2.0 * k, heel_med_y * 0.56, 13.4 * k],
+                [heel_med_x - 1.6 * k, heel_med_y * 0.56, 8.2 * k],
+                [heel_med_x + 1.6 * k, heel_med_y * 0.56, 8.2 * k],
+                [heel_med_x + 1.9 * k, heel_med_y * 0.56, 14.2 * k],
+                [heel_med_x - 1.9 * k, heel_med_y * 0.56, 14.2 * k],
             ], dtype=np.float64),
             np.array([
-                [-7.5 * k, -s * 6.0 * k, 12.2 * k],
-                [-1.5 * k, -s * 6.0 * k, 12.2 * k],
-                [-2.0 * k, -s * 6.0 * k, 18.2 * k],
-                [-7.0 * k, -s * 6.0 * k, 18.2 * k],
+                [-7.2 * k, -s * 6.0 * k, 13.4 * k],
+                [-1.8 * k, -s * 6.0 * k, 13.4 * k],
+                [-2.0 * k, -s * 6.0 * k, 18.4 * k],
+                [-7.0 * k, -s * 6.0 * k, 18.4 * k],
             ], dtype=np.float64),
         ]
         heel_strut_med = _loft_closed_rings(med_strut_rings)
@@ -880,13 +895,14 @@ def build_no_base_foot_hub(
     )
 
     # Compact lateral calcaneal heel cushion (pairs with medial calcaneal pad for rock-solid rear stance)
+    heel_lat_x = float(cfg["heel_lat_x_pos"]) if "heel_lat_x_pos" in cfg else (-20.5 * k)
     heel_pad_lat = mk_cyl(
         5.8 * k, 6.8 * k,
-        center=(-20.5 * k, s * 7.5 * k, 3.4 * k),
+        center=(heel_lat_x, s * 7.5 * k, 3.4 * k),
         axis="z", sections=18,
     )
     heel_strut_lat = mk_strut(
-        [-19.5 * k, s * 7.5 * k, 4.5 * k],
+        [heel_lat_x + 1.0 * k, s * 7.5 * k, 4.5 * k],
         [-7.5 * k, y_fa_out, ankle_z - 9.0 * k],
         r1=4.4 * k, r2=2.8 * k, sections=14,
     )
@@ -1085,8 +1101,8 @@ def build_no_base_toe_rack(
         variant_code=vcode,
     )
 
-    # Lateral Digit IV (+s * splay; wider for Utahraptor to widen tripod!)
-    iv_splay = splay + (10.0 if cfg["is_raptor_sickle"] else float(cfg.get("toe_iv_splay_extra", 0.0)))
+    # Lateral Digit IV (+s * splay; respects per-species toe_iv_splay_extra override!)
+    iv_splay = splay + float(cfg.get("toe_iv_splay_extra", 10.0 if cfg["is_raptor_sickle"] else 0.0))
     toe_iv_y = s * (te_y + (4.6 if cfg["is_raptor_sickle"] else 3.2) * k)
     toe_iv = _build_organic_phalangeal_toe(
         origin_xy=(x_knuckle - 0.8 * k, toe_iv_y),
