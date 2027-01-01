@@ -1254,71 +1254,32 @@ def compute_v17_0_leg_angles(
     body_pitch_deg: float,
     side: float,
     body_bob_z: float,
-    duty_factor: float = 0.65,
+    duty_factor: float = 0.60,
     ls: float = 1.0,
     gait_mode: str = "walk",
-    hip_z: float = 186.0,
+    hip_z: float = 184.0,
+    species: str = "trex_adult",
 ) -> Tuple[float, float, float, float, float, bool, float]:
-    is_run = (str(gait_mode).lower() == "run")
-    u = float(u) % 1.0
-    z_ground = -float(hip_z) - body_bob_z
+    """
+    Ground-locked 2-DOF + Metatarsal-Toe IK for walk, run, and sprint powered by
+    `apex_biomechanics_v10.compute_v10_leg_angles` (C-infinity smooth metatarsal curve,
+    triple-extension push-off, and sub-millimeter stance ground lock).
+    """
+    from apex_biomechanics_v10 import compute_v10_leg_angles
 
-    D = max(0.50, min(0.60, float(duty_factor))) if is_run else max(0.55, min(0.75, float(duty_factor)))
-    foot_pitch, toe_curl, z_comp = compute_v17_0_foot_and_toe_angles(u, D, is_run)
-
-    if not is_run:
-        x_start = 34.0 * ls
-        x_end = -38.0 * ls
-        if u < D:
-            s = u / D
-            x_target = x_start + (x_end - x_start) * s
-            z_target = z_ground + z_comp
-            hip_guess = -21.0 + 40.0 * s
-            hip_ang, knee_rel_ang = _solve_2dof_hip_knee_v15_2(
-                R_body, body_roll_deg, body_pitch_deg, side, x_target, z_target, hip_guess, 4.0, ls
-            )
-            is_stance, swing_w = True, 0.0
-        else:
-            w = (u - D) / (1.0 - D)
-            w_smooth = _smootherstep_c2(w ** 1.45)
-            x_target = x_end + (x_start - x_end) * w_smooth - (14.0 * ls) * (math.sin(math.pi * w) ** 1.6)
-            takeoff_ramp = _smootherstep_c2(w / 0.14) if w < 0.14 else 1.0
-            lift_env = takeoff_ramp * (math.sin(math.pi * w) ** 1.12)
-            z_target = z_ground + z_comp + (56.5 * ls) * lift_env
-            hip_guess = 24.0 - 46.0 * w_smooth
-            hip_ang, knee_rel_ang = _solve_2dof_hip_knee_v15_2(
-                R_body, body_roll_deg, body_pitch_deg, side, x_target, z_target, hip_guess, 28.0, ls, k_max=43.2
-            )
-            is_stance, swing_w = False, w
-    else:
-        x_start = 35.0 * ls
-        x_end = -40.0 * ls
-        if u < D:
-            s = u / D
-            x_target = x_start + (x_end - x_start) * s
-            z_target = z_ground + z_comp
-            hip_guess = -24.0 + 45.0 * s
-            hip_ang, knee_rel_ang = _solve_2dof_hip_knee_v15_2(
-                R_body, body_roll_deg, body_pitch_deg, side, x_target, z_target, hip_guess, 8.0, ls, k_max=43.2
-            )
-            is_stance, swing_w = True, 0.0
-        else:
-            w = (u - D) / (1.0 - D)
-            w_x = w ** 1.55
-            w_smooth = w_x - math.sin(2.0 * math.pi * w_x) / (2.0 * math.pi)
-            x_target = x_end + (x_start - x_end) * w_smooth - (25.0 * ls) * (math.sin(math.pi * w) ** 1.5)
-            takeoff_ramp = _smootherstep_c2(w / 0.12) if w < 0.12 else 1.0
-            lift_env = takeoff_ramp * (math.sin(math.pi * w) ** 1.15)
-            z_target = z_ground + z_comp + (64.0 * ls) * lift_env
-            hip_guess = 26.0 - 50.0 * w_smooth
-            hip_ang, knee_rel_ang = _solve_2dof_hip_knee_v15_2(
-                R_body, body_roll_deg, body_pitch_deg, side, x_target, z_target, hip_guess, 32.0, ls, k_max=43.2
-            )
-            is_stance, swing_w = False, w
-
-    tibia_ang = hip_ang + knee_rel_ang
-    meta_ang = max(-0.58 * tibia_ang, tibia_ang - 73.5)
-    return (hip_ang, knee_rel_ang, meta_ang, foot_pitch, toe_curl, is_stance, swing_w)
+    return compute_v10_leg_angles(
+        u=u,
+        R_body=R_body,
+        body_roll_deg=body_roll_deg,
+        body_pitch_deg=body_pitch_deg,
+        side=side,
+        body_bob_z=body_bob_z,
+        duty_factor=duty_factor,
+        ls=ls,
+        gait_mode=gait_mode,
+        hip_z=hip_z,
+        species=species,
+    )
 
 
 # ---------------------------------------------------------------------------

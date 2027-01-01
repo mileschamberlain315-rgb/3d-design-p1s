@@ -1999,7 +1999,7 @@ def pose_trex_v18_2(
 
     if gait_mode == "sprint":
         sp_st = compute_full_extension_sprint_kinematics(ph01, "trex_adult", variant="A")
-        hip_z = 179.0 * ls
+        hip_z = float(sp_st["hip_z_mm"]) * ls
         body_bob_z = float(sp_st["body_heave_mm"]) * ls
         body_pitch_deg = float(sp_st["body_pitch_deg"])
         body_roll_deg = float(sp_st["body_roll_deg"])
@@ -2080,48 +2080,43 @@ def pose_trex_v18_2(
             joint_covers=joint_covers,
         )
 
-    if is_run:
-        hip_z = 179.0 * ls
-        base_pitch_deg = 1.5
-        body_pitch_deg = base_pitch_deg + 1.8 * math.sin(4.0 * math.pi * (ph01 - 0.05))
-        body_bob_z = -4.2 * math.cos(4.0 * math.pi * (ph01 - 0.075))
-        sway = -math.cos(2.0 * math.pi * (ph01 - 0.272))
-        body_roll_deg = 15.2 * sway
-        gait_neck_yaw = NECK_YAW_RUN_AMP_DEG * math.sin(2.0 * math.pi * ph01 + 0.12)
-        gait_tail_yaw = -15.5 * math.sin(2.0 * math.pi * ph01 + 0.12)
-    else:
-        hip_z = 186.0 * ls
-        base_pitch_deg = -1.0
-        body_pitch_deg = base_pitch_deg + 1.6 * math.sin(4.0 * math.pi * (ph01 - 0.05))
-        body_bob_z = -3.6 * math.cos(4.0 * math.pi * (ph01 - 0.075))
-        sway = -math.cos(2.0 * math.pi * (ph01 - 0.340))
-        body_roll_deg = 10.4 * sway
-        gait_neck_yaw = NECK_YAW_WALK_AMP_DEG * math.sin(2.0 * math.pi * ph01 + 0.12)
-        gait_tail_yaw = -12.5 * math.sin(2.0 * math.pi * ph01 + 0.12)
+    from apex_biomechanics_v10 import compute_v10_gait_state, extract_v10_leg_kin_tuple
+
+    v10_mode = "run" if is_run else "walk"
+    v10_duty = None if "duty_factor" not in (params or {}) else duty
+    v10_st = compute_v10_gait_state(
+        phase=ph01,
+        species="trex_adult",
+        gait_mode=v10_mode,
+        variant="A",
+        duty_factor=v10_duty,
+        ls=ls,
+    )
+    hip_z = float(v10_st["hip_z_mm"])
+    body_pitch_deg = float(v10_st["body_pitch_deg"])
+    body_bob_z = float(v10_st["body_heave_mm"])
+    body_roll_deg = float(v10_st["body_roll_deg"])
+    gait_neck_yaw = float(v10_st["neck_yaw_deg"])
+    gait_tail_yaw = float(v10_st["tail_yaw_deg"])
+    gait_neck_pitch = float(v10_st["neck_pitch_deg"])
+    gait_tail_pitch = float(v10_st["tail_pitch_deg"])
 
     # P0-1 FIX: Check `is None` so build_trex_v18_2_assembled_at_phase ALWAYS drives live fluid neck & tail!
     neck_yaw_deg = gait_neck_yaw if p.get("neck_yaw_deg") is None else float(p["neck_yaw_deg"])
     tail_yaw_deg = gait_tail_yaw if p.get("tail_yaw_deg") is None else float(p["tail_yaw_deg"])
-    neck_pitch_deg = (
-        -0.90 * (body_pitch_deg - base_pitch_deg)
-        if p.get("neck_pitch_deg") is None
-        else float(p["neck_pitch_deg"])
-    )
+    neck_pitch_deg = gait_neck_pitch if p.get("neck_pitch_deg") is None else float(p["neck_pitch_deg"])
+    tail_pitch_deg = gait_tail_pitch if p.get("tail_pitch_deg") is None else float(p["tail_pitch_deg"])
 
     R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
     hip_local = np.array([HIP_SHAFT_X, 0.0, HIP_SHAFT_Z], dtype=np.float64)
     hip_rot = R_body @ hip_local
     body_T = np.eye(4)
     body_T[:3, :3] = R_body
-    body_T[:3, 3] = [HIP_SHAFT_X - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+    body_T[:3, 3] = [HIP_SHAFT_X - float(hip_rot[0]) + float(v10_st["body_surge_mm"]), 0.0, hip_z + body_bob_z]
 
     leg_kin: Dict[str, Tuple[float, float, float, float, float, bool, float]] = {
-        "l": compute_v17_0_leg_angles(
-            ph01 + 0.0, body_T[:3, :3], body_roll_deg, body_pitch_deg, 1.0, body_bob_z, duty, ls, gait_mode, hip_z
-        ),
-        "r": compute_v17_0_leg_angles(
-            ph01 + 0.5, body_T[:3, :3], body_roll_deg, body_pitch_deg, -1.0, body_bob_z, duty, ls, gait_mode, hip_z
-        ),
+        "l": extract_v10_leg_kin_tuple(v10_st, "l"),
+        "r": extract_v10_leg_kin_tuple(v10_st, "r"),
     }
 
     arm_amp = 10.0 if is_run else 7.0
@@ -2138,7 +2133,8 @@ def pose_trex_v18_2(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, neck_pitch_deg, jaw_deg, tail_yaw_deg,
         leg_kin, arm_pitches, gait_mode=gait_mode, ph01=ph01,
-        eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+        tail_pitch_deg=tail_pitch_deg,
+        eye_blink_01=float(v10_st["eye_blink_01"]) if eye_blink_override is None else float(eye_blink_override),
         joint_covers=joint_covers,
     )
 
@@ -2454,8 +2450,14 @@ def assemble_v18_2_walker(
     if abs(sc - 1.0) > 1e-4:
         full.apply_scale(sc)
     b_pre = full.bounds
-    bed_shift_mm = [REF_SHIFT_X_V15 * sc, REF_SHIFT_Y_V15 * sc, -float(b_pre[0][2])]
+    pre_min_z = float(b_pre[0][2])
+    gm_norm = str(p.get("gait_mode", "walk")).lower()
+    is_dynamic_gait = (gm_norm in ("walk", "run", "sprint")) and (not export_plates) and (not bool(p.get("bed_snap", False)))
+    bed_shift_z = (-pre_min_z if pre_min_z < 0.0 else 0.0) if is_dynamic_gait else (-pre_min_z)
+    bed_shift_mm = [REF_SHIFT_X_V15 * sc, REF_SHIFT_Y_V15 * sc, bed_shift_z]
     full.apply_translation(bed_shift_mm)
+    if isinstance(meta.get("telemetry"), dict):
+        meta["telemetry"]["bed_shift_z_mm"] = round(float(bed_shift_z), 4)
 
     plate_rows: List[Dict[str, Any]] = []
     if export_plates:

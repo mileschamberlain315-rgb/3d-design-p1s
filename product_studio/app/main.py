@@ -2302,13 +2302,35 @@ def _normalize_trex_gait_mode(mode: Optional[str]) -> str:
     return raw if raw in _VALID_TREX_GAIT_MODES else "walk"
 
 
+def _museum_scale_for_edition(ed_key: str) -> float:
+    """Museum-grade assembled scale multiplier (individual P1S print plates stay <= 240 mm)."""
+    if ed_key in ("v18.2", "v18.1") or ed_key.startswith("trex_var"):
+        return 1.24
+    if ed_key == "allosaurus" or ed_key.startswith("allosaurus_var"):
+        return 1.50
+    if ed_key == "utahraptor" or ed_key.startswith("utahraptor_var"):
+        return 1.36
+    return 1.0
+
+
+def _compute_natural_eye_blink_01(phase: float, gait_mode: str = "walk") -> float:
+    """Organic C-infinity periodic predator eyelid blink pulse across the gait cycle."""
+    import math
+    ph = float(phase) % 1.0
+    d1 = ((ph - 0.47 + 0.5) % 1.0) - 0.5
+    d2 = ((ph - 0.85 + 0.5) % 1.0) - 0.5
+    primary = 0.92 * math.exp(-((d1 / 0.045) ** 2))
+    nictitating = 0.36 * math.exp(-((d2 / 0.032) ** 2))
+    return round(max(0.0, min(1.0, primary + nictitating)), 4)
+
+
 @app.get("/api/trex_pose_stl")
 def get_trex_pose_stl(
     phase: float = 0.0,
     scale: float = 1.0,
     mode: str = "walk",
     edition: str = "v18.2",
-    eye_blink: float = 0.0,
+    eye_blink: Optional[float] = None,
     joint_covers: bool = True,
 ):
     """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, 8 omni-posture modes, 18-dino roster)."""
@@ -2394,10 +2416,17 @@ def get_trex_pose_stl(
         raise HTTPException(status_code=500, detail=f"No T-Rex pose builder module available for edition={ed_key}")
 
     slot = int(round((float(phase) % 1.0) * float(_TREX_POSE_SLOTS))) % _TREX_POSE_SLOTS
+    ph_slot = slot / float(_TREX_POSE_SLOTS)
     sc = round(max(0.3, min(2.0, float(scale))), 3)
-    eb = round(max(0.0, min(1.0, float(eye_blink))), 2)
+    sc_eff = round(sc * _museum_scale_for_edition(ed_key), 4)
+    if eye_blink is None:
+        eb = _compute_natural_eye_blink_01(ph_slot, gait_mode)
+        eb_key = "auto"
+    else:
+        eb = round(max(0.0, min(1.0, float(eye_blink))), 2)
+        eb_key = f"{eb:.2f}"
     jc = bool(joint_covers)
-    cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc}:{eb:.2f}:{int(jc)}"
+    cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc_eff}:{eb_key}:{int(jc)}"
     if cache_key in _TREX_POSE_CACHE:
         cached_raw, cached_telem = _TREX_POSE_CACHE[cache_key]
         return Response(
@@ -2411,7 +2440,7 @@ def get_trex_pose_stl(
 
     raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
     _sig_params = inspect.signature(_pose_builder).parameters
-    _kwargs: Dict[str, Any] = {"phase": slot / float(_TREX_POSE_SLOTS), "scale": sc}
+    _kwargs: Dict[str, Any] = {"phase": ph_slot, "scale": sc_eff}
     if "gait_mode" in _sig_params or ver_tag in ("utahraptor", "allosaurus", "baby_hatchling", "compact_m1", "micro_m2", "v18.2", "v18.1", "v17.0", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         _kwargs["gait_mode"] = gait_mode
     if "eye_blink_01" in _sig_params:
@@ -2424,7 +2453,15 @@ def get_trex_pose_stl(
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()
-    telem_dict = res.get("telemetry") or {}
+    telem_dict = dict(res.get("telemetry") or {})
+    bs_vec = res.get("bed_shift_mm")
+    if isinstance(bs_vec, (list, tuple)) and len(bs_vec) >= 3:
+        telem_dict["bed_shift_z_mm"] = round(float(bs_vec[2]), 4)
+    elif "bed_shift_z_mm" not in telem_dict:
+        telem_dict["bed_shift_z_mm"] = 0.0
+    if "heave_mm" not in telem_dict:
+        telem_dict["heave_mm"] = round(float(telem_dict.get("body_heave_mm", telem_dict.get("body_bob_z_mm", 0.0))), 4)
+    telem_dict["eye_blink_01"] = round(float(eb), 4)
     telemetry_json = json.dumps(telem_dict, separators=(",", ":"))
     if len(_TREX_POSE_CACHE) >= _TREX_POSE_CACHE_MAX:
         _TREX_POSE_CACHE.pop(next(iter(_TREX_POSE_CACHE)))
@@ -2440,7 +2477,12 @@ def get_trex_pose_stl(
 
 
 @app.get("/api/trex_walk_telemetry")
-def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: int = 36):
+def get_trex_walk_telemetry(
+    mode: str = "walk",
+    edition: str = "v18.2",
+    frames: int = 36,
+    eye_blink: Optional[float] = None,
+):
     """Return exact 1:1 CAD gait telemetry for all N frames of any of the 8 omni-posture modes across all 18 dinosaurs."""
     import inspect
 
@@ -2452,7 +2494,8 @@ def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: 
     if _pose_builder is None:
         raise HTTPException(status_code=500, detail=f"No T-Rex pose builder module available for edition={ed_key}")
 
-    t_cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{n_frames}"
+    eb_key = "auto" if eye_blink is None else f"{round(max(0.0, min(1.0, float(eye_blink))), 2):.2f}"
+    t_cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{n_frames}:{eb_key}"
     if t_cache_key in _TREX_WALK_TELEM_CACHE:
         return {
             "edition": ed_key,
@@ -2463,24 +2506,41 @@ def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: 
     raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
     _sig_params = inspect.signature(_pose_builder).parameters
     telem_frames: List[Dict[str, Any]] = []
+    sc_eff = round(_museum_scale_for_edition(ed_key), 4)
     for k in range(n_frames):
         ph = k / float(n_frames)
         # Fast-path reuse from _TREX_POSE_CACHE when frame aligns with 36-slot scale=1.0 cache
         if n_frames == _TREX_POSE_SLOTS:
-            pk = f"{ed_key}:{ver_tag}:{gait_mode}:{k}:1.0:0.00:1"
+            pk = f"{ed_key}:{ver_tag}:{gait_mode}:{k}:{sc_eff}:{eb_key}:1"
             if pk in _TREX_POSE_CACHE:
                 try:
                     telem_frames.append(json.loads(_TREX_POSE_CACHE[pk][1]))
                     continue
                 except Exception:
                     pass
-        _kwargs: Dict[str, Any] = {"phase": ph, "scale": 1.0}
+        eb_frame = (
+            _compute_natural_eye_blink_01(ph, gait_mode)
+            if eye_blink is None
+            else round(max(0.0, min(1.0, float(eye_blink))), 2)
+        )
+        _kwargs: Dict[str, Any] = {"phase": ph, "scale": sc_eff}
         if "gait_mode" in _sig_params:
             _kwargs["gait_mode"] = gait_mode
+        if "eye_blink_01" in _sig_params:
+            _kwargs["eye_blink_01"] = eb_frame
         if raw_parts is not None and "raw_cache" in _sig_params:
             _kwargs["raw_cache"] = raw_parts
         res = _pose_builder(**_kwargs)
-        telem_frames.append(res.get("telemetry") or {})
+        td = dict(res.get("telemetry") or {})
+        bs_vec = res.get("bed_shift_mm")
+        if isinstance(bs_vec, (list, tuple)) and len(bs_vec) >= 3:
+            td["bed_shift_z_mm"] = round(float(bs_vec[2]), 4)
+        elif "bed_shift_z_mm" not in td:
+            td["bed_shift_z_mm"] = 0.0
+        if "heave_mm" not in td:
+            td["heave_mm"] = round(float(td.get("body_heave_mm", td.get("body_bob_z_mm", 0.0))), 4)
+        td["eye_blink_01"] = round(float(eb_frame), 4)
+        telem_frames.append(td)
 
     if len(_TREX_WALK_TELEM_CACHE) >= _TREX_WALK_TELEM_CACHE_MAX:
         _TREX_WALK_TELEM_CACHE.pop(next(iter(_TREX_WALK_TELEM_CACHE)))
@@ -2583,8 +2643,9 @@ def get_trex_servo_test_stl(
     eb = round(max(0.0, min(1.0, float(eye_blink))), 2)
     jc = bool(joint_covers)
     sc = round(max(0.3, min(2.0, float(scale))), 3)
+    sc_eff = round(sc * _museum_scale_for_edition(ed_key), 4)
 
-    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{tp}:{hs}:{eb:.2f}:{int(jc)}:{sc}"
+    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{tp}:{hs}:{eb:.2f}:{int(jc)}:{sc_eff}"
     if cache_key in _TREX_SERVO_TEST_CACHE:
         cached_raw, cached_telem = _TREX_SERVO_TEST_CACHE[cache_key]
         return Response(
@@ -2604,7 +2665,7 @@ def get_trex_servo_test_stl(
         "neck_yaw_deg": float(ny),
         "neck_pitch_deg": float(np_deg),
         "jaw_deg": float(jw),
-        "scale": sc,
+        "scale": sc_eff,
     }
     if "tail_yaw_deg" in _sig_params and ed_key != "micro_m2":
         _servo_kwargs["tail_yaw_deg"] = float(ty)

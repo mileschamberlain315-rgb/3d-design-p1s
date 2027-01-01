@@ -17,28 +17,28 @@
       baseEdition: "v18.2",
       species: "trex_adult",
       scale: 1.0,
-      badge: "Adult T-Rex · Var A (Tendon Apex · Zero-Base Pes)",
+      badge: "Adult T-Rex · Var A (Tendon Apex · 1.24× Museum Scale · QDD)",
       howItWorks:
-        "<strong>How It Works (Adult T-Rex Var A · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> driving a sleek tendon-grooved 6-seg spine · <strong>Zero-Base-Box Articulated Pes A (ArchZ 6.6 mm, 45° lift / ±42° curl)</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
-      archLabel: "Adult T-Rex Var A: Tendon Apex (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+        "<strong>How It Works (Adult T-Rex Var A · SPEC v010 · 1.24× Museum Scale):</strong> <strong>2× CubeMars AK60-6 QDD Coaxial Hips (24V / 91.7 kg·cm) · 2× Feetech STS3250 Knee/Tail · 2× STS3215 Neck · Actuonix PQ12-R Linear Jaw · KST X08H Plus Eyelids · 6S 2200mAh LiPo + 12V 10A Buck</strong> · Sleek tendon-grooved 6-seg spine · <strong>Zero-Base-Box Articulated Pes A (ArchZ 6.6 mm, 45° lift / ±42° curl)</strong> · 15/15 Plates",
+      archLabel: "Adult T-Rex Var A: Tendon Apex (1.24× Museum Scale · 2× CubeMars AK60-6 QDD + STS3250/STS3215 + PQ12-R + KST X08H + 6S LiPo · 15/15 Plates)",
     },
     trex_varB_intellisaurus_gimbal: {
       baseEdition: "v18.2",
       species: "trex_adult",
       scale: 1.0,
-      badge: "Adult T-Rex · Var B (Intellisaurus Gimbal · Zero-Base Pes)",
+      badge: "Adult T-Rex · Var B (Intellisaurus Gimbal · 1.24× Museum Scale · QDD)",
       howItWorks:
-        "<strong>How It Works (Adult T-Rex Var B · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> w/ Nested 2-Axis Intellisaurus Gimbal · <strong>Zero-Base-Box Articulated Pes B</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
-      archLabel: "Adult T-Rex Var B: Intellisaurus Gimbal (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+        "<strong>How It Works (Adult T-Rex Var B · SPEC v010 · 1.24× Museum Scale):</strong> <strong>2× CubeMars AK60-6 QDD Coaxial Hips (24V / 91.7 kg·cm) · 2× Feetech STS3250 Knee/Tail · 2× STS3215 Neck · Actuonix PQ12-R Linear Jaw · KST X08H Plus Eyelids · 6S 2200mAh LiPo + 12V 10A Buck</strong> · Nested 2-Axis Intellisaurus Gimbal · <strong>Zero-Base-Box Articulated Pes B</strong> · 15/15 Plates",
+      archLabel: "Adult T-Rex Var B: Intellisaurus Gimbal (1.24× Museum Scale · 2× CubeMars AK60-6 QDD + STS3250/STS3215 + PQ12-R + KST X08H + 6S LiPo · 15/15 Plates)",
     },
     trex_varC_biomech_muscular: {
       baseEdition: "v18.2",
       species: "trex_adult",
       scale: 1.0,
-      badge: "Adult T-Rex · Var C (Biomech Muscular · Zero-Base Pes)",
+      badge: "Adult T-Rex · Var C (Biomech Muscular · 1.24× Museum Scale · QDD)",
       howItWorks:
-        "<strong>How It Works (Adult T-Rex Var C · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> w/ Hyper-Muscular Armored Biomech Shell · <strong>Zero-Base-Box Articulated Pes C</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
-      archLabel: "Adult T-Rex Var C: Biomech Muscular (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+        "<strong>How It Works (Adult T-Rex Var C · SPEC v010 · 1.24× Museum Scale):</strong> <strong>2× CubeMars AK60-6 QDD Coaxial Hips (24V / 91.7 kg·cm) · 2× Feetech STS3250 Knee/Tail · 2× STS3215 Neck · Actuonix PQ12-R Linear Jaw · KST X08H Plus Eyelids · 6S 2200mAh LiPo + 12V 10A Buck</strong> · Hyper-Muscular Armored Biomech Shell · <strong>Zero-Base-Box Articulated Pes C</strong> · 15/15 Plates",
+      archLabel: "Adult T-Rex Var C: Biomech Muscular (1.24× Museum Scale · 2× CubeMars AK60-6 QDD + STS3250/STS3215 + PQ12-R + KST X08H + 6S LiPo · 15/15 Plates)",
     },
     baby_varA_cute_tendon: {
       baseEdition: "baby_hatchling",
@@ -71,55 +71,55 @@
       baseEdition: "utahraptor",
       species: "utahraptor",
       scale: 0.65,
-      badge: "Utahraptor · Var A (Stalker Tendon · Zero-Base Sickle Pes)",
+      badge: "Utahraptor · Var A (Stalker Tendon · 1.36× Museum Scale · STS3250)",
       howItWorks:
-        "<strong>How It Works (Utahraptor Var A · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Aero Stalker Tendon Spine · <strong>Zero-Base-Box Sickle-Claw Pes A (ArchZ 4.9 mm)</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
-      archLabel: "Utahraptor Var A: Stalker Tendon (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Utahraptor Var A · SPEC v010 · 1.36× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Aero Stalker Tendon Spine · <strong>Zero-Base-Box Sickle-Claw Pes A (ArchZ 4.9 mm)</strong> · 9/9 Plates",
+      archLabel: "Utahraptor Var A: Stalker Tendon (1.36× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 9/9 Plates)",
     },
     utahraptor_varB_intellisaurus_sprint: {
       baseEdition: "utahraptor",
       species: "utahraptor",
       scale: 0.65,
-      badge: "Utahraptor · Var B (Intellisaurus Sprint · Zero-Base Sickle Pes)",
+      badge: "Utahraptor · Var B (Intellisaurus Sprint · 1.36× Museum Scale · STS3250)",
       howItWorks:
-        "<strong>How It Works (Utahraptor Var B · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + High-Speed Intellisaurus Gimbal · <strong>Zero-Base-Box Sickle-Claw Pes B</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
-      archLabel: "Utahraptor Var B: Intellisaurus Sprint (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Utahraptor Var B · SPEC v010 · 1.36× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · High-Speed Intellisaurus Gimbal · <strong>Zero-Base-Box Sickle-Claw Pes B</strong> · 9/9 Plates",
+      archLabel: "Utahraptor Var B: Intellisaurus Sprint (1.36× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 9/9 Plates)",
     },
     utahraptor_varC_sickle_biomech: {
       baseEdition: "utahraptor",
       species: "utahraptor",
       scale: 0.65,
-      badge: "Utahraptor · Var C (Sickle Biomech · Zero-Base Sickle Pes)",
+      badge: "Utahraptor · Var C (Sickle Biomech · 1.36× Museum Scale · STS3250)",
       howItWorks:
-        "<strong>How It Works (Utahraptor Var C · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Armored Sickle-Claw Biomech Shell · <strong>Zero-Base-Box Sickle-Claw Pes C</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
-      archLabel: "Utahraptor Var C: Sickle Biomech (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Utahraptor Var C · SPEC v010 · 1.36× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Armored Sickle-Claw Biomech Shell · <strong>Zero-Base-Box Sickle-Claw Pes C</strong> · 9/9 Plates",
+      archLabel: "Utahraptor Var C: Sickle Biomech (1.36× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 9/9 Plates)",
     },
     allosaurus_varA_jurassic_tendon: {
       baseEdition: "allosaurus",
       species: "allosaurus",
       scale: 0.65,
-      badge: "Allosaurus · Var A (Jurassic Tendon · 48° Jaw · Zero-Base Pes)",
+      badge: "Allosaurus · Var A (Jurassic Tendon · 1.50× Museum Scale · 48° Jaw)",
       howItWorks:
-        "<strong>How It Works (Allosaurus Var A · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Dorsal Tendon Flutes · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes A (ArchZ 4.9 mm)</strong> · MG90S Tail · 9/9 Plates",
-      archLabel: "Allosaurus Var A: Jurassic Tendon (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Allosaurus Var A · SPEC v010 · 1.50× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Dorsal Tendon Flutes · <strong>48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes A (ArchZ 4.9 mm)</strong> · 9/9 Plates",
+      archLabel: "Allosaurus Var A: Jurassic Tendon (1.50× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 48° Jaw · 9/9 Plates)",
     },
     allosaurus_varB_intellisaurus_hatchet: {
       baseEdition: "allosaurus",
       species: "allosaurus",
       scale: 0.65,
-      badge: "Allosaurus · Var B (Intellisaurus Hatchet · 48° Jaw · Zero-Base Pes)",
+      badge: "Allosaurus · Var B (Intellisaurus Hatchet · 1.50× Museum Scale · 48° Jaw)",
       howItWorks:
-        "<strong>How It Works (Allosaurus Var B · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Hatchet-Bite Intellisaurus Gimbal · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes B</strong> · MG90S Tail · 9/9 Plates",
-      archLabel: "Allosaurus Var B: Intellisaurus Hatchet (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Allosaurus Var B · SPEC v010 · 1.50× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Hatchet-Bite Intellisaurus Gimbal · <strong>48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes B</strong> · 9/9 Plates",
+      archLabel: "Allosaurus Var B: Intellisaurus Hatchet (1.50× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 48° Jaw · 9/9 Plates)",
     },
     allosaurus_varC_crested_biomech: {
       baseEdition: "allosaurus",
       species: "allosaurus",
       scale: 0.65,
-      badge: "Allosaurus · Var C (Crested Biomech · 48° Jaw · Zero-Base Pes)",
+      badge: "Allosaurus · Var C (Crested Biomech · 1.50× Museum Scale · 48° Jaw)",
       howItWorks:
-        "<strong>How It Works (Allosaurus Var C · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Crested Armored Carnosaur Shell · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes C</strong> · MG90S Tail · 9/9 Plates",
-      archLabel: "Allosaurus Var C: Crested Biomech (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+        "<strong>How It Works (Allosaurus Var C · SPEC v010 · 1.50× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Crested Armored Carnosaur Shell · <strong>48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes C</strong> · 9/9 Plates",
+      archLabel: "Allosaurus Var C: Crested Biomech (1.50× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 48° Jaw · 9/9 Plates)",
     },
   };
 
@@ -165,7 +165,47 @@
     return "v18.2";
   }
 
-  const WALK_FRAME_COUNT = 36;
+  function getMuseumScaleForEdition(editionId, modelId) {
+    const ed = String(editionId || "").toLowerCase();
+    const md = String(modelId || "").toLowerCase();
+    const vmeta = SPEC_V007_VARIANTS[editionId] || SPEC_V007_VARIANTS[modelId] || null;
+    if (vmeta) {
+      if (vmeta.species === "trex_adult") return 1.24;
+      if (vmeta.species === "allosaurus") return 1.50;
+      if (vmeta.species === "utahraptor") return 1.36;
+      return 1.00;
+    }
+    if (
+      ed === "v18.2" ||
+      ed === "v18.1" ||
+      ed.startsWith("trex_var") ||
+      md === "trex_walking_mech" ||
+      md.startsWith("trex_var")
+    ) {
+      return 1.24;
+    }
+    if (
+      ed === "allosaurus" ||
+      ed === "allosaurus_v1_0" ||
+      ed.startsWith("allosaurus_var") ||
+      md === "allosaurus_v1_0" ||
+      md.startsWith("allosaurus_var")
+    ) {
+      return 1.50;
+    }
+    if (
+      ed === "utahraptor" ||
+      ed === "utahraptor_v1_0" ||
+      ed.startsWith("utahraptor_var") ||
+      md === "utahraptor_v1_0" ||
+      md.startsWith("utahraptor_var")
+    ) {
+      return 1.36;
+    }
+    return 1.00;
+  }
+
+  const WALK_FRAME_COUNT = 48;
   const WALK_MODE_META = {
     walk:          { label: "🚶 Walk",            playLabel: "🚶 Walk 3D",            hz: 30.0 / 36.0 },
     run:           { label: "🏃 Run",             playLabel: "🏃 Run 3D",             hz: 42.0 / 36.0 },
@@ -212,6 +252,9 @@
     walkMesh: null,
     walkRafId: null,
     walkLastFrameTs: 0,
+    walkLastRafTs: 0,
+    walkPhase: 0,
+    walkLastDisplayedIdx: -1,
     walkSpeed: 1.0,
     walkIdx: 0,
     p1sBedGroup: null,
@@ -221,7 +264,11 @@
     hardwarePivotBasePos: null,
     neckSwivelPivot: null,
     neckPitchPivot: null,
+    neckGimbalBasePos: null,
+    neckPitchBasePos: null,
     hardwareScale: 1.0,
+    hardwarePartScale: 1.0,
+    museumScale: 1.0,
     clothModalOpen: false,
     clothSkinEnabled: false,
     clothSavedMaterial: null,
@@ -230,6 +277,25 @@
       hipHornL: null,
       hipHornR: null,
       hipAxle: null,
+      hipSplay: null,
+      hipTipL: null,
+      hipTipR: null,
+      legCrankL: null,
+      legCrankR: null,
+      kneeDriveTargetL: null,
+      kneeDriveTargetR: null,
+      femurLinkL: null,
+      femurLinkR: null,
+      kneeShinTargetL: null,
+      kneeShinTargetR: null,
+      shinAnkleAnchorL: null,
+      shinAnkleAnchorR: null,
+      shinRodL: null,
+      shinRodR: null,
+      shockPistonL: null,
+      shockPistonR: null,
+      shockSpringL: null,
+      shockSpringR: null,
       neckYawHorn: null,
       neckPitchHorn: null,
       neckHornL: null,
@@ -243,6 +309,9 @@
       jawHorn: null,
       jawHorns: [],
       jawHornTip: null,
+      linearJawPiston: null,
+      eyelidHorn: null,
+      tailPitchHorn: null,
       jawPivotCrank: null,
       jawPivotTarget: null,
       jawPushrod: null,
@@ -690,6 +759,9 @@
     addonState.walkFrameMode = null;
     addonState.walkFrameEdition = null;
     addonState.walkIdx = 0;
+    addonState.walkPhase = 0;
+    addonState.walkLastRafTs = 0;
+    addonState.walkLastDisplayedIdx = -1;
     const btn = document.getElementById("toggle-walk-3d-btn");
     if (btn) {
       btn.textContent = getWalkModeMeta(addonState.walkMode).playLabel;
@@ -774,6 +846,26 @@
       addonState.walkRafId = null;
     }
     addonState.walkLastFrameTs = 0;
+    addonState.walkLastRafTs = 0;
+    addonState.walkLastDisplayedIdx = -1;
+
+    const interpolateTelemetry = (tA, tB, alpha) => {
+      if (!tA && !tB) return null;
+      if (!tA) return tB;
+      if (!tB || alpha <= 0.0001) return tA;
+      if (alpha >= 0.9999) return tB;
+      const out = Object.assign({}, tA);
+      const keys = Object.keys(tA);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const vA = tA[k];
+        const vB = tB[k];
+        if (typeof vA === "number" && typeof vB === "number" && Number.isFinite(vA) && Number.isFinite(vB)) {
+          out[k] = vA + (vB - vA) * alpha;
+        }
+      }
+      return out;
+    };
 
     const stepWalk3D = (now) => {
       if (!addonState.walking3D) {
@@ -781,27 +873,41 @@
         return;
       }
       const modeHz = WALK_MODE_HZ[addonState.walkMode] || 1.5;
-      const frameIntervalMs = 1000.0 / (WALK_FRAME_COUNT * modeHz * addonState.walkSpeed);
-      if (addonState.walkLastFrameTs === 0 || (now - addonState.walkLastFrameTs) >= frameIntervalMs) {
-        if (addonState.walkLastFrameTs === 0 || (now - addonState.walkLastFrameTs) > frameIntervalMs * 4) {
-          addonState.walkLastFrameTs = now;
-        } else {
-          addonState.walkLastFrameTs += frameIntervalMs;
-        }
-        const walkTotalFrames = addonState.walkFrames.length || WALK_FRAME_COUNT;
-        const frameIdx = addonState.walkIdx % walkTotalFrames;
-        const geo = addonState.walkFrames[frameIdx];
-        addonState.walkIdx = (addonState.walkIdx + 1) % walkTotalFrames;
-        updateAnimatedServos(
-          frameIdx / walkTotalFrames,
-          addonState.walkMode,
-          addonState.walkFrameTelemetry[frameIdx] || null
-        );
+      const walkTotalFrames = addonState.walkFrames.length || WALK_FRAME_COUNT;
+      if (addonState.walkLastRafTs === 0) {
+        addonState.walkLastRafTs = now;
+      }
+      const dtSec = Math.min(0.1, Math.max(0, (now - addonState.walkLastRafTs) / 1000.0));
+      addonState.walkLastRafTs = now;
+
+      // Advance continuous 60fps phase (0.0 .. 1.0)
+      addonState.walkPhase = (((addonState.walkPhase + dtSec * modeHz * addonState.walkSpeed) % 1.0) + 1.0) % 1.0;
+
+      const fPos = addonState.walkPhase * walkTotalFrames;
+      const idx0 = Math.floor(fPos) % walkTotalFrames;
+      const idx1 = (idx0 + 1) % walkTotalFrames;
+      const alpha = fPos - Math.floor(fPos);
+      addonState.walkIdx = idx0;
+
+      // Smoothly interpolate CAD telemetry between adjacent pose frames at full 60fps
+      const interpTelem = interpolateTelemetry(
+        addonState.walkFrameTelemetry[idx0] || null,
+        addonState.walkFrameTelemetry[idx1] || null,
+        alpha
+      );
+      updateAnimatedServos(addonState.walkPhase, addonState.walkMode, interpTelem);
+
+      // Swap discrete STL silhouette only when frame index advances, while rendering 60fps rig motion
+      if (idx0 !== addonState.walkLastDisplayedIdx) {
+        const geo = addonState.walkFrames[idx0];
         if (geo && addonState.walkMesh) {
           addonState.walkMesh.geometry = geo;
           syncActiveMeshSkin(addonState.walkMesh);
-          if (renderer && scene && camera) renderer.render(scene, camera);
         }
+        addonState.walkLastDisplayedIdx = idx0;
+      }
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
       }
       addonState.walkRafId = requestAnimationFrame(stepWalk3D);
     };
@@ -2037,10 +2143,10 @@
 
   const EDITION_META = {
     "v18.2": {
-      badge: "v18.2 (Organic Sculpt Spine)",
-      servoCount: 6,
+      badge: "v18.2 (Organic Sculpt Spine · SPEC v010 QDD)",
+      servoCount: 8,
       howItWorks:
-        "<strong>How It Works (Adult Apex v18.2 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>Concealed Internal MG996R Neck Yaw (+66mm) &amp; Pitch (+15mm)</strong> driving a <strong>Hinge-Free 6-Seg Organic Internal Spine</strong> via bell-mouthed 04b fairleads · Refined 3-Toed Talons · MG90S Jaw Pushrod · MG996R 11-Seg Flared-Collar Whip-Wave Tail · Gate 5B COM +9.45 mm",
+        "<strong>How It Works (Adult Apex v18.2 · SPEC v010 · 1.24× Museum Scale):</strong> <strong>2× CubeMars AK60-6 QDD Coaxial Hips (24V / 91.7 kg·cm) · 2× Feetech STS3250 Knee/Tail · 2× STS3215 Neck · Actuonix PQ12-R Linear Jaw · KST X08H Plus Eyelids · 6S 2200mAh LiPo + 12V 10A Buck</strong> · Hinge-Free 6-Seg Organic Internal Spine · Refined 3-Toed Talons · 11-Seg Whip-Wave Tail",
     },
     "v17.0": {
       badge: "v17.0 (Reworked Neck & Skull)",
@@ -2049,16 +2155,16 @@
         "<strong>How It Works (Adult Apex v17.0 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>2× Bilateral SPT4412LV Neck Servos (L &amp; R Sides)</strong> driving the <strong>Reworked Intellisaurus 4-Hinge Neck &amp; Sculpted Skull</strong> · MG90S Jaw Pushrod · MG996R S-Curve Tail Yoke · Gate 5B COM +11.89 mm",
     },
     "utahraptor": {
-      badge: "Utahraptor v1.0 #010 (Sickle Claw)",
-      servoCount: 6,
+      badge: "Utahraptor v1.0 #010 (SPEC v010 · Sickle Claw)",
+      servoCount: 7,
       howItWorks:
-        "<strong>How It Works (Utahraptor v1.0 #010):</strong> 2× MG92B Coaxial Hips + Raised 10.67 mm Digit-II Sickle Claw Feet · <strong>2× Bilateral MG90S Neck Servos (L &amp; R Sides)</strong> driving a <strong>5-Seg Agile Raptor S-Neck</strong> · MG90S Serrated Jaw · MG90S Stiffened Counterbalance Tail · 2S 500mAh LiPo",
+        "<strong>How It Works (Utahraptor v1.0 #010 · SPEC v010 · 1.36× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Raised 10.67 mm Digit-II Sickle Claw Feet · 5-Seg Agile Raptor S-Neck",
     },
     "allosaurus": {
-      badge: "Allosaurus v1.0 #011 (Brow Horns · 48° Jaw)",
-      servoCount: 6,
+      badge: "Allosaurus v1.0 #011 (SPEC v010 · 48° Jaw)",
+      servoCount: 7,
       howItWorks:
-        "<strong>How It Works (Allosaurus v1.0 #011):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R Sides)</strong> + Lacrimal Brow-Horned Skull · <strong>MG90S 48° Hatchet-Bite Jaw</strong> · MG90S Tail Counter-Sway · 2S 500mAh LiPo",
+        "<strong>How It Works (Allosaurus v1.0 #011 · SPEC v010 · 1.50× Museum Scale):</strong> <strong>2× Feetech STS3250 Hips (50 kg·cm) · 3× Feetech STS3215 Neck/Tail (30 kg·cm) · 2× KST X08H Plus Jaw/Eyelids · 3S 2200mAh LiPo + Teensy 4.1 + BNO085 IMU</strong> · Lacrimal Brow-Horned Skull · <strong>48° Hatchet-Bite Jaw</strong>",
     },
     "baby_hatchling": {
       badge: "Baby Hatchling #009C (~420mm · Cute)",
@@ -2174,40 +2280,66 @@
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
+    // Precision metallic axis-indicator ring assembly (zero cartoon cones or arrows)
     const g = new THREE.Group();
     g.visible = false;
-    const dir = dirVec.clone().normalize();
-    const len = Math.max(12, lengthMm);
-    const mat = new THREE.MeshBasicMaterial({
-      color: hexColor,
+    const dir = (dirVec && dirVec.lengthSq() > 1e-6) ? dirVec.clone().normalize() : new THREE.Vector3(0, 1, 0);
+    const baseR = Math.max(5.5, Math.min(14.0, (Number(lengthMm) || 36) * 0.22));
+
+    const ringGroup = new THREE.Group();
+    ringGroup.position.copy(originVec);
+    ringGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+
+    const innerMat = new THREE.MeshStandardMaterial({
+      color: hexColor || 0x38bdf8,
+      emissive: hexColor || 0x38bdf8,
+      emissiveIntensity: 0.45,
+      roughness: 0.22,
+      metalness: 0.85,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.90,
       depthTest: false,
     });
-    // Glowing halo ring around servo spline
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(9.5, 1.45, 10, 28), mat);
-    ring.position.copy(originVec);
-    ring.renderOrder = 999;
-    g.add(ring);
+    const outerMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      emissive: hexColor || 0x38bdf8,
+      emissiveIntensity: 0.22,
+      roughness: 0.20,
+      metalness: 0.92,
+      transparent: true,
+      opacity: 0.65,
+      side: THREE.DoubleSide,
+      depthTest: false,
+    });
 
-    // Shaft + arrowhead pointing toward the exact driven part (pure Cylinder + Cone, no ArrowHelper dependency)
-    const headLen = Math.min(14, len * 0.34);
-    const shaftLen = Math.max(4, len - headLen);
-    const arrowGrp = new THREE.Group();
-    arrowGrp.position.copy(originVec);
-    arrowGrp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    const precisionTorus = new THREE.Mesh(
+      new THREE.TorusGeometry(baseR, Math.max(0.55, baseR * 0.085), 10, 32),
+      innerMat
+    );
+    precisionTorus.renderOrder = 999;
+    ringGroup.add(precisionTorus);
 
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, shaftLen, 12), mat);
-    shaft.position.set(0, shaftLen * 0.5, 0);
-    shaft.renderOrder = 999;
-    arrowGrp.add(shaft);
+    const dialRing = new THREE.Mesh(
+      new THREE.RingGeometry(baseR * 1.18, baseR * 1.32, 32),
+      outerMat
+    );
+    dialRing.renderOrder = 999;
+    ringGroup.add(dialRing);
 
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0, 4.2, headLen, 14), mat);
-    head.position.set(0, shaftLen + headLen * 0.5, 0);
-    head.renderOrder = 999;
-    arrowGrp.add(head);
+    // Four machined cardinal tick marks on the precision bezel
+    for (let i = 0; i < 4; i++) {
+      const ang = (i * Math.PI) / 2;
+      const tick = new THREE.Mesh(
+        new THREE.BoxGeometry(Math.max(0.8, baseR * 0.10), Math.max(1.8, baseR * 0.26), 0.7),
+        outerMat
+      );
+      tick.position.set(Math.cos(ang) * baseR * 1.28, Math.sin(ang) * baseR * 1.28, 0);
+      tick.rotation.z = ang + Math.PI / 2;
+      tick.renderOrder = 999;
+      ringGroup.add(tick);
+    }
 
-    g.add(arrowGrp);
+    g.add(ringGroup);
     return g;
   }
 
@@ -2251,47 +2383,311 @@
     }
   }
 
-  function buildExactServoMesh(THREE, bx, by, bz, opts) {
+  function classifyActuatorKind(item, role) {
+    const shape = String((item && item.actuator_shape) || "").toLowerCase();
+    const nm = String((item && (item.name || item.servo_id)) || "").toLowerCase();
+    const key = String((item && item.actuator_key) || "").toLowerCase();
+    const r = String(role || (item && item.role) || "").toLowerCase();
+    if (
+      shape === "qdd_drum" ||
+      /myactuator|rmd|cubemars|ak60|ak70|ak80|\bqdd\b/.test(nm) ||
+      /myactuator|rmd|cubemars|ak60|ak70|ak80|\bqdd\b/.test(key)
+    ) {
+      return "qdd_drum";
+    }
+    if (shape === "linear_actuator" || /pq12|actuonix|linear/.test(nm) || /pq12|actuonix|linear/.test(key)) {
+      return "linear_actuator";
+    }
+    if (
+      shape === "cnc_micro" ||
+      shape === "cnc_micro_servo" ||
+      /kst|x08|emax|es08|mg92b|mg90s/.test(nm) ||
+      /kst|x08|emax|es08|mg92b|mg90s/.test(key) ||
+      r === "eyelid"
+    ) {
+      return "cnc_micro";
+    }
+    return "smart_bus";
+  }
+
+  function buildQddBrushlessActuatorMesh(THREE, item, dims, opts) {
     const o = opts || {};
+    const bx = Math.max(8.0, Number(dims && dims[0]) || 42.0);
+    const by = Math.max(8.0, Number(dims && dims[1]) || 42.0);
+    const bz = Math.max(8.0, Number(dims && dims[2]) || 24.0);
+    const axisCad = String(o.axisCad || (item && item.axis_cad) || "+Y").toUpperCase();
+
     const g = new THREE.Group();
-    const bodyColor = o.bodyColor !== undefined ? o.bodyColor : 0x1e293b;
-    const accentColor = o.accentColor !== undefined ? o.accentColor : 0x1d4ed8;
-    const hornColor = o.hornColor !== undefined ? o.hornColor : 0xdc2626;
-    const axisCad = String(o.axisCad || "+Z").toUpperCase();
-    const translucent = Boolean(o.translucent);
+    const axisGrp = new THREE.Group();
+    let radialDiam = Math.min(bx, by);
+    let axialDepth = bz;
+    if (axisCad === "+Y") {
+      axisGrp.rotation.x = -Math.PI / 2;
+      radialDiam = Math.min(bx, by);
+      axialDepth = bz;
+    } else if (axisCad === "-Y") {
+      axisGrp.rotation.x = Math.PI / 2;
+      radialDiam = Math.min(bx, by);
+      axialDepth = bz;
+    } else if (axisCad === "+X" || axisCad === "-X") {
+      axisGrp.rotation.z = axisCad === "+X" ? -Math.PI / 2 : Math.PI / 2;
+      radialDiam = Math.min(by, bz);
+      axialDepth = bx;
+    } else {
+      axisGrp.rotation.set(0, 0, axisCad === "-Z" ? Math.PI : 0);
+      radialDiam = Math.min(bx, bz);
+      axialDepth = by;
+    }
+    g.add(axisGrp);
 
-    const bodyMat = new THREE.MeshStandardMaterial({
-      color: bodyColor,
-      roughness: translucent ? 0.28 : 0.58,
-      metalness: translucent ? 0.14 : 0.22,
-      transparent: translucent,
-      opacity: translucent ? 0.80 : 1.0,
-    });
-    const accentMat = new THREE.MeshStandardMaterial({
-      color: accentColor,
-      roughness: 0.26,
-      metalness: 0.72,
-    });
+    const outerR = Math.max(8.0, radialDiam * 0.5);
+    const depth = Math.max(9.0, axialDepth);
+
+    const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x222933, roughness: 0.26, metalness: 0.86 });
+    const darkAnodMat = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.34, metalness: 0.78 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.24, metalness: 0.90 });
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.22, metalness: 0.90 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.16, metalness: 0.94 });
+    const braidMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.22 });
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.24, metalness: 0.88 });
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.20, metalness: 0.90 });
-    const hornMat = new THREE.MeshStandardMaterial({ color: hornColor, roughness: 0.24, metalness: 0.78 });
 
-    // Main servo housing sized strictly to exact CAD box_mm (Three: bx=dx, by=dz, bz=dy)
-    const core = new THREE.Mesh(new THREE.BoxGeometry(bx, by, bz), bodyMat);
-    g.add(core);
-
-    // Recessed anodized mid-band strictly flush inside (bx, by, bz)
-    const band = new THREE.Mesh(
-      new THREE.BoxGeometry(bx * 0.96, by * 0.42, bz * 0.96),
-      accentMat
+    // Main dark gunmetal CNC aluminum cylindrical drum housing
+    const rearDrum = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR, outerR * 0.98, depth * 0.34, 28),
+      gunmetalMat
     );
-    g.add(band);
+    rearDrum.position.y = -depth * 0.28;
+    axisGrp.add(rearDrum);
 
-    // Output spline mount positioned on the exact outboard spline face
+    // Copper/bronze stator winding core visible through cooling ventilation band
+    const statorCore = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 0.92, outerR * 0.92, depth * 0.26, 24),
+      copperMat
+    );
+    statorCore.position.y = 0;
+    axisGrp.add(statorCore);
+
+    // 12 radial CNC cooling ribs framing the exposed copper stator ring
+    const ribCount = 12;
+    for (let i = 0; i < ribCount; i++) {
+      const a = (i / ribCount) * Math.PI * 2;
+      const rib = new THREE.Mesh(
+        new THREE.BoxGeometry(Math.max(1.1, outerR * 0.12), depth * 0.28, Math.max(1.4, outerR * 0.14)),
+        gunmetalMat
+      );
+      rib.position.set(Math.cos(a) * outerR * 0.95, 0, Math.sin(a) * outerR * 0.95);
+      rib.rotation.y = -a;
+      axisGrp.add(rib);
+    }
+
+    // Front chamfered planetary housing + bearing flange
+    const frontHousing = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 0.88, outerR * 1.0, depth * 0.26, 28),
+      gunmetalMat
+    );
+    frontHousing.position.y = depth * 0.26;
+    axisGrp.add(frontHousing);
+
+    const frontFlange = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 1.04, outerR * 1.04, Math.max(1.8, depth * 0.09), 28),
+      darkAnodMat
+    );
+    frontFlange.position.y = depth * 0.16;
+    axisGrp.add(frontFlange);
+
+    // 8x stainless M3 mounting flange bolts arranged radially
+    const boltR = Math.max(0.65, outerR * 0.06);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const bolt = new THREE.Mesh(
+        new THREE.CylinderGeometry(boltR, boltR, Math.max(1.8, depth * 0.14), 10),
+        steelMat
+      );
+      bolt.position.set(Math.cos(a) * outerR * 0.92, depth * 0.24, Math.sin(a) * outerR * 0.92);
+      axisGrp.add(bolt);
+    }
+
+    // Rear braided CAN/power cable gland + short braided pigtail
+    const gland = new THREE.Mesh(
+      new THREE.CylinderGeometry(Math.max(1.6, outerR * 0.16), Math.max(1.9, outerR * 0.19), Math.max(3.0, outerR * 0.26), 12),
+      darkAnodMat
+    );
+    gland.rotation.z = Math.PI / 2;
+    gland.position.set(-outerR * 0.96, -depth * 0.28, 0);
+    axisGrp.add(gland);
+
+    const cable = new THREE.Mesh(
+      new THREE.CylinderGeometry(Math.max(1.1, outerR * 0.10), Math.max(1.1, outerR * 0.10), Math.max(6.5, outerR * 0.55), 10),
+      braidMat
+    );
+    cable.rotation.z = Math.PI / 2;
+    cable.position.set(-outerR * 1.26, -depth * 0.28, 0);
+    axisGrp.add(cable);
+
+    // Live rotating front planetary carrier plate + 6x drive bolts + CNC titanium output crank arm
+    const hornGroup = new THREE.Group();
+    hornGroup.name = o.hornName || "qddCarrierHorn";
+    hornGroup.position.y = depth * 0.44;
+    axisGrp.add(hornGroup);
+
+    const carrierPlate = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 0.68, outerR * 0.72, Math.max(2.2, depth * 0.11), 24),
+      titaniumMat
+    );
+    hornGroup.add(carrierPlate);
+
+    const centerBoss = new THREE.Mesh(
+      new THREE.CylinderGeometry(outerR * 0.24, outerR * 0.26, Math.max(3.2, depth * 0.16), 16),
+      darkAnodMat
+    );
+    centerBoss.position.y = 0.6;
+    hornGroup.add(centerBoss);
+
+    // 6x stainless planetary carrier drive bolts
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const dBolt = new THREE.Mesh(
+        new THREE.CylinderGeometry(boltR * 0.92, boltR * 0.92, Math.max(2.8, depth * 0.14), 10),
+        steelMat
+      );
+      dBolt.position.set(Math.cos(a) * outerR * 0.50, 0.5, Math.sin(a) * outerR * 0.50);
+      hornGroup.add(dBolt);
+    }
+
+    // CNC machined titanium output crank arm
+    const armLen = o.hornArmLen || Math.max(14.0, Math.min(28.0, outerR * 1.18));
+    const armW = Math.max(4.0, outerR * 0.28);
+    const armH = Math.max(2.6, depth * 0.12);
+    const sideSign = o.sideSign || 1;
+    const hornTip = new THREE.Object3D();
+    hornTip.name = "hornTip";
+
+    if (o.isHip) {
+      const crankArm = new THREE.Mesh(new THREE.BoxGeometry(armW, armH, armLen), titaniumMat);
+      crankArm.position.set(0, armH * 0.65, sideSign * (armLen * 0.44));
+      hornGroup.add(crankArm);
+      const tipBoss = new THREE.Mesh(new THREE.CylinderGeometry(armW * 0.52, armW * 0.52, armH * 1.15, 14), titaniumMat);
+      tipBoss.position.set(0, armH * 0.65, sideSign * (armLen * 0.88));
+      hornGroup.add(tipBoss);
+      hornTip.position.set(0, armH * 1.15, sideSign * (armLen * 0.88));
+    } else {
+      const crankArm = new THREE.Mesh(new THREE.BoxGeometry(armLen, armH, armW), titaniumMat);
+      crankArm.position.set(armLen * 0.44, armH * 0.65, 0);
+      hornGroup.add(crankArm);
+      const tipBoss = new THREE.Mesh(new THREE.CylinderGeometry(armW * 0.52, armW * 0.52, armH * 1.15, 14), titaniumMat);
+      tipBoss.position.set(armLen * 0.88, armH * 0.65, 0);
+      hornGroup.add(tipBoss);
+      hornTip.position.set(armLen * 0.88, armH * 1.15, 0);
+    }
+    hornGroup.add(hornTip);
+
+    const heimStud = new THREE.Mesh(new THREE.SphereGeometry(Math.max(1.5, armW * 0.34), 12, 12), brassMat);
+    heimStud.position.copy(hornTip.position);
+    hornGroup.add(heimStud);
+
+    g.userData.hornGroup = hornGroup;
+    g.userData.hornTip = hornTip;
+    g.userData.actuatorKind = "qdd_drum";
+    return g;
+  }
+
+  function buildSmartBusServoMesh(THREE, item, dims, opts) {
+    const o = opts || {};
+    const bx = Math.max(6.0, Number(dims && dims[0]) || 40.0);
+    const by = Math.max(6.0, Number(dims && dims[1]) || 40.0);
+    const bz = Math.max(6.0, Number(dims && dims[2]) || 20.0);
+    const axisCad = String(o.axisCad || (item && item.axis_cad) || "+Z").toUpperCase();
+
+    const g = new THREE.Group();
+    const heatsinkColor = o.accentColor !== undefined ? o.accentColor : 0x334155;
+    const hornColor = o.hornColor !== undefined ? o.hornColor : 0xb91c1c;
+
+    const matteCaseMat = new THREE.MeshStandardMaterial({ color: 0x14181f, roughness: 0.62, metalness: 0.18 });
+    const heatsinkMat = new THREE.MeshStandardMaterial({ color: heatsinkColor, roughness: 0.24, metalness: 0.86 });
+    const earMat = new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.52, metalness: 0.32 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.22, metalness: 0.90 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.92 });
+    const hornMat = new THREE.MeshStandardMaterial({ color: hornColor, roughness: 0.22, metalness: 0.82 });
+    const holeMat = new THREE.MeshStandardMaterial({ color: 0x090d14, roughness: 0.85, metalness: 0.10 });
+    const rubberMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.88, metalness: 0.06 });
+
+    // Split matte-black upper & lower case
+    const upperCap = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.98, by * 0.27, bz * 0.98), matteCaseMat);
+    upperCap.position.y = by * 0.365;
+    g.add(upperCap);
+
+    const lowerCap = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.98, by * 0.25, bz * 0.98), matteCaseMat);
+    lowerCap.position.y = -by * 0.375;
+    g.add(lowerCap);
+
+    // Finned anodized aluminum center heatsink (metallic gunmetal/cobalt/titanium)
+    const centerBlock = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.96, by * 0.48, bz * 0.96), heatsinkMat);
+    centerBlock.position.y = 0.01 * by;
+    g.add(centerBlock);
+
+    const finCount = 5;
+    for (let i = 0; i < finCount; i++) {
+      const fy = -by * 0.18 + (i / (finCount - 1)) * (by * 0.38);
+      const fin = new THREE.Mesh(
+        new THREE.BoxGeometry(bx * 1.02, Math.max(0.75, by * 0.036), bz * 1.02),
+        heatsinkMat
+      );
+      fin.position.y = fy;
+      g.add(fin);
+    }
+
+    // Real side mounting ears/flanges with 4x M2.5 stainless socket-head bolts
+    const earOnX = bx >= bz;
+    const earSpan = earOnX ? bx * 1.24 : bz * 1.24;
+    const earThick = Math.max(1.8, by * 0.075);
+    const earFlange = new THREE.Mesh(
+      new THREE.BoxGeometry(earOnX ? earSpan : bx * 0.94, earThick, earOnX ? bz * 0.94 : earSpan),
+      earMat
+    );
+    earFlange.position.y = by * 0.22;
+    g.add(earFlange);
+
+    const m25R = Math.max(0.7, Math.min(1.45, Math.min(bx, bz) * 0.06));
+    const boltPosA = (earOnX ? bx : bz) * 0.56;
+    const boltOffB = (earOnX ? bz : bx) * 0.28;
+    [-1, 1].forEach((sA) => {
+      [-1, 1].forEach((sB) => {
+        const bolt = new THREE.Mesh(
+          new THREE.CylinderGeometry(m25R, m25R, earThick + 1.4, 10),
+          steelMat
+        );
+        bolt.position.set(
+          earOnX ? sA * boltPosA : sB * boltOffB,
+          by * 0.22 + 0.5,
+          earOnX ? sB * boltOffB : sA * boltPosA
+        );
+        g.add(bolt);
+      });
+    });
+
+    // Rear rubber wire grommet + 3-wire serial/PWM pigtail
+    const grommet = new THREE.Mesh(
+      new THREE.BoxGeometry(Math.max(2.0, bx * 0.08), Math.max(2.2, by * 0.11), Math.max(3.6, bz * 0.24)),
+      rubberMat
+    );
+    grommet.position.set(-bx * 0.51, -by * 0.26, 0);
+    g.add(grommet);
+
+    const wireColors = [0x1e293b, 0xdc2626, 0xf59e0b];
+    wireColors.forEach((wc, wi) => {
+      const wire = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, Math.max(5.5, bx * 0.18), 6),
+        new THREE.MeshStandardMaterial({ color: wc, roughness: 0.65, metalness: 0.12 })
+      );
+      wire.rotation.z = Math.PI / 2;
+      wire.position.set(-bx * 0.58, -by * 0.26, (wi - 1) * 1.15);
+      g.add(wire);
+    });
+
+    // Output spline mount positioned on exact outboard spline face
     const hornMount = new THREE.Group();
     const off = o.splineOffset || new THREE.Vector3(0, 0, 0);
     if (axisCad === "+Y") {
-      // CAD +Y => Three -Z face
       hornMount.position.set(
         Math.max(-bx * 0.4, Math.min(bx * 0.4, off.x)),
         Math.max(-by * 0.4, Math.min(by * 0.4, off.y)),
@@ -2299,7 +2695,6 @@
       );
       hornMount.rotation.x = -Math.PI / 2;
     } else if (axisCad === "-Y") {
-      // CAD -Y => Three +Z face
       hornMount.position.set(
         Math.max(-bx * 0.4, Math.min(bx * 0.4, off.x)),
         Math.max(-by * 0.4, Math.min(by * 0.4, off.y)),
@@ -2307,7 +2702,6 @@
       );
       hornMount.rotation.x = Math.PI / 2;
     } else {
-      // CAD +Z => Three +Y face
       hornMount.position.set(
         Math.max(-bx * 0.4, Math.min(bx * 0.4, off.x)),
         by * 0.5,
@@ -2318,87 +2712,413 @@
     g.add(hornMount);
 
     const minDim = Math.max(6.0, Math.min(bx, by, bz));
-    const splineR = Math.min(3.2, minDim * 0.16);
+    const splineR = Math.min(3.3, minDim * 0.16);
     const turret = new THREE.Mesh(
-      new THREE.CylinderGeometry(splineR * 1.45, splineR * 1.6, 2.2, 14),
-      bodyMat
+      new THREE.CylinderGeometry(splineR * 1.48, splineR * 1.65, 2.2, 16),
+      heatsinkMat
     );
     turret.position.y = 1.1;
     hornMount.add(turret);
 
+    // Brass/steel 25T splined output shaft
     const spline = new THREE.Mesh(
-      new THREE.CylinderGeometry(splineR * 0.85, splineR * 0.85, 2.6, 14),
+      new THREE.CylinderGeometry(splineR * 0.88, splineR * 0.88, 2.8, 18),
       brassMat
     );
     spline.position.y = 2.6;
     hornMount.add(spline);
 
-    // Pure 1-DOF rotating servo horn (spins around local rotation.y!)
+    // CNC machined red/silver multi-hole 25T aluminum servo horn (1-DOF rotation.y)
     const hornGroup = new THREE.Group();
     hornGroup.name = o.hornName || "servoHorn";
-    hornGroup.position.y = 3.8;
-    const armLen = o.hornArmLen || Math.max(10.0, Math.min(20.0, Math.max(bx, by, bz) * 0.48));
+    hornGroup.position.y = 3.9;
+    const armLen = o.hornArmLen || Math.max(11.0, Math.min(22.0, Math.max(bx, by, bz) * 0.50));
+    const armW = Math.max(2.8, splineR * 1.55);
+
     const hub = new THREE.Mesh(
-      new THREE.CylinderGeometry(splineR * 1.25, splineR * 1.25, 2.2, 14),
+      new THREE.CylinderGeometry(splineR * 1.32, splineR * 1.32, 2.4, 16),
       hornMat
     );
     hornGroup.add(hub);
 
-    const armW = Math.max(2.6, splineR * 1.5);
+    const hornTip = new THREE.Object3D();
+    hornTip.name = "hornTip";
+
     if (o.isHip) {
       const sideSign = o.sideSign || 1;
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(armW, 2.2, armLen), hornMat);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(armW, 2.1, armLen), hornMat);
       arm.position.set(0, 0, sideSign * (armLen * 0.45));
       hornGroup.add(arm);
+      const tipCap = new THREE.Mesh(new THREE.CylinderGeometry(armW * 0.46, armW * 0.46, 2.1, 12), hornMat);
+      tipCap.position.set(0, 0, sideSign * (armLen * 0.92));
+      hornGroup.add(tipCap);
+      // 3 drilled pushrod holes along CNC horn
+      for (let h = 1; h <= 3; h++) {
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 2.3, 8), holeMat);
+        hole.position.set(0, 0, sideSign * (armLen * (0.28 + h * 0.18)));
+        hornGroup.add(hole);
+      }
       const coupler = new THREE.Mesh(
-        new THREE.CylinderGeometry(splineR * 1.5, splineR * 1.3, 4.2, 14),
+        new THREE.CylinderGeometry(splineR * 1.45, splineR * 1.28, 3.8, 16),
         steelMat
       );
-      coupler.position.y = 2.6;
+      coupler.position.y = 2.4;
       hornGroup.add(coupler);
+      hornTip.position.set(0, 1.3, sideSign * (armLen * 0.86));
     } else {
       const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 2.0, armW), hornMat);
-      arm.position.set(armLen * 0.42, 0, 0);
+      arm.position.set(armLen * 0.44, 0, 0);
       hornGroup.add(arm);
+      const tipCap = new THREE.Mesh(new THREE.CylinderGeometry(armW * 0.46, armW * 0.46, 2.0, 12), hornMat);
+      tipCap.position.set(armLen * 0.92, 0, 0);
+      hornGroup.add(tipCap);
+      // 3 drilled pushrod holes along CNC horn
+      for (let h = 1; h <= 3; h++) {
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.60, 2.2, 8), holeMat);
+        hole.position.set(armLen * (0.28 + h * 0.18), 0, 0);
+        hornGroup.add(hole);
+      }
+      hornTip.position.set(armLen * 0.86, 1.2, 0);
     }
 
     const screw = new THREE.Mesh(
-      new THREE.CylinderGeometry(splineR * 0.45, splineR * 0.45, 2.8, 10),
+      new THREE.CylinderGeometry(splineR * 0.50, splineR * 0.50, 2.9, 12),
       steelMat
     );
     hornGroup.add(screw);
 
-    const hornTip = new THREE.Object3D();
-    hornTip.name = "hornTip";
-    hornTip.position.set(o.isHip ? 0 : armLen * 0.82, 1.2, o.isHip ? (o.sideSign || 1) * armLen * 0.82 : 0);
     hornGroup.add(hornTip);
-
-    const stud = new THREE.Mesh(new THREE.SphereGeometry(Math.max(1.2, splineR * 0.6), 10, 10), brassMat);
+    const stud = new THREE.Mesh(new THREE.SphereGeometry(Math.max(1.2, splineR * 0.56), 10, 10), brassMat);
     stud.position.copy(hornTip.position);
     hornGroup.add(stud);
 
     hornMount.add(hornGroup);
     g.userData.hornGroup = hornGroup;
     g.userData.hornTip = hornTip;
+    g.userData.actuatorKind = "smart_bus";
     return g;
   }
 
-  function buildExactLiPoMesh(THREE, bx, by, bz) {
+  function buildLinearActuatorMesh(THREE, item, dims, opts) {
+    const o = opts || {};
+    const bx = Math.max(10.0, Number(dims && dims[0]) || 36.0);
+    const by = Math.max(6.0, Number(dims && dims[1]) || 14.0);
+    const bz = Math.max(6.0, Number(dims && dims[2]) || 14.0);
+
     const g = new THREE.Group();
-    const wrapMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.24 });
-    const stripeMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.34, metalness: 0.28 });
-    const xt60Mat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.15 });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x181c24, roughness: 0.34, metalness: 0.64 });
+    const collarMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.26, metalness: 0.84 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.10, metalness: 0.96 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.90 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.24, metalness: 0.88 });
+
+    // Sleek dark anodized gearbox housing (occupies rear 62% of length along X)
+    const bodyLen = bx * 0.62;
+    const gearbox = new THREE.Mesh(new THREE.BoxGeometry(bodyLen, by * 0.92, bz * 0.92), bodyMat);
+    gearbox.position.x = -bx * 0.19;
+    g.add(gearbox);
+
+    // Side motor barrel along gearbox
+    const motorR = Math.min(by, bz) * 0.34;
+    const motorBarrel = new THREE.Mesh(new THREE.CylinderGeometry(motorR, motorR, bodyLen * 0.78, 16), collarMat);
+    motorBarrel.rotation.z = Math.PI / 2;
+    motorBarrel.position.set(-bx * 0.22, by * 0.26, 0);
+    g.add(motorBarrel);
+
+    // Rear clevis mount + stainless pin
+    const clevisBase = new THREE.Mesh(new THREE.BoxGeometry(4.0, by * 0.48, bz * 0.48), collarMat);
+    clevisBase.position.x = -bx * 0.50 - 1.6;
+    g.add(clevisBase);
+    const rearPin = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, bz * 0.68, 10), steelMat);
+    rearPin.rotation.x = Math.PI / 2;
+    rearPin.position.x = -bx * 0.50 - 2.6;
+    g.add(rearPin);
+
+    // Front brass wiper bushing collar
+    const rodR = Math.max(1.5, Math.min(by, bz) * 0.22);
+    const frontCollar = new THREE.Mesh(new THREE.CylinderGeometry(rodR * 1.45, rodR * 1.55, 3.2, 16), brassMat);
+    frontCollar.rotation.z = Math.PI / 2;
+    frontCollar.position.x = bx * 0.12 + 1.4;
+    g.add(frontCollar);
+
+    // Gleaming chrome telescoping piston rod + front clevis eye (translates linearly along X!)
+    const pistonGroup = new THREE.Group();
+    pistonGroup.name = o.hornName || "linearJawPiston";
+    const rodLen = Math.max(12.0, bx * 0.56);
+    const pistonRod = new THREE.Mesh(new THREE.CylinderGeometry(rodR, rodR, rodLen, 16), chromeMat);
+    pistonRod.rotation.z = Math.PI / 2;
+    pistonRod.position.x = bx * 0.14 + rodLen * 0.42;
+    pistonGroup.add(pistonRod);
+
+    const clevisEyeX = bx * 0.14 + rodLen * 0.92;
+    const clevisEye = new THREE.Mesh(new THREE.TorusGeometry(rodR * 1.45, rodR * 0.48, 10, 18), steelMat);
+    clevisEye.position.set(clevisEyeX, 0, 0);
+    pistonGroup.add(clevisEye);
+
+    const frontPin = new THREE.Mesh(new THREE.SphereGeometry(rodR * 0.92, 10, 10), brassMat);
+    frontPin.position.set(clevisEyeX, 0, 0);
+    pistonGroup.add(frontPin);
+
+    const hornTip = new THREE.Object3D();
+    hornTip.name = "hornTip";
+    hornTip.position.set(clevisEyeX, 0, 0);
+    pistonGroup.add(hornTip);
+
+    g.add(pistonGroup);
+    g.userData.linearPiston = pistonGroup;
+    g.userData.linearStrokeMm = Math.min(10.0, Math.max(5.0, bx * 0.28));
+    g.userData.hornTip = hornTip;
+    g.userData.actuatorKind = "linear_actuator";
+    return g;
+  }
+
+  function buildCncMicroServoMesh(THREE, item, dims, opts) {
+    const o = opts || {};
+    const bx = Math.max(5.0, Number(dims && dims[0]) || 23.0);
+    const by = Math.max(5.0, Number(dims && dims[1]) || 22.0);
+    const bz = Math.max(4.0, Number(dims && dims[2]) || 9.0);
+    const axisCad = String(o.axisCad || (item && item.axis_cad) || "+Y").toUpperCase();
+
+    const g = new THREE.Group();
+    const brushedAluMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.24, metalness: 0.88 });
+    const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.30, metalness: 0.84 });
+    const darkBaseMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.55 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.22, metalness: 0.90 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.16, metalness: 0.94 });
+
+    // Precision brushed CNC thin-wing aluminum housing
+    const upperBody = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.96, by * 0.72, bz * 0.96), brushedAluMat);
+    upperBody.position.y = by * 0.12;
+    g.add(upperBody);
+
+    const lowerPlate = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.94, by * 0.24, bz * 0.94), darkBaseMat);
+    lowerPlate.position.y = -by * 0.36;
+    g.add(lowerPlate);
+
+    // Subtle CNC machined accent stripe
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.98, by * 0.14, bz * 0.98), gunmetalMat);
+    stripe.position.y = by * 0.18;
+    g.add(stripe);
+
+    // Horizontal mounting ears with 4x M2 stainless bolts
+    const earOnX = bx >= bz;
+    const earLen = earOnX ? bx * 1.28 : bz * 1.28;
+    const earH = Math.max(1.2, by * 0.08);
+    const ears = new THREE.Mesh(
+      new THREE.BoxGeometry(earOnX ? earLen : bx * 0.88, earH, earOnX ? bz * 0.88 : earLen),
+      brushedAluMat
+    );
+    ears.position.y = by * 0.28;
+    g.add(ears);
+
+    const m2R = Math.max(0.45, Math.min(0.95, Math.min(bx, bz) * 0.07));
+    const earBoltA = (earOnX ? bx : bz) * 0.58;
+    const earBoltB = (earOnX ? bz : bx) * 0.24;
+    [-1, 1].forEach((sA) => {
+      [-1, 1].forEach((sB) => {
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(m2R, m2R, earH + 0.9, 8), steelMat);
+        bolt.position.set(
+          earOnX ? sA * earBoltA : sB * earBoltB,
+          by * 0.28 + 0.35,
+          earOnX ? sB * earBoltB : sA * earBoltA
+        );
+        g.add(bolt);
+      });
+    });
+
+    // Output spline mount
+    const hornMount = new THREE.Group();
+    const off = o.splineOffset || new THREE.Vector3(0, 0, 0);
+    if (axisCad === "+Y") {
+      hornMount.position.set(
+        Math.max(-bx * 0.38, Math.min(bx * 0.38, off.x)),
+        Math.max(-by * 0.38, Math.min(by * 0.38, off.y)),
+        -bz * 0.5
+      );
+      hornMount.rotation.x = -Math.PI / 2;
+    } else if (axisCad === "-Y") {
+      hornMount.position.set(
+        Math.max(-bx * 0.38, Math.min(bx * 0.38, off.x)),
+        Math.max(-by * 0.38, Math.min(by * 0.38, off.y)),
+        bz * 0.5
+      );
+      hornMount.rotation.x = Math.PI / 2;
+    } else {
+      hornMount.position.set(
+        Math.max(-bx * 0.38, Math.min(bx * 0.38, off.x)),
+        by * 0.5,
+        Math.max(-bz * 0.38, Math.min(bz * 0.38, off.z))
+      );
+      hornMount.rotation.set(0, 0, 0);
+    }
+    g.add(hornMount);
+
+    const minDim = Math.max(4.5, Math.min(bx, by, bz));
+    const splineR = Math.min(2.2, minDim * 0.22);
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(splineR * 1.35, splineR * 1.5, 1.5, 14), gunmetalMat);
+    boss.position.y = 0.75;
+    hornMount.add(boss);
+
+    const spline = new THREE.Mesh(new THREE.CylinderGeometry(splineR * 0.80, splineR * 0.80, 1.8, 14), brassMat);
+    spline.position.y = 1.9;
+    hornMount.add(spline);
+
+    const hornGroup = new THREE.Group();
+    hornGroup.name = o.hornName || "microHorn";
+    hornGroup.position.y = 2.8;
+    const armLen = o.hornArmLen || Math.max(7.5, Math.min(13.0, Math.max(bx, by) * 0.48));
+    const armW = Math.max(1.9, splineR * 1.35);
+
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(splineR * 1.18, splineR * 1.18, 1.5, 14), steelMat);
+    hornGroup.add(hub);
+
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 1.4, armW), steelMat);
+    arm.position.set(armLen * 0.44, 0, 0);
+    hornGroup.add(arm);
+
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(splineR * 0.42, splineR * 0.42, 1.9, 8), gunmetalMat);
+    hornGroup.add(screw);
+
+    const hornTip = new THREE.Object3D();
+    hornTip.name = "hornTip";
+    hornTip.position.set(armLen * 0.84, 0.8, 0);
+    hornGroup.add(hornTip);
+
+    const stud = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.85, splineR * 0.48), 8, 8), brassMat);
+    stud.position.copy(hornTip.position);
+    hornGroup.add(stud);
+
+    hornMount.add(hornGroup);
+    g.userData.hornGroup = hornGroup;
+    g.userData.hornTip = hornTip;
+    g.userData.actuatorKind = "cnc_micro";
+    return g;
+  }
+
+  function buildRcCoiloverShock(THREE, totalLenMm, partScale) {
+    // Realistic dual-stage RC oil-filled coilover shock with anodized reservoir,
+    // chrome damper piston, and stacked helical TorusGeometry spring coils.
+    const len = Math.max(22.0, Number(totalLenMm) || 44.0);
+    const s = Math.max(0.45, Number(partScale) || 1.0);
+    const g = new THREE.Group();
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.24, metalness: 0.86 });
+    const collarMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.22, metalness: 0.88 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.28, metalness: 0.85 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.08, metalness: 0.96 });
+    const springMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.28, metalness: 0.78 });
+
+    const bodyR = Math.max(2.2, 3.6 * s);
+    const bodyLen = len * 0.52;
+
+    // Upper eyelet & shock cap at local y = 0
+    const topEye = new THREE.Mesh(new THREE.TorusGeometry(bodyR * 0.75, bodyR * 0.26, 8, 16), capMat);
+    topEye.position.y = 0;
+    g.add(topEye);
+
+    const upperBody = new THREE.Mesh(new THREE.CylinderGeometry(bodyR, bodyR, bodyLen, 16), bodyMat);
+    upperBody.position.y = -bodyLen * 0.5 - bodyR * 0.5;
+    g.add(upperBody);
+
+    // Threaded gold preload adjustment collar
+    const preloadCollar = new THREE.Mesh(new THREE.CylinderGeometry(bodyR * 1.24, bodyR * 1.24, Math.max(2.0, 2.8 * s), 16), collarMat);
+    preloadCollar.position.y = -bodyLen * 0.32;
+    g.add(preloadCollar);
+
+    // Helical coilover spring (7 stacked TorusGeometry coils that compress smoothly via scale.y!)
+    const springGroup = new THREE.Group();
+    springGroup.name = "coiloverSpring";
+    const springTopY = -bodyLen * 0.36;
+    const springRestLen = len * 0.56;
+    springGroup.position.y = springTopY;
+    const coilCount = 7;
+    const coilR = bodyR * 1.48;
+    const wireR = Math.max(0.55, 0.82 * s);
+    for (let i = 0; i < coilCount; i++) {
+      const frac = (i + 0.5) / coilCount;
+      const coil = new THREE.Mesh(new THREE.TorusGeometry(coilR, wireR, 8, 20), springMat);
+      coil.rotation.x = Math.PI / 2 + 0.14;
+      coil.position.y = -frac * springRestLen;
+      springGroup.add(coil);
+    }
+    g.add(springGroup);
+
+    // Chrome damper piston rod + lower spring perch + lower eyelet (translates up on compression!)
+    const pistonGroup = new THREE.Group();
+    pistonGroup.name = "coiloverPiston";
+    const shaftLen = len * 0.54;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(bodyR * 0.36, bodyR * 0.36, shaftLen, 12), chromeMat);
+    shaft.position.y = -len + shaftLen * 0.5 + bodyR * 0.6;
+    pistonGroup.add(shaft);
+
+    const lowerPerch = new THREE.Mesh(new THREE.CylinderGeometry(coilR * 1.06, bodyR * 0.92, Math.max(1.8, 2.4 * s), 16), collarMat);
+    lowerPerch.position.y = springTopY - springRestLen;
+    pistonGroup.add(lowerPerch);
+
+    const bottomEye = new THREE.Mesh(new THREE.TorusGeometry(bodyR * 0.72, bodyR * 0.25, 8, 16), capMat);
+    bottomEye.position.y = -len;
+    pistonGroup.add(bottomEye);
+
+    g.add(pistonGroup);
+    g.userData.piston = pistonGroup;
+    g.userData.spring = springGroup;
+    g.userData.restLen = len;
+    g.userData.springRestLen = springRestLen;
+    return g;
+  }
+
+  function buildExactServoMesh(THREE, bx, by, bz, opts) {
+    const o = opts || {};
+    const item = o.item || { name: o.name || "", actuator_shape: o.actuatorShape || "" };
+    const kind = classifyActuatorKind(item, o.role);
+    const dims = [bx, by, bz];
+    if (kind === "qdd_drum") {
+      return buildQddBrushlessActuatorMesh(THREE, item, dims, o);
+    }
+    if (kind === "linear_actuator") {
+      return buildLinearActuatorMesh(THREE, item, dims, o);
+    }
+    if (kind === "cnc_micro") {
+      return buildCncMicroServoMesh(THREE, item, dims, o);
+    }
+    return buildSmartBusServoMesh(THREE, item, dims, o);
+  }
+
+  function buildExactLiPoMesh(THREE, bx, by, bz, item) {
+    const g = new THREE.Group();
+    const nm = String((item && (item.name || item.actuator_key)) || "").toLowerCase();
+    const is6S = /6s/.test(nm);
+    const wrapMat = new THREE.MeshStandardMaterial({ color: is6S ? 0x111827 : 0x1e293b, roughness: 0.42, metalness: 0.28 });
+    const stripeMat = new THREE.MeshStandardMaterial({ color: is6S ? 0xd97706 : 0x0ea5e9, roughness: 0.28, metalness: 0.42 });
+    const foilMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.24, metalness: 0.84 });
+    const xt60Mat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.32, metalness: 0.18 });
+    const jstMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.48, metalness: 0.10 });
 
     g.add(new THREE.Mesh(new THREE.BoxGeometry(bx, by, bz), wrapMat));
-    g.add(new THREE.Mesh(new THREE.BoxGeometry(bx * 0.34, by * 1.01, bz * 1.01), stripeMat));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(bx * 0.34, by * 1.015, bz * 1.015), stripeMat));
+
+    // Metallic shrink-wrap end seams
+    [-1, 1].forEach((s) => {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(Math.max(1.2, bx * 0.03), by * 0.96, bz * 0.96), foilMat);
+      cap.position.x = s * (bx * 0.495);
+      g.add(cap);
+    });
 
     // Compact XT60 terminal flush on front face (zero intrusion into adjacent bays)
     const xtLen = Math.min(6.0, bx * 0.12);
     const xtH = Math.min(6.0, by * 0.55);
     const xtW = Math.min(11.0, bz * 0.42);
     const xt60 = new THREE.Mesh(new THREE.BoxGeometry(xtLen, xtH, xtW), xt60Mat);
-    xt60.position.set(bx * 0.5 - xtLen * 0.35, 0, 0);
+    xt60.position.set(bx * 0.5 - xtLen * 0.35, 0, -bz * 0.14);
     g.add(xt60);
+
+    // Compact JST-XH balance plug beside XT60
+    const jst = new THREE.Mesh(
+      new THREE.BoxGeometry(Math.min(4.0, bx * 0.08), Math.min(4.0, by * 0.38), Math.min(is6S ? 12.0 : 8.0, bz * 0.34)),
+      jstMat
+    );
+    jst.position.set(bx * 0.5 - Math.min(4.0, bx * 0.08) * 0.35, 0, bz * 0.24);
+    g.add(jst);
     return g;
   }
 
@@ -2435,16 +3155,25 @@
 
   function buildExactUbecMesh(THREE, bx, by, bz) {
     const g = new THREE.Group();
-    const finMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.30, metalness: 0.82 });
-    const baseH = by * 0.62;
-    const base = new THREE.Mesh(new THREE.BoxGeometry(bx, baseH, bz), finMat);
-    base.position.y = -by * 0.18;
+    const finMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.26, metalness: 0.86 });
+    const pcbMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.35 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.24, metalness: 0.90 });
+    const baseH = by * 0.58;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(bx, baseH, bz), pcbMat);
+    base.position.y = -by * 0.20;
     g.add(base);
     for (let i = -2; i <= 2; i++) {
-      const fin = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.96, by * 0.36, Math.max(0.8, bz * 0.08)), finMat);
-      fin.position.set(0, by * 0.28, (i / 2.6) * (bz * 0.42));
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(bx * 0.96, by * 0.38, Math.max(0.8, bz * 0.09)), finMat);
+      fin.position.set(0, by * 0.26, (i / 2.6) * (bz * 0.42));
       g.add(fin);
     }
+    const choke = new THREE.Mesh(
+      new THREE.TorusGeometry(Math.min(bx, bz) * 0.16, Math.max(0.7, Math.min(bx, bz) * 0.055), 8, 16),
+      copperMat
+    );
+    choke.rotation.x = Math.PI / 2;
+    choke.position.set(-bx * 0.26, by * 0.08, 0);
+    g.add(choke);
     return g;
   }
 
@@ -2479,10 +3208,31 @@
     addonState.hardwarePivotBasePos = null;
     addonState.neckSwivelPivot = null;
     addonState.neckPitchPivot = null;
+    addonState.neckGimbalBasePos = null;
+    addonState.neckPitchBasePos = null;
     addonState.servoRig = {
       hipHornL: null,
       hipHornR: null,
       hipAxle: null,
+      hipSplay: null,
+      hipTipL: null,
+      hipTipR: null,
+      legCrankL: null,
+      legCrankR: null,
+      kneeDriveTargetL: null,
+      kneeDriveTargetR: null,
+      femurLinkL: null,
+      femurLinkR: null,
+      kneeShinTargetL: null,
+      kneeShinTargetR: null,
+      shinAnkleAnchorL: null,
+      shinAnkleAnchorR: null,
+      shinRodL: null,
+      shinRodR: null,
+      shockPistonL: null,
+      shockPistonR: null,
+      shockSpringL: null,
+      shockSpringR: null,
       neckYawHorn: null,
       neckPitchHorn: null,
       neckHornL: null,
@@ -2496,10 +3246,13 @@
       jawHorn: null,
       jawHorns: [],
       jawHornTip: null,
+      linearJawPiston: null,
+      eyelidHorn: null,
       jawPivotCrank: null,
       jawPivotTarget: null,
       jawPushrod: null,
       tailYawHorn: null,
+      tailPitchHorn: null,
       tailYoke: null,
       tailPulley: null,
       groups: {},
@@ -2514,6 +3267,7 @@
     // Exact STL-viewer coordinate transform: CAD (x, y, z) -> Three.js (x, z, -y)
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
     const activeEdition = getTrexEdition(addonState.lastBuild);
+    const activeModelId = (addonState.lastBuild && addonState.lastBuild.generator_mode) || "";
     const activeVariantMeta = SPEC_V007_VARIANTS[activeEdition] || null;
     const buildParams = (addonState.lastBuild && addonState.lastBuild.parameters) || {};
     const isCleanInternalSpine =
@@ -2522,19 +3276,65 @@
       (activeVariantMeta && activeVariantMeta.species === "trex_adult") ||
       buildParams.neck_style === "clean_internal_spine";
     addonState.servoRig.neckStyle = isCleanInternalSpine ? "clean_internal_spine" : "bilateral_pushrods";
+    const museumScale = getMuseumScaleForEdition(activeEdition, activeModelId);
     const editionVisualScale = activeVariantMeta
       ? activeVariantMeta.scale
       : (activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0));
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
-    const partScale = hwScale * editionVisualScale;
+    const partScale = hwScale * editionVisualScale * museumScale;
+    addonState.museumScale = museumScale;
     addonState.hardwareScale = hwScale;
+    addonState.hardwarePartScale = partScale;
+
+    // Live mesh bounding box (Three.js Y = CAD Z) for ground-safe ankle & linkage anchoring
+    let meshBbox = null;
+    try {
+      const threeCtx = window.__STUDIO_THREE__;
+      const liveMesh =
+        addonState.walkMesh ||
+        (threeCtx && threeCtx.ringMesh) ||
+        (threeCtx && threeCtx.scene && findMainProductMesh(threeCtx.scene));
+      if (liveMesh && liveMesh.geometry) {
+        if (!liveMesh.geometry.boundingBox) liveMesh.geometry.computeBoundingBox();
+        if (liveMesh.geometry.boundingBox) {
+          meshBbox = liveMesh.geometry.boundingBox.clone();
+        }
+      }
+    } catch (_) {
+      meshBbox = null;
+    }
+
+    // Species-accurate CAD leg kinematic scale (matches FEMUR_VEC=[27.5,-58.9], FEMUR_VEC_UR=0.76x, TIBIA_VEC=[-36.2,-62.8])
+    const activeSpecies = activeVariantMeta
+      ? activeVariantMeta.species
+      : (activeEdition === "allosaurus"
+          ? "allosaurus"
+          : (activeEdition === "utahraptor"
+              ? "utahraptor"
+              : (activeEdition === "baby_hatchling" || activeEdition === "compact_m1" || activeEdition === "micro_m2"
+                  ? activeEdition
+                  : "trex_adult")));
+    const cadLegBaseScale =
+      activeSpecies === "trex_adult"
+        ? 1.0
+        : (activeSpecies === "utahraptor"
+            ? 0.76
+            : (activeSpecies === "allosaurus"
+                ? 0.70
+                : (activeSpecies === "micro_m2" ? 0.48 : 0.65)));
+    const legKinematicScale = hwScale * museumScale * cadLegBaseScale;
 
     const getRole = (hw) => {
-      if (hw.role) return String(hw.role).toLowerCase();
+      const rRaw = hw.role ? String(hw.role).toLowerCase() : "";
       const sid = String(hw.servo_id || "").toLowerCase();
       const nm = String(hw.name || "").toLowerCase();
+      const akey = String(hw.actuator_key || "").toLowerCase();
+      if (rRaw === "buck" || rRaw === "regulator" || rRaw === "ubec") return "ubec";
+      if (rRaw === "lipo" || rRaw === "battery") return "lipo";
+      if (rRaw) return rRaw;
+      if (sid === "hip_splay" || (nm.includes("hip") && nm.includes("splay"))) return "hip_splay";
       if (sid === "l_hip" || (nm.includes("hip") && nm.includes("left"))) return "hip_l";
       if (sid === "r_hip" || (nm.includes("hip") && nm.includes("right"))) return "hip_r";
       if (sid === "neck_yaw" || (nm.includes("neck") && nm.includes("yaw"))) return "neck_yaw";
@@ -2543,9 +3343,10 @@
       if (sid === "r_neck" || sid === "neck_r" || (nm.includes("neck") && nm.includes("right"))) return "neck_r";
       if (sid === "jaw" || nm.includes("jaw")) return "jaw";
       if (sid === "eyelid" || nm.includes("eyelid")) return "eyelid";
+      if (sid === "tail_pitch" || (nm.includes("tail") && nm.includes("pitch"))) return "tail_pitch";
       if (sid === "tail_yaw" || nm.includes("tail")) return "tail";
-      if (nm.includes("lipo")) return "lipo";
-      if ((nm.includes("ubec") || nm.includes("bec")) && !nm.includes("rx")) return "ubec";
+      if (nm.includes("lipo") || nm.includes("battery") || akey.includes("lipo")) return "lipo";
+      if ((nm.includes("ubec") || nm.includes("bec") || nm.includes("buck") || akey.includes("buck")) && !nm.includes("rx")) return "ubec";
       if (nm.includes("rx") || nm.includes("imu")) return "rx";
       if (nm.includes("608zz") || nm.includes("mr105") || nm.includes("mr84") || nm.includes("bearing") || nm.includes("shaft")) return "drivetrain";
       return "misc";
@@ -2622,6 +3423,7 @@
     neckSwivelPivot.position.copy(neckGimbalLocalPos);
     hardwarePivot.add(neckSwivelPivot);
     addonState.neckSwivelPivot = neckSwivelPivot;
+    addonState.neckGimbalBasePos = neckGimbalLocalPos.clone();
 
     if (!isCleanInternalSpine) {
       const cardanJoint = buildCardanUniversalJoint(THREE);
@@ -2635,6 +3437,7 @@
     neckPitchPivot.position.copy(neckPitchLocalPos);
     neckSwivelPivot.add(neckPitchPivot);
     addonState.neckPitchPivot = neckPitchPivot;
+    addonState.neckPitchBasePos = neckPitchLocalPos.clone();
 
     const seenLabelKeys = new Set();
     const pushAnchor = (key, title, color, posVec, parentObj = hardwarePivot) => {
@@ -2675,28 +3478,149 @@
         const sid = isRight ? "r_hip" : "l_hip";
         const axisCad = hw.axis_cad || (isRight ? "-Y" : "+Y");
         const servo = buildExactServoMesh(THREE, bx, by, bz, {
+          item: hw,
+          role,
           bodyColor: 0x1e293b,
           accentColor: 0x2563eb,
-          hornColor: 0xdc2626,
+          hornColor: 0xb91c1c,
           axisCad,
           splineOffset,
           isHip: true,
           sideSign,
           hornName: isRight ? "hipHornR" : "hipHornL",
-          hornArmLen: Math.max(12.0, Math.min(20.0, bx * 0.55)),
+          hornArmLen: Math.max(13.0, Math.min(24.0, bx * 0.56)),
         });
         servo.position.copy(localBodyPos);
         hardwarePivot.add(servo);
         addonState.servoRig.groups[sid] = servo;
         if (servo.userData.hornGroup) {
-          if (isRight) addonState.servoRig.hipHornR = servo.userData.hornGroup;
-          else addonState.servoRig.hipHornL = servo.userData.hornGroup;
+          if (isRight) {
+            addonState.servoRig.hipHornR = servo.userData.hornGroup;
+            addonState.servoRig.hipTipR = servo.userData.hornTip;
+          } else {
+            addonState.servoRig.hipHornL = servo.userData.hornGroup;
+            addonState.servoRig.hipTipL = servo.userData.hornTip;
+          }
         }
+
+        // REAL MUSEUM-SCALE HIP-TO-FEMUR CRANK & PUSHROD LINKAGE + KNEE BELL-CRANK + LOWER SHIN TENDON ROD
+        // Computed directly from actual CAD hipPosL/R, spline_mm outer flange, museumScale & live meshBbox
+        const hipJointPos = localBodyPos.clone();
+        const isQddHip = servo.userData.actuatorKind === "qdd_drum";
+        const isPredatorApex = activeSpecies === "allosaurus" || activeSpecies === "utahraptor";
+        const hasSpline = Array.isArray(hw.spline_mm) && hw.spline_mm.length >= 3;
+        const baseLateralY = hasSpline
+          ? Math.abs(localBodyPos.z + splineOffset.z) + (isQddHip ? 2.5 * hwScale : 4.0 * hwScale)
+          : Math.abs(localBodyPos.z) + bz * 0.5 + 5.5 * partScale;
+        // Align Allosaurus (1.50× -> ~67.2 mm) & Utahraptor (1.36× -> ~60.9 mm) directly with scaled CAD femur outer clevis (44.8 mm × museumScale)
+        const clevisLateralY = isPredatorApex ? 44.8 * museumScale * hwScale : baseLateralY;
+        const legLateralY = Math.max(baseLateralY, clevisLateralY);
+        const outboardZ = sideSign * legLateralY;
+
+        // Exact scaled CAD femur (27.5, -58.9) & tibia (-36.2, -62.8) vectors
+        const kneeJointPos = new THREE.Vector3(
+          hipJointPos.x + 27.5 * legKinematicScale,
+          hipJointPos.y - 58.9 * legKinematicScale,
+          outboardZ
+        );
+        const meshFloorY = meshBbox ? meshBbox.min.y : 0.0;
+        const rawAnkleY = kneeJointPos.y - 62.8 * legKinematicScale;
+        const minAnkleLocalY = (meshFloorY + 12.0 * partScale) - pivotPos.y;
+        const ankleJointPos = new THREE.Vector3(
+          kneeJointPos.x - 36.2 * legKinematicScale,
+          Math.max(minAnkleLocalY, rawAnkleY),
+          outboardZ
+        );
+
+        const legCrank = new THREE.Group();
+        legCrank.name = isRight ? "legCrankR" : "legCrankL";
+        legCrank.position.copy(kneeJointPos);
+
+        const tiMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.22, metalness: 0.90 });
+        const bronzeMat = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.24, metalness: 0.88 });
+        const kneeAxle = new THREE.Mesh(
+          new THREE.CylinderGeometry(Math.max(1.8, 2.8 * partScale), Math.max(1.8, 2.8 * partScale), Math.max(4.0, 6.5 * partScale), 14),
+          bronzeMat
+        );
+        kneeAxle.rotation.x = Math.PI / 2;
+        legCrank.add(kneeAxle);
+
+        const bellUpperArm = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.max(3.2, 4.6 * partScale), Math.max(12.0, 18.0 * partScale), Math.max(2.4, 3.4 * partScale)),
+          tiMat
+        );
+        bellUpperArm.position.set(0, 7.5 * partScale, 0);
+        legCrank.add(bellUpperArm);
+
+        const bellLowerArm = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.max(10.0, 16.0 * partScale), Math.max(3.2, 4.4 * partScale), Math.max(2.4, 3.4 * partScale)),
+          tiMat
+        );
+        bellLowerArm.position.set(-7.0 * partScale, -2.0 * partScale, 0);
+        legCrank.add(bellLowerArm);
+
+        const kneeDriveTarget = new THREE.Object3D();
+        kneeDriveTarget.position.set(0, 15.0 * partScale, 0);
+        legCrank.add(kneeDriveTarget);
+
+        const kneeShinTarget = new THREE.Object3D();
+        kneeShinTarget.position.set(-13.5 * partScale, -2.0 * partScale, 0);
+        legCrank.add(kneeShinTarget);
+
+        hardwarePivot.add(legCrank);
+
+        const femurLink = buildMetallicPushrod(THREE, Math.max(1.0, 1.55 * partScale), 0xcbd5e1);
+        femurLink.name = isRight ? "femurLinkR" : "femurLinkL";
+        hardwarePivot.add(femurLink);
+
+        const shinAnkleAnchor = new THREE.Object3D();
+        shinAnkleAnchor.position.copy(ankleJointPos);
+        hardwarePivot.add(shinAnkleAnchor);
+
+        const shinRod = buildMetallicPushrod(THREE, Math.max(0.85, 1.25 * partScale), 0x94a3b8);
+        shinRod.name = isRight ? "shinRodR" : "shinRodL";
+        hardwarePivot.add(shinRod);
+
+        // LIVE DUAL-STAGE RC OIL-FILLED COILOVER SHOCK aligned cleanly along scaled femur
+        const femurSpanMm = Math.hypot(kneeJointPos.x - hipJointPos.x, kneeJointPos.y - hipJointPos.y);
+        const shockLen = Math.max(28.0, femurSpanMm * 0.72);
+        const coilover = buildRcCoiloverShock(THREE, shockLen, partScale);
+        coilover.name = isRight ? "rcCoiloverR" : "rcCoiloverL";
+        coilover.position.set(
+          hipJointPos.x - 10.0 * partScale,
+          hipJointPos.y + 6.0 * partScale,
+          outboardZ + sideSign * (isPredatorApex ? 2.0 * partScale : 4.0 * partScale)
+        );
+        coilover.rotation.z = Math.atan2(kneeJointPos.x - hipJointPos.x, Math.max(1.0, hipJointPos.y - kneeJointPos.y)) * 0.65;
+        hardwarePivot.add(coilover);
+
+        if (isRight) {
+          addonState.servoRig.legCrankR = legCrank;
+          addonState.servoRig.kneeDriveTargetR = kneeDriveTarget;
+          addonState.servoRig.femurLinkR = femurLink;
+          addonState.servoRig.kneeShinTargetR = kneeShinTarget;
+          addonState.servoRig.shinAnkleAnchorR = shinAnkleAnchor;
+          addonState.servoRig.shinRodR = shinRod;
+          addonState.servoRig.shockPistonR = coilover.userData.piston;
+          addonState.servoRig.shockSpringR = coilover.userData.spring;
+          addonState.servoRig.shockSpringRestLen = coilover.userData.springRestLen;
+        } else {
+          addonState.servoRig.legCrankL = legCrank;
+          addonState.servoRig.kneeDriveTargetL = kneeDriveTarget;
+          addonState.servoRig.femurLinkL = femurLink;
+          addonState.servoRig.kneeShinTargetL = kneeShinTarget;
+          addonState.servoRig.shinAnkleAnchorL = shinAnkleAnchor;
+          addonState.servoRig.shinRodL = shinRod;
+          addonState.servoRig.shockPistonL = coilover.userData.piston;
+          addonState.servoRig.shockSpringL = coilover.userData.spring;
+          addonState.servoRig.shockSpringRestLen = coilover.userData.springRestLen;
+        }
+
         const arr = buildServoHighlightArrow(
           THREE,
           localBodyPos.clone().add(new THREE.Vector3(0, 0, sideSign * (bz * 0.5 + 4.0))),
-          new THREE.Vector3(0.22, -1.0, sideSign * 0.14),
-          50 * partScale,
+          new THREE.Vector3(0, 0, sideSign),
+          46 * partScale,
           0x22d3ee
         );
         hardwarePivot.add(arr);
@@ -2708,13 +3632,40 @@
           worldPos.clone().add(new THREE.Vector3(0, by * 0.5 + 6.0, 0)),
           hardwarePivot
         );
+      } else if (role === "hip_splay") {
+        const axisCad = hw.axis_cad || "+X";
+        const servo = buildExactServoMesh(THREE, bx, by, bz, {
+          item: hw,
+          role,
+          accentColor: 0x0ea5e9,
+          hornColor: 0xb91c1c,
+          axisCad,
+          splineOffset,
+          hornName: "hipSplayHorn",
+          hornArmLen: Math.max(10.0, Math.min(18.0, bx * 0.45)),
+        });
+        servo.position.copy(localBodyPos);
+        hardwarePivot.add(servo);
+        addonState.servoRig.groups.hip_splay = servo;
+        if (servo.userData.hornGroup) {
+          addonState.servoRig.hipSplay = servo.userData.hornGroup;
+        }
+        pushAnchor(
+          "hip_splay_servo",
+          name,
+          "#0ea5e9",
+          worldPos.clone().add(new THREE.Vector3(0, by * 0.5 + 6.0, 0)),
+          hardwarePivot
+        );
       } else if (role === "neck_yaw" || role === "neck_pitch") {
         const isPitch = role === "neck_pitch";
         const axisCad = hw.axis_cad || (isPitch ? "+Y" : "+Z");
         const servo = buildExactServoMesh(THREE, bx, by, bz, {
+          item: hw,
+          role,
           bodyColor: 0x111827,
-          accentColor: isPitch ? 0x7c3aed : 0xea580c,
-          hornColor: 0xdc2626,
+          accentColor: isPitch ? 0x6d28d9 : 0xc2410c,
+          hornColor: 0xb91c1c,
           axisCad,
           splineOffset,
           hornName: isPitch ? "neckPitchHorn" : "neckYawHorn",
@@ -2730,8 +3681,8 @@
         const arr = buildServoHighlightArrow(
           THREE,
           localBodyPos.clone().add(new THREE.Vector3(0, by * 0.5 + 4.0, 0)),
-          isPitch ? new THREE.Vector3(0.85, 0.52, 0) : new THREE.Vector3(0.95, 0.2, 0),
-          48 * partScale,
+          isPitch ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0),
+          42 * partScale,
           isPitch ? 0xa78bfa : 0xf97316
         );
         hardwarePivot.add(arr);
@@ -2752,10 +3703,11 @@
         const sideSign = isLeft ? -1 : 1;
         const axisCad = hw.axis_cad || (isLeft ? "+Y" : "-Y");
         const servo = buildExactServoMesh(THREE, bx, by, bz, {
-          bodyColor: 0x0284c7,
-          accentColor: 0xf97316,
-          hornColor: 0xdc2626,
-          translucent: true,
+          item: hw,
+          role,
+          bodyColor: 0x1e293b,
+          accentColor: 0xc2410c,
+          hornColor: 0xb91c1c,
           axisCad,
           splineOffset,
           hornName: isLeft ? "neckHornL" : "neckHornR",
@@ -2797,8 +3749,8 @@
           const yawArr = buildServoHighlightArrow(
             THREE,
             localBodyPos.clone().add(new THREE.Vector3(0, by * 0.5 + 4.0, 0)),
-            new THREE.Vector3(0.85, 0.25, 0.45),
-            44 * partScale,
+            new THREE.Vector3(0, 0, -1),
+            38 * partScale,
             0xf97316
           );
           hardwarePivot.add(yawArr);
@@ -2816,41 +3768,46 @@
           const pitchArr = buildServoHighlightArrow(
             THREE,
             localBodyPos.clone().add(new THREE.Vector3(0, by * 0.5 + 4.0, 0)),
-            new THREE.Vector3(0.75, 0.65, 0),
-            44 * partScale,
+            new THREE.Vector3(0, 0, 1),
+            38 * partScale,
             0xa78bfa
           );
           hardwarePivot.add(pitchArr);
           addonState.servoRig.arrows.neck_pitch = pitchArr;
         }
-      } else if (role === "tail") {
-        const axisCad = hw.axis_cad || "+Z";
+      } else if (role === "tail" || role === "tail_pitch") {
+        const isTailPitch = role === "tail_pitch";
+        const axisCad = hw.axis_cad || (isTailPitch ? "+Y" : "+Z");
         const servo = buildExactServoMesh(THREE, bx, by, bz, {
+          item: hw,
+          role,
           bodyColor: 0x111827,
-          accentColor: 0xd97706,
-          hornColor: 0xdc2626,
+          accentColor: isTailPitch ? 0xb45309 : 0xd97706,
+          hornColor: 0xb91c1c,
           axisCad,
           splineOffset,
-          hornName: "tailYawHorn",
+          hornName: isTailPitch ? "tailPitchHorn" : "tailYawHorn",
           hornArmLen: Math.max(10.0, Math.min(18.0, bx * 0.45)),
         });
         servo.position.copy(localBodyPos);
         hardwarePivot.add(servo);
-        addonState.servoRig.groups.tail_yaw = servo;
+        const rigKey = isTailPitch ? "tail_pitch" : "tail_yaw";
+        addonState.servoRig.groups[rigKey] = servo;
         if (servo.userData.hornGroup) {
-          addonState.servoRig.tailYawHorn = servo.userData.hornGroup;
+          if (isTailPitch) addonState.servoRig.tailPitchHorn = servo.userData.hornGroup;
+          else addonState.servoRig.tailYawHorn = servo.userData.hornGroup;
         }
         const arr = buildServoHighlightArrow(
           THREE,
           localBodyPos.clone().add(new THREE.Vector3(0, by * 0.5 + 5.0, 0)),
-          new THREE.Vector3(-1.0, -0.08, 0),
-          48 * partScale,
+          isTailPitch ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0),
+          42 * partScale,
           0xf59e0b
         );
         hardwarePivot.add(arr);
-        addonState.servoRig.arrows.tail_yaw = arr;
+        addonState.servoRig.arrows[rigKey] = arr;
         pushAnchor(
-          "tail_yaw_servo",
+          isTailPitch ? "tail_pitch_servo" : "tail_yaw_servo",
           name,
           "#f59e0b",
           worldPos.clone().add(new THREE.Vector3(0, by * 0.5 + 8.0, 0)),
@@ -2860,10 +3817,11 @@
         const isEyelid = role === "eyelid";
         const axisCad = hw.axis_cad || "+Y";
         const servo = buildExactServoMesh(THREE, bx, by, bz, {
-          bodyColor: isEyelid ? 0x7e22ce : 0x0284c7,
-          accentColor: isEyelid ? 0xa855f7 : 0x22d3ee,
-          hornColor: 0xf8fafc,
-          translucent: true,
+          item: hw,
+          role,
+          bodyColor: 0x1e293b,
+          accentColor: isEyelid ? 0x6d28d9 : 0x334155,
+          hornColor: 0xe2e8f0,
           axisCad,
           splineOffset,
           hornName: isEyelid ? "eyelidHorn" : "jawHorn",
@@ -2873,30 +3831,52 @@
         servo.position.copy(jawLocal);
         neckPitchPivot.add(servo);
         addonState.servoRig.groups[role] = servo;
-        if (!isEyelid && servo.userData.hornGroup) {
-          addonState.servoRig.jawHorn = servo.userData.hornGroup;
-          addonState.servoRig.jawHorns.push(servo.userData.hornGroup);
-          addonState.servoRig.jawHornTip = servo.userData.hornTip;
 
-          const jawPivotCrank = new THREE.Group();
-          jawPivotCrank.position.set(jawLocal.x + bx * 0.35, jawLocal.y - by * 0.65, jawLocal.z - bz * 0.5 - 3.0);
-          const jawPivotTarget = new THREE.Object3D();
-          jawPivotTarget.position.set(8.0 * partScale, 0, 0);
-          jawPivotCrank.add(jawPivotTarget);
-          neckPitchPivot.add(jawPivotCrank);
+        if (isEyelid) {
+          if (servo.userData.hornGroup) {
+            addonState.servoRig.eyelidHorn = servo.userData.hornGroup;
+          }
+          const eyeArr = buildServoHighlightArrow(
+            THREE,
+            jawLocal.clone().add(new THREE.Vector3(0, by * 0.5 + 3.0, 0)),
+            new THREE.Vector3(0, 0, -1),
+            26 * partScale,
+            0xa855f7
+          );
+          neckPitchPivot.add(eyeArr);
+          addonState.servoRig.arrows.eyelid = eyeArr;
+          addonState.servoRig.arrows.eye_blink = eyeArr;
+        } else {
+          if (servo.userData.linearPiston) {
+            addonState.servoRig.linearJawPiston = servo.userData.linearPiston;
+            addonState.servoRig.linearJawStrokeMm = servo.userData.linearStrokeMm || 10.0;
+            addonState.servoRig.jawHornTip = servo.userData.hornTip;
+          }
+          if (servo.userData.hornGroup) {
+            addonState.servoRig.jawHorn = servo.userData.hornGroup;
+            addonState.servoRig.jawHorns.push(servo.userData.hornGroup);
+            addonState.servoRig.jawHornTip = servo.userData.hornTip;
+          }
+          if (servo.userData.hornTip) {
+            const jawPivotCrank = new THREE.Group();
+            jawPivotCrank.position.set(jawLocal.x + bx * 0.35, jawLocal.y - by * 0.65, jawLocal.z - bz * 0.5 - 3.0);
+            const jawPivotTarget = new THREE.Object3D();
+            jawPivotTarget.position.set(8.0 * partScale, 0, 0);
+            jawPivotCrank.add(jawPivotTarget);
+            neckPitchPivot.add(jawPivotCrank);
 
-          const jawPushrod = buildMetallicPushrod(THREE, Math.max(0.65, 0.9 * partScale), 0x7dd3fc);
-          jawPushrod.name = "pushrod_jaw";
-          neckPitchPivot.add(jawPushrod);
-          addonState.servoRig.jawPivotCrank = jawPivotCrank;
-          addonState.servoRig.jawPivotTarget = jawPivotTarget;
-          addonState.servoRig.jawPushrod = jawPushrod;
-
+            const jawPushrod = buildMetallicPushrod(THREE, Math.max(0.65, 0.9 * partScale), 0xcbd5e1);
+            jawPushrod.name = "pushrod_jaw";
+            neckPitchPivot.add(jawPushrod);
+            addonState.servoRig.jawPivotCrank = jawPivotCrank;
+            addonState.servoRig.jawPivotTarget = jawPivotTarget;
+            addonState.servoRig.jawPushrod = jawPushrod;
+          }
           const arr = buildServoHighlightArrow(
             THREE,
             jawLocal.clone().add(new THREE.Vector3(0, 0, -bz * 0.5 - 4.0)),
-            new THREE.Vector3(0.55, -0.85, 0),
-            34 * partScale,
+            new THREE.Vector3(0, 0, -1),
+            30 * partScale,
             0x22d3ee
           );
           neckPitchPivot.add(arr);
@@ -2910,7 +3890,7 @@
           neckPitchPivot
         );
       } else if (role === "lipo") {
-        const lipo = buildExactLiPoMesh(THREE, bx, by, bz);
+        const lipo = buildExactLiPoMesh(THREE, bx, by, bz, hw);
         lipo.position.copy(localBodyPos);
         hardwarePivot.add(lipo);
         pushAnchor(
@@ -3010,16 +3990,78 @@
     const basePos = addonState.hardwarePivotBasePos;
     const neckSwivel = addonState.neckSwivelPivot;
     const neckPitch = addonState.neckPitchPivot;
+    const museumScale = addonState.museumScale || getMuseumScaleForEdition(
+      getTrexEdition(addonState.lastBuild),
+      addonState.lastBuild && addonState.lastBuild.generator_mode
+    );
+    const hwScale = addonState.hardwareScale || 1.0;
+    const effScale = hwScale * museumScale;
+    const pScale = addonState.hardwarePartScale || effScale;
 
-    if (pivot && basePos && !syncWalkBody) {
-      pivot.position.copy(basePos);
-      pivot.rotation.set(0, 0, 0);
+    // P1-2: Zero hardware-to-mesh vertical desync during walk/run/sprint
+    // Scale heaveMm by museumScale * hwScale and incorporate bedShiftZ when supplied
+    const heaveMmVal = angles.body_heave_mm !== undefined && angles.body_heave_mm !== null
+      ? Number(angles.body_heave_mm)
+      : (angles.heave_mm !== undefined && angles.heave_mm !== null ? Number(angles.heave_mm) : null);
+    const bedShiftZ = angles.bed_shift_z_mm !== undefined && angles.bed_shift_z_mm !== null
+      ? Number(angles.bed_shift_z_mm)
+      : (angles.bed_shift_z !== undefined && angles.bed_shift_z !== null
+          ? Number(angles.bed_shift_z)
+          : (Array.isArray(angles.bed_shift_mm) && angles.bed_shift_mm.length >= 3
+              ? Number(angles.bed_shift_mm[2])
+              : 0));
+    const bodyRollDeg = angles.body_roll_deg !== undefined && angles.body_roll_deg !== null
+      ? Number(angles.body_roll_deg)
+      : null;
+    const bodyPitchDeg = angles.body_pitch_deg !== undefined && angles.body_pitch_deg !== null
+      ? Number(angles.body_pitch_deg)
+      : null;
+
+    if (pivot && basePos) {
+      if (syncWalkBody) {
+        if (heaveMmVal !== null && Number.isFinite(heaveMmVal)) {
+          const yOffset = heaveMmVal * effScale + (Number.isFinite(bedShiftZ) ? bedShiftZ : 0);
+          pivot.position.set(basePos.x, basePos.y + yOffset, basePos.z);
+        }
+        if (bodyRollDeg !== null || bodyPitchDeg !== null) {
+          pivot.rotation.set(
+            (bodyRollDeg || 0) * DEG2RAD,
+            0,
+            -(bodyPitchDeg || 0) * DEG2RAD
+          );
+        }
+      } else {
+        pivot.position.copy(basePos);
+        pivot.rotation.set(0, 0, 0);
+      }
     }
+    const yawRad = neckYawDeg * DEG2RAD;
+    const pitchRad = neckPitchDeg * DEG2RAD;
     if (neckSwivel) {
-      neckSwivel.rotation.set(0, neckYawDeg * DEG2RAD, 0);
+      neckSwivel.rotation.set(0, yawRad, 0);
+      if (addonState.neckGimbalBasePos) {
+        // Curved cervical spine-tip arc offset keeps skull jaw & eyelid actuators seated inside cranium
+        const neckArcLen = 30.0 * pScale;
+        const dx = -neckArcLen * (1.0 - Math.cos(pitchRad) * Math.cos(yawRad)) * 0.48;
+        const dy = -neckArcLen * Math.sin(pitchRad) * 0.28;
+        const dz = -neckArcLen * Math.sin(yawRad) * 0.34;
+        neckSwivel.position.set(
+          addonState.neckGimbalBasePos.x + dx,
+          addonState.neckGimbalBasePos.y + dy,
+          addonState.neckGimbalBasePos.z + dz
+        );
+      }
     }
     if (neckPitch) {
-      neckPitch.rotation.set(0, 0, -neckPitchDeg * DEG2RAD);
+      neckPitch.rotation.set(0, 0, -pitchRad);
+      if (addonState.neckPitchBasePos) {
+        const pitchArc = 14.0 * pScale;
+        neckPitch.position.set(
+          addonState.neckPitchBasePos.x - pitchArc * (1.0 - Math.cos(pitchRad)) * 0.4,
+          addonState.neckPitchBasePos.y - pitchArc * Math.sin(pitchRad) * 0.16,
+          addonState.neckPitchBasePos.z
+        );
+      }
     }
 
     const rig = addonState.servoRig;
@@ -3028,12 +4070,48 @@
       // STRICT 1-DOF ROTARY SERVO RULE: Every servo horn spins PURELY around its own local spline axis (rotation.y)!
       if (rig.hipHornL) rig.hipHornL.rotation.y = -lHipDeg * DEG2RAD;
       if (rig.hipHornR) rig.hipHornR.rotation.y = rHipDeg * DEG2RAD;
+      if (rig.hipSplay) rig.hipSplay.rotation.y = hipSplayDeg * DEG2RAD;
+
+      // Drive hip-to-knee bell-crank linkages with hip stride + hip splay cant
+      if (rig.legCrankL) {
+        rig.legCrankL.rotation.z = lHipDeg * 0.85 * DEG2RAD;
+        rig.legCrankL.rotation.x = -hipSplayDeg * DEG2RAD;
+      }
+      if (rig.legCrankR) {
+        rig.legCrankR.rotation.z = rHipDeg * 0.85 * DEG2RAD;
+        rig.legCrankR.rotation.x = hipSplayDeg * DEG2RAD;
+      }
+
+      // Live dual-stage RC oil-filled coilover shock compression & rebound
+      const baseShockMm = shockMm !== null && Number.isFinite(shockMm)
+        ? Math.max(0, Math.min(18.0, shockMm))
+        : (Math.max(0, Math.abs(lHipDeg - rHipDeg) * 0.08));
+      const shockCompL = Math.max(0, Math.min(16.0, baseShockMm + Math.max(0, -lHipDeg) * 0.12));
+      const shockCompR = Math.max(0, Math.min(16.0, baseShockMm + Math.max(0, -rHipDeg) * 0.12));
+      const applyShock = (piston, spring, compMm) => {
+        const travel = compMm * pScale;
+        if (piston) piston.position.y = travel;
+        if (spring) {
+          const restH = Math.max(12.0, Number(rig.shockSpringRestLen) || (26.0 * pScale));
+          spring.scale.y = Math.max(0.42, Math.min(1.12, (restH - travel * 0.85) / restH));
+        }
+      };
+      applyShock(rig.shockPistonL, rig.shockSpringL, shockCompL);
+      applyShock(rig.shockPistonR, rig.shockSpringR, shockCompR);
+
       if (isCleanSpineRig) {
         if (rig.neckYawHorn) rig.neckYawHorn.rotation.y = neckYawDeg * DEG2RAD;
         if (rig.neckPitchHorn) rig.neckPitchHorn.rotation.y = neckPitchDeg * DEG2RAD;
       } else {
         if (rig.neckHornL) rig.neckHornL.rotation.y = lNeckDeg * DEG2RAD;
         if (rig.neckHornR) rig.neckHornR.rotation.y = -rNeckDeg * DEG2RAD;
+      }
+
+      // Linear jaw piston translates physically along local X (±10 mm stroke), rotary horn spins around Y
+      if (rig.linearJawPiston) {
+        const maxStroke = Number(rig.linearJawStrokeMm) || 10.0;
+        const normJaw = Math.max(-1.0, Math.min(1.0, (jawDeg - 14.0) / 26.0));
+        rig.linearJawPiston.position.x = normJaw * maxStroke * pScale;
       }
       const jawRad = (jawDeg - 14.0) * 1.15 * DEG2RAD;
       if (Array.isArray(rig.jawHorns) && rig.jawHorns.length > 0) {
@@ -3046,20 +4124,58 @@
       if (rig.jawPivotCrank) {
         rig.jawPivotCrank.rotation.z = -(jawDeg - 14.0) * DEG2RAD;
       }
+
+      // Eyelid micro-servo blinks visibly with eye_blink_01 (0..1 -> 0° open to 68° closed)
+      if (rig.eyelidHorn) {
+        const blinkFrac = eyeBlink01 !== null && Number.isFinite(eyeBlink01)
+          ? Math.max(0, Math.min(1, eyeBlink01))
+          : 0;
+        rig.eyelidHorn.rotation.y = blinkFrac * 68.0 * DEG2RAD;
+      }
+
       if (rig.tailYawHorn) rig.tailYawHorn.rotation.y = tailYawDeg * DEG2RAD;
+      if (rig.tailPitchHorn) rig.tailPitchHorn.rotation.y = tailPitchDeg * DEG2RAD;
       if (rig.tailYoke) rig.tailYoke.rotation.y = tailYawDeg * DEG2RAD;
       if (rig.tailPulley) rig.tailPulley.rotation.y = tailYawDeg * DEG2RAD;
     }
 
     if (pivot) pivot.updateMatrixWorld(true);
 
-    // DYNAMICALLY RECOMPUTE LIVE-ARTICULATING METALLIC PUSHRODS EVERY FRAME!
+    // DYNAMICALLY RECOMPUTE ALL LIVE-ARTICULATING METALLIC PUSHRODS & LEG LINKAGES EVERY FRAME!
     const ctx = window.__STUDIO_THREE__;
     if (ctx && ctx.THREE && rig && pivot) {
       const { THREE } = ctx;
       const tmpA = new THREE.Vector3();
       const tmpB = new THREE.Vector3();
 
+      if (rig.femurLinkL && rig.hipTipL && rig.kneeDriveTargetL) {
+        rig.hipTipL.getWorldPosition(tmpA);
+        rig.kneeDriveTargetL.getWorldPosition(tmpB);
+        pivot.worldToLocal(tmpA);
+        pivot.worldToLocal(tmpB);
+        updatePushrodEndpoints(THREE, rig.femurLinkL, tmpA, tmpB);
+      }
+      if (rig.femurLinkR && rig.hipTipR && rig.kneeDriveTargetR) {
+        rig.hipTipR.getWorldPosition(tmpA);
+        rig.kneeDriveTargetR.getWorldPosition(tmpB);
+        pivot.worldToLocal(tmpA);
+        pivot.worldToLocal(tmpB);
+        updatePushrodEndpoints(THREE, rig.femurLinkR, tmpA, tmpB);
+      }
+      if (rig.shinRodL && rig.kneeShinTargetL && rig.shinAnkleAnchorL) {
+        rig.kneeShinTargetL.getWorldPosition(tmpA);
+        rig.shinAnkleAnchorL.getWorldPosition(tmpB);
+        pivot.worldToLocal(tmpA);
+        pivot.worldToLocal(tmpB);
+        updatePushrodEndpoints(THREE, rig.shinRodL, tmpA, tmpB);
+      }
+      if (rig.shinRodR && rig.kneeShinTargetR && rig.shinAnkleAnchorR) {
+        rig.kneeShinTargetR.getWorldPosition(tmpA);
+        rig.shinAnkleAnchorR.getWorldPosition(tmpB);
+        pivot.worldToLocal(tmpA);
+        pivot.worldToLocal(tmpB);
+        updatePushrodEndpoints(THREE, rig.shinRodR, tmpA, tmpB);
+      }
       if (rig.neckPushrodL && rig.neckTipL && rig.neckCtrlL) {
         rig.neckTipL.getWorldPosition(tmpA);
         rig.neckCtrlL.getWorldPosition(tmpB);
@@ -3107,6 +4223,32 @@
       }
       auxEl.textContent = auxText;
     }
+    const gradeEl = document.getElementById("ps-fb-telem-grade");
+    if (gradeEl) {
+      const phys = addonState.lastBuild && addonState.lastBuild.physics;
+      const dyn = phys && phys.dynamic_locomotion;
+      const hwList = (phys && phys.mass && Array.isArray(phys.mass.hardware_breakdown))
+        ? phys.mass.hardware_breakdown
+        : [];
+      const hasQdd = hwList.some((h) => classifyActuatorKind(h, h.role) === "qdd_drum");
+      const hasSts3250 = hwList.some((h) => /sts3250/i.test(String(h.name || "")));
+      const hasSts3215 = hwList.some((h) => /sts3215/i.test(String(h.name || "")));
+      const rawGrade = dyn && dyn.grade ? String(dyn.grade).replace(/_/g, " ") : (hasQdd || hasSts3250 ? "APEX ROBOTICS" : "INDUSTRIAL");
+      const hwBadge = hasQdd
+        ? (hasSts3250 ? "QDD / STS3250" : "QDD Brushless")
+        : (hasSts3250 ? "STS3250 SmartBus" : (hasSts3215 ? "STS3215 SmartBus" : "CNC Digital"));
+      let gradeText = `⚡ ${rawGrade} — ${hwBadge}`;
+      if (dyn && dyn.dynamic_stability_mode === "SLIP_BALLISTIC") {
+        gradeText += " | SLIP Ballistic";
+      } else if (dyn && dyn.zmp_margin_mm !== undefined && dyn.zmp_margin_mm !== null) {
+        const zmp = Number(dyn.zmp_margin_mm);
+        gradeText += ` | ZMP: ${zmp >= 0 ? "+" : ""}${zmp.toFixed(1)}mm`;
+      }
+      if (dyn && dyn.total_peak_current_a !== undefined && dyn.total_peak_current_a !== null) {
+        gradeText += ` | Peak: ${Number(dyn.total_peak_current_a).toFixed(1)}A`;
+      }
+      gradeEl.textContent = gradeText;
+    }
   }
 
   function updateAnimatedServos(phase01, mode, telemetry) {
@@ -3132,15 +4274,28 @@
     const pitchDeg = hasTelem ? Number(telemetry.body_pitch_deg) : 0.0;
     const rollDeg = hasTelem ? Number(telemetry.body_roll_deg) : (-5.0 * Math.cos(twoPiPhase));
 
-    // Apply exact CAD heaveMm, rollDeg, AND pitchDeg to hardwarePivot (1:1 tracking with 0.00 deg / 0.00 mm drift)
+    // Apply exact CAD heaveMm (scaled by museumScale * hwScale) + bedShiftZ, rollDeg, AND pitchDeg to hardwarePivot
+    const bedShiftZ = hasTelem
+      ? (telemetry.bed_shift_z_mm !== undefined && telemetry.bed_shift_z_mm !== null
+          ? Number(telemetry.bed_shift_z_mm)
+          : (telemetry.bed_shift_z !== undefined && telemetry.bed_shift_z !== null
+              ? Number(telemetry.bed_shift_z)
+              : (Array.isArray(telemetry.bed_shift_mm) && telemetry.bed_shift_mm.length >= 3
+                  ? Number(telemetry.bed_shift_mm[2])
+                  : 0)))
+      : 0;
     const pivot = addonState.hardwarePivot;
     const basePos = addonState.hardwarePivotBasePos;
     if (pivot && basePos) {
-      const hwScale = addonState.hardwareScale || 1.0;
+      const museumScale = addonState.museumScale || getMuseumScaleForEdition(
+        getTrexEdition(addonState.lastBuild),
+        addonState.lastBuild && addonState.lastBuild.generator_mode
+      );
+      const effScale = (addonState.hardwareScale || 1.0) * museumScale;
       if (addonState.walking3D) {
         pivot.position.set(
           basePos.x,
-          basePos.y + heaveMm * hwScale,
+          basePos.y + heaveMm * effScale + (Number.isFinite(bedShiftZ) ? bedShiftZ : 0),
           basePos.z
         );
         pivot.rotation.set(
@@ -3163,6 +4318,10 @@
       jaw: jawCycleDeg,
       tail_yaw: tailDeg,
       tail_pitch: hasTelem && telemetry.tail_pitch_deg !== undefined ? Number(telemetry.tail_pitch_deg) : 0,
+      body_heave_mm: heaveMm,
+      body_roll_deg: rollDeg,
+      body_pitch_deg: pitchDeg,
+      bed_shift_z_mm: bedShiftZ,
       hip_splay: hasTelem
         ? Number(
             telemetry.hip_splay_deg !== undefined
@@ -3681,6 +4840,7 @@
           </div>
         </div>
         <div class="ps-fb-telemetry" id="ps-fb-telemetry-bar">
+          <div class="ps-fb-telem-row" id="ps-fb-telem-grade">⚡ APEX ROBOTICS — QDD / STS3250</div>
           <div class="ps-fb-telem-row" id="ps-fb-telem-hips">L-Hip: +0.0° | R-Hip: +0.0° | Neck Yaw: +0.0°</div>
           <div class="ps-fb-telem-row" id="ps-fb-telem-aux">Pitch: +0.0° | Jaw: 14.0° | Tail: +0.0°</div>
         </div>
@@ -4613,7 +5773,7 @@
       bpImg.src = "/uploads/utahraptor_v1_0_preview.png";
       bpImg.alt = "Utahraptor v1.0 #010 (Sickle Claw · 6 Servos) Preview";
       if (bpName) bpName.textContent = "utahraptor_v1_0_preview.png";
-      if (bpArch) bpArch.textContent = "Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)";
+      if (bpArch) bpArch.textContent = "Utahraptor v1.0 #010 (SPEC v010 · 1.36× Museum Scale · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 9/9 Plates)";
       if (imgSelect) {
         const match = Array.from(imgSelect.options).find((o) => o.value.includes("utahraptor_v1_0_preview"));
         if (match) imgSelect.value = match.value;
@@ -4622,7 +5782,7 @@
       bpImg.src = "/uploads/allosaurus_v1_0_preview.png";
       bpImg.alt = "Allosaurus v1.0 #011 (Brow Horns · 48° Jaw) Preview";
       if (bpName) bpName.textContent = "allosaurus_v1_0_preview.png";
-      if (bpArch) bpArch.textContent = "Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)";
+      if (bpArch) bpArch.textContent = "Allosaurus v1.0 #011 (SPEC v010 · 1.50× Museum Scale · 48° Jaw · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 9/9 Plates)";
       if (imgSelect) {
         const match = Array.from(imgSelect.options).find((o) => o.value.includes("allosaurus_v1_0_preview"));
         if (match) imgSelect.value = match.value;
@@ -4716,6 +5876,7 @@
       ".ps-fb-mini-btn.active { border-color: rgba(56,189,248,0.65); color: #38bdf8; background: rgba(14,165,233,0.16); }",
       ".ps-fb-telemetry { margin-bottom: 6px; padding: 5px 7px; border-radius: 6px; background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.28); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9.8px; line-height: 1.45; font-variant-numeric: tabular-nums; }",
       ".ps-fb-telem-row { color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "#ps-fb-telem-grade { color: #fbbf24; font-weight: 700; letter-spacing: 0.02em; }",
       "#ps-fb-telem-hips { color: #38bdf8; font-weight: 600; }",
       "#ps-fb-telem-aux { color: #34d399; }",
       ".ps-fb-slider-row { margin-bottom: 6px; }",
@@ -4749,7 +5910,7 @@
       hwBtn.type = "button";
       hwBtn.className = physBtn.className + " active";
       hwBtn.textContent = "🔩 3D Servos";
-      hwBtn.title = "Show/hide real 3D DS3218MG, MG996R, MG90S, 2S LiPo, 8A UBEC/Rx & 608ZZ bearings on the model (display-only; STL exports stay clean)";
+      hwBtn.title = "Show/hide real 3D SPEC v010 Apex Robotics actuators (CubeMars AK60-6 QDD, Feetech STS3250/STS3215, Actuonix PQ12-R, KST X08H Plus, LiPo, Teensy 4.1 & BNO085 IMU) on the model (display-only; STL exports stay clean)";
       hwBtn.addEventListener("click", () => {
         addonState.showHardwareOverlay = !addonState.showHardwareOverlay;
         hwBtn.classList.toggle("active", addonState.showHardwareOverlay);

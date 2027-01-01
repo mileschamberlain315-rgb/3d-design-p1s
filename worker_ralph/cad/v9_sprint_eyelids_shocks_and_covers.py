@@ -548,106 +548,20 @@ def compute_full_extension_sprint_kinematics(
     variant: str = "A",
 ) -> Dict[str, Any]:
     """
-    Compute the BBC *Walking with Dinosaurs* Allosaurus-inspired Full-Extension Push-Off
-    Running Gait kinematic state at normalized cycle `phase in [0, 1)`.
+    Compute ground-locked 2-DOF IK + SLIP ballistic Full-Extension Push-Off
+    Running/Sprinting Gait kinematic state at normalized cycle `phase in [0, 1)`.
 
-    Works across all 4 species (`trex_adult`, `trex_baby`, `utahraptor`, `allosaurus`)
-    and variants (`A`, `B`, `C`), with C-infinity periodic smoothness.
+    Powered by `apex_biomechanics_v10.compute_v10_sprint_kinematics` across all
+    4 species (`trex_adult`, `trex_baby`, `utahraptor`, `allosaurus`) and variants
+    (`A`, `B`, `C`), with C2 periodic smoothness and sub-millimeter stance ground lock.
     """
+    from apex_biomechanics_v10 import compute_v10_sprint_kinematics
+
     sp_base = resolve_species_config(species)
-    sp_v9 = _resolve_v9_species(species)
-    v_code, _ = resolve_variant_modifiers(variant)
-    vmod = SPRINT_VARIANT_MODIFIERS[v_code]
-
-    ph = float(phase) % 1.0
-    th = 2.0 * math.pi * ph
-
-    # Left & Right legs 180 deg out of phase
-    left = _leg_sprint_profile(ph, sp_v9, vmod)
-    right = _leg_sprint_profile((ph + 0.5) % 1.0, sp_v9, vmod)
-
-    # Smooth aerodynamic horizontal torso (+4..+7 deg predatory forward lean)
-    pitch_base = sp_v9["torso_pitch_base_deg"] + vmod["pitch_delta_deg"]
-    pitch_amp = sp_v9["torso_pitch_amp_deg"]
-    body_pitch_deg = pitch_base + pitch_amp * math.cos(2.0 * th)
-    # Clamp safety within [4.0, 7.0] deg while keeping C-infinity smoothness (by construction!)
-
-    # Double-frequency spring-mass running heave (lowest at impact ph=0,0.5; highest at push-off flight ph=0.25,0.75)
-    heave_amp = 10.5 * sp_v9["leg_scale"]
-    body_heave_mm = -heave_amp * math.cos(2.0 * th) - 4.0 * sp_v9["leg_scale"]
-
-    # Subtle athletic pelvis roll toward stance leg
-    body_roll_deg = 4.2 * math.sin(th)
-
-    # Dynamic streaming horizontal counterbalance tail (anti-phase yaw whip + aerodynamic horizontal pitch)
-    tail_whip = 16.0 * vmod["tail_whip_mult"]
-    tail_yaw_deg = -tail_whip * math.sin(th)
-    tail_pitch_deg = 1.5 - 0.65 * (body_pitch_deg - 5.0) + 2.2 * math.sin(2.0 * th)
-
-    # Horizon-stabilized predator head & neck
-    neck_pitch_deg = -0.85 * body_pitch_deg + 1.2 * math.sin(2.0 * th)
-    neck_yaw_deg = 6.5 * math.sin(th)
-
-    # Predatory open sprint jaw breathing
-    jaw_deg = 12.0 + 5.0 * (0.5 - 0.5 * math.cos(2.0 * th))
-
-    # Active elastic shock compression/rebound telemetry (total instantaneous load)
-    shock_compression_mm = left["shock_compression_mm"] + right["shock_compression_mm"]
-
-    # Peak instantaneous trailing push-off hip extension angle (positive rearward drive)
-    sprint_pushoff_ext_deg = max(left["hip_deg"], right["hip_deg"])
-
-    # Instantaneous dynamic stride clearance (max of swing foot lift)
-    stride_clearance_mm = max(left["foot_lift_mm"], right["foot_lift_mm"])
-
-    # Natural rhythmic protective sprint blink (subtle quick blink once per cycle)
-    u_blink = 0.5 * (1.0 - math.cos(th - 0.4))
-    eye_blink_01 = 0.18 * (u_blink ** 6)
-
-    tail_dist = compute_curl_distribution(sp_base["tail_segments"], profile="progressive")
-    neck_dist = compute_curl_distribution(sp_base["neck_segments"], profile="bell")
-
-    return {
-        "species": sp_v9["species"],
-        "variant": v_code,
-        "phase": round(ph, 6),
-        "posture_mode": "full_extension_sprint",
-        # Torso
-        "body_heave_mm": round(float(body_heave_mm), 4),
-        "body_pitch_deg": round(float(body_pitch_deg), 4),
-        "body_roll_deg": round(float(body_roll_deg), 4),
-        # Left leg
-        "l_hip_deg": round(float(left["hip_deg"]), 4),
-        "l_hip_splay_deg": 2.5,
-        "l_knee_ext_deg": round(float(left["knee_ext_deg"]), 4),
-        "l_knee_extra_deg": round(float(left["knee_extra_deg"]), 4),
-        "l_ankle_deg": round(float(left["ankle_deg"]), 4),
-        "l_foot_lift_mm": round(float(left["foot_lift_mm"]), 4),
-        "l_toe_curl_deg": round(float(left["toe_curl_deg"]), 4),
-        "l_shock_compression_mm": round(float(left["shock_compression_mm"]), 4),
-        # Right leg
-        "r_hip_deg": round(float(right["hip_deg"]), 4),
-        "r_hip_splay_deg": 2.5,
-        "r_knee_ext_deg": round(float(right["knee_ext_deg"]), 4),
-        "r_knee_extra_deg": round(float(right["knee_extra_deg"]), 4),
-        "r_ankle_deg": round(float(right["ankle_deg"]), 4),
-        "r_foot_lift_mm": round(float(right["foot_lift_mm"]), 4),
-        "r_toe_curl_deg": round(float(right["toe_curl_deg"]), 4),
-        "r_shock_compression_mm": round(float(right["shock_compression_mm"]), 4),
-        # Counterbalance tail & horizon-locked head
-        "neck_yaw_deg": round(float(neck_yaw_deg), 4),
-        "neck_pitch_deg": round(float(neck_pitch_deg), 4),
-        "tail_yaw_deg": round(float(tail_yaw_deg), 4),
-        "tail_pitch_deg": round(float(tail_pitch_deg), 4),
-        "jaw_deg": round(float(jaw_deg), 4),
-        "tail_curl_distribution": tail_dist,
-        "neck_curl_distribution": neck_dist,
-        # V9 sprint & elastic damper telemetry
-        "shock_compression_mm": round(float(shock_compression_mm), 4),
-        "sprint_pushoff_ext_deg": round(float(sprint_pushoff_ext_deg), 4),
-        "stride_clearance_mm": round(float(stride_clearance_mm), 4),
-        "eye_blink_01": round(float(eye_blink_01), 4),
-    }
+    state = compute_v10_sprint_kinematics(phase=phase, species=species, variant=variant)
+    state["tail_curl_distribution"] = compute_curl_distribution(sp_base["tail_segments"], profile="progressive")
+    state["neck_curl_distribution"] = compute_curl_distribution(sp_base["neck_segments"], profile="bell")
+    return state
 
 
 # ---------------------------------------------------------------------------
@@ -1308,23 +1222,22 @@ def compute_sprint_leg_kin_tuple(
     Convert `compute_full_extension_sprint_kinematics(...)` state for side `'l'` or `'r'`
     into the canonical 7-tuple `(hip_ang, knee_rel_ang, meta_ang, f_pitch, t_curl, is_stance, swing_w)`
     consumed by all 4 species' `_pose_*_from_state` engines.
+
+    Uses exact ground-locked 2-DOF IK fields from `apex_biomechanics_v10` when present.
     """
     pfx = "l_" if str(side_key).lower().startswith("l") else "r_"
+    if f"{pfx}knee_rel_deg" in sprint_state and f"{pfx}meta_deg" in sprint_state:
+        from apex_biomechanics_v10 import extract_v10_leg_kin_tuple
+        return extract_v10_leg_kin_tuple(sprint_state, side_key)
+
     hip_ang = float(sprint_state[f"{pfx}hip_deg"])
     knee_ext = float(sprint_state[f"{pfx}knee_ext_deg"])
     ankle_deg = float(sprint_state[f"{pfx}ankle_deg"])
     foot_lift = float(sprint_state[f"{pfx}foot_lift_mm"])
     toe_curl = float(sprint_state[f"{pfx}toe_curl_deg"])
 
-    # Neutral standing interior knee angle is ~125 deg:
-    # knee_rel_ang < 0 straightens/extends knee (up to -35..-40 deg at 160..165 deg push-off);
-    # knee_rel_ang > 0 flexes/tucks knee (+30..+37 deg during high-knee forward swing).
     knee_rel_ang = max(-42.0, min(42.0, 125.0 - knee_ext))
-
-    # Swept metatarsus follows push-off extension rearward and tucks forward during swing
     meta_ang = max(-38.0, min(38.0, 0.65 * hip_ang - 0.15 * knee_rel_ang))
-
-    # Positive foot_pitch tilts heel UP / toes DOWN (plantarflexion toe-off push-off)
     f_pitch = max(-12.0, min(45.0, -ankle_deg))
     t_curl = max(-42.0, min(42.0, toe_curl))
 

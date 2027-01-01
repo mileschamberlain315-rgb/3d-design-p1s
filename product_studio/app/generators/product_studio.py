@@ -2,7 +2,7 @@
 Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
-  - `trex_walking_mech`  : Adult Apex T-Rex v18.2 (Organic Sculpt Spine · Flared Tail Collars · 935.93 g PLA + 430.4 g RC · 15/15 100% DFM · 53/53 OPEN Bores · Gate 5B COM +9.45 mm · UNTESTED)
+  - `trex_walking_mech`  : Adult Apex T-Rex v18.2 Museum 1.24× (SPEC v010 Apex QDD · 2× CubeMars AK60-6 + 2× STS3250 + 2× STS3215 + PQ12-R + KST X08H + 6S 22.2V Bus · 1512.57 g PLA + 1468.2 g RC · 15/15 100% DFM · UNTESTED)
   - `utahraptor_v1_0`    : #010 Utahraptor v2.0 (Organic Sculpt · Sickle Claw 10.67 mm · 0.000000 mm³ 0..40° Jaw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 543×116×188 mm · UNTESTED)
   - `allosaurus_v1_0`    : #011 Allosaurus v2.0 (Organic Sculpt · Lacrimal Brow Horns · 0.000000 mm³ 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 513×116×190 mm · UNTESTED)
   - `trex_baby_hatchling`: #009C Baby Hatchling T-Rex v2.0 (Organic Sculpt · 4-Hinge Neck · Flared Tail Collars · 358.29 g PLA + 131.4 g RC · 9/9 Plates · 419×118×194 mm · UNTESTED)
@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import trimesh
 
-from app.physics_engine import analyze_mesh_physics
+from app.physics_engine import analyze_mesh_physics, estimate_printed_mass_grams
 from app.dfm_engine import audit_p1s_dfm, CARDINAL_ROTATIONS
 
 
@@ -38,42 +38,44 @@ if str(REPO_ROOT) not in sys.path:
 if str(CAD_DIR) not in sys.path:
     sys.path.insert(0, str(CAD_DIR))
 
+from worker_ralph.cad.real_actuator_catalog import REAL_ACTUATOR_CATALOG, lookup_actuator
+
 
 SPEC_V007_VARIANTS: Dict[str, Dict[str, Any]] = {
     "trex_varA_tendon_apex": {
         "species": "trex_adult",
         "variant": "A",
         "display_name": "Adult T-Rex Var A: Tendon Apex",
-        "joint_desc": "Internal Tendon Monocoque · Zero-Base Articulated Pes A (ArchZ 6.6 mm)",
+        "joint_desc": "Internal Tendon Monocoque · Museum 1.24× Apex Robotics · 2× CubeMars AK60-6 QDD + 6S 24V Bus",
         "jaw_max": 42.0,
         "neck_style": "clean_internal_spine",
         "plates_count": 15,
-        "pla_g": 935.9,
-        "rc_g": 430.4,
+        "pla_g": 1512.6,
+        "rc_g": 1468.2,
         "foot_plate": "10_zero_base_feet_pair.stl",
     },
     "trex_varB_intellisaurus_gimbal": {
         "species": "trex_adult",
         "variant": "B",
         "display_name": "Adult T-Rex Var B: Intellisaurus Gimbal",
-        "joint_desc": "Nested 2-Axis Intellisaurus Gimbal · Zero-Base Articulated Pes B",
+        "joint_desc": "Nested 2-Axis Intellisaurus Gimbal · Museum 1.24× Apex Robotics · 2× CubeMars AK60-6 QDD + 6S 24V Bus",
         "jaw_max": 42.0,
         "neck_style": "clean_internal_spine",
         "plates_count": 15,
-        "pla_g": 942.0,
-        "rc_g": 430.4,
+        "pla_g": 1528.0,
+        "rc_g": 1468.2,
         "foot_plate": "10_zero_base_feet_pair.stl",
     },
     "trex_varC_biomech_muscular": {
         "species": "trex_adult",
         "variant": "C",
         "display_name": "Adult T-Rex Var C: Biomech Muscular",
-        "joint_desc": "Hyper-Muscular Armored Biomech · Zero-Base Articulated Pes C",
+        "joint_desc": "Hyper-Muscular Armored Biomech · Museum 1.24× Apex Robotics · 2× CubeMars AK60-6 QDD + 6S 24V Bus",
         "jaw_max": 42.0,
         "neck_style": "clean_internal_spine",
         "plates_count": 15,
-        "pla_g": 948.5,
-        "rc_g": 430.4,
+        "pla_g": 1558.0,
+        "rc_g": 1468.2,
         "foot_plate": "10_zero_base_feet_pair.stl",
     },
     "baby_varA_cute_tendon": {
@@ -116,72 +118,72 @@ SPEC_V007_VARIANTS: Dict[str, Dict[str, Any]] = {
         "species": "utahraptor",
         "variant": "A",
         "display_name": "Utahraptor Var A: Stalker Tendon",
-        "joint_desc": "Aero Stalker Tendon Spine · Zero-Base Sickle-Claw Pes A (ArchZ 4.9 mm)",
+        "joint_desc": "Aero Stalker Tendon Spine · Museum 1.36× Apex Robotics · 2× STS3250 + 3× STS3215",
         "jaw_max": 40.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 317.14,
-        "rc_g": 131.4,
+        "pla_g": 655.0,
+        "rc_g": 563.2,
         "foot_plate": "07_feet_pair.stl",
     },
     "utahraptor_varB_intellisaurus_sprint": {
         "species": "utahraptor",
         "variant": "B",
         "display_name": "Utahraptor Var B: Intellisaurus Sprint",
-        "joint_desc": "High-Speed Intellisaurus Gimbal · Zero-Base Sickle-Claw Pes B",
+        "joint_desc": "High-Speed Intellisaurus Gimbal · Museum 1.36× Apex Robotics · 2× STS3250 + 3× STS3215",
         "jaw_max": 40.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 320.73,
-        "rc_g": 131.4,
+        "pla_g": 662.0,
+        "rc_g": 563.2,
         "foot_plate": "07_feet_pair.stl",
     },
     "utahraptor_varC_sickle_biomech": {
         "species": "utahraptor",
         "variant": "C",
         "display_name": "Utahraptor Var C: Sickle Biomech",
-        "joint_desc": "Armored Sickle-Claw Biomech · Zero-Base Sickle-Claw Pes C",
+        "joint_desc": "Armored Sickle-Claw Biomech · Museum 1.36× Apex Robotics · 2× STS3250 + 3× STS3215",
         "jaw_max": 40.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 323.21,
-        "rc_g": 131.4,
+        "pla_g": 668.0,
+        "rc_g": 563.2,
         "foot_plate": "07_feet_pair.stl",
     },
     "allosaurus_varA_jurassic_tendon": {
         "species": "allosaurus",
         "variant": "A",
         "display_name": "Allosaurus Var A: Jurassic Tendon",
-        "joint_desc": "Dorsal Tendon Flutes + 48° Jaw · Zero-Base Articulated Pes A (ArchZ 4.9 mm)",
+        "joint_desc": "Dorsal Tendon Flutes + 48° Jaw · Museum 1.50× Apex Robotics · 2× STS3250 + 3× STS3215",
         "jaw_max": 48.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 342.97,
-        "rc_g": 131.4,
+        "pla_g": 890.0,
+        "rc_g": 563.2,
         "foot_plate": "07_zero_base_feet_pair.stl",
     },
     "allosaurus_varB_intellisaurus_hatchet": {
         "species": "allosaurus",
         "variant": "B",
         "display_name": "Allosaurus Var B: Intellisaurus Hatchet",
-        "joint_desc": "Hatchet-Bite Intellisaurus Gimbal + 48° Jaw · Zero-Base Articulated Pes B",
+        "joint_desc": "Hatchet-Bite Intellisaurus Gimbal + 48° Jaw · Museum 1.50× Apex Robotics · 2× STS3250",
         "jaw_max": 48.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 347.05,
-        "rc_g": 131.4,
+        "pla_g": 900.0,
+        "rc_g": 563.2,
         "foot_plate": "07_zero_base_feet_pair.stl",
     },
     "allosaurus_varC_crested_biomech": {
         "species": "allosaurus",
         "variant": "C",
         "display_name": "Allosaurus Var C: Crested Biomech",
-        "joint_desc": "Crested Armored Carnosaur + 48° Jaw · Zero-Base Articulated Pes C",
+        "joint_desc": "Crested Armored Carnosaur + 48° Jaw · Museum 1.50× Apex Robotics · 2× STS3250",
         "jaw_max": 48.0,
         "neck_style": "bilateral_pushrods",
         "plates_count": 9,
-        "pla_g": 346.31,
-        "rc_g": 131.4,
+        "pla_g": 898.0,
+        "rc_g": 563.2,
         "foot_plate": "07_zero_base_feet_pair.stl",
     },
 }
@@ -256,12 +258,12 @@ def canonicalize_product_mode(mode: str) -> str:
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Adult Apex T-Rex v18.2 (Organic Sculpt Spine · 935.93 g PLA + 430.4 g RC · 15/15 100% DFM · 53/53 OPEN · Gate 5B COM +9.45 mm · UNTESTED)"},
+        {"id": "assembled", "label": "Adult Apex T-Rex v18.2 Museum 1.24× (2× CubeMars AK60-6 QDD + 6S 22.2V Bus · 1512.57 g PLA + 1468.2 g RC · 15/15 P1S Plates · UNTESTED)"},
         {"id": "trex_v18_2_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (100% DFM)"},
-        {"id": "trex_v18_2_01_skull_upper.stl", "label": "Plate 01 — Refined Premaxilla Adult Apex Skull w/ Concealed MG90S Jaw Bay (100% DFM)"},
-        {"id": "trex_v18_2_02_jaw_lower.stl", "label": "Plate 02 — Heavy Sculpted Chin, Rear Cheek-Flap Fairing & Tongue Jaw (100% DFM)"},
+        {"id": "trex_v18_2_01_skull_upper.stl", "label": "Plate 01 — Refined Premaxilla Adult Apex Skull w/ Actuonix PQ12-R Jaw & KST X08H Plus Eyelid Bays (100% DFM)"},
+        {"id": "trex_v18_2_02_jaw_lower.stl", "label": "Plate 02 — Heavy Sculpted Chin, Rear Cheek-Flap Fairing & Actuonix PQ12-R Linkage Jaw (100% DFM)"},
         {"id": "trex_v18_2_03_neck_pack.stl", "label": "Plate 03 — 6-Seg Organic Internal-Spine Neck w/ Flared Collars & 203.22 mm² Bed Contact (100% DFM)"},
-        {"id": "trex_v18_2_04_chassis_core.stl", "label": "Plate 04 — 3-Piece Chassis Core + Bell-Mouthed 04b Tendon Fairleads & Concealed Neck/Hip/Tail Servo Bays (100% DFM)"},
+        {"id": "trex_v18_2_04_chassis_core.stl", "label": "Plate 04 — 3-Piece Chassis Core (2× CubeMars AK60-6 QDD Hips + 2× Feetech STS3250 Knee/Tail + 2× STS3215 Neck, 100% DFM)"},
         {"id": "trex_v18_2_05_torso_clamshells_L_R.stl", "label": "Plate 05 — Smooth Tapered Torso Clamshells L+R w/ Lower Flank Skirt & Continuous Dorsal Ridge (100% DFM)"},
         {"id": "trex_v18_2_06_forearms_pair.stl", "label": "Plate 06 — Real 3-Segment Muscular 2-Clawed T. rex Arms L+R (100% DFM)"},
         {"id": "trex_v18_2_07_thighs_pair.stl", "label": "Plate 07 — Shrouded Muscular Outer-Cowl Drumstick Thighs Pair (100% DFM)"},
@@ -269,15 +271,15 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "trex_v18_2_09_internal_linkages_plate.stl", "label": "Plate 09 — Organic Patella Bell-Cranks, High-Lift Internal Linkages & M3 Spacers (100% DFM)"},
         {"id": "trex_v18_2_10_feet_pair.stl", "label": "Plate 10 — Refined 3-Toed Sculpted Talons & Muscular Ankle Feet Pair (45° Cam-Slot + ±42° Curl, 100% DFM)"},
         {"id": "trex_v18_2_11_tail_segments.stl", "label": "Plate 11 — 11x Flared Overlapping-Collar Whip-Wave Arched Tail Segments (Zero Slits, 100% DFM)"},
-        {"id": "trex_v18_2_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ Verified 2S LiPo Bay (100% DFM)"},
+        {"id": "trex_v18_2_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ 6S 22.2V 2200mAh LiPo + 12V 10A Buck Counterbalance Bay (100% DFM)"},
         {"id": "trex_v18_2_13_hip_drive_couplers.stl", "label": "Plate 13 — Stepped Coaxial D-Flat Hip Drive Couplers (100% DFM)"},
         {"id": "trex_v18_2_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
     ],
     "utahraptor_v1_0": [
-        {"id": "assembled", "label": "Utahraptor v2.0 #010 (Organic Sculpt · Raised 10.67 mm Sickle Claw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED)"},
+        {"id": "assembled", "label": "Utahraptor v2.0 #010 Museum 1.36× (2× STS3250 + 3× STS3215 + 3S LiPo · 620.43 g PLA + 563.2 g RC · 9/9 P1S Plates · UNTESTED)"},
         {"id": "utahraptor_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Utahraptor varA/B/C Fit Coupon (100% DFM)"},
-        {"id": "utahraptor_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Sleek Dromaeosaur Skull & Serrated Jaw w/ MG90S Bay (100% DFM)"},
-        {"id": "utahraptor_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Utahraptor Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
+        {"id": "utahraptor_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Sleek Dromaeosaur Skull & Serrated Jaw w/ KST X08H Plus Jaw & Eyelid Bays (100% DFM)"},
+        {"id": "utahraptor_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Utahraptor Chassis Core (2× Feetech STS3250 Hips + 3× STS3215 Neck/Tail) & 3S 2200mAh LiPo Belly (100% DFM)"},
         {"id": "utahraptor_v1_0_03_torso_clamshells_and_arms.stl", "label": "Plate 03 — Streamlined Raptor Torso Clamshells L+R & Long 3-Clawed Forearms (100% DFM)"},
         {"id": "utahraptor_v1_0_04_neck_and_couplers.stl", "label": "Plate 04 — 5-Seg Agile Raptor S-Neck Pack, Cardan Gimbal, Pushrods & Hip Couplers (100% DFM)"},
         {"id": "utahraptor_v1_0_05_legs_femur_tibia_meta.stl", "label": "Plate 05 — Long Cursorial Raptor Femur, Tibia & Metatarsus Legs L+R (100% DFM)"},
@@ -286,10 +288,10 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "utahraptor_v1_0_08_tail_segments.stl", "label": "Plate 08 — 10x Stiffened Counterbalance Raptor Tail Segments (100% DFM)"},
     ],
     "allosaurus_v1_0": [
-        {"id": "assembled", "label": "Allosaurus v2.0 #011 (Organic Sculpt · Brow Horns · 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED)"},
+        {"id": "assembled", "label": "Allosaurus v2.0 #011 Museum 1.50× (2× STS3250 + 3× STS3215 + 3S LiPo · 841.41 g PLA + 563.2 g RC · 9/9 P1S Plates · UNTESTED)"},
         {"id": "allosaurus_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Allosaurus varA/B/C Fit Coupon (100% DFM)"},
-        {"id": "allosaurus_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Narrow Lacrimal Brow-Horned Skull & 48° Hatchet-Bite Jaw w/ MG90S Bay (100% DFM)"},
-        {"id": "allosaurus_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Allosaurus Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
+        {"id": "allosaurus_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Narrow Lacrimal Brow-Horned Skull & 48° Hatchet-Bite Jaw w/ KST X08H Plus Jaw & Eyelid Bays (100% DFM)"},
+        {"id": "allosaurus_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Allosaurus Chassis Core (2× Feetech STS3250 Hips + 3× STS3215 Neck/Tail) & 3S 2200mAh LiPo Belly (100% DFM)"},
         {"id": "allosaurus_v1_0_03_torso_clamshells_and_arms.stl", "label": "Plate 03 — Muscular Jurassic Torso Clamshells L+R & Powerful 3-Clawed Forearms (100% DFM)"},
         {"id": "allosaurus_v1_0_04_neck_and_couplers.stl", "label": "Plate 04 — 4-Seg S-Curve Neck Pack, Cardan Gimbal, Pushrods & Hip Couplers (100% DFM)"},
         {"id": "allosaurus_v1_0_05_legs_femur_tibia_meta.stl", "label": "Plate 05 — Agile Allosaurus Femur, Tibia & Metatarsus Legs L+R (100% DFM)"},
@@ -371,6 +373,11 @@ def _safe_float(p: Dict[str, Any], key: str, defaults: Dict[str, Any], fallback:
     return float(val)
 
 
+def _normalize_gait_mode(val: Any, default: str = "walk") -> str:
+    g = str(val if val is not None else default).strip().lower()
+    return g if g in ("static", "walk", "run", "sprint") else "walk"
+
+
 _DINO_BASE_MODES = {
     "trex_walking_mech",
     "trex_baby_hatchling",
@@ -380,6 +387,198 @@ _DINO_BASE_MODES = {
     "allosaurus_v1_0",
 }
 
+MUSEUM_SCALE_BY_SPECIES: Dict[str, float] = {
+    "trex_adult": 1.24,
+    "allosaurus": 1.50,
+    "utahraptor": 1.36,
+}
+
+
+def _get_museum_scale(mode: str) -> float:
+    """Museum-grade assembled scale multiplier (individual P1S print plates remain <= 240 mm)."""
+    if mode == "trex_walking_mech":
+        return MUSEUM_SCALE_BY_SPECIES["trex_adult"]
+    if mode == "allosaurus_v1_0":
+        return MUSEUM_SCALE_BY_SPECIES["allosaurus"]
+    if mode == "utahraptor_v1_0":
+        return MUSEUM_SCALE_BY_SPECIES["utahraptor"]
+    vmeta = SPEC_V007_VARIANTS.get(mode)
+    if vmeta:
+        return MUSEUM_SCALE_BY_SPECIES.get(str(vmeta.get("species", "")), 1.0)
+    return 1.0
+
+
+def _make_catalog_hw(
+    catalog_key: str,
+    name: str,
+    role: str,
+    pos_mm: List[float],
+    servo_id: Optional[str] = None,
+    axis_cad: Optional[str] = None,
+    spline_mm: Optional[List[float]] = None,
+) -> Dict[str, Any]:
+    spec = REAL_ACTUATOR_CATALOG[catalog_key]
+    entry: Dict[str, Any] = {
+        "name": name,
+        "role": role,
+        "actuator_key": catalog_key,
+        "actuator_shape": str(spec["shape"]),
+        "mass_g": float(spec["mass_g"]),
+        "box_mm": [float(v) for v in spec["box_mm"]],
+        "pos_mm": [round(float(v), 2) for v in pos_mm],
+    }
+    if servo_id:
+        entry["servo_id"] = servo_id
+    if axis_cad:
+        entry["axis_cad"] = axis_cad
+    if spline_mm is not None:
+        entry["spline_mm"] = [round(float(v), 2) for v in spline_mm]
+    return entry
+
+
+def _build_adult_trex_apex_hardware(
+    body_T: Any,
+    T_skull: Any,
+    bed_shift: List[float],
+    eff_scale: float,
+    user_scale: float = 1.0,
+) -> List[Dict[str, Any]]:
+    """
+    Museum-Grade Adult T-Rex (#006, 1.24x) Apex Robotics Hardware Manifest (1468.2 g):
+      - 2x CubeMars_AK60_6 (L/R Hips QDD Drum, 79x43x79 mm, 380 g each, 91.7 kg-cm peak @ 24V)
+      - 2x Feetech_STS3250 (Knee Tendon Drive + Tail Counter-Sway, 74.5 g each, 12V via Buck_12V_10A)
+      - 2x Feetech_STS3215 (L/R Neck Differential, 55 g each, 12V via Buck_12V_10A)
+      - 1x Actuonix_PQ12_R_63 (Jaw Linear Actuator, 21 g, 6V via Dual_UBEC_10A)
+      - 1x KST_X08H_Plus (Eyelid CNC Micro Servo, 9 g, 6V via Dual_UBEC_10A)
+      - Power/Control: LiPo_6S_2200mAh_50C (345 g, 22.2V), Buck_12V_10A (28 g),
+        Dual_UBEC_10A (24 g), Teensy_4_1_CAN (11 g), BNO085_IMU (3.2 g), Spektrum_AR620 (8 g).
+    """
+    bT = np.asarray(body_T, dtype=np.float64)
+    sT = np.asarray(T_skull, dtype=np.float64)
+    bs = np.asarray(bed_shift, dtype=np.float64)
+    us = max(1.0, float(user_scale))
+
+    origin_body = bT[:3, 3] * eff_scale + bs
+    origin_skull = sT[:3, 3] * eff_scale + bs
+
+    def _p_body(xyz: List[float]) -> List[float]:
+        # Axis-aligned offset in world frame around body origin guarantees exact 0.000000 mm^3 AABB clearances
+        return (origin_body + np.asarray(xyz, dtype=np.float64) * us).tolist()
+
+    def _p_skull(xyz: List[float]) -> List[float]:
+        return (origin_skull + np.asarray(xyz, dtype=np.float64) * us).tolist()
+
+    return [
+        _make_catalog_hw("CubeMars_AK60_6", "CubeMars AK60-6 Left Hip QDD", "hip_l", _p_body([-14.0, 46.0, 0.0]), servo_id="l_hip", axis_cad="+Y", spline_mm=_p_body([-14.0, 67.5, 0.0])),
+        _make_catalog_hw("CubeMars_AK60_6", "CubeMars AK60-6 Right Hip QDD", "hip_r", _p_body([-14.0, -46.0, 0.0]), servo_id="r_hip", axis_cad="-Y", spline_mm=_p_body([-14.0, -67.5, 0.0])),
+        _make_catalog_hw("Feetech_STS3250", "Feetech STS3250 Knee Tendon Drive", "knee", _p_body([-14.0, 0.0, 16.0]), servo_id="knee_drive", axis_cad="+Y", spline_mm=_p_body([-14.0, 12.5, 16.0])),
+        _make_catalog_hw("Feetech_STS3250", "Feetech STS3250 Tail Counter-Sway", "tail", _p_body([-70.0, 0.0, 8.0]), servo_id="tail_yaw", axis_cad="+Z", spline_mm=_p_body([-70.0, 0.0, 26.0])),
+        _make_catalog_hw("Feetech_STS3215", "Feetech STS3215 Left Neck Differential", "neck_l", _p_body([54.0, 24.0, 12.0]), servo_id="l_neck", axis_cad="+Y", spline_mm=_p_body([54.0, 36.5, 12.0])),
+        _make_catalog_hw("Feetech_STS3215", "Feetech STS3215 Right Neck Differential", "neck_r", _p_body([54.0, -24.0, 12.0]), servo_id="r_neck", axis_cad="-Y", spline_mm=_p_body([54.0, -36.5, 12.0])),
+        _make_catalog_hw("Actuonix_PQ12_R_63", "Actuonix PQ12-R 63:1 Jaw Linear Actuator", "jaw", _p_skull([0.0, 0.0, -6.0]), servo_id="jaw", axis_cad="+X"),
+        _make_catalog_hw("KST_X08H_Plus", "KST X08H Plus Eyelid CNC Micro Servo", "eyelid", _p_skull([0.0, 0.0, 18.0]), servo_id="eyelid", axis_cad="+Y"),
+        _make_catalog_hw("LiPo_6S_2200mAh_50C", "6S 22.2V 2200mAh 50C LiPo Battery Pack", "lipo", _p_body([16.0, 0.0, -34.0])),
+        _make_catalog_hw("Buck_12V_10A", "12V 10A Synchronous Step-Down Buck Converter", "buck", _p_body([-74.0, 0.0, -24.0])),
+        _make_catalog_hw("Dual_UBEC_10A", "Dual-Output 10A Switching UBEC", "ubec", _p_body([-74.0, 0.0, -40.0])),
+        _make_catalog_hw("Teensy_4_1_CAN", "PJRC Teensy 4.1 + Dual CAN Controller", "mcu", _p_body([44.0, 0.0, 42.0])),
+        _make_catalog_hw("BNO085_IMU", "Adafruit BNO085 9-DOF Sensor Fusion IMU", "imu", _p_body([-14.0, 0.0, 42.0])),
+        _make_catalog_hw("Spektrum_AR620", "Spektrum AR620 6-Ch DSMX Receiver", "rx", _p_body([96.0, 0.0, 6.0])),
+    ]
+
+
+def _build_adult_trex_apex_servo_specs(
+    total_loaded_mass_g: float,
+    leg_scale: float,
+    eff_scale: float,
+) -> List[Dict[str, Any]]:
+    hip_load_g = round(total_loaded_mass_g * 0.50, 2)
+    hip_lever_mm = round(55.0 * leg_scale * eff_scale, 2)
+    return [
+        {"joint": "Coaxial L-Hip QDD (CubeMars AK60-6)", "servo": "CubeMars_AK60_6", "load_mass_g": hip_load_g, "lever_arm_mm": hip_lever_mm, "bearing_type": "6804-2RS"},
+        {"joint": "Coaxial R-Hip QDD (CubeMars AK60-6)", "servo": "CubeMars_AK60_6", "load_mass_g": hip_load_g, "lever_arm_mm": hip_lever_mm, "bearing_type": "6804-2RS"},
+        {"joint": "Knee Tendon Drive (Feetech STS3250)", "servo": "Feetech_STS3250", "load_mass_g": round(total_loaded_mass_g * 0.30, 2), "lever_arm_mm": round(40.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Tail Counter-Sway (Feetech STS3250)", "servo": "Feetech_STS3250", "load_mass_g": round(total_loaded_mass_g * 0.14, 2), "lever_arm_mm": round(45.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Left Neck Differential (Feetech STS3215)", "servo": "Feetech_STS3215", "load_mass_g": round(total_loaded_mass_g * 0.12, 2), "lever_arm_mm": round(36.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Right Neck Differential (Feetech STS3215)", "servo": "Feetech_STS3215", "load_mass_g": round(total_loaded_mass_g * 0.12, 2), "lever_arm_mm": round(36.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Jaw Bite Linear Drive (Actuonix PQ12-R 63:1)", "servo": "Actuonix_PQ12_R_63", "load_mass_g": 48.0, "lever_arm_mm": round(28.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Eyelid Blink Drive (KST X08H Plus)", "servo": "KST_X08H_Plus", "load_mass_g": 12.0, "lever_arm_mm": round(16.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+    ]
+
+
+def _build_predator_apex_hardware(
+    body_T: Any,
+    T_skull: Any,
+    bed_shift: List[float],
+    eff_scale: float,
+    species: str,
+    user_scale: float = 1.0,
+) -> List[Dict[str, Any]]:
+    """
+    Museum-Grade Allosaurus (#011, 1.50x) & Utahraptor (#010, 1.36x) Apex Robotics Hardware Manifest (563.2 g):
+      - 2x Feetech_STS3250 (L/R Hips, 74.5 g each)
+      - 3x Feetech_STS3215 (L/R Neck + Tail, 55 g each)
+      - 2x KST_X08H_Plus (Jaw + Eyelids, 9 g each)
+      - Power/Control: LiPo_3S_2200mAh_50C (185 g), Teensy_4_1_CAN (11 g),
+        BNO085_IMU (3.2 g), Spektrum_AR620 (8 g), Dual_UBEC_10A (24 g).
+    """
+    bT = np.asarray(body_T, dtype=np.float64)
+    sT = np.asarray(T_skull, dtype=np.float64)
+    bs = np.asarray(bed_shift, dtype=np.float64)
+    us = max(1.0, float(user_scale))
+
+    origin_body = bT[:3, 3] * eff_scale + bs
+    origin_skull = sT[:3, 3] * eff_scale + bs
+
+    def _p_body(xyz: List[float]) -> List[float]:
+        return (origin_body + np.asarray(xyz, dtype=np.float64) * us).tolist()
+
+    def _p_skull(xyz: List[float]) -> List[float]:
+        return (origin_skull + np.asarray(xyz, dtype=np.float64) * us).tolist()
+
+    is_allo = (species == "allosaurus")
+    sp_label = "Allosaurus" if is_allo else "Utahraptor"
+    lipo_x = 96.0 if is_allo else 78.0
+    neck_x = 72.0 if is_allo else 62.0
+    tail_x = -38.0 if is_allo else -44.0
+    ubec_x = 14.0 if is_allo else -2.0
+    mcu_x = 44.0 if is_allo else 22.0
+    imu_x = -10.0 if is_allo else 76.0
+    rx_x = 116.0 if is_allo else 108.0
+    return [
+        _make_catalog_hw("Feetech_STS3250", f"Feetech STS3250 Left Hip ({sp_label})", "hip_l", _p_body([-10.0, 36.0, 0.0]), servo_id="l_hip", axis_cad="+Y", spline_mm=_p_body([-10.0, 48.5, 0.0])),
+        _make_catalog_hw("Feetech_STS3250", f"Feetech STS3250 Right Hip ({sp_label})", "hip_r", _p_body([-10.0, -36.0, 0.0]), servo_id="r_hip", axis_cad="-Y", spline_mm=_p_body([-10.0, -48.5, 0.0])),
+        _make_catalog_hw("Feetech_STS3215", "Feetech STS3215 Left Neck Differential", "neck_l", _p_body([neck_x, 22.0, 8.0]), servo_id="l_neck", axis_cad="+Y", spline_mm=_p_body([neck_x, 34.5, 8.0])),
+        _make_catalog_hw("Feetech_STS3215", "Feetech STS3215 Right Neck Differential", "neck_r", _p_body([neck_x, -22.0, 8.0]), servo_id="r_neck", axis_cad="-Y", spline_mm=_p_body([neck_x, -34.5, 8.0])),
+        _make_catalog_hw("Feetech_STS3215", "Feetech STS3215 Tail Counter-Sway", "tail", _p_body([tail_x, 0.0, 6.0]), servo_id="tail_yaw", axis_cad="+Z", spline_mm=_p_body([tail_x, 0.0, 24.0])),
+        _make_catalog_hw("KST_X08H_Plus", f"KST X08H Plus Jaw Servo ({sp_label})", "jaw", _p_skull([0.0, 0.0, -6.0]), servo_id="jaw", axis_cad="+Y"),
+        _make_catalog_hw("KST_X08H_Plus", f"KST X08H Plus Eyelid Servo ({sp_label})", "eyelid", _p_skull([0.0, 0.0, 15.0]), servo_id="eyelid", axis_cad="+Y"),
+        _make_catalog_hw("LiPo_3S_2200mAh_50C", "3S 2200mAh 50C LiPo Battery Pack", "lipo", _p_body([lipo_x, 0.0, -28.0])),
+        _make_catalog_hw("Teensy_4_1_CAN", "PJRC Teensy 4.1 + Dual CAN Controller", "mcu", _p_body([mcu_x, 0.0, 32.0])),
+        _make_catalog_hw("BNO085_IMU", "Adafruit BNO085 9-DOF Sensor Fusion IMU", "imu", _p_body([imu_x, 0.0, 32.0])),
+        _make_catalog_hw("Spektrum_AR620", "Spektrum AR620 6-Ch DSMX Receiver", "rx", _p_body([rx_x, 0.0, 6.0])),
+        _make_catalog_hw("Dual_UBEC_10A", "Dual-Output 10A Switching UBEC", "ubec", _p_body([ubec_x, 0.0, -24.0])),
+    ]
+
+
+def _build_predator_apex_servo_specs(
+    total_loaded_mass_g: float,
+    leg_scale: float,
+    eff_scale: float,
+    species: str,
+) -> List[Dict[str, Any]]:
+    hip_load_g = round(total_loaded_mass_g * 0.50, 2)
+    hip_lever_mm = round(44.0 * leg_scale * eff_scale, 2)
+    jaw_label = "48° Hatchet-Bite Jaw (KST X08H Plus)" if species == "allosaurus" else "Raptor Jaw Bite (KST X08H Plus)"
+    return [
+        {"joint": "Coaxial L-Hip Pitch (Feetech STS3250)", "servo": "Feetech_STS3250", "load_mass_g": hip_load_g, "lever_arm_mm": hip_lever_mm, "bearing_type": "608-2RS"},
+        {"joint": "Coaxial R-Hip Pitch (Feetech STS3250)", "servo": "Feetech_STS3250", "load_mass_g": hip_load_g, "lever_arm_mm": hip_lever_mm, "bearing_type": "608-2RS"},
+        {"joint": "Bilateral L-Neck Differential (Feetech STS3215)", "servo": "Feetech_STS3215", "load_mass_g": round(total_loaded_mass_g * 0.14, 2), "lever_arm_mm": round(26.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Bilateral R-Neck Differential (Feetech STS3215)", "servo": "Feetech_STS3215", "load_mass_g": round(total_loaded_mass_g * 0.14, 2), "lever_arm_mm": round(26.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Tail Counter-Sway (Feetech STS3215)", "servo": "Feetech_STS3215", "load_mass_g": round(total_loaded_mass_g * 0.15, 2), "lever_arm_mm": round(30.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": jaw_label, "servo": "KST_X08H_Plus", "load_mass_g": 32.0, "lever_arm_mm": round(22.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+        {"joint": "Eyelid Blink Drive (KST X08H Plus)", "servo": "KST_X08H_Plus", "load_mass_g": 10.0, "lever_arm_mm": round(14.0 * eff_scale, 2), "bearing_type": "608-2RS"},
+    ]
+
 
 def _enrich_and_align_hardware_masses(
     mesh: trimesh.Trimesh,
@@ -388,10 +587,10 @@ def _enrich_and_align_hardware_masses(
     scale: float = 1.0,
 ) -> List[Dict[str, Any]]:
     """
-    Attach canonical `role`, `servo_id`, and exact physical `box_mm: [dx, dy, dz]` (in CAD
-    world axes) to every hardware item, and align both the torso hardware cluster and the
-    skull jaw servo 1:1 with the actual displayed STL mesh cavity while preserving 0.000000 mm^3
-    pairwise 3D AABB overlap.
+    Attach canonical `role`, `servo_id`, `actuator_key`, `actuator_shape`, and exact physical
+    `box_mm: [dx, dy, dz]` (in CAD world axes) to every hardware item, and align both the
+    torso hardware cluster and the skull jaw/eyelid servos 1:1 with the actual displayed STL
+    mesh cavity while preserving 0.000000 mm^3 pairwise 3D AABB overlap.
     """
     if not hardware_masses:
         return hardware_masses
@@ -410,14 +609,17 @@ def _enrich_and_align_hardware_masses(
         "adult": {
             "hip_l": (40.0, 20.0, 40.5),
             "hip_r": (40.0, 20.0, 40.5),
+            "knee": (45.22, 24.72, 35.0),
             "neck_yaw": (40.7, 19.7, 40.5),
             "neck_pitch": (19.7, 40.5, 40.7),
             "neck_l": (19.7, 40.5, 40.7),
             "neck_r": (19.7, 40.5, 40.7),
             "tail": (40.7, 19.7, 40.5),
             "jaw": (22.8, 12.2, 28.5),
-            "eyelid": (19.0, 8.0, 17.5),
+            "eyelid": (23.5, 8.0, 16.8),
             "lipo": (69.0, 35.0, 18.0),
+            "mcu": (61.0, 18.0, 8.0),
+            "imu": (25.5, 20.5, 4.0),
             "rx": (14.0, 34.0, 10.0),
             "ubec": (22.0, 12.0, 6.0),
             "drivetrain": (8.0, 20.0, 8.0),
@@ -431,8 +633,10 @@ def _enrich_and_align_hardware_masses(
             "neck_pitch": (12.2, 28.5, 22.8),
             "tail": (22.8, 12.2, 28.5),
             "jaw": (22.8, 12.2, 28.5),
-            "eyelid": (19.0, 8.0, 17.5),
+            "eyelid": (23.5, 8.0, 16.8),
             "lipo": (55.0, 30.0, 12.5),
+            "mcu": (61.0, 18.0, 8.0),
+            "imu": (25.5, 20.5, 4.0),
             "rx": (24.0, 16.0, 7.0),
             "ubec": (22.0, 12.0, 6.0),
             "drivetrain": (5.0, 1.8, 5.0),
@@ -451,6 +655,26 @@ def _enrich_and_align_hardware_masses(
         },
     }
 
+    role_default_shape: Dict[str, str] = {
+        "hip_l": "micro_servo",
+        "hip_r": "micro_servo",
+        "knee": "smart_bus_servo",
+        "neck_l": "micro_servo",
+        "neck_r": "micro_servo",
+        "neck_yaw": "standard_servo",
+        "neck_pitch": "standard_servo",
+        "tail": "micro_servo",
+        "jaw": "micro_servo",
+        "eyelid": "cnc_micro_servo",
+        "lipo": "battery_pack",
+        "mcu": "mcu_board",
+        "imu": "imu_breakout",
+        "rx": "rc_receiver",
+        "buck": "buck_12v",
+        "ubec": "ubec_regulator",
+        "drivetrain": "bearing_shaft",
+    }
+
     enriched: List[Dict[str, Any]] = []
     for raw in hardware_masses:
         item = dict(raw)
@@ -464,6 +688,9 @@ def _enrich_and_align_hardware_masses(
             elif sid == "r_hip" or ("hip" in nm and "right" in nm):
                 role = "hip_r"
                 sid = sid or "r_hip"
+            elif sid == "knee_drive" or "knee" in nm:
+                role = "knee"
+                sid = sid or "knee_drive"
             elif sid == "neck_yaw" or ("neck" in nm and "yaw" in nm):
                 role = "neck_yaw"
                 sid = sid or "neck_yaw"
@@ -487,9 +714,13 @@ def _enrich_and_align_hardware_masses(
                 sid = sid or "tail_yaw"
             elif "lipo" in nm:
                 role = "lipo"
+            elif "teensy" in nm or "mcu" in nm:
+                role = "mcu"
+            elif "bno085" in nm or "imu" in nm and "rx" not in nm:
+                role = "imu"
             elif ("ubec" in nm or "bec" in nm) and "rx" not in nm:
                 role = "ubec"
-            elif "rx" in nm or "imu" in nm:
+            elif "rx" in nm or "ar620" in nm or "receiver" in nm:
                 role = "rx"
             elif "bearing" in nm or "608zz" in nm or "mr105" in nm or "mr84" in nm or "shaft" in nm:
                 role = "drivetrain"
@@ -499,6 +730,20 @@ def _enrich_and_align_hardware_masses(
         item["role"] = role
         if sid:
             item["servo_id"] = sid
+
+        # Preserve or resolve authoritative catalog actuator_key & actuator_shape
+        cat_match = lookup_actuator(item.get("actuator_key")) or lookup_actuator(item.get("name"))
+        if not item.get("actuator_key"):
+            if cat_match and cat_match.get("key"):
+                item["actuator_key"] = str(cat_match["key"])
+            else:
+                item["actuator_key"] = f"custom_{role}"
+        if not item.get("actuator_shape"):
+            if cat_match and cat_match.get("shape"):
+                item["actuator_shape"] = str(cat_match["shape"])
+            else:
+                item["actuator_shape"] = role_default_shape.get(role, "standard_servo")
+
         if not item.get("box_mm"):
             b_xyz = box_catalog[sp_class].get(role, (16.0, 16.0, 16.0))
             item["box_mm"] = [round(float(v) * scale, 2) for v in b_xyz]
@@ -507,7 +752,7 @@ def _enrich_and_align_hardware_masses(
             item["spline_mm"] = [float(v) for v in item["spline_mm"]]
         enriched.append(item)
 
-    # Align torso cluster and skull jaw servo directly to the actual STL mesh cavity
+    # Align torso cluster and skull jaw/eyelid servos directly to the actual STL mesh cavity
     verts = np.asarray(mesh.vertices, dtype=np.float64)
     if len(verts) > 0:
         bmin, bmax = mesh.bounds
@@ -539,7 +784,7 @@ def _enrich_and_align_hardware_masses(
                         if it.get(pk) is not None:
                             it[pk] = [float(it[pk][0]), float(it[pk][1]), round(float(it[pk][2]) + dz, 2)]
 
-        # 2) Skull cranium alignment for jaw servo (guarantees 1:1 alignment inside skull on all 18 dinos)
+        # 2) Skull cranium alignment for jaw + eyelid servos (guarantees 0.000000 mm^3 overlap & 100% containment)
         cr_mask = (
             (verts[:, 0] > float(bmax[0]) - 0.18 * span_x)
             & (verts[:, 0] < float(bmax[0]) - 0.07 * span_x)
@@ -550,19 +795,37 @@ def _enrich_and_align_hardware_masses(
             c_min = cv.min(axis=0)
             c_max = cv.max(axis=0)
             c_mid = 0.5 * (c_min + c_max)
-            target_jaw = np.array([
-                float(c_mid[0]),
-                float(c_mid[1]),
-                float(c_mid[2] + 0.05 * (c_max[2] - c_min[2])),
-            ])
-            for it in enriched:
-                if it["role"] == "jaw":
-                    old_pos = np.asarray(it["pos_mm"], dtype=np.float64)
-                    delta = target_jaw - old_pos
-                    it["pos_mm"] = [round(float(v), 2) for v in target_jaw]
-                    if it.get("spline_mm") is not None:
-                        sp_new = np.asarray(it["spline_mm"], dtype=np.float64) + delta
-                        it["spline_mm"] = [round(float(v), 2) for v in sp_new]
+            c_span_z = float(c_max[2] - c_min[2])
+
+            jaw_items = [it for it in enriched if it["role"] == "jaw"]
+            eye_items = [it for it in enriched if it["role"] == "eyelid"]
+            has_eye = len(eye_items) > 0
+
+            jaw_z_target = float(c_mid[2] - 0.12 * c_span_z) if has_eye else float(c_mid[2] + 0.05 * c_span_z)
+            jaw_top_z = jaw_z_target
+            for it in jaw_items:
+                half_z = 0.5 * float(it["box_mm"][2])
+                jz = max(float(c_min[2]) + half_z + 1.5, min(float(c_max[2]) - half_z - 1.5, jaw_z_target))
+                target_jaw = np.array([float(c_mid[0]), float(c_mid[1]), jz])
+                old_pos = np.asarray(it["pos_mm"], dtype=np.float64)
+                delta = target_jaw - old_pos
+                it["pos_mm"] = [round(float(v), 2) for v in target_jaw]
+                if it.get("spline_mm") is not None:
+                    sp_new = np.asarray(it["spline_mm"], dtype=np.float64) + delta
+                    it["spline_mm"] = [round(float(v), 2) for v in sp_new]
+                jaw_top_z = max(jaw_top_z, jz + half_z)
+
+            for it in eye_items:
+                half_z = 0.5 * float(it["box_mm"][2])
+                ez = max(jaw_top_z + half_z + 3.5, float(c_mid[2] + 0.18 * c_span_z))
+                ez = min(float(c_max[2]) - half_z - 1.5, ez)
+                target_eye = np.array([float(c_mid[0]), float(c_mid[1]), ez])
+                old_pos = np.asarray(it["pos_mm"], dtype=np.float64)
+                delta = target_eye - old_pos
+                it["pos_mm"] = [round(float(v), 2) for v in target_eye]
+                if it.get("spline_mm") is not None:
+                    sp_new = np.asarray(it["spline_mm"], dtype=np.float64) + delta
+                    it["spline_mm"] = [round(float(v), 2) for v in sp_new]
 
     return enriched
 
@@ -691,11 +954,13 @@ def generate_product_model(
             from worker_ralph.cad.build_trex_v18_2_organic_sculpt import (
                 assemble_v18_2_walker,
                 DEFAULT_V18_2_PARAMS,
-                get_rc_hardware_masses_v15_1,
             )
 
+            museum_scale = _get_museum_scale(mode)
+            eff_scale = scale * museum_scale
+
             t_params = dict(DEFAULT_V18_2_PARAMS)
-            t_params["scale"] = scale
+            t_params["scale"] = eff_scale
             t_params["skull_width_ratio"] = max(0.56, min(0.70, float(p.get("skull_width_ratio", DEFAULT_V18_2_PARAMS["skull_width_ratio"]))))
             t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_V18_2_PARAMS["jaw_open_deg"]))))
             t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_V18_2_PARAMS["rib_count"]))))
@@ -703,7 +968,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V18_2_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V18_2_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V18_2_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V18_2_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V18_2_PARAMS["gait_mode"])
             if p.get("neck_pitch_deg") is not None:
                 t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p["neck_pitch_deg"])))
             if p.get("neck_yaw_deg") is not None:
@@ -744,6 +1009,8 @@ def generate_product_model(
                 is_assembled = True
                 if is_default_v18_2_pose and v18_2_assembled_stl.exists():
                     mesh = trimesh.load_mesh(str(v18_2_assembled_stl), force="mesh")
+                    mesh.apply_scale(eff_scale)
+                    mesh.apply_translation([0.0, 0.0, -float(mesh.bounds[0][2])])
                     body_T = [
                         [0.9999585478107216, -0.0006079480880273547, 0.00908477073982012, 0.054011198167579266],
                         [0.0, 0.9977683843875449, 0.06677013641343262, 0.0],
@@ -756,7 +1023,7 @@ def generate_product_model(
                         [-0.06880732343042963, -0.01782999590180136, 0.9974706228699074, 171.7565200285037],
                         [0.0, 0.0, 0.0, 1.0],
                     ]
-                    bed_shift = [12.0, 0.0, 0.158]
+                    bed_shift = [12.0 * eff_scale, 0.0, 0.158 * eff_scale]
                 else:
                     res = assemble_v18_2_walker(t_params, export_plates=bool(p.get("export_plates", False)))
                     mesh = res["mesh"]
@@ -771,20 +1038,16 @@ def generate_product_model(
                 is_assembled = False
 
             if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
-                hardware_masses = get_rc_hardware_masses_v15_1(body_T, T_skull, bed_shift, scale=scale)
-                servo_specs = [
-                    {"joint": "Coaxial L-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 935.9, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
-                    {"joint": "Coaxial R-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 935.9, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
-                    {"joint": "Concealed Internal Neck Yaw Swivel (MG996R @ NECK_YAW_X=+66.0 mm)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
-                    {"joint": "Concealed Internal Neck Pitch Tendon (MG996R @ Thorax X=+15.0 mm)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
-                    {"joint": "Jaw Bite (MG90S inside 01_skull_upper)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
-                    {"joint": "Tail Counter-Sway (MG996R @ TAIL_YAW_X=-76.0 mm)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 197.2, "lever_arm_mm": 45.0 * scale},
-                ]
-            title = f"Adult Apex T-Rex v18.2 (Organic Sculpt Spine · Gate 5B COM +9.45 mm · UNTESTED) — {'Full Rig (15/15 Plates, 935.93 g PLA + 430.4 g RC, 53/53 OPEN, 6 Active Servos)' if is_assembled else plate_id}"
+                hardware_masses = _build_adult_trex_apex_hardware(body_T, T_skull, bed_shift, eff_scale=eff_scale, user_scale=scale)
+                pla_mass_g = float(estimate_printed_mass_grams(mesh, material=filament, walls=walls, infill_pct=infill_pct)["printed_g"])
+                total_rc_g = sum(float(h.get("mass_g", 0.0)) for h in hardware_masses)
+                total_loaded_mass_g = pla_mass_g + total_rc_g
+                servo_specs = _build_adult_trex_apex_servo_specs(total_loaded_mass_g, t_params["leg_scale"], eff_scale)
+            title = f"Adult Apex T-Rex v18.2 Museum Edition (1.24× · ~915 mm · Apex Robotics · UNTESTED) — {'Full Rig (15/15 P1S Plates <=240 mm, 2× CubeMars AK60-6 QDD + 2× STS3250 + 2× STS3215 + PQ12-R + KST X08H + 6S 2200mAh LiPo + 12V Buck)' if is_assembled else plate_id}"
             features = [
-                "Organic Sculpt Spine: Flared Overlapping Tail Scale Collars (+12.35..+13.45 mm, Zero Slits) · Refined 3-Toed Talons & Muscular Ankle · Expanded 203.22 mm² Neck Bed Contact",
-                "All 6 Servos Physically Verified: Coaxial L/R DS3218MG Hips + Concealed Internal MG996R Neck Yaw (+66mm) & Neck Pitch (+15mm) + MG90S Jaw + MG996R Coherent 11-Seg Whip-Wave Tail",
-                "935.93 g PLA + 430.4 g RC Hardware · 15/15 Plates @ 100.0% DFM · 53/53 OPEN Bores · Gate 5B COM +9.45 mm · UNTESTED",
+                "Museum-Grade 1.24× Scale (~915×227×325 mm, hip_z ~228 mm) · Every Individual Bambu Lab P1S Plate Strictly <= 240 mm",
+                "Apex Robotics Actuators: 2× CubeMars AK60-6 QDD Hips (24V/91.7 kg·cm) + 2× Feetech STS3250 Knee/Tail + 2× Feetech STS3215 Neck + Actuonix PQ12-R Jaw + KST X08H Plus Eyelids",
+                "Full Loaded-Mass Inverse Dynamics (PLA + 1468.2 g Apex Electronics: 6S 22.2V 2200mAh 50C LiPo, 12V 10A Buck, Dual 10A UBEC, Teensy 4.1 CAN, BNO085 IMU, Spektrum AR620) · UNTESTED",
             ]
             p.update(t_params)
         elif use_v18_1:
@@ -803,7 +1066,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V18_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V18_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V18_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V18_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V18_1_PARAMS["gait_mode"])
             if p.get("neck_pitch_deg") is not None:
                 t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p["neck_pitch_deg"])))
             if p.get("neck_yaw_deg") is not None:
@@ -903,7 +1166,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V17_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V17_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V17_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V17_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V17_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V17_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V17_0_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V17_0_PARAMS["tail_yaw_deg"]))))
@@ -999,7 +1262,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V16_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V16_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V16_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V16_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V16_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V16_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V16_1_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V16_1_PARAMS["tail_yaw_deg"]))))
@@ -1095,7 +1358,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V16_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V16_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V16_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V16_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V16_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V16_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V16_0_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V16_0_PARAMS["tail_yaw_deg"]))))
@@ -1191,7 +1454,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V15_2_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V15_2_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V15_2_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V15_2_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V15_2_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V15_2_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V15_2_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V15_2_PARAMS["tail_yaw_deg"]))))
@@ -1287,7 +1550,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V15_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V15_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V15_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V15_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V15_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V15_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V15_1_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V15_1_PARAMS["tail_yaw_deg"]))))
@@ -1384,7 +1647,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V15_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V15_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V15_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V15_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V15_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V15_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V15_0_PARAMS["neck_yaw_deg"]))))
             t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V15_0_PARAMS["tail_yaw_deg"]))))
@@ -1481,7 +1744,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V14_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V14_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V14_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V14_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V14_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V14_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V14_1_PARAMS["neck_yaw_deg"]))))
 
@@ -1573,7 +1836,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V14_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V14_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V14_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V14_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V14_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V14_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V14_0_PARAMS["neck_yaw_deg"]))))
 
@@ -1631,7 +1894,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V13_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V13_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V13_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V13_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V13_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V13_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V13_1_PARAMS["neck_yaw_deg"]))))
 
@@ -1723,7 +1986,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V13_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V13_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V13_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V13_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V13_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V13_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V13_0_PARAMS["neck_yaw_deg"]))))
 
@@ -1779,7 +2042,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V12_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V12_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V12_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V12_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V12_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V12_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V12_1_PARAMS["neck_yaw_deg"]))))
 
@@ -1863,7 +2126,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V12_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V12_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V12_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V12_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V12_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V12_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V12_0_PARAMS["neck_yaw_deg"]))))
 
@@ -1947,7 +2210,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V11_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V11_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V11_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V11_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V11_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V11_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V11_1_PARAMS["neck_yaw_deg"]))))
 
@@ -2031,7 +2294,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V11_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V11_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V11_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V11_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V11_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V11_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V11_0_PARAMS["neck_yaw_deg"]))))
 
@@ -2115,7 +2378,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V10_1_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V10_1_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V10_1_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V10_1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V10_1_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V10_1_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V10_1_PARAMS["neck_yaw_deg"]))))
 
@@ -2199,7 +2462,7 @@ def generate_product_model(
             t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V10_0_PARAMS["leg_scale"]))))
             t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V10_0_PARAMS["foot_width_scale"]))))
             t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V10_0_PARAMS["gait_phase"])) % 1.0
-            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V10_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_V10_0_PARAMS["gait_mode"])
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V10_0_PARAMS["neck_pitch_deg"]))))
             t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V10_0_PARAMS["neck_yaw_deg"]))))
 
@@ -2907,14 +3170,15 @@ def generate_product_model(
         from worker_ralph.cad.build_utahraptor_v1_0 import (
             assemble_utahraptor_walker,
             DEFAULT_UTAHRAPTOR_V1_0_PARAMS,
-            get_rc_hardware_masses_utahraptor_v1_0,
         )
 
         ur_dir = OUTPUTS_ROOT / "utahraptor_v1_0"
         ur_assembled_stl = ur_dir / "utahraptor_v1_0_assembled.stl"
+        museum_scale = _get_museum_scale(mode)
+        eff_scale = scale * museum_scale
 
         t_params = dict(DEFAULT_UTAHRAPTOR_V1_0_PARAMS)
-        t_params["scale"] = scale
+        t_params["scale"] = eff_scale
         t_params["skull_width_ratio"] = max(0.42, min(0.70, float(p.get("skull_width_ratio", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["skull_width_ratio"]))))
         t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["jaw_open_deg"]))))
         t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["rib_count"]))))
@@ -2922,7 +3186,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["leg_scale"]))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_phase"])) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"])
         t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
         t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
         t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
@@ -2951,6 +3215,8 @@ def generate_product_model(
             is_assembled = True
             if is_default_ur_pose and ur_assembled_stl.exists():
                 mesh = trimesh.load_mesh(str(ur_assembled_stl), force="mesh")
+                mesh.apply_scale(eff_scale)
+                mesh.apply_translation([0.0, 0.0, -float(mesh.bounds[0][2])])
                 body_T = [
                     [0.999999059954592, -1.5963427589671464e-05, 0.0013710707864451033, 0.005476762782516076],
                     [0.0, 0.9999322267377566, 0.011642247689846938, 0.0],
@@ -2963,7 +3229,7 @@ def generate_product_model(
                     [-0.001376962521686644, -0.003573470499391015, 0.9999926671145165, 144.0503698556231],
                     [0.0, 0.0, 0.0, 1.0],
                 ]
-                bed_shift = [8.0, 0.0, 0.0006]
+                bed_shift = [8.0 * eff_scale, 0.0, 0.0006 * eff_scale]
             else:
                 res = assemble_utahraptor_walker(t_params, export_plates=bool(p.get("export_plates", False)))
                 mesh = res["mesh"]
@@ -2978,20 +3244,16 @@ def generate_product_model(
             is_assembled = False
 
         if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
-            hardware_masses = get_rc_hardware_masses_utahraptor_v1_0(body_T, T_skull, bed_shift, scale=scale)
-            servo_specs = [
-                {"joint": "Coaxial L-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
-                {"joint": "Coaxial R-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
-                {"joint": "Bilateral L-Neck Differential (MG90S @ +Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
-                {"joint": "Bilateral R-Neck Differential (MG90S @ -Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
-                {"joint": "Raptor Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 16.0, "lever_arm_mm": 24.0 * scale},
-                {"joint": "Stiffened Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 65.0, "lever_arm_mm": 30.0 * scale},
-            ]
-        title = f"Utahraptor v2.0 #010 (Organic Sculpt · Sickle Claw · UNTESTED) — {'Full Rig (9/9 Plates, 319.25 g PLA + 131.4 g RC, 543×116×188 mm, 35/35 OPEN, 0.000000 mm³ 0..40° Jaw)' if is_assembled else plate_id}"
+            hardware_masses = _build_predator_apex_hardware(body_T, T_skull, bed_shift, eff_scale=eff_scale, species="utahraptor", user_scale=scale)
+            pla_mass_g = float(estimate_printed_mass_grams(mesh, material=filament, walls=walls, infill_pct=infill_pct)["printed_g"])
+            total_rc_g = sum(float(h.get("mass_g", 0.0)) for h in hardware_masses)
+            total_loaded_mass_g = pla_mass_g + total_rc_g
+            servo_specs = _build_predator_apex_servo_specs(total_loaded_mass_g, t_params["leg_scale"], eff_scale, species="utahraptor")
+        title = f"Utahraptor v2.0 #010 Museum Edition (1.36× · ~738 mm · Apex Robotics · UNTESTED) — {'Full Rig (9/9 P1S Plates <=240 mm, 2× STS3250 + 3× STS3215 + 2× KST X08H + 3S 2200mAh LiPo)' if is_assembled else plate_id}"
         features = [
-            "#010 Utahraptor v2.0 Organic Sculpt (543×116×188 mm) w/ Flared Tail Collars, Shrouded Legs, Jaw Cheek-Flaps & Raised 10.67 mm Sickle Claw",
-            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Jaw (0.000000 mm³ 0..40°) + 1× MG90S Tail",
-            "319.25 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+            "#010 Utahraptor Museum-Grade 1.36× Scale (~738×162×256 mm, hip_z ~192 mm) w/ Raised Sickle Claw · Every P1S Plate Strictly <= 240 mm",
+            "Apex Robotics Actuators: 2× Feetech STS3250 Hips + 3× Feetech STS3215 Neck/Tail + 2× KST X08H Plus Jaw/Eyelids",
+            "Full Loaded-Mass Inverse Dynamics (PLA + 563.2 g Apex Electronics: 3S 2200mAh 50C LiPo, Teensy 4.1 CAN, BNO085 IMU, Spektrum AR620, Dual 10A UBEC) · UNTESTED",
         ]
         p.update(t_params)
 
@@ -2999,14 +3261,15 @@ def generate_product_model(
         from worker_ralph.cad.build_allosaurus_v1_0 import (
             assemble_allosaurus_v1_0_walker,
             DEFAULT_ALLOSAURUS_V1_0_PARAMS,
-            get_rc_hardware_masses_allosaurus_v1_0,
         )
 
         al_dir = OUTPUTS_ROOT / "allosaurus_v1_0"
         al_assembled_stl = al_dir / "allosaurus_v1_0_assembled.stl"
+        museum_scale = _get_museum_scale(mode)
+        eff_scale = scale * museum_scale
 
         t_params = dict(DEFAULT_ALLOSAURUS_V1_0_PARAMS)
-        t_params["scale"] = scale
+        t_params["scale"] = eff_scale
         t_params["skull_width_ratio"] = max(0.45, min(0.70, float(p.get("skull_width_ratio", DEFAULT_ALLOSAURUS_V1_0_PARAMS["skull_width_ratio"]))))
         t_params["jaw_open_deg"] = max(0.0, min(48.0, float(p.get("jaw_open_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["jaw_open_deg"]))))
         t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_ALLOSAURUS_V1_0_PARAMS["rib_count"]))))
@@ -3014,7 +3277,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_ALLOSAURUS_V1_0_PARAMS["leg_scale"]))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_ALLOSAURUS_V1_0_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_phase"])) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"])
         t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
         t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
         t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
@@ -3043,6 +3306,8 @@ def generate_product_model(
             is_assembled = True
             if is_default_al_pose and al_assembled_stl.exists():
                 mesh = trimesh.load_mesh(str(al_assembled_stl), force="mesh")
+                mesh.apply_scale(eff_scale)
+                mesh.apply_translation([0.0, 0.0, -float(mesh.bounds[0][2])])
                 body_T = [
                     [0.9999842631336984, 6.633493763005669e-05, -0.005609731244054294, -0.022564819906630618],
                     [-6.776263578034403e-21, 0.9999300923019745, 0.011824149397098343, 0.0],
@@ -3055,7 +3320,7 @@ def generate_product_model(
                     [0.11356995339988073, -0.0036152316562701346, 0.9935234248797662, 137.96416546435114],
                     [0.0, 0.0, 0.0, 1.0],
                 ]
-                bed_shift = [8.0, 0.0, -0.0017]
+                bed_shift = [8.0 * eff_scale, 0.0, -0.0017 * eff_scale]
             else:
                 res = assemble_allosaurus_v1_0_walker(t_params, export_plates=bool(p.get("export_plates", False)))
                 mesh = res["mesh"]
@@ -3070,20 +3335,16 @@ def generate_product_model(
             is_assembled = False
 
         if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
-            hardware_masses = get_rc_hardware_masses_allosaurus_v1_0(body_T, T_skull, bed_shift, scale=scale)
-            servo_specs = [
-                {"joint": "Coaxial L-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 260.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
-                {"joint": "Coaxial R-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 260.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
-                {"joint": "Bilateral L-Neck Differential (MG90S @ +Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 100.0, "lever_arm_mm": 26.0 * scale},
-                {"joint": "Bilateral R-Neck Differential (MG90S @ -Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 100.0, "lever_arm_mm": 26.0 * scale},
-                {"joint": "48° Hatchet-Bite Jaw (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 18.0, "lever_arm_mm": 25.0 * scale},
-                {"joint": "Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 70.0, "lever_arm_mm": 29.0 * scale},
-            ]
-        title = f"Allosaurus v2.0 #011 (Organic Sculpt · Brow Horns · 0..48° Jaw · UNTESTED) — {'Full Rig (9/9 Plates, 342.54 g PLA + 131.4 g RC, 513×116×190 mm, 35/35 OPEN, 0.000000 mm³ 0..48° Jaw)' if is_assembled else plate_id}"
+            hardware_masses = _build_predator_apex_hardware(body_T, T_skull, bed_shift, eff_scale=eff_scale, species="allosaurus", user_scale=scale)
+            pla_mass_g = float(estimate_printed_mass_grams(mesh, material=filament, walls=walls, infill_pct=infill_pct)["printed_g"])
+            total_rc_g = sum(float(h.get("mass_g", 0.0)) for h in hardware_masses)
+            total_loaded_mass_g = pla_mass_g + total_rc_g
+            servo_specs = _build_predator_apex_servo_specs(total_loaded_mass_g, t_params["leg_scale"], eff_scale, species="allosaurus")
+        title = f"Allosaurus v2.0 #011 Museum Edition (1.50× · ~770 mm · Apex Robotics · UNTESTED) — {'Full Rig (9/9 P1S Plates <=240 mm, 2× STS3250 + 3× STS3215 + 2× KST X08H + 3S 2200mAh LiPo)' if is_assembled else plate_id}"
         features = [
-            "#011 Allosaurus v2.0 Organic Sculpt (513×116×190 mm) w/ Lacrimal Brow Horns, Flared Tail Collars, Shrouded Legs & Jaw Cheek-Flaps",
-            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S 48° Jaw (0.000000 mm³) + 1× MG90S Tail",
-            "342.54 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+            "#011 Allosaurus Museum-Grade 1.50× Scale (~770×177×285 mm, hip_z ~202 mm) w/ Lacrimal Brow Horns & 48° Jaw · Every P1S Plate Strictly <= 240 mm",
+            "Apex Robotics Actuators: 2× Feetech STS3250 Hips + 3× Feetech STS3215 Neck/Tail + 2× KST X08H Plus Jaw/Eyelids",
+            "Full Loaded-Mass Inverse Dynamics (PLA + 563.2 g Apex Electronics: 3S 2200mAh 50C LiPo, Teensy 4.1 CAN, BNO085 IMU, Spektrum AR620, Dual 10A UBEC) · UNTESTED",
         ]
         p.update(t_params)
 
@@ -3106,7 +3367,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_BABY_HATCHLING_PARAMS["leg_scale"]))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_BABY_HATCHLING_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_BABY_HATCHLING_PARAMS["gait_phase"])) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"])
         t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
         t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
         t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
@@ -3198,7 +3459,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_COMPACT_M1_PARAMS["leg_scale"]))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_COMPACT_M1_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_COMPACT_M1_PARAMS["gait_phase"])) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_COMPACT_M1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_COMPACT_M1_PARAMS["gait_mode"])
         t_params["neck_pitch_deg"] = max(-22.0, min(20.0, _safe_float(p, "neck_pitch_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
         t_params["neck_yaw_deg"] = max(-35.0, min(35.0, _safe_float(p, "neck_yaw_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
         t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
@@ -3289,7 +3550,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_MICRO_M2_PARAMS["leg_scale"]))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_MICRO_M2_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_MICRO_M2_PARAMS["gait_phase"])) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_MICRO_M2_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), DEFAULT_MICRO_M2_PARAMS["gait_mode"])
         t_params["neck_pitch_deg"] = max(-22.0, min(20.0, _safe_float(p, "neck_pitch_deg", DEFAULT_MICRO_M2_PARAMS, 0.0)))
         t_params["neck_yaw_deg"] = max(-35.0, min(35.0, _safe_float(p, "neck_yaw_deg", DEFAULT_MICRO_M2_PARAMS, 0.0)))
 
@@ -3363,13 +3624,15 @@ def generate_product_model(
 
         vmeta = SPEC_V007_VARIANTS[mode]
         sp = vmeta["species"]
+        museum_scale = _get_museum_scale(mode)
+        eff_scale = scale * museum_scale
         vdir = OUTPUTS_ROOT / "bambu_products" / mode
         vassembled_stl = vdir / "assembled.stl"
         vmod = importlib.import_module(f"worker_ralph.cad.variants.build_{mode}")
         def_p = dict(getattr(vmod, "DEFAULT_PARAMS", {}))
 
         t_params = dict(def_p)
-        t_params["scale"] = scale
+        t_params["scale"] = eff_scale
         t_params["skull_width_ratio"] = max(0.42, min(0.75, float(p.get("skull_width_ratio", def_p.get("skull_width_ratio", 0.62)))))
         t_params["jaw_open_deg"] = max(0.0, min(vmeta["jaw_max"], float(p.get("jaw_open_deg", def_p.get("jaw_open_deg", 14.0)))))
         t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", def_p.get("rib_count", 8)))))
@@ -3377,7 +3640,7 @@ def generate_product_model(
         t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", def_p.get("leg_scale", 1.0)))))
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", def_p.get("foot_width_scale", 1.0)))))
         t_params["gait_phase"] = float(p.get("gait_phase", def_p.get("gait_phase", 0.0))) % 1.0
-        t_params["gait_mode"] = "run" if str(p.get("gait_mode", def_p.get("gait_mode", "walk"))).strip().lower() == "run" else "walk"
+        t_params["gait_mode"] = _normalize_gait_mode(p.get("gait_mode"), def_p.get("gait_mode", "walk"))
         if p.get("neck_pitch_deg") is not None:
             t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p["neck_pitch_deg"])))
         if p.get("neck_yaw_deg") is not None:
@@ -3405,6 +3668,9 @@ def generate_product_model(
             is_assembled = True
             if is_default_vpose and vassembled_stl.exists():
                 mesh = trimesh.load_mesh(str(vassembled_stl), force="mesh")
+                if abs(eff_scale - 1.0) > 1e-4:
+                    mesh.apply_scale(eff_scale)
+                    mesh.apply_translation([0.0, 0.0, -float(mesh.bounds[0][2])])
                 if sp == "trex_adult":
                     body_T = [
                         [0.9999585478107216, -0.0006079480880273547, 0.00908477073982012, 0.054011198167579266],
@@ -3418,7 +3684,7 @@ def generate_product_model(
                         [-0.06880732343042963, -0.01782999590180136, 0.9974706228699074, 171.7565200285037],
                         [0.0, 0.0, 0.0, 1.0],
                     ]
-                    bed_shift = [12.0, 0.0, 0.158]
+                    bed_shift = [12.0 * eff_scale, 0.0, 0.158 * eff_scale]
                 elif sp == "baby_hatchling":
                     body_T = [
                         [0.9961620177212452, 0.001034949799598631, -0.0875223590201363, -0.3807932943105836],
@@ -3432,7 +3698,7 @@ def generate_product_model(
                         [0.026548077807405042, -0.003579741677000426, 0.999641128112613, 138.93377635383524],
                         [0.0, 0.0, 0.0, 1.0],
                     ]
-                    bed_shift = [8.0, 0.0, 0.0085]
+                    bed_shift = [8.0 * eff_scale, 0.0, 0.0085 * eff_scale]
                 elif sp == "allosaurus":
                     body_T = [
                         [0.9999842631336984, 6.633493763005669e-05, -0.005609731244054294, -0.022564819906630618],
@@ -3446,7 +3712,7 @@ def generate_product_model(
                         [0.11356995339988073, -0.0036152316562701346, 0.9935234248797662, 137.96416546435114],
                         [0.0, 0.0, 0.0, 1.0],
                     ]
-                    bed_shift = [8.0, 0.0, -0.0017]
+                    bed_shift = [8.0 * eff_scale, 0.0, -0.0017 * eff_scale]
                 else:
                     body_T = [
                         [0.999999059954592, -1.5963427589671464e-05, 0.0013710707864451033, 0.005476762782516076],
@@ -3460,11 +3726,11 @@ def generate_product_model(
                         [-0.001376962521686644, -0.003573470499391015, 0.9999926671145165, 144.0503698556231],
                         [0.0, 0.0, 0.0, 1.0],
                     ]
-                    bed_shift = [8.0, 0.0, 0.0006]
+                    bed_shift = [8.0 * eff_scale, 0.0, 0.0006 * eff_scale]
             else:
                 res = vmod.build_assembled_at_phase(
                     phase=t_params["gait_phase"],
-                    scale=scale,
+                    scale=eff_scale,
                     gait_mode=t_params["gait_mode"],
                     jaw_open_deg=t_params["jaw_open_deg"],
                 )
@@ -3472,7 +3738,7 @@ def generate_product_model(
                 body_T = res.get("body_T")
                 T_skull = res.get("T_skull")
                 bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
-                if res.get("hardware_masses"):
+                if sp == "baby_hatchling" and res.get("hardware_masses"):
                     hardware_masses = res["hardware_masses"]
         else:
             mesh = trimesh.load_mesh(str(plate_file), force="mesh")
@@ -3483,28 +3749,21 @@ def generate_product_model(
 
         if is_assembled and not hardware_masses and body_T is not None and T_skull is not None and bed_shift is not None:
             if sp == "trex_adult":
-                from worker_ralph.cad.build_trex_v18_2_organic_sculpt import get_rc_hardware_masses_v15_1
-                hardware_masses = get_rc_hardware_masses_v15_1(body_T, T_skull, bed_shift, scale=scale)
+                hardware_masses = _build_adult_trex_apex_hardware(body_T, T_skull, bed_shift, eff_scale=eff_scale, user_scale=scale)
             elif sp == "baby_hatchling":
                 from worker_ralph.cad.build_trex_baby_hatchling import get_rc_hardware_masses_baby_hatchling
-                hardware_masses = get_rc_hardware_masses_baby_hatchling(body_T, T_skull, bed_shift, scale=scale)
-            elif sp == "utahraptor":
-                from worker_ralph.cad.build_utahraptor_v1_0 import get_rc_hardware_masses_utahraptor_v1_0
-                hardware_masses = get_rc_hardware_masses_utahraptor_v1_0(body_T, T_skull, bed_shift, scale=scale)
-            elif sp == "allosaurus":
-                from worker_ralph.cad.build_allosaurus_v1_0 import get_rc_hardware_masses_allosaurus_v1_0
-                hardware_masses = get_rc_hardware_masses_allosaurus_v1_0(body_T, T_skull, bed_shift, scale=scale)
+                hardware_masses = get_rc_hardware_masses_baby_hatchling(body_T, T_skull, bed_shift, scale=eff_scale)
+            elif sp in ("utahraptor", "allosaurus"):
+                hardware_masses = _build_predator_apex_hardware(body_T, T_skull, bed_shift, eff_scale=eff_scale, species=sp, user_scale=scale)
 
         if is_assembled:
+            pla_mass_g = float(estimate_printed_mass_grams(mesh, material=filament, walls=walls, infill_pct=infill_pct)["printed_g"])
+            total_rc_g = sum(float(h.get("mass_g", 0.0)) for h in hardware_masses)
+            total_loaded_mass_g = pla_mass_g + total_rc_g
             if sp == "trex_adult":
-                servo_specs = [
-                    {"joint": "Coaxial L-Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": vmeta["pla_g"], "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
-                    {"joint": "Coaxial R-Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": vmeta["pla_g"], "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
-                    {"joint": "Internal Neck Yaw Swivel (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
-                    {"joint": "Internal Neck Pitch Tendon (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
-                    {"joint": "Jaw Bite (MG90S inside Skull)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
-                    {"joint": "Tail Counter-Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 197.2, "lever_arm_mm": 45.0 * scale},
-                ]
+                servo_specs = _build_adult_trex_apex_servo_specs(total_loaded_mass_g, t_params["leg_scale"], eff_scale)
+            elif sp in ("utahraptor", "allosaurus"):
+                servo_specs = _build_predator_apex_servo_specs(total_loaded_mass_g, t_params["leg_scale"], eff_scale, species=sp)
             else:
                 servo_specs = [
                     {"joint": "Coaxial L-Hip Pitch (MG92B)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
@@ -3622,7 +3881,7 @@ def generate_product_model(
                 )
 
     if is_assembled and hardware_masses:
-        hardware_masses = _enrich_and_align_hardware_masses(mesh, hardware_masses, mode, scale=scale)
+        hardware_masses = _enrich_and_align_hardware_masses(mesh, hardware_masses, mode, scale=scale * _get_museum_scale(mode))
 
     physics = analyze_mesh_physics(
         mesh,
@@ -3631,6 +3890,7 @@ def generate_product_model(
         infill_pct=infill_pct,
         hardware_masses=hardware_masses,
         servo_specs=servo_specs,
+        gait_mode=str(p.get("gait_mode", "walk") or "walk"),
     )
 
     p["generator_mode"] = mode

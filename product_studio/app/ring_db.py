@@ -446,8 +446,8 @@ def _ensure_p1s_product_tabs_seeded(
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Adult Apex T-Rex v18.2 (Organic Sculpt Spine)",
-            "Organic Sculpt Spine · Flared Tail Collars · 935.93 g PLA + 430.4 g RC · 15/15 Plates · 53/53 OPEN · Gate 5B COM +9.45 mm · UNTESTED",
+            "Adult Apex T-Rex v18.2 Museum 1.24× (Apex QDD)",
+            "SPEC v010 Apex QDD · 2× CubeMars AK60-6 + 2× STS3250 + 2× STS3215 + PQ12-R + KST X08H + 6S 22.2V Bus · 1512.57 g PLA + 1468.2 g RC · 15/15 P1S Plates · UNTESTED",
             "trex_walking_mech",
             "assembled",
             -10,
@@ -455,8 +455,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-utahraptor",
-            "Utahraptor v2.0 (Organic Sculpt · Sickle Claw)",
-            "#010 Organic Sculpt · 10.67 mm Sickle Claw · 0.000000 mm³ 0..40° Jaw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED",
+            "Utahraptor v2.0 Museum 1.36× (Sickle Claw · STS3250)",
+            "#010 SPEC v010 · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · 10.67 mm Sickle Claw · 620.43 g PLA + 563.2 g RC · 9/9 P1S Plates · UNTESTED",
             "utahraptor_v1_0",
             "assembled",
             -9,
@@ -464,8 +464,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-allosaurus",
-            "Allosaurus v2.0 (Organic Sculpt · 48° Jaw)",
-            "#011 Organic Sculpt · Brow Horns · 0.000000 mm³ 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED",
+            "Allosaurus v2.0 Museum 1.50× (48° Jaw · STS3250)",
+            "#011 SPEC v010 · 2× Feetech STS3250 + 3× STS3215 + 2× KST X08H + 3S LiPo · Brow Horns · 841.41 g PLA + 563.2 g RC · 9/9 P1S Plates · UNTESTED",
             "allosaurus_v1_0",
             "assembled",
             -8,

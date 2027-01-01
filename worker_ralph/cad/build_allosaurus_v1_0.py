@@ -2629,7 +2629,7 @@ def build_allosaurus_posed_parts(
 
     if gait_mode == "sprint":
         sp_st = compute_full_extension_sprint_kinematics(ph01, "allosaurus", variant="A")
-        hip_z = 128.0 * ls
+        hip_z = float(sp_st["hip_z_mm"]) * ls
         body_bob_z = float(sp_st["body_heave_mm"])
         body_pitch_deg = float(sp_st["body_pitch_deg"])
         body_roll_deg = float(sp_st["body_roll_deg"])
@@ -2762,11 +2762,13 @@ def build_allosaurus_posed_parts(
     else:
         jaw_deg = 12.0 + 8.0 * (0.5 + 0.5 * math.sin(2.0 * math.pi * ph01))
 
+    from apex_biomechanics_v10 import compute_natural_eye_blink_01
+    nat_blink = compute_natural_eye_blink_01(ph01, gait_mode)
     return _pose_allosaurus_from_state(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
         neck_pitch_deg=neck_pitch_deg,
-        eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+        eye_blink_01=nat_blink if eye_blink_override is None else float(eye_blink_override),
         joint_covers=joint_covers,
     )
 
@@ -3079,8 +3081,14 @@ def assemble_allosaurus_v1_0_walker(
     full = trimesh.util.concatenate(list(posed.values()))
     if abs(sc - 1.0) > 1e-4:
         full.apply_scale(sc)
-    bed_shift_mm = [REF_SHIFT_X_ALLO * sc, REF_SHIFT_Y_ALLO * sc, -float(full.bounds[0][2])]
+    pre_min_z = float(full.bounds[0][2])
+    gm_norm = str(p.get("gait_mode", "walk")).lower()
+    is_dynamic_gait = (gm_norm in ("walk", "run", "sprint")) and (not export_plates) and (not bool(p.get("bed_snap", False)))
+    bed_shift_z = (-pre_min_z if pre_min_z < 0.0 else 0.0) if is_dynamic_gait else (-pre_min_z)
+    bed_shift_mm = [REF_SHIFT_X_ALLO * sc, REF_SHIFT_Y_ALLO * sc, bed_shift_z]
     full.apply_translation(bed_shift_mm)
+    if isinstance(meta.get("telemetry"), dict):
+        meta["telemetry"]["bed_shift_z_mm"] = round(float(bed_shift_z), 4)
     bbox_mm = [round(float(v), 1) for v in full.bounding_box.extents]
 
     plate_rows: List[Dict[str, Any]] = []

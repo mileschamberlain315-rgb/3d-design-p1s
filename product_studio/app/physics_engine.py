@@ -16,11 +16,25 @@ Computes real engineering physics directly on any watertight 3D mesh (Z-up CAD f
 from __future__ import annotations
 
 import math
+import re
+import sys
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import trimesh
 from scipy.spatial import ConvexHull
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from worker_ralph.cad.real_actuator_catalog import (
+    GRAVITY_M_S2,
+    REAL_ACTUATOR_CATALOG,
+    compute_inverse_dynamics_joint,
+    lookup_actuator,
+)
 
 
 FILAMENT_SPECS: Dict[str, Dict[str, Any]] = {
@@ -238,6 +252,118 @@ def _signed_distance_to_convex_polygon_2d(
     return signed_margin, dir_margins
 
 
+def _infer_battery_max_continuous_a(hardware_masses: List[Dict[str, Any]]) -> Tuple[float, str]:
+    """Infer continuous discharge limit (Amps) from hardware_masses battery entry if present."""
+    for hw in hardware_masses:
+        key_or_name = str(hw.get("actuator_key") or hw.get("name") or "")
+        name = str(hw.get("name", ""))
+        matched = lookup_actuator(key_or_name) or lookup_actuator(name)
+        if matched and matched.get("actuator_type") == "battery" and matched.get("max_continuous_a"):
+            return float(matched["max_continuous_a"]), str(matched["key"])
+        # Parse generic LiPo labels like '2S 500mAh LiPo' or '3S 2200mAh 50C'
+        low = name.lower()
+        if "lipo" in low or "battery" in low or "mah" in low:
+            m_cap = re.search(r"(\d+(?:\.\d+)?)\s*mah", low)
+            m_c = re.search(r"(\d+(?:\.\d+)?)\s*c\b", low)
+            cap_ah = float(m_cap.group(1)) / 1000.0 if m_cap else 1.5
+            c_rate = float(m_c.group(1)) if m_c else 25.0
+            return round(max(1.0, cap_ah * c_rate), 2), name
+    # Default pack capability when no battery is explicitly listed in hardware_masses
+    default_pack = REAL_ACTUATOR_CATALOG["LiPo_2S_1500mAh_35C"]
+    return float(default_pack["max_continuous_a"]), "LiPo_2S_1500mAh_35C (default)"
+
+
+def _audit_voltage_bus(
+    hardware_masses: List[Dict[str, Any]],
+    servo_specs: Optional[List[Dict[str, Any]]] = None,
+) -> Tuple[bool, float, List[float], List[str]]:
+    """
+    Verify electrical power-bus compatibility:
+      1. Battery nominal voltage must be >= every actuator's `min_voltage_v` (no UVLO).
+      2. If battery voltage exceeds an actuator's max safe rail (`1.25 * nominal_v`),
+         a matching step-down regulator (`Buck_12V_10A`, `Dual_UBEC_10A`, etc.) must be present.
+    """
+    battery_voltage_v: Optional[float] = None
+    regulated_rails_v: List[float] = []
+
+    for hw in hardware_masses:
+        key_or_name = str(hw.get("actuator_key") or hw.get("name") or "")
+        name = str(hw.get("name", ""))
+        low = name.lower()
+        matched = lookup_actuator(key_or_name) or lookup_actuator(name)
+        if matched:
+            atype = matched.get("actuator_type")
+            if atype == "battery" and matched.get("voltage_v") is not None:
+                battery_voltage_v = float(matched["voltage_v"])
+            elif atype in ("buck_regulator", "ubec") and matched.get("voltage_v") is not None:
+                regulated_rails_v.append(float(matched["voltage_v"]))
+            continue
+
+        # Fallback parsing for generic/legacy hardware names
+        if "lipo" in low or "battery" in low or "mah" in low:
+            m_s = re.search(r"\b(\d+)\s*s\b", low)
+            m_v = re.search(r"(\d+(?:\.\d+)?)\s*v\b", low)
+            if m_s:
+                battery_voltage_v = round(int(m_s.group(1)) * 3.7, 2)
+            elif m_v:
+                battery_voltage_v = float(m_v.group(1))
+        if "buck" in low:
+            m_v = re.search(r"(\d+(?:\.\d+)?)\s*v\b", low)
+            regulated_rails_v.append(float(m_v.group(1)) if m_v else 12.0)
+        elif "ubec" in low or "bec" in low:
+            m_v = re.search(r"(\d+(?:\.\d+)?)\s*v\b", low)
+            regulated_rails_v.append(float(m_v.group(1)) if m_v else 6.0)
+
+    if battery_voltage_v is None:
+        battery_voltage_v = float(REAL_ACTUATOR_CATALOG["LiPo_2S_1500mAh_35C"]["voltage_v"])
+
+    # Collect unique actuators to audit from both servo_specs and hardware_masses
+    actuators_to_check: List[Tuple[str, Dict[str, Any]]] = []
+    seen_keys = set()
+    for s in (servo_specs or []):
+        label = str(s.get("servo") or s.get("joint") or "")
+        matched = lookup_actuator(label) or lookup_actuator(str(s.get("joint", "")))
+        if matched and matched.get("category") == "actuator":
+            k = str(matched.get("key", label))
+            if k not in seen_keys:
+                seen_keys.add(k)
+                actuators_to_check.append((k, matched))
+    for hw in hardware_masses:
+        key_or_name = str(hw.get("actuator_key") or hw.get("name") or "")
+        matched = lookup_actuator(key_or_name) or lookup_actuator(str(hw.get("name", "")))
+        if matched and matched.get("category") == "actuator":
+            k = str(matched.get("key", key_or_name))
+            if k not in seen_keys:
+                seen_keys.add(k)
+                actuators_to_check.append((k, matched))
+
+    issues: List[str] = []
+    for key, spec in actuators_to_check:
+        nom_v = float(spec.get("voltage_v", 6.0))
+        min_v = float(
+            spec["min_voltage_v"]
+            if spec.get("min_voltage_v") is not None
+            else max(4.8, nom_v * 0.75)
+        )
+        max_v = nom_v * 1.25
+
+        if battery_voltage_v < min_v - 1e-6:
+            issues.append(
+                f"UVLO: {key} requires >= {min_v:.1f}V (battery bus is {battery_voltage_v:.1f}V)"
+            )
+            continue
+
+        if battery_voltage_v > max_v + 1e-6:
+            has_reg = any((min_v - 1e-6) <= r <= (max_v + 1e-6) for r in regulated_rails_v)
+            if not has_reg:
+                issues.append(
+                    f"OVERVOLT: {key} ({nom_v:.1f}V) on {battery_voltage_v:.1f}V battery lacks step-down rail"
+                )
+
+    unique_rails = sorted({round(r, 2) for r in regulated_rails_v})
+    return (len(issues) == 0), round(float(battery_voltage_v), 2), unique_rails, issues
+
+
 def analyze_mesh_physics(
     mesh: trimesh.Trimesh,
     material: str = "pla",
@@ -246,6 +372,7 @@ def analyze_mesh_physics(
     hardware_masses: Optional[List[Dict[str, Any]]] = None,
     servo_specs: Optional[List[Dict[str, Any]]] = None,
     contact_tol_mm: float = 1.2,
+    gait_mode: str = "walk",
 ) -> Dict[str, Any]:
     """
     Run full rigid-body physics, Center of Mass, ConvexHull support stability,
@@ -292,6 +419,10 @@ def analyze_mesh_physics(
             entry["role"] = str(hw["role"])
         if hw.get("servo_id"):
             entry["servo_id"] = str(hw["servo_id"])
+        if hw.get("actuator_key"):
+            entry["actuator_key"] = str(hw["actuator_key"])
+        if hw.get("actuator_shape"):
+            entry["actuator_shape"] = str(hw["actuator_shape"])
         if hw.get("axis_cad"):
             entry["axis_cad"] = str(hw["axis_cad"])
         if isinstance(hw.get("box_mm"), (list, tuple)) and len(hw["box_mm"]) >= 3:
@@ -360,28 +491,183 @@ def analyze_mesh_physics(
     is_stable = bool(signed_margin_mm > 0.0)
     tipping_angle_deg = math.degrees(math.atan2(signed_margin_mm, com_height_mm))
 
-    # Servo joint torque safety factors (tau_req = m * g * L -> kg*cm = (mass_g / 1000) * (lever_mm / 10))
+    # Servo joint torque safety factors (static + full inverse-dynamics audit via real_actuator_catalog)
+    gait_key = (gait_mode or "walk").strip().lower()
+    if gait_key not in ("static", "walk", "run", "sprint"):
+        gait_key = "walk"
+
     servo_results = []
     min_servo_sf: Optional[float] = None
+    min_dynamic_sf: Optional[float] = None
+    total_peak_current_a = 0.0
+    has_industrial_actuator = False
+    all_speeds_ok = True
+
     for s in (servo_specs or []):
-        rated = max(0.01, float(s.get("rated_kg_cm", 10.0)))
+        servo_label = str(s.get("servo", "Servo"))
+        joint_label = str(s.get("joint", "Joint"))
+        matched_spec = lookup_actuator(servo_label) or lookup_actuator(joint_label)
+
+        explicit_rated = s.get("rated_kg_cm")
+        if explicit_rated is not None:
+            rated = max(0.01, float(explicit_rated))
+        elif matched_spec and matched_spec.get("stall_kg_cm") is not None:
+            rated = max(0.01, float(matched_spec["stall_kg_cm"]))
+        else:
+            rated = 10.0
+
         load_g = max(0.0, float(s.get("load_mass_g", total_mass_g)))
         lever_mm = max(0.1, float(s.get("lever_arm_mm", 30.0)))
         req_kg_cm = (load_g / 1000.0) * (lever_mm / 10.0)
         sf = rated / max(1e-6, req_kg_cm)
         if min_servo_sf is None or sf < min_servo_sf:
             min_servo_sf = sf
+
+        # Infer joint-appropriate gait mode if not specified (non-locomotion joints like jaw/eyelid use static GRF=1.0)
+        j_low = joint_label.lower()
+        default_joint_gait = "static" if any(k in j_low for k in ("jaw", "eyelid", "neck", "head", "tail", "arm")) else gait_key
+        joint_gait = str(s.get("gait_mode", default_joint_gait))
+
+        inv_dyn = compute_inverse_dynamics_joint(
+            load_mass_g=load_g,
+            lever_arm_mm=lever_mm,
+            actuator=matched_spec if matched_spec is not None else servo_label,
+            gait_mode=joint_gait,
+            grf_mult=s.get("grf_mult"),
+            limb_inertia_kg_m2=s.get("limb_inertia_kg_m2"),
+            alpha_peak_rad_s2=s.get("alpha_peak_rad_s2"),
+            req_speed_deg_s=s.get("req_speed_deg_s"),
+            bearing_type=str(s.get("bearing_type", "608-2RS")),
+            friction_coeff=s.get("friction_coeff"),
+            stall_kg_cm_override=rated,
+        )
+
+        dyn_sf = float(inv_dyn["dynamic_safety_factor"])
+        if min_dynamic_sf is None or dyn_sf < min_dynamic_sf:
+            min_dynamic_sf = dyn_sf
+        total_peak_current_a += float(inv_dyn["peak_current_a"])
+        if not inv_dyn["speed_ok"]:
+            all_speeds_ok = False
+        if inv_dyn["actuator_type"] in ("qdd_planetary", "smart_bus_servo", "cnc_micro_servo", "linear_actuator"):
+            has_industrial_actuator = True
+
         servo_results.append({
-            "joint": str(s.get("joint", "Joint")),
-            "servo": str(s.get("servo", "Servo")),
+            "joint": joint_label,
+            "servo": servo_label,
             "rated_kg_cm": round(rated, 2),
             "required_kg_cm": round(req_kg_cm, 2),
             "safety_factor": round(sf, 2),
             "passed": sf >= 2.0,
+            "dynamic_req_kg_cm": inv_dyn["dynamic_req_kg_cm"],
+            "dynamic_safety_factor": inv_dyn["dynamic_safety_factor"],
+            "loaded_speed_deg_s": inv_dyn["loaded_speed_deg_s"],
+            "req_speed_deg_s": inv_dyn["req_speed_deg_s"],
+            "speed_ok": inv_dyn["speed_ok"],
+            "peak_current_a": inv_dyn["peak_current_a"],
+            "actuator_type": inv_dyn["actuator_type"],
+            "actuator_shape": inv_dyn["actuator_shape"],
         })
 
+    # Dynamic Locomotion & SLIP / ZMP / Power Budget Assessment
+    # ZMP horizontal shift: delta_zmp = (z_com / g) * sqrt(a_x^2 + a_y^2)
+    _zmp_accel_map = {
+        "static": (0.0, 0.0),
+        "walk": (0.45, 0.30),
+        "run": (1.40, 0.60),
+        "sprint": (2.40, 0.80),
+    }
+    ax_m_s2, ay_m_s2 = _zmp_accel_map[gait_key]
+    a_horiz_m_s2 = math.hypot(ax_m_s2, ay_m_s2)
+    zmp_shift_mm = com_height_mm * (a_horiz_m_s2 / GRAVITY_M_S2)
+    zmp_margin_mm = round(float(signed_margin_mm - zmp_shift_mm), 2)
+
+    walk_ax, walk_ay = _zmp_accel_map["walk"]
+    walk_zmp_shift_mm = com_height_mm * (math.hypot(walk_ax, walk_ay) / GRAVITY_M_S2)
+    walk_zmp_margin_mm = round(float(signed_margin_mm - walk_zmp_shift_mm), 2)
+    is_ballistic = gait_key in ("run", "sprint")
+    dynamic_stability_mode = "SLIP_BALLISTIC" if is_ballistic else "QUASI_STATIC_ZMP"
+    zmp_apex_ok = True if is_ballistic else bool(zmp_margin_mm >= 8.0)
+
+    # SLIP (Spring-Loaded Inverted Pendulum) leg stiffness & natural frequency
+    # Dimensionless biological leg stiffness k_tilde = k * L_0 / (m * g) ~= 12.0
+    total_mass_kg = max(1e-6, total_mass_g / 1000.0)
+    eff_leg_len_m = max(0.05, com_height_mm / 1000.0)
+    slip_leg_stiffness_n_m = round(12.0 * total_mass_kg * GRAVITY_M_S2 / eff_leg_len_m, 2)
+    slip_natural_freq_hz = round(
+        (1.0 / (2.0 * math.pi)) * math.sqrt(slip_leg_stiffness_n_m / total_mass_kg),
+        2,
+    )
+
+    # Add small logic/receiver quiescent draw (0.30 A) when actuators are present
+    if servo_results:
+        total_peak_current_a = round(total_peak_current_a + 0.30, 2)
+    else:
+        total_peak_current_a = 0.0
+
+    battery_max_a, battery_source = _infer_battery_max_continuous_a(hw_list)
+    battery_c_rate_ok = bool(total_peak_current_a <= battery_max_a)
+    voltage_bus_ok, battery_voltage_v, regulated_rails_v, voltage_bus_issues = _audit_voltage_bus(
+        hw_list, servo_specs=servo_specs
+    )
+
+    # Dynamic locomotion grade (enforces voltage bus, C-rate, torque SF, speed, and ZMP margin)
+    # Note: In ballistic run/sprint (SLIP_BALLISTIC), single-foot/flight poses naturally have CoM
+    # outside the static footprint, so static-polygon is_stable/ZMP is enforced in static/walk modes.
+    if not servo_results:
+        if (not is_ballistic and not is_stable) or not voltage_bus_ok:
+            loco_grade = "UNDERPOWERED"
+        elif zmp_apex_ok and (is_ballistic or zmp_margin_mm >= 10.0):
+            loco_grade = "APEX_ROBOTICS"
+        elif is_ballistic or zmp_margin_mm >= 3.0:
+            loco_grade = "INDUSTRIAL"
+        else:
+            loco_grade = "HOBBY"
+    else:
+        eff_min_dyn_sf = min_dynamic_sf if min_dynamic_sf is not None else 0.0
+        if (not is_ballistic and not is_stable) or eff_min_dyn_sf < 1.0 or not battery_c_rate_ok or not voltage_bus_ok:
+            loco_grade = "UNDERPOWERED"
+        elif (
+            eff_min_dyn_sf >= 1.5
+            and all_speeds_ok
+            and zmp_apex_ok
+            and (has_industrial_actuator or eff_min_dyn_sf >= 2.5)
+        ):
+            loco_grade = "APEX_ROBOTICS"
+        elif eff_min_dyn_sf >= 1.5 and all_speeds_ok:
+            loco_grade = "INDUSTRIAL"
+        else:
+            loco_grade = "HOBBY"
+
+    dynamic_locomotion = {
+        "gait_mode": gait_key,
+        "dynamic_stability_mode": dynamic_stability_mode,
+        "zmp_margin_mm": None if is_ballistic else zmp_margin_mm,
+        "walk_zmp_margin_mm": walk_zmp_margin_mm,
+        "zmp_shift_mm": round(float(zmp_shift_mm), 2),
+        "slip_ballistic_ok": bool(
+            is_ballistic
+            and voltage_bus_ok
+            and battery_c_rate_ok
+            and all_speeds_ok
+            and (min_dynamic_sf is None or min_dynamic_sf >= 1.5)
+        ),
+        "slip_leg_stiffness_n_m": slip_leg_stiffness_n_m,
+        "slip_natural_freq_hz": slip_natural_freq_hz,
+        "total_peak_current_a": total_peak_current_a,
+        "battery_max_continuous_a": round(float(battery_max_a), 2),
+        "battery_source": battery_source,
+        "battery_c_rate_ok": battery_c_rate_ok,
+        "battery_voltage_v": battery_voltage_v,
+        "regulated_rails_v": regulated_rails_v,
+        "voltage_bus_ok": voltage_bus_ok,
+        "voltage_bus_issues": voltage_bus_issues,
+        "grade": loco_grade,
+    }
+
     # Physics verdict grade
-    if not is_stable:
+    if is_ballistic and loco_grade in ("APEX_ROBOTICS", "INDUSTRIAL"):
+        stability_grade = "SLIP BALLISTIC (DYNAMIC)"
+    elif not is_stable:
         stability_grade = "UNSTABLE (WILL TIP)"
     elif tipping_angle_deg < 6.0 or signed_margin_mm < 4.0:
         stability_grade = "MARGINAL (NARROW STANCE)"
@@ -421,7 +707,9 @@ def analyze_mesh_physics(
             "directional_margins": dir_margins,
         },
         "servos": servo_results,
+        "torque_checks": servo_results,
         "min_servo_safety_factor": round(min_servo_sf, 2) if min_servo_sf is not None else None,
+        "dynamic_locomotion": dynamic_locomotion,
         "overlay_3d": {
             "bed_z_mm": round(z_min, 3),
             "com_xyz_mm": [round(float(x), 2) for x in total_com],

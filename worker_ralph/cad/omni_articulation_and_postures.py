@@ -559,23 +559,40 @@ def compute_omni_tail_transforms(
     max_seg_yaw_deg: float = 22.0,
     max_seg_pitch_deg: float = 16.0,
     clearance_expansion_mm_per_deg: float = 0.13,
+    gait_phase: Optional[float] = None,
+    wave_k_rad_per_seg: Optional[float] = None,
 ) -> Tuple[List[np.ndarray], List[Tuple[float, float]]]:
     """
     Compute collision-safe 2-axis (Yaw + Pitch) progressive 4x4 transforms for tail segments
     `tail_0..tail_{N-1}` extending along `-X` from the caudal tail root.
+
+    When `gait_phase` is provided, applies species-authentic per-segment traveling-wave
+    kinematics `sin(2*pi*phase - k*i)` via `apex_biomechanics_v10.compute_tail_traveling_wave_angles`
+    (e.g. Utahraptor stiffened proximal rudder seg 0..4 + distal whip seg 5..10;
+    Allosaurus sinuous k=0.28 rad/seg; T-Rex caudofemoralis-coupled wave).
 
     Matches the exact Euler `"yz"` convention of all 4 species builders:
       - Positive `pitch_i` (+Y rot) curves the `-X` tail UP (+Z).
       - Negative `pitch_i` (-Y rot) curves the `-X` tail DOWN (-Z).
       - Positive `yaw_i`   (+Z rot) swings the `-X` tail RIGHT (-Y).
       - Negative `yaw_i`   (-Z rot) swings the `-X` tail LEFT  (+Y).
-
-    High-angle deflections automatically add a tiny continuous axial clearance expansion
-    (`clearance_expansion_mm_per_deg * (|yaw_i| + |pitch_i|)`) so overlapping organic scale
-    collars never interpenetrate even during tight +120 deg *Mei long* sleep curls!
     """
     sp = resolve_species_config(species)
     n = max(1, int(tail_n))
+
+    wave_angles: Optional[List[Tuple[float, float]]] = None
+    if gait_phase is not None:
+        from apex_biomechanics_v10 import compute_tail_traveling_wave_angles
+        wave_angles = compute_tail_traveling_wave_angles(
+            tail_n=n,
+            gait_phase=float(gait_phase),
+            species=species,
+            tail_yaw_deg=float(tail_yaw_deg),
+            tail_pitch_deg=float(tail_pitch_deg),
+            wave_k_rad_per_seg=wave_k_rad_per_seg,
+            max_seg_yaw_deg=max_seg_yaw_deg,
+            max_seg_pitch_deg=max_seg_pitch_deg,
+        )
 
     if tail_curl_distribution is not None and len(tail_curl_distribution) == n:
         w_sum = sum(float(v) for v in tail_curl_distribution)
@@ -602,11 +619,18 @@ def compute_omni_tail_transforms(
         f = i / max(1, n - 1)
         seg_l = max(4.0, l_base - f * l_taper)
 
-        yaw_i = max(-max_seg_yaw_deg, min(max_seg_yaw_deg, float(tail_yaw_deg) * weights[i]))
-        pitch_i = max(
-            -max_seg_pitch_deg,
-            min(max_seg_pitch_deg, float(tail_pitch_deg) * weights[i] + base_arch_pitch_deg * (1.0 - 0.5 * f)),
-        )
+        if wave_angles is not None:
+            yaw_i, w_pitch = wave_angles[i]
+            pitch_i = max(
+                -max_seg_pitch_deg,
+                min(max_seg_pitch_deg, w_pitch + base_arch_pitch_deg * (1.0 - 0.5 * f)),
+            )
+        else:
+            yaw_i = max(-max_seg_yaw_deg, min(max_seg_yaw_deg, float(tail_yaw_deg) * weights[i]))
+            pitch_i = max(
+                -max_seg_pitch_deg,
+                min(max_seg_pitch_deg, float(tail_pitch_deg) * weights[i] + base_arch_pitch_deg * (1.0 - 0.5 * f)),
+            )
         per_seg_angles.append((round(yaw_i, 4), round(pitch_i, 4)))
 
         extra_gap = clearance_expansion_mm_per_deg * (abs(yaw_i) + abs(pitch_i))
@@ -680,10 +704,16 @@ def compute_omni_neck_transforms(
     max_seg_yaw_deg: float = 24.0,
     max_seg_pitch_deg: float = 16.0,
     clearance_expansion_mm_per_deg: float = 0.25,
+    gait_phase: Optional[float] = None,
+    body_pitch_deg: float = 0.0,
+    body_yaw_deg: float = 0.0,
+    head_lock_gain: Optional[float] = None,
 ) -> Tuple[List[np.ndarray], np.ndarray, List[Tuple[float, float]]]:
     """
     Compute collision-safe 2-axis progressive transforms for multi-segment neck chains
-    extending along `+X` (used in `curl_ball` sleeping curl and `omni_demo` figure-8).
+    extending along `+X` (used in `curl_ball` sleeping curl, `omni_demo` figure-8,
+    and vestibulo-ocular head-stabilized locomotion when `gait_phase` or `head_lock_gain`
+    is provided).
 
     Canonical sign convention (unified across all 18 dinosaur builds):
       - Negative `neck_pitch_deg` pitches the `+X` snout **DOWN** (`-Z`, `skull_mount_T[2, 0] < 0`).
@@ -697,6 +727,22 @@ def compute_omni_neck_transforms(
     n = max(1, int(neck_n))
     pitch_mm = float(seg_pitch_mm if seg_pitch_mm is not None else sp["neck_seg_pitch_mm"])
     half_p = 0.5 * pitch_mm
+
+    vor_angles: Optional[List[Tuple[float, float]]] = None
+    if gait_phase is not None or head_lock_gain is not None:
+        from apex_biomechanics_v10 import compute_neck_vestibulo_ocular_angles
+        vor_angles = compute_neck_vestibulo_ocular_angles(
+            neck_n=n,
+            neck_yaw_deg=float(neck_yaw_deg),
+            neck_pitch_deg=float(neck_pitch_deg),
+            species=species,
+            gait_phase=gait_phase,
+            body_pitch_deg=float(body_pitch_deg),
+            body_yaw_deg=float(body_yaw_deg),
+            head_lock_gain=head_lock_gain,
+            max_seg_yaw_deg=max_seg_yaw_deg,
+            max_seg_pitch_deg=max_seg_pitch_deg,
+        )
 
     if neck_curl_distribution is not None and len(neck_curl_distribution) == n:
         w_sum = sum(float(v) for v in neck_curl_distribution)
@@ -713,8 +759,11 @@ def compute_omni_neck_transforms(
     per_seg_angles: List[Tuple[float, float]] = []
 
     for i in range(n):
-        yaw_i = max(-max_seg_yaw_deg, min(max_seg_yaw_deg, float(neck_yaw_deg) * weights[i]))
-        pitch_i = max(-max_seg_pitch_deg, min(max_seg_pitch_deg, float(neck_pitch_deg) * weights[i]))
+        if vor_angles is not None:
+            yaw_i, pitch_i = vor_angles[i]
+        else:
+            yaw_i = max(-max_seg_yaw_deg, min(max_seg_yaw_deg, float(neck_yaw_deg) * weights[i]))
+            pitch_i = max(-max_seg_pitch_deg, min(max_seg_pitch_deg, float(neck_pitch_deg) * weights[i]))
         per_seg_angles.append((round(yaw_i, 4), round(pitch_i, 4)))
 
         extra_gap = clearance_expansion_mm_per_deg * (abs(yaw_i) + abs(pitch_i))
