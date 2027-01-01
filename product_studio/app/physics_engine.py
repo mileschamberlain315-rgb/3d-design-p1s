@@ -283,11 +283,26 @@ def analyze_mesh_physics(
         pos = np.asarray(hw.get("pos_mm", [0.0, 0.0, z_min]), dtype=np.float64)
         hw_total_g += m_g
         weighted_sum = weighted_sum + pos * m_g
-        hw_breakdown.append({
+        entry: Dict[str, Any] = {
             "name": str(hw.get("name", "Hardware")),
             "mass_g": round(m_g, 2),
             "pos_mm": [round(float(x), 2) for x in pos],
-        })
+        }
+        if hw.get("role"):
+            entry["role"] = str(hw["role"])
+        if hw.get("servo_id"):
+            entry["servo_id"] = str(hw["servo_id"])
+        if hw.get("axis_cad"):
+            entry["axis_cad"] = str(hw["axis_cad"])
+        if isinstance(hw.get("box_mm"), (list, tuple)) and len(hw["box_mm"]) >= 3:
+            entry["box_mm"] = [round(float(x), 2) for x in hw["box_mm"][:3]]
+        if isinstance(hw.get("spline_mm"), (list, tuple)) and len(hw["spline_mm"]) >= 3:
+            entry["spline_mm"] = [round(float(x), 2) for x in hw["spline_mm"][:3]]
+        if isinstance(hw.get("pushrod_servo_mm"), (list, tuple)) and len(hw["pushrod_servo_mm"]) >= 3:
+            entry["pushrod_servo_mm"] = [round(float(x), 2) for x in hw["pushrod_servo_mm"][:3]]
+        if isinstance(hw.get("pushrod_neck_mm"), (list, tuple)) and len(hw["pushrod_neck_mm"]) >= 3:
+            entry["pushrod_neck_mm"] = [round(float(x), 2) for x in hw["pushrod_neck_mm"][:3]]
+        hw_breakdown.append(entry)
 
     total_mass_g = max(1e-6, printed_mass_g + hw_total_g)
     total_com = weighted_sum / total_mass_g

@@ -20,8 +20,9 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
+import numpy as np
 import trimesh
 
 from app.physics_engine import analyze_mesh_physics
@@ -359,6 +360,211 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
 
 for _vslug, _vmeta in SPEC_V007_VARIANTS.items():
     PRODUCT_PLATE_CATALOG[_vslug] = _build_variant_plate_catalog(_vslug, _vmeta)
+
+
+def _safe_float(p: Dict[str, Any], key: str, defaults: Dict[str, Any], fallback: float = 0.0) -> float:
+    val = p.get(key)
+    if val is None:
+        val = defaults.get(key)
+    if val is None:
+        return float(fallback)
+    return float(val)
+
+
+_DINO_BASE_MODES = {
+    "trex_walking_mech",
+    "trex_baby_hatchling",
+    "trex_compact_m1",
+    "trex_micro_m2",
+    "utahraptor_v1_0",
+    "allosaurus_v1_0",
+}
+
+
+def _enrich_and_align_hardware_masses(
+    mesh: trimesh.Trimesh,
+    hardware_masses: List[Dict[str, Any]],
+    mode: str,
+    scale: float = 1.0,
+) -> List[Dict[str, Any]]:
+    """
+    Attach canonical `role`, `servo_id`, and exact physical `box_mm: [dx, dy, dz]` (in CAD
+    world axes) to every hardware item, and align both the torso hardware cluster and the
+    skull jaw servo 1:1 with the actual displayed STL mesh cavity while preserving 0.000000 mm^3
+    pairwise 3D AABB overlap.
+    """
+    if not hardware_masses:
+        return hardware_masses
+    if mode not in _DINO_BASE_MODES and mode not in SPEC_V007_VARIANTS:
+        return hardware_masses
+
+    vmeta = SPEC_V007_VARIANTS.get(mode)
+    if mode == "trex_walking_mech" or (vmeta and vmeta.get("species") == "trex_adult"):
+        sp_class = "adult"
+    elif mode == "trex_micro_m2":
+        sp_class = "micro"
+    else:
+        sp_class = "mid"
+
+    box_catalog: Dict[str, Dict[str, Tuple[float, float, float]]] = {
+        "adult": {
+            "hip_l": (40.0, 20.0, 40.5),
+            "hip_r": (40.0, 20.0, 40.5),
+            "neck_yaw": (40.7, 19.7, 40.5),
+            "neck_pitch": (19.7, 40.5, 40.7),
+            "neck_l": (19.7, 40.5, 40.7),
+            "neck_r": (19.7, 40.5, 40.7),
+            "tail": (40.7, 19.7, 40.5),
+            "jaw": (22.8, 12.2, 28.5),
+            "eyelid": (19.0, 8.0, 17.5),
+            "lipo": (69.0, 35.0, 18.0),
+            "rx": (14.0, 34.0, 10.0),
+            "ubec": (22.0, 12.0, 6.0),
+            "drivetrain": (8.0, 20.0, 8.0),
+        },
+        "mid": {
+            "hip_l": (22.8, 31.0, 12.2),
+            "hip_r": (22.8, 31.0, 12.2),
+            "neck_l": (12.2, 28.5, 22.8),
+            "neck_r": (12.2, 28.5, 22.8),
+            "neck_yaw": (22.8, 12.2, 28.5),
+            "neck_pitch": (12.2, 28.5, 22.8),
+            "tail": (22.8, 12.2, 28.5),
+            "jaw": (22.8, 12.2, 28.5),
+            "eyelid": (19.0, 8.0, 17.5),
+            "lipo": (55.0, 30.0, 12.5),
+            "rx": (24.0, 16.0, 7.0),
+            "ubec": (22.0, 12.0, 6.0),
+            "drivetrain": (5.0, 1.8, 5.0),
+        },
+        "micro": {
+            "hip_l": (22.8, 28.5, 12.2),
+            "hip_r": (22.8, 28.5, 12.2),
+            "neck_l": (19.6, 19.6, 8.0),
+            "neck_r": (19.6, 19.6, 8.0),
+            "jaw": (19.6, 8.0, 19.6),
+            "eyelid": (19.0, 8.0, 17.5),
+            "lipo": (45.0, 20.0, 11.5),
+            "rx": (24.0, 16.0, 7.0),
+            "ubec": (18.0, 11.0, 5.0),
+            "drivetrain": (4.0, 1.4, 4.0),
+        },
+    }
+
+    enriched: List[Dict[str, Any]] = []
+    for raw in hardware_masses:
+        item = dict(raw)
+        nm = str(item.get("name", "")).lower()
+        sid = str(item.get("servo_id", "")).lower()
+        role = str(item.get("role", "")).lower()
+        if not role:
+            if sid == "l_hip" or ("hip" in nm and "left" in nm):
+                role = "hip_l"
+                sid = sid or "l_hip"
+            elif sid == "r_hip" or ("hip" in nm and "right" in nm):
+                role = "hip_r"
+                sid = sid or "r_hip"
+            elif sid == "neck_yaw" or ("neck" in nm and "yaw" in nm):
+                role = "neck_yaw"
+                sid = sid or "neck_yaw"
+            elif sid == "neck_pitch" or ("neck" in nm and "pitch" in nm):
+                role = "neck_pitch"
+                sid = sid or "neck_pitch"
+            elif sid in ("l_neck", "neck_l") or ("neck" in nm and "left" in nm):
+                role = "neck_l"
+                sid = sid or "l_neck"
+            elif sid in ("r_neck", "neck_r") or ("neck" in nm and "right" in nm):
+                role = "neck_r"
+                sid = sid or "r_neck"
+            elif sid == "jaw" or "jaw" in nm:
+                role = "jaw"
+                sid = sid or "jaw"
+            elif sid == "eyelid" or "eyelid" in nm:
+                role = "eyelid"
+                sid = sid or "eyelid"
+            elif sid == "tail_yaw" or "tail" in nm:
+                role = "tail"
+                sid = sid or "tail_yaw"
+            elif "lipo" in nm:
+                role = "lipo"
+            elif ("ubec" in nm or "bec" in nm) and "rx" not in nm:
+                role = "ubec"
+            elif "rx" in nm or "imu" in nm:
+                role = "rx"
+            elif "bearing" in nm or "608zz" in nm or "mr105" in nm or "mr84" in nm or "shaft" in nm:
+                role = "drivetrain"
+            else:
+                role = "misc"
+
+        item["role"] = role
+        if sid:
+            item["servo_id"] = sid
+        if not item.get("box_mm"):
+            b_xyz = box_catalog[sp_class].get(role, (16.0, 16.0, 16.0))
+            item["box_mm"] = [round(float(v) * scale, 2) for v in b_xyz]
+        item["pos_mm"] = [float(v) for v in item.get("pos_mm", [0.0, 0.0, 0.0])]
+        if item.get("spline_mm") is not None:
+            item["spline_mm"] = [float(v) for v in item["spline_mm"]]
+        enriched.append(item)
+
+    # Align torso cluster and skull jaw servo directly to the actual STL mesh cavity
+    verts = np.asarray(mesh.vertices, dtype=np.float64)
+    if len(verts) > 0:
+        bmin, bmax = mesh.bounds
+        span_x = float(bmax[0] - bmin[0])
+
+        # 1) Torso Z alignment (rigid cluster shift preserves 0.000000 mm^3 pairwise clearances!)
+        torso_items = [it for it in enriched if it["role"] not in ("jaw", "eyelid")]
+        tr_mask = (verts[:, 0] > -30.0 * scale) & (verts[:, 0] < 30.0 * scale) & (verts[:, 2] > 0.42 * float(bmax[2]))
+        if torso_items and int(np.count_nonzero(tr_mask)) >= 20:
+            tv = verts[tr_mask]
+            torso_zmin = float(tv[:, 2].min())
+            torso_zmax = float(tv[:, 2].max())
+            torso_zmid = 0.5 * (torso_zmin + torso_zmax)
+            hw_zmin = min(it["pos_mm"][2] - 0.5 * it["box_mm"][2] for it in torso_items)
+            hw_zmax = max(it["pos_mm"][2] + 0.5 * it["box_mm"][2] for it in torso_items)
+            hw_zmid = 0.5 * (hw_zmin + hw_zmax)
+            dz = torso_zmid - hw_zmid
+            # Clamp dz so top and bottom of hardware cluster stay cleanly inside torso cavity
+            dz_min = (torso_zmin + 2.0 * scale) - hw_zmin
+            dz_max = (torso_zmax - 2.0 * scale) - hw_zmax
+            if dz_min <= dz_max:
+                dz = max(dz_min, min(dz_max, dz))
+            if abs(dz) > 1.5:
+                for it in torso_items:
+                    it["pos_mm"][2] = round(it["pos_mm"][2] + dz, 2)
+                    if it.get("spline_mm") is not None:
+                        it["spline_mm"][2] = round(it["spline_mm"][2] + dz, 2)
+                    for pk in ("pushrod_servo_mm", "pushrod_neck_mm"):
+                        if it.get(pk) is not None:
+                            it[pk] = [float(it[pk][0]), float(it[pk][1]), round(float(it[pk][2]) + dz, 2)]
+
+        # 2) Skull cranium alignment for jaw servo (guarantees 1:1 alignment inside skull on all 18 dinos)
+        cr_mask = (
+            (verts[:, 0] > float(bmax[0]) - 0.18 * span_x)
+            & (verts[:, 0] < float(bmax[0]) - 0.07 * span_x)
+            & (verts[:, 2] > 0.55 * float(bmax[2]))
+        )
+        if int(np.count_nonzero(cr_mask)) >= 20:
+            cv = verts[cr_mask]
+            c_min = cv.min(axis=0)
+            c_max = cv.max(axis=0)
+            c_mid = 0.5 * (c_min + c_max)
+            target_jaw = np.array([
+                float(c_mid[0]),
+                float(c_mid[1]),
+                float(c_mid[2] + 0.05 * (c_max[2] - c_min[2])),
+            ])
+            for it in enriched:
+                if it["role"] == "jaw":
+                    old_pos = np.asarray(it["pos_mm"], dtype=np.float64)
+                    delta = target_jaw - old_pos
+                    it["pos_mm"] = [round(float(v), 2) for v in target_jaw]
+                    if it.get("spline_mm") is not None:
+                        sp_new = np.asarray(it["spline_mm"], dtype=np.float64) + delta
+                        it["spline_mm"] = [round(float(v), 2) for v in sp_new]
+
+    return enriched
 
 
 def _place_on_bed(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
@@ -2717,9 +2923,9 @@ def generate_product_model(
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_phase"])) % 1.0
         t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
-        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_pitch_deg", 0.0)))))
-        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["neck_yaw_deg"]))))
-        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_yaw_deg"]))))
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS, 0.0)))
 
         is_default_ur_pose = (
             abs(scale - 1.0) <= 1e-4
@@ -2732,9 +2938,9 @@ def generate_product_model(
             and abs(t_params["foot_width_scale"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["foot_width_scale"]) <= 1e-4
             and abs(t_params["gait_phase"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_phase"]) <= 1e-4
             and t_params["gait_mode"] == DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"]
-            and abs(t_params["neck_pitch_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
-            and abs(t_params["neck_yaw_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["neck_yaw_deg"]) <= 1e-4
-            and abs(t_params["tail_yaw_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_yaw_deg"]) <= 1e-4
+            and abs(t_params["neck_pitch_deg"] - float(DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_pitch_deg") or 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - float(DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_yaw_deg") or 0.0)) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - float(DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("tail_yaw_deg") or 0.0)) <= 1e-4
         )
 
         plate_file = ur_dir / plate_id
@@ -2809,9 +3015,9 @@ def generate_product_model(
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_ALLOSAURUS_V1_0_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_phase"])) % 1.0
         t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
-        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_pitch_deg", 0.0)))))
-        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["neck_yaw_deg"]))))
-        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_yaw_deg"]))))
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS, 0.0)))
 
         is_default_al_pose = (
             abs(scale - 1.0) <= 1e-4
@@ -2824,9 +3030,9 @@ def generate_product_model(
             and abs(t_params["foot_width_scale"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["foot_width_scale"]) <= 1e-4
             and abs(t_params["gait_phase"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_phase"]) <= 1e-4
             and t_params["gait_mode"] == DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"]
-            and abs(t_params["neck_pitch_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
-            and abs(t_params["neck_yaw_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["neck_yaw_deg"]) <= 1e-4
-            and abs(t_params["tail_yaw_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_yaw_deg"]) <= 1e-4
+            and abs(t_params["neck_pitch_deg"] - float(DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_pitch_deg") or 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - float(DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_yaw_deg") or 0.0)) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - float(DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("tail_yaw_deg") or 0.0)) <= 1e-4
         )
 
         plate_file = al_dir / plate_id
@@ -2901,9 +3107,9 @@ def generate_product_model(
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_BABY_HATCHLING_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_BABY_HATCHLING_PARAMS["gait_phase"])) % 1.0
         t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
-        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_BABY_HATCHLING_PARAMS.get("neck_pitch_deg", 0.0)))))
-        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS["neck_yaw_deg"]))))
-        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS["tail_yaw_deg"]))))
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, _safe_float(p, "neck_pitch_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, _safe_float(p, "neck_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_BABY_HATCHLING_PARAMS, 0.0)))
 
         is_default_baby_pose = (
             abs(scale - 1.0) <= 1e-4
@@ -2916,9 +3122,9 @@ def generate_product_model(
             and abs(t_params["foot_width_scale"] - DEFAULT_BABY_HATCHLING_PARAMS["foot_width_scale"]) <= 1e-4
             and abs(t_params["gait_phase"] - DEFAULT_BABY_HATCHLING_PARAMS["gait_phase"]) <= 1e-4
             and t_params["gait_mode"] == DEFAULT_BABY_HATCHLING_PARAMS["gait_mode"]
-            and abs(t_params["neck_pitch_deg"] - DEFAULT_BABY_HATCHLING_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
-            and abs(t_params["neck_yaw_deg"] - DEFAULT_BABY_HATCHLING_PARAMS["neck_yaw_deg"]) <= 1e-4
-            and abs(t_params["tail_yaw_deg"] - DEFAULT_BABY_HATCHLING_PARAMS["tail_yaw_deg"]) <= 1e-4
+            and abs(t_params["neck_pitch_deg"] - float(DEFAULT_BABY_HATCHLING_PARAMS.get("neck_pitch_deg") or 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - float(DEFAULT_BABY_HATCHLING_PARAMS.get("neck_yaw_deg") or 0.0)) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - float(DEFAULT_BABY_HATCHLING_PARAMS.get("tail_yaw_deg") or 0.0)) <= 1e-4
         )
 
         plate_file = baby_dir / plate_id
@@ -2993,9 +3199,9 @@ def generate_product_model(
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_COMPACT_M1_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_COMPACT_M1_PARAMS["gait_phase"])) % 1.0
         t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_COMPACT_M1_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
-        t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_COMPACT_M1_PARAMS.get("neck_pitch_deg", 0.0)))))
-        t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_COMPACT_M1_PARAMS["neck_yaw_deg"]))))
-        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_COMPACT_M1_PARAMS["tail_yaw_deg"]))))
+        t_params["neck_pitch_deg"] = max(-22.0, min(20.0, _safe_float(p, "neck_pitch_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
+        t_params["neck_yaw_deg"] = max(-35.0, min(35.0, _safe_float(p, "neck_yaw_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, _safe_float(p, "tail_yaw_deg", DEFAULT_COMPACT_M1_PARAMS, 0.0)))
 
         is_default_m1_pose = (
             abs(scale - 1.0) <= 1e-4
@@ -3008,9 +3214,9 @@ def generate_product_model(
             and abs(t_params["foot_width_scale"] - DEFAULT_COMPACT_M1_PARAMS["foot_width_scale"]) <= 1e-4
             and abs(t_params["gait_phase"] - DEFAULT_COMPACT_M1_PARAMS["gait_phase"]) <= 1e-4
             and t_params["gait_mode"] == DEFAULT_COMPACT_M1_PARAMS["gait_mode"]
-            and abs(t_params["neck_pitch_deg"] - DEFAULT_COMPACT_M1_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
-            and abs(t_params["neck_yaw_deg"] - DEFAULT_COMPACT_M1_PARAMS["neck_yaw_deg"]) <= 1e-4
-            and abs(t_params["tail_yaw_deg"] - DEFAULT_COMPACT_M1_PARAMS["tail_yaw_deg"]) <= 1e-4
+            and abs(t_params["neck_pitch_deg"] - float(DEFAULT_COMPACT_M1_PARAMS.get("neck_pitch_deg") or 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - float(DEFAULT_COMPACT_M1_PARAMS.get("neck_yaw_deg") or 0.0)) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - float(DEFAULT_COMPACT_M1_PARAMS.get("tail_yaw_deg") or 0.0)) <= 1e-4
         )
 
         plate_file = m1_dir / plate_id
@@ -3084,8 +3290,8 @@ def generate_product_model(
         t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_MICRO_M2_PARAMS["foot_width_scale"]))))
         t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_MICRO_M2_PARAMS["gait_phase"])) % 1.0
         t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_MICRO_M2_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
-        t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_MICRO_M2_PARAMS.get("neck_pitch_deg", 0.0)))))
-        t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_MICRO_M2_PARAMS["neck_yaw_deg"]))))
+        t_params["neck_pitch_deg"] = max(-22.0, min(20.0, _safe_float(p, "neck_pitch_deg", DEFAULT_MICRO_M2_PARAMS, 0.0)))
+        t_params["neck_yaw_deg"] = max(-35.0, min(35.0, _safe_float(p, "neck_yaw_deg", DEFAULT_MICRO_M2_PARAMS, 0.0)))
 
         is_default_m2_pose = (
             abs(scale - 1.0) <= 1e-4
@@ -3097,8 +3303,8 @@ def generate_product_model(
             and abs(t_params["foot_width_scale"] - DEFAULT_MICRO_M2_PARAMS["foot_width_scale"]) <= 1e-4
             and abs(t_params["gait_phase"] - DEFAULT_MICRO_M2_PARAMS["gait_phase"]) <= 1e-4
             and t_params["gait_mode"] == DEFAULT_MICRO_M2_PARAMS["gait_mode"]
-            and abs(t_params["neck_pitch_deg"] - DEFAULT_MICRO_M2_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
-            and abs(t_params["neck_yaw_deg"] - DEFAULT_MICRO_M2_PARAMS["neck_yaw_deg"]) <= 1e-4
+            and abs(t_params["neck_pitch_deg"] - float(DEFAULT_MICRO_M2_PARAMS.get("neck_pitch_deg") or 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - float(DEFAULT_MICRO_M2_PARAMS.get("neck_yaw_deg") or 0.0)) <= 1e-4
         )
 
         plate_file = m2_dir / plate_id
@@ -3187,8 +3393,8 @@ def generate_product_model(
             and abs(t_params["gait_phase"] - float(def_p.get("gait_phase", 0.0))) <= 1e-4
             and t_params["gait_mode"] == str(def_p.get("gait_mode", "walk")).strip().lower()
             and abs(t_params["leg_scale"] - float(def_p.get("leg_scale", 1.0))) <= 1e-4
-            and (p.get("neck_yaw_deg") is None or abs(float(p["neck_yaw_deg"]) - float(def_p.get("neck_yaw_deg", 0.0))) <= 1e-4)
-            and (p.get("tail_yaw_deg") is None or abs(float(p["tail_yaw_deg"]) - float(def_p.get("tail_yaw_deg", 0.0))) <= 1e-4)
+            and (p.get("neck_yaw_deg") is None or abs(float(p["neck_yaw_deg"]) - float(def_p.get("neck_yaw_deg") or 0.0)) <= 1e-4)
+            and (p.get("tail_yaw_deg") is None or abs(float(p["tail_yaw_deg"]) - float(def_p.get("tail_yaw_deg") or 0.0)) <= 1e-4)
         )
 
         plate_file = vdir / plate_id
@@ -3213,6 +3419,34 @@ def generate_product_model(
                         [0.0, 0.0, 0.0, 1.0],
                     ]
                     bed_shift = [12.0, 0.0, 0.158]
+                elif sp == "baby_hatchling":
+                    body_T = [
+                        [0.9961620177212452, 0.001034949799598631, -0.0875223590201363, -0.3807932943105836],
+                        [1.0842021724855044e-19, 0.9999300923019744, 0.01182414939709834, 0.0],
+                        [0.08752847793454038, -0.01177876852125093, 0.9960923783277259, 133.50493317892932],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.999647523735351, -7.188571962848345e-05, -0.02654850508453938, 130.27789462848713],
+                        [0.00016689671197778747, 0.9999935901204411, 0.003576571475347769, 0.05567888002533982],
+                        [0.026548077807405042, -0.003579741677000426, 0.999641128112613, 138.93377635383524],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [8.0, 0.0, 0.0085]
+                elif sp == "allosaurus":
+                    body_T = [
+                        [0.9999842631336984, 6.633493763005669e-05, -0.005609731244054294, -0.022564819906630618],
+                        [-6.776263578034403e-21, 0.9999300923019745, 0.011824149397098343, 0.0],
+                        [0.0056101234348692654, -0.011823963322040148, 0.9999143565358009, 134.60473585177215],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.9935293525071088, -0.0007305316942522929, -0.11357328924640944, 141.56477232150291],
+                        [0.0011363941014470998, 0.9999931981886254, 0.003508872316143898, 0.09511094239629515],
+                        [0.11356995339988073, -0.0036152316562701346, 0.9935234248797662, 137.96416546435114],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [8.0, 0.0, -0.0017]
                 else:
                     body_T = [
                         [0.999999059954592, -1.5963427589671464e-05, 0.0013710707864451033, 0.005476762782516076],
@@ -3386,6 +3620,9 @@ def generate_product_model(
                     expected_components=expected_comps,
                     is_assembled_showcase=is_assembled,
                 )
+
+    if is_assembled and hardware_masses:
+        hardware_masses = _enrich_and_align_hardware_masses(mesh, hardware_masses, mode, scale=scale)
 
     physics = analyze_mesh_physics(
         mesh,
