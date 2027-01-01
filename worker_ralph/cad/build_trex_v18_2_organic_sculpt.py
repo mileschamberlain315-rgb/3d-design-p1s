@@ -657,8 +657,8 @@ def build_v18_2_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
         adds.append(mk_cyl(5.5, 6.0, center=(2.0, side * 30.5 * w_scale, 5.0), axis="y", sections=20))
         adds.append(mk_cyl(4.8, 5.6, center=(2.0, side * 30.2 * w_scale, 10.0), axis="y", sections=18))
         adds.append(mk_box((13.0, 4.5, 14.5), center=(-20.0, side * 12.5, 14.0)))
-    adds.append(mk_box((31.0, 18.0, 13.0), center=(-4.0, 0.0, 28.5)))
-    adds.append(mk_box((31.0, 18.0, 9.0), center=(-4.0, 0.0, 38.5)))
+    adds.append(mk_box((39.5, 18.0, 13.0), center=(-7.25, 0.0, 28.5)))
+    adds.append(mk_box((39.5, 18.0, 9.0), center=(-7.25, 0.0, 38.5)))
 
     premax = [(82.5, 4.4, 3.2, 6.4, 1.85), (79.5, 8.6, 3.0, 7.6, 2.05)]
     for tx, ty, tz, tl, tr in premax:
@@ -690,8 +690,60 @@ def build_v18_2_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     return b_diff(b_union(adds), cutters)
 
 
-# ---------------------------------------------------------------------------
-# 4. FIX P1-4: SLEEK TAPERED TORSO CLAMSHELLS (NO CLIFFS, NO BOXY CORE, NO SCUTE BLOCKS)
+def build_v18_2_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
+    """
+    SPEC v006 HARDENED ADULT MANDIBLE (`02_jaw_lower.stl` @ <=8.5% OH / 100% DFM):
+      - Relieved low-slung rear crossbar & compact lever horn achieving 0.000000 mm^3 dynamic
+        collision against internal `jaw_mg90s` across the full `0..38 deg` bite sweep!
+      - Preserves 100% of v17.0/v18.2 adult mandible sculpt, deep pterygoideus cheeks, blunt
+        chin, interlocking fangs, and flat print-bed bottom cut at `Z = -14.0`.
+    """
+    w_scale = float(params.get("skull_width_ratio", 0.63)) / 0.63
+    x = np.linspace(-18, 90, 96)
+    y = np.linspace(-40 * w_scale, 40 * w_scale, 66)
+    z = np.linspace(-24, 22, 48)
+    X, Y, Z = np.meshgrid(x, y, z, indexing="ij")
+    AY = np.abs(Y)
+
+    d = sd_capsule(X, AY, Z, (-4.0, 19.8 * w_scale, 1.2), (17.0, 18.0 * w_scale, -8.5), 6.8, 10.2)
+    d = smin(d, sd_capsule(X, AY, Z, (3.5, 16.5 * w_scale, 3.2), (22.0, 14.8 * w_scale, 0.6), 4.6, 4.4), k=2.2)
+    d = smin(d, sd_ellipsoid(X, AY, Z, 20.0, 17.5 * w_scale, -11.5, 15.8, 7.2 * w_scale, 6.8), k=2.2)
+    d = smin(d, sd_capsule(X, AY, Z, (16.0, 14.2 * w_scale, -9.2), (55.0, 8.2 * w_scale, -9.0), 7.8, 6.8), k=2.6)
+    d = smin(d, sd_capsule(X, AY, Z, (55.0, 8.4 * w_scale, -8.8), (75.0, 3.6, -8.8), 7.0, 6.2), k=2.4)
+    d = smin(d, sd_ellipsoid(X, AY, Z, 74.5, 0.0, -9.6, 8.8, 8.2, 7.2), k=2.2)
+    top_cap = -1.6 + 3.2 * np.clip((16.0 - X) / 12.0, 0.0, 1.0)
+    d = smax(d, Z - top_cap, k=1.4)
+    d = smax(d, -sd_ellipsoid(X, AY, Z, 35.0, 0.0, -2.5, 38.0, 7.6, 13.5), k=1.6)
+    d = smin(d, sd_capsule(X, AY, Z, (18.0, 0.0, -7.2), (58.0, 0.0, -6.2), 5.8, 4.0), k=1.5)
+    d = smin(d, sd_ellipsoid(X, AY, Z, 42.0, 0.0, -6.6, 20.0, 6.0, 3.6), k=1.6)
+
+    jaw = extract_sdf_mesh(d, x, y, z, pad_val=12.0, smooth_iters=2)
+
+    adds = [jaw]
+    for side in (-1.0, 1.0):
+        adds.append(mk_cyl(5.2, 4.8, center=(2.0, side * 22.0 * w_scale, 5.0), axis="y", sections=18))
+    # SPEC v006: Relieved low-slung rear crossbar & compact lever horn (0.000000 mm^3 vs jaw_mg90s across 0..38 deg!)
+    adds.append(mk_box((7.5, 48.0 * w_scale, 5.8), center=(-0.75, 0.0, -6.3)))
+    adds.append(mk_box((7.0, 5.4, 5.8), center=(-3.5, 0.0, -6.3)))
+    adds.append(mk_box((56.0, 20.0, 5.6), center=(48.0, 0.0, -13.2)))
+
+    for tx, ty, tz, tl, tr in [
+        (71.5, 3.6, -2.2, 4.8, 1.50),
+        (64.5, 5.4, -2.2, 6.8, 1.85),
+        (56.5, 7.0, -2.2, 7.8, 1.95),
+        (48.0, 8.4, -2.2, 7.0, 1.80),
+        (39.5, 9.6, -2.0, 6.0, 1.65),
+        (31.5, 10.8, -1.8, 5.0, 1.50),
+    ]:
+        for side in (-1.0, 1.0):
+            adds.append(_mk_tooth_v8_2([tx, side * ty * w_scale, tz - 1.6], [-0.12, side * 0.02, 1.0], tl, tr, (-1.4, 0, 0), d_section=True))
+
+    cutters = [
+        mk_cyl(1.7, 65 * w_scale, center=(2.0, 0.0, 5.0), axis="y", sections=16),
+        mk_cyl(1.1, 12.0, center=(-5.0, 0.0, -6.3), axis="y", sections=12),
+        mk_box((140.0, 100.0, 22.0), center=(38.0, 0.0, -25.0)),
+    ]
+    return b_diff(b_union(adds), cutters)
 # ---------------------------------------------------------------------------
 def build_v18_2_torso_clamshell(side: float = 1.0, rib_count: int = 9) -> trimesh.Trimesh:
     """
@@ -1622,7 +1674,7 @@ def _build_v18_2_raw_parts(p: Dict[str, Any]) -> Dict[str, Any]:
 
     skull_m = build_v18_2_skull_upper(p)
     skull_m.apply_scale(SKULL_SCALE)
-    jaw_m = build_v17_0_jaw_lower(p)
+    jaw_m = build_v18_2_jaw_lower(p)
     jaw_m.apply_scale(SKULL_SCALE)
 
     return {
@@ -2568,7 +2620,57 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
     skull_unscaled = build_v18_2_skull_upper(DEFAULT_V18_2_PARAMS)
     skull_roof_wall_mm = _measure_skull_roof_wall_mm(skull_unscaled)
-    skull_roof_ok = skull_roof_wall_mm >= 2.0
+
+    # SPEC v006 [GATE:CRANIAL_ROOF_AND_OCCIPITAL_WALL]: Multi-point probe grid on scaled skull_upper
+    def _measure_solid_wall_mm_v18(
+        mesh_obj: trimesh.Trimesh,
+        probe_box: trimesh.Trimesh,
+        axis_idx: int,
+        cross_area_mm2: float = 0.04,
+    ) -> float:
+        inter = trimesh.boolean.intersection([mesh_obj, probe_box], engine="manifold")
+        if len(inter.faces) == 0:
+            return 0.0
+        span = float(inter.bounds[1][axis_idx] - inter.bounds[0][axis_idx])
+        vol_thick = abs(float(inter.volume)) / cross_area_mm2
+        return round(min(span, vol_thick), 4)
+
+    skull_scaled = raw0["skull_upper"]
+    jaw_pocket_z_top_s = 35.25 * SKULL_SCALE
+    jaw_ear_x_rear_s = -20.5 * SKULL_SCALE
+    jaw_ear_z_s = 28.0 * SKULL_SCALE
+    roof_grid_samples = []
+    for px in np.linspace(-15.4 * SKULL_SCALE, 7.4 * SKULL_SCALE, 9):
+        for py in (-5.5, 0.0, 5.5):
+            probe = mk_box((0.2, 0.2, 22.0), center=(float(px), float(py), jaw_pocket_z_top_s + 11.0))
+            roof_grid_samples.append(_measure_solid_wall_mm_v18(skull_scaled, probe, axis_idx=2))
+    skull_roof_grid_min_mm = min(roof_grid_samples) if roof_grid_samples else 0.0
+
+    occ_grid_samples = []
+    for py in (-5.5, 0.0, 5.5):
+        for pz in (jaw_ear_z_s - 1.5, jaw_ear_z_s, jaw_ear_z_s + 1.5, jaw_ear_z_s + 5.0):
+            probe = mk_box((12.0, 0.2, 0.2), center=(jaw_ear_x_rear_s - 6.0, float(py), float(pz)))
+            occ_grid_samples.append(_measure_solid_wall_mm_v18(skull_scaled, probe, axis_idx=0))
+    skull_occipital_behind_jaw_mm = min(occ_grid_samples) if occ_grid_samples else 0.0
+    skull_roof_ok = (skull_roof_wall_mm >= 2.0) and (skull_roof_grid_min_mm >= 2.0) and (skull_occipital_behind_jaw_mm >= 2.0)
+
+    # SPEC v006 [GATE:TALL_SHELL_BED_ADHESION]: Every printed shell component with H >= 80 mm MUST have >= 150 mm^2 bed contact
+    tall_shell_beds: List[Dict[str, Any]] = []
+    for r in plates:
+        if r["bbox_mm"][2] >= 80.0:
+            p_mesh = trimesh.load_mesh(str(OUT / r["file"]), process=True)
+            for c_idx, comp in enumerate(p_mesh.split(only_watertight=False)):
+                c_h = float(comp.bounding_box.extents[2])
+                if c_h >= 80.0:
+                    c_dfm = audit_p1s_dfm(comp, material="pla", walls=3, infill_pct=15.0, expected_components=1)
+                    tall_shell_beds.append({
+                        "file": r["file"],
+                        "component": c_idx,
+                        "height_mm": round(c_h, 2),
+                        "bed_flat_mm2": round(float(c_dfm["bed_flat_mm2"]), 2),
+                    })
+    tall_shell_min_bed_mm2 = min((t["bed_flat_mm2"] for t in tall_shell_beds), default=999.0)
+    tall_shell_bed_ok = tall_shell_min_bed_mm2 >= 150.0
 
     # Measure true standing neutral assembled lateral width (zero body roll, straight neck & tail)
     neutral_stand = build_trex_v18_2_servo_test(raw_cache=raw0)
@@ -2576,7 +2678,8 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     print(
         f"[GATE 1] Plates={len(plates)} | wt={g1_wt} | <=240mm={g1_240} | voids={g1_voids} | "
         f"float={g1_float} | exact_comp={g1_comp} | min_bed={g1_bed:.1f}mm2 | max_oh45={g1_max_oh45:.2f}% (<=12%) | 100%_DFM={dfm100_cnt}/15\n"
-        f"   p01_skull:    oh45={p01['oh45_pct']:.2f}% | mass={p01['dfm_printed_grams']:.1f}g | roof_over_MG90S={skull_roof_wall_mm:.2f}mm (>=2.0) | dfm={p01['dfm_score_pct']:.1f}%\n"
+        f"   p01_skull:    oh45={p01['oh45_pct']:.2f}% | mass={p01['dfm_printed_grams']:.1f}g | roof_over_MG90S={skull_roof_grid_min_mm:.2f}mm (>=2.0) | occipital={skull_occipital_behind_jaw_mm:.2f}mm (>=2.0) | dfm={p01['dfm_score_pct']:.1f}%\n"
+        f"   tall_shells:  count={len(tall_shell_beds)} | min_bed={tall_shell_min_bed_mm2:.1f}mm2 (>=150.0) | PASS={tall_shell_bed_ok}\n"
         f"   p03_neck6:    comp={p03['actual_components']}/{p03['expected_components']} | min_bed={p03['min_component_bed_mm2']:.1f}mm2 (>=185) | oh45={p03['oh45_pct']:.2f}% | mass={p03['dfm_printed_grams']:.1f}g | dfm={p03['dfm_score_pct']:.1f}%\n"
         f"   p04_3piece:   comp={p04['actual_components']}/{p04['expected_components']} | min_bed={p04['min_component_bed_mm2']:.1f}mm2 | oh45={p04['oh45_pct']:.2f}%\n"
         f"   p05_torso:    min_bed={p05['min_component_bed_mm2']:.1f}mm2 | oh45={p05['oh45_pct']:.2f}% | dfm={p05['dfm_score_pct']:.1f}%\n"
@@ -2644,11 +2747,25 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     body_shells_no_04b = {k: v for k, v in body_shells_all.items() if k != "04b_neck_swivel_yoke"}
 
     gate2c_hits: List[Dict[str, Any]] = []
+    g2c_jaw_dynamic_mm3: Dict[str, float] = {}
     for sname, sdict in servos_3d.items():
         if sname == "jaw_mg90s":
             vol = _mesh_inter_vol(sdict["body_ears"], raw0["skull_upper"])
             if vol > 1e-4:
                 gate2c_hits.append({"servo": sname, "part": "body_ears", "target": "01_skull_upper", "vol_mm3": vol})
+            # SPEC v006 [GATE:DYNAMIC_JAW_SERVO_SWEEP]: jaw_mg90s vs moving 02_jaw_lower across 0/5/14/25/38 deg == 0.000000 mm^3!
+            piv_x_s, piv_z_s = 2.0 * SKULL_SCALE, 5.0 * SKULL_SCALE
+            T_jp = trimesh.transformations.translation_matrix([piv_x_s, 0.0, piv_z_s])
+            T_jn = trimesh.transformations.translation_matrix([-piv_x_s, 0.0, -piv_z_s])
+            for j_ang in (0.0, 5.0, 14.0, 25.0, 38.0):
+                R_j = np.eye(4)
+                R_j[:3, :3] = Rotation.from_euler("y", j_ang, degrees=True).as_matrix()
+                jaw_rot = raw0["jaw_lower"].copy()
+                jaw_rot.apply_transform(T_jp @ R_j @ T_jn)
+                j_vol = _mesh_inter_vol(sdict["body_ears"], jaw_rot)
+                g2c_jaw_dynamic_mm3[f"{int(j_ang)}deg"] = round(j_vol, 6)
+                if j_vol > 1e-4:
+                    gate2c_hits.append({"servo": sname, "part": "body_ears", "target": f"02_jaw_lower_{int(j_ang)}deg", "vol_mm3": j_vol})
             continue
         for sh_name, sh_mesh in body_shells_all.items():
             vol = _mesh_inter_vol(sdict["body_ears"], sh_mesh)
@@ -2701,10 +2818,11 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
     bores_4x_pass = all(v >= 80.0 for v in neck_pitch_4x_bores_mm3.values())
     yaw_ear_pass = all(v == 0.0 for v in extreme_yaw_ear_checks.values())
+    g2c_jaw_dyn_max = max(g2c_jaw_dynamic_mm3.values(), default=0.0)
     gate2c_max_mm3 = max((h["vol_mm3"] for h in gate2c_hits), default=0.0)
-    gate2c_pass = (gate2c_max_mm3 == 0.0) and bores_4x_pass and yaw_ear_pass
+    gate2c_pass = (gate2c_max_mm3 == 0.0) and (g2c_jaw_dyn_max == 0.0) and bores_4x_pass and yaw_ear_pass
     print(
-        f"[GATE 2C] 6-Servo Physical Fit: max={gate2c_max_mm3:.6f} mm^3 ({len(gate2c_hits)} hits) | PASS={gate2c_pass}\n"
+        f"[GATE 2C] 6-Servo Physical Fit + Dynamic Jaw (0/5/14/25/38 deg): max={gate2c_max_mm3:.6f} mm^3 ({len(gate2c_hits)} hits) | jaw_dyn={g2c_jaw_dynamic_mm3} | PASS={gate2c_pass}\n"
         f"   Neck-Pitch 4x M2.5 Solid PLA (>=80mm3): min={min(neck_pitch_4x_bores_mm3.values()):.1f} mm^3 | PASS={bores_4x_pass}\n"
         f"   Extreme-Yaw Clearance (0.000000):       max={max(extreme_yaw_ear_checks.values()):.6f} mm^3 | PASS={yaw_ear_pass}"
     )
@@ -3088,7 +3206,7 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     all_pass = (
         g1_wt and g1_240 and g1_voids == 0 and g1_float == 0 and g1_comp
         and g1_max_oh45 <= 12.0 and dfm100_cnt == len(plates)
-        and neck_bed_ok
+        and neck_bed_ok and tall_shell_bed_ok
         and skull_roof_ok and assembled_width_y_mm <= 165.0
         and p0_1_live_sway_pass
         and neg_max_mm3 == 0.0 and lipo_fit_collision_mm3 == 0.0
@@ -3103,6 +3221,7 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
     return {
         "all_spec_v005_gates_pass": all_pass,
+        "all_spec_v006_gates_pass": all_pass,
         "p0_1_live_sway_audit": {
             "pass": p0_1_live_sway_pass,
             **live_sway_check,
@@ -3118,8 +3237,12 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             "exact_component_counts": g1_comp,
             "min_component_bed_mm2": round(g1_bed, 2),
             "max_plate_oh45_pct": round(g1_max_oh45, 2),
-            "skull_roof_wall_over_mg90s_mm": skull_roof_wall_mm,
+            "skull_roof_wall_over_mg90s_mm": skull_roof_grid_min_mm,
+            "skull_occipital_wall_behind_mg90s_mm": skull_occipital_behind_jaw_mm,
             "skull_roof_wall_pass": skull_roof_ok,
+            "tall_shell_beds": tall_shell_beds,
+            "tall_shell_min_bed_mm2": tall_shell_min_bed_mm2,
+            "tall_shell_bed_150_pass": tall_shell_bed_ok,
             "assembled_lateral_width_y_mm": assembled_width_y_mm,
             "plate01_skull_oh45_pct": p01["oh45_pct"],
             "plate02_jaw_oh45_pct": p02["oh45_pct"],
@@ -3146,6 +3269,8 @@ def run_spec_v005_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         },
         "gate2c_all6_servos_physical_fit": {
             "max_collision_mm3": gate2c_max_mm3,
+            "jaw_mg90s_vs_jaw_lower_dynamic_mm3": g2c_jaw_dynamic_mm3,
+            "jaw_mg90s_dynamic_max_mm3": g2c_jaw_dyn_max,
             "hit_count": len(gate2c_hits),
             "hits": gate2c_hits,
             "neck_pitch_4x_m25_solid_pla_mm3": neck_pitch_4x_bores_mm3,

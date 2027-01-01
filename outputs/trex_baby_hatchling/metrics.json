@@ -1,14 +1,14 @@
 {
   "version": "baby_hatchling_009c_v2_0_organic_sculpt",
   "edition": "#009C T-Rex Baby Hatchling v2.0 (Organic Sculpt Edition)",
-  "total_dfm_printed_grams": 358.29,
+  "total_dfm_printed_grams": 358.74,
   "rc_hardware_mass_g": 131.4,
   "assembled_bbox_mm": [
     418.6,
     118.4,
     194.3
   ],
-  "assembled_tris": 104556,
+  "assembled_tris": 104292,
   "plates": [
     {
       "file": "trex_baby_hatchling_00_coupon_varABC.stl",
@@ -41,22 +41,22 @@
       "file_3mf": "trex_baby_hatchling_01_skull_and_jaw.3mf",
       "expected_components": 2,
       "actual_components": 2,
-      "tris": 66506,
+      "tris": 66242,
       "bbox_mm": [
-        137.71,
+        133.83,
         82.52,
         89.01
       ],
       "fits_220mm": true,
-      "volume_cm3": 145.97,
-      "dfm_printed_grams": 65.93,
-      "dfm_print_hours_p1s": 4.02,
+      "volume_cm3": 145.92,
+      "dfm_printed_grams": 66.38,
+      "dfm_print_hours_p1s": 4.05,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 6.98,
-      "oh60_pct": 4.14,
-      "bed_flat_mm2": 2715.3,
-      "min_component_bed_mm2": 1070.8,
+      "oh45_pct": 6.63,
+      "oh60_pct": 3.94,
+      "bed_flat_mm2": 2768.0,
+      "min_component_bed_mm2": 1123.5,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -345,6 +345,7 @@
   },
   "audit": {
     "all_baby_hatchling_gates_pass": true,
+    "all_spec_v006_gates_pass": true,
     "gate1_dfm": {
       "plate_count": 9,
       "plates_at_100_pct_dfm": 9,
@@ -354,6 +355,28 @@
       "floating_components": 0,
       "exact_components": true,
       "max_plate_oh45_pct": 9.82,
+      "tall_shell_beds": [
+        {
+          "file": "trex_baby_hatchling_01_skull_and_jaw.stl",
+          "component": 0,
+          "height_mm": 89.01,
+          "bed_flat_mm2": 1123.5
+        },
+        {
+          "file": "trex_baby_hatchling_03_torso_clamshells_and_arms.stl",
+          "component": 0,
+          "height_mm": 99.5,
+          "bed_flat_mm2": 170.0
+        },
+        {
+          "file": "trex_baby_hatchling_03_torso_clamshells_and_arms.stl",
+          "component": 1,
+          "height_mm": 99.5,
+          "bed_flat_mm2": 170.0
+        }
+      ],
+      "tall_shell_min_bed_mm2": 170.0,
+      "tall_shell_bed_150_pass": true,
       "assembled_bbox_mm": [
         418.6,
         118.4,
@@ -370,6 +393,14 @@
     },
     "gate2c_6_micro_servos_and_rx": {
       "max_collision_mm3": 0.0,
+      "jaw_mg90s_vs_jaw_lower_dynamic_mm3": {
+        "0deg": 0.0,
+        "5deg": 0.0,
+        "14deg": 0.0,
+        "25deg": 0.0,
+        "38deg": 0.0
+      },
+      "jaw_mg90s_dynamic_max_mm3": 0.0,
       "hits": [],
       "pass": true
     },
@@ -377,7 +408,8 @@
       "mg92b_to_lipo_floor_mm": 2.0,
       "rx_to_neck_septum_mm": 7.1,
       "l_to_r_neck_spine_mm": 2.2,
-      "skull_cranium_roof_mm": 13.5286,
+      "skull_cranium_roof_mm": 10.2705,
+      "skull_occipital_behind_jaw_mm": 5.2399,
       "min_partition_wall_mm": 2.0,
       "pass": true
     },
@@ -454,9 +486,9 @@
       }
     },
     "gate6_mass_sync": {
-      "total_polymer_mass_g": 358.29,
+      "total_polymer_mass_g": 358.74,
       "rc_hardware_mass_g": 131.4,
-      "total_loaded_mass_g": 489.69,
+      "total_loaded_mass_g": 490.14,
       "drift_g": 0.0
     }
   }

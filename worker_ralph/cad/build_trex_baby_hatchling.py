@@ -957,7 +957,8 @@ def build_baby_hatchling_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     # Cut TRUE UNSHRUNK MG90S cranium pocket (23.6 x 13.0 x 29.5 body + 33.4 x 13.0 x 4.0 ears) & M3 bores!
     jx, jy, jz = JAW_MG90S_SCALED_CENTER_BABY
     ez = JAW_MG90S_EARS_SCALED_Z_BABY
-    cranium_boss = mk_box((28.0, 18.0, 10.0), center=(jx, 0.0, ez + 3.5))
+    # SPEC v006: Extended cranium servo housing backing flush to occipital bed plane (>= 2.0 mm roof & rear occipital wall!)
+    cranium_boss = mk_box((36.0, 18.0, 14.0), center=(jx - 4.0, 0.0, ez + 2.0))
     hx, hy, hz = SKULL_HEAD_HINGE_SCALED_BABY
     occ_lugs = []
     for side in (-1.0, 1.0):
@@ -1013,8 +1014,9 @@ def build_baby_hatchling_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     adds = [jaw]
     for side in (-1.0, 1.0):
         adds.append(mk_cyl(5.2, 4.8, center=(2.0, side * 22.0 * w_scale, 5.0), axis="y", sections=18))
-    adds.append(mk_box((10.0, 48.0 * w_scale, 8.0), center=(-3.0, 0.0, -1.0)))
-    adds.append(mk_box((14.0, 5.0, 10.0), center=(-7.0, 0.0, -1.0)))
+    # SPEC v006: Relieved low-slung rear crossbar & compact lever horn (0.000000 mm^3 vs jaw_mg90s across 0..38 deg!)
+    adds.append(mk_box((7.5, 48.0 * w_scale, 5.8), center=(-0.75, 0.0, -6.3)))
+    adds.append(mk_box((7.0, 5.4, 5.8), center=(-3.5, 0.0, -6.3)))
     adds.append(mk_box((32.0, 18.0, 4.4), center=(42.0, 0.0, -11.0)))
 
     # Cute smaller conical lower baby teeth
@@ -1032,7 +1034,7 @@ def build_baby_hatchling_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     jaw_s.apply_scale(SKULL_SCALE_BABY)
     cutters_scaled = [
         mk_cyl(M3_BORE_R_BABY, 60.0 * SKULL_SCALE_BABY, center=(2.0 * SKULL_SCALE_BABY, 0.0, 5.0 * SKULL_SCALE_BABY), axis="y", sections=16),
-        mk_cyl(1.05, 10.0, center=(-11.0 * SKULL_SCALE_BABY, 0.0, -0.5 * SKULL_SCALE_BABY), axis="y", sections=12),
+        mk_cyl(1.05, 10.0, center=(-5.0 * SKULL_SCALE_BABY, 0.0, -6.3 * SKULL_SCALE_BABY), axis="y", sections=12),
         mk_box((120.0, 90.0, 20.0), center=(30.0 * SKULL_SCALE_BABY, 0.0, -20.2 * SKULL_SCALE_BABY)),
     ]
     return b_diff(jaw_s, cutters_scaled)
@@ -3256,9 +3258,28 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
     g1_max_oh45 = max(r["oh45_pct"] for r in plates)
     dfm100_cnt = sum(1 for r in plates if r["dfm_score_pct"] >= 100.0)
 
+    # SPEC v006 [GATE:TALL_SHELL_BED_ADHESION]: Every printed shell component with H >= 80 mm MUST have >= 150 mm^2 bed contact
+    tall_shell_beds: List[Dict[str, Any]] = []
+    for r in plates:
+        if r["bbox_mm"][2] >= 80.0:
+            p_mesh = trimesh.load_mesh(str(OUT / r["file"]), process=True)
+            for c_idx, comp in enumerate(p_mesh.split(only_watertight=False)):
+                c_h = float(comp.bounding_box.extents[2])
+                if c_h >= 80.0:
+                    c_dfm = audit_p1s_dfm(comp, material="pla", walls=3, infill_pct=15.0, expected_components=1)
+                    tall_shell_beds.append({
+                        "file": r["file"],
+                        "component": c_idx,
+                        "height_mm": round(c_h, 2),
+                        "bed_flat_mm2": round(float(c_dfm["bed_flat_mm2"]), 2),
+                    })
+    tall_shell_min_bed_mm2 = min((t["bed_flat_mm2"] for t in tall_shell_beds), default=999.0)
+    tall_shell_bed_ok = tall_shell_min_bed_mm2 >= 150.0
+
     print(
         f"[GATE 1] Plates={len(plates)} | wt={g1_wt} | ALL<=220mm={g1_220} | voids={g1_voids} | "
-        f"float={g1_float} | exact_comp={g1_comp} | max_oh45={g1_max_oh45:.2f}% | 100%_DFM={dfm100_cnt}/{len(plates)}\n"
+        f"float={g1_float} | exact_comp={g1_comp} | max_oh45={g1_max_oh45:.2f}% | 100%_DFM={dfm100_cnt}/{len(plates)} | "
+        f"tall_shell_min_bed={tall_shell_min_bed_mm2:.1f}mm2 (>=150, PASS={tall_shell_bed_ok})\n"
         f"   bbox_mm: {bbox} (target: 400-440 x 118-128 x 185-205 mm)"
     )
     for r in plates:
@@ -3297,11 +3318,25 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
     }
 
     g2c_hits = []
+    g2c_jaw_dynamic_mm3: Dict[str, float] = {}
     for sname, sdict in servos_3d.items():
         if sname == "jaw_mg90s":
             vol = _mesh_inter_vol(sdict["body_ears"], raw0["skull"])
             if vol > 1e-4:
                 g2c_hits.append({"servo": sname, "part": "body_ears", "target": "01_skull_upper", "vol_mm3": vol})
+            # SPEC v006 [GATE:DYNAMIC_JAW_SERVO_SWEEP]: jaw_mg90s vs moving 02_jaw_lower across 0/5/14/25/38 deg == 0.000000 mm^3!
+            piv_x, piv_z = 2.0 * SKULL_SCALE_BABY, 5.0 * SKULL_SCALE_BABY
+            T_jp = trimesh.transformations.translation_matrix([piv_x, 0.0, piv_z])
+            T_jn = trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
+            for j_ang in (0.0, 5.0, 14.0, 25.0, 38.0):
+                R_j = np.eye(4)
+                R_j[:3, :3] = Rotation.from_euler("y", j_ang, degrees=True).as_matrix()
+                jaw_rot = raw0["jaw"].copy()
+                jaw_rot.apply_transform(T_jp @ R_j @ T_jn)
+                j_vol = _mesh_inter_vol(sdict["body_ears"], jaw_rot)
+                g2c_jaw_dynamic_mm3[f"{int(j_ang)}deg"] = round(j_vol, 6)
+                if j_vol > 1e-4:
+                    g2c_hits.append({"servo": sname, "part": "body_ears", "target": f"02_jaw_lower_{int(j_ang)}deg", "vol_mm3": j_vol})
             continue
         for sh_name, sh_mesh in body_shells_all.items():
             vol = _mesh_inter_vol(sdict["body_ears"], sh_mesh)
@@ -3313,7 +3348,11 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
                 if vol > 1e-4:
                     g2c_hits.append({"servo": sname, "part": "horn", "target": sh_name, "vol_mm3": vol})
     g2c_max = max((h["vol_mm3"] for h in g2c_hits), default=0.0)
-    print(f"[GATE 2C] ALL 6 Real Micro Servos + Ears + Swept Horns + Rx/UBEC Fit: {g2c_max:.4f} mm^3 ({len(g2c_hits)} hits)")
+    g2c_jaw_dyn_max = max(g2c_jaw_dynamic_mm3.values(), default=0.0)
+    print(
+        f"[GATE 2C] ALL 6 Real Micro Servos + Ears + Swept Horns + Rx/UBEC + Dynamic Jaw (0/5/14/25/38 deg): "
+        f"{g2c_max:.6f} mm^3 ({len(g2c_hits)} hits) | jaw_dyn={g2c_jaw_dynamic_mm3}"
+    )
     for h in g2c_hits:
         print(f"   GATE 2C HIT: {h}")
 
@@ -3352,26 +3391,44 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
             neck_spine_samples.append(_measure_solid_wall_mm(chassis_raw, probe, axis_idx=1, cross_area_mm2=0.04))
     g2d_neck_spine_mm = min(neck_spine_samples) if neck_spine_samples else 0.0
 
-    # Skull cranium roof wall thickness above MG90S servo pocket (>= 1.5 mm!)
+    # SPEC v006 [GATE:CRANIAL_ROOF_AND_OCCIPITAL_WALL]: Multi-point cranial roof & rear occipital wall around jaw_mg90s (>= 2.0 mm!)
     jx, _, jz = JAW_MG90S_SCALED_CENTER_BABY
+    ez = JAW_MG90S_EARS_SCALED_Z_BABY
+    jaw_pocket_z_top = jz + 14.75
     skull_roof_samples = []
-    for px in (jx - 6.0, jx, jx + 6.0):
-        probe = mk_box((0.2, 0.2, 22.0), center=(px, 0.0, jz + 25.0))
-        skull_roof_samples.append(_measure_solid_wall_mm(raw0["skull"], probe, axis_idx=2, cross_area_mm2=0.04))
+    for px in np.linspace(jx - 11.4, jx + 11.4, 9):
+        for py in (-5.5, 0.0, 5.5):
+            probe = mk_box((0.2, 0.2, 22.0), center=(float(px), float(py), jaw_pocket_z_top + 11.0))
+            skull_roof_samples.append(_measure_solid_wall_mm(raw0["skull"], probe, axis_idx=2, cross_area_mm2=0.04))
     g2d_skull_roof_mm = min(skull_roof_samples) if skull_roof_samples else 0.0
 
-    g2d_min_wall_mm = min(g2d_mg92b_lipo_floor_mm, g2d_rx_neck_septum_mm, g2d_neck_spine_mm, g2d_skull_roof_mm)
+    jaw_ear_x_rear = jx - 16.70
+    skull_occipital_samples = []
+    for py in (-5.5, 0.0, 5.5):
+        for pz in (ez - 1.5, ez, ez + 1.5, ez + 5.0):
+            probe = mk_box((12.0, 0.2, 0.2), center=(jaw_ear_x_rear - 6.0, float(py), float(pz)))
+            skull_occipital_samples.append(_measure_solid_wall_mm(raw0["skull"], probe, axis_idx=0, cross_area_mm2=0.04))
+    g2d_skull_occipital_mm = min(skull_occipital_samples) if skull_occipital_samples else 0.0
+
+    g2d_min_wall_mm = min(
+        g2d_mg92b_lipo_floor_mm,
+        g2d_rx_neck_septum_mm,
+        g2d_neck_spine_mm,
+        g2d_skull_roof_mm,
+        g2d_skull_occipital_mm,
+    )
     g2d_pass = (
         (g2d_mg92b_lipo_floor_mm >= 1.8)
         and (g2d_rx_neck_septum_mm >= 1.5)
         and (g2d_neck_spine_mm >= 1.5)
         and (g2d_skull_roof_mm >= 2.0)
+        and (g2d_skull_occipital_mm >= 2.0)
         and (g2d_min_wall_mm >= 1.2)
     )
     print(
         f"[GATE 2D] Partition Walls (>= 1.2 mm PLA): MG92B<->lipo={g2d_mg92b_lipo_floor_mm:.2f} mm | "
         f"rx<->neck={g2d_rx_neck_septum_mm:.2f} mm | L<->R neck={g2d_neck_spine_mm:.2f} mm | "
-        f"skull roof={g2d_skull_roof_mm:.2f} mm (>=2.0) | PASS={g2d_pass}"
+        f"skull_roof={g2d_skull_roof_mm:.2f} mm (>=2.0) | skull_occipital={g2d_skull_occipital_mm:.2f} mm (>=2.0) | PASS={g2d_pass}"
     )
 
     # GATE 4B: Solid Arc Walls & Hard Stops (> 10 mm^3) AND Open Channel (== 0.0000 mm^3)
@@ -3619,9 +3676,9 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
 
     all_pass = (
         g1_wt and g1_220 and g1_voids == 0 and g1_float == 0 and g1_comp
-        and g1_max_oh45 <= 12.0 and dfm100_cnt == len(plates)
+        and g1_max_oh45 <= 12.0 and dfm100_cnt == len(plates) and tall_shell_bed_ok
         and (400.0 <= bbox[0] <= 440.0) and (118.0 <= bbox[1] <= 128.0) and (185.0 <= bbox[2] <= 205.0)
-        and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2d_pass
+        and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2c_jaw_dyn_max == 0.0 and g2d_pass
         and pos_walk_max == 0.0 and pos_run_max == 0.0 and g3c_max == 0.0
         and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3c_max_head_tiebar_err <= 0.001
         and g3c_max_svd_drift <= 0.001 and g3c_max_horn_deg < 65.0
@@ -3639,6 +3696,7 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
 
     return {
         "all_baby_hatchling_gates_pass": all_pass,
+        "all_spec_v006_gates_pass": all_pass,
         "gate1_dfm": {
             "plate_count": len(plates),
             "plates_at_100_pct_dfm": dfm100_cnt,
@@ -3648,16 +3706,26 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
             "floating_components": g1_float,
             "exact_components": g1_comp,
             "max_plate_oh45_pct": round(g1_max_oh45, 2),
+            "tall_shell_beds": tall_shell_beds,
+            "tall_shell_min_bed_mm2": tall_shell_min_bed_mm2,
+            "tall_shell_bed_150_pass": tall_shell_bed_ok,
             "assembled_bbox_mm": bbox,
         },
         "gate2_negative_cutters": {"max_vol_mm3": neg_max, "hits": neg_hits},
         "gate2b_lipo_55x30x12_5": {"lipo_fit_collision_mm3": lipo_fit_mm3, "pass": lipo_fit_mm3 == 0.0},
-        "gate2c_6_micro_servos_and_rx": {"max_collision_mm3": g2c_max, "hits": g2c_hits, "pass": g2c_max == 0.0},
+        "gate2c_6_micro_servos_and_rx": {
+            "max_collision_mm3": g2c_max,
+            "jaw_mg90s_vs_jaw_lower_dynamic_mm3": g2c_jaw_dynamic_mm3,
+            "jaw_mg90s_dynamic_max_mm3": g2c_jaw_dyn_max,
+            "hits": g2c_hits,
+            "pass": (g2c_max == 0.0) and (g2c_jaw_dyn_max == 0.0),
+        },
         "gate2d_partition_walls": {
             "mg92b_to_lipo_floor_mm": g2d_mg92b_lipo_floor_mm,
             "rx_to_neck_septum_mm": g2d_rx_neck_septum_mm,
             "l_to_r_neck_spine_mm": g2d_neck_spine_mm,
             "skull_cranium_roof_mm": g2d_skull_roof_mm,
+            "skull_occipital_behind_jaw_mm": g2d_skull_occipital_mm,
             "min_partition_wall_mm": g2d_min_wall_mm,
             "pass": g2d_pass,
         },

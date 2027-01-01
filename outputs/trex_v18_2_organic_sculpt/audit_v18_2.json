@@ -1,13 +1,13 @@
 {
   "version": "v18.2",
   "title": "Adult Apex Walking & Running T-Rex v18.2 \u2014 Organic Sculpt (Flared Tail Scale Collars, >=185mm2 Neck Bed, Refined 3-Toed Talons & Ankle)",
-  "elapsed_s": 21.01,
+  "elapsed_s": 23.71,
   "bbox_mm": [
     738.3,
     177.1,
     261.8
   ],
-  "tris": 155720,
+  "tris": 155348,
   "telemetry_sample": {
     "l_hip_deg": -25.383,
     "r_hip_deg": 15.584,
@@ -222,21 +222,21 @@
       "file_3mf": "trex_v18_2_01_skull_upper.3mf",
       "expected_components": 1,
       "actual_components": 1,
-      "tris": 72296,
+      "tris": 71760,
       "bbox_mm": [
         69.19,
         91.85,
         120.53
       ],
-      "volume_cm3": 205.27,
-      "dfm_printed_grams": 86.97,
-      "dfm_print_hours_p1s": 5.32,
+      "volume_cm3": 206.7,
+      "dfm_printed_grams": 87.47,
+      "dfm_print_hours_p1s": 5.35,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 4.79,
-      "oh60_pct": 3.18,
-      "bed_flat_mm2": 2315.2,
-      "min_component_bed_mm2": 2315.2,
+      "oh45_pct": 4.48,
+      "oh60_pct": 2.88,
+      "bed_flat_mm2": 2430.9,
+      "min_component_bed_mm2": 2430.9,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -247,19 +247,19 @@
       "file_3mf": "trex_v18_2_02_jaw_lower.3mf",
       "expected_components": 1,
       "actual_components": 1,
-      "tris": 20882,
+      "tris": 21046,
       "bbox_mm": [
-        105.0,
+        101.2,
         60.61,
         26.05
       ],
-      "volume_cm3": 44.14,
-      "dfm_printed_grams": 23.21,
-      "dfm_print_hours_p1s": 1.4,
+      "volume_cm3": 42.42,
+      "dfm_printed_grams": 22.43,
+      "dfm_print_hours_p1s": 1.35,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 7.26,
-      "oh60_pct": 4.17,
+      "oh45_pct": 6.81,
+      "oh60_pct": 4.12,
       "bed_flat_mm2": 2612.2,
       "min_component_bed_mm2": 2612.2,
       "floating_components": 0,
@@ -570,6 +570,7 @@
   ],
   "verification": {
     "all_spec_v005_gates_pass": true,
+    "all_spec_v006_gates_pass": true,
     "p0_1_live_sway_audit": {
       "pass": true,
       "walk": {
@@ -625,11 +626,52 @@
       "exact_component_counts": true,
       "min_component_bed_mm2": 174.6,
       "max_plate_oh45_pct": 10.06,
-      "skull_roof_wall_over_mg90s_mm": 17.862,
+      "skull_roof_wall_over_mg90s_mm": 16.9307,
+      "skull_occipital_wall_behind_mg90s_mm": 7.02,
       "skull_roof_wall_pass": true,
+      "tall_shell_beds": [
+        {
+          "file": "trex_v18_2_01_skull_upper.stl",
+          "component": 0,
+          "height_mm": 120.53,
+          "bed_flat_mm2": 2430.9
+        },
+        {
+          "file": "trex_v18_2_03_neck_pack.stl",
+          "component": 0,
+          "height_mm": 88.9,
+          "bed_flat_mm2": 478.6
+        },
+        {
+          "file": "trex_v18_2_03_neck_pack.stl",
+          "component": 1,
+          "height_mm": 83.8,
+          "bed_flat_mm2": 452.3
+        },
+        {
+          "file": "trex_v18_2_04_chassis_core.stl",
+          "component": 0,
+          "height_mm": 83.5,
+          "bed_flat_mm2": 1938.5
+        },
+        {
+          "file": "trex_v18_2_05_torso_clamshells_L_R.stl",
+          "component": 0,
+          "height_mm": 144.0,
+          "bed_flat_mm2": 233.0
+        },
+        {
+          "file": "trex_v18_2_05_torso_clamshells_L_R.stl",
+          "component": 1,
+          "height_mm": 144.0,
+          "bed_flat_mm2": 233.0
+        }
+      ],
+      "tall_shell_min_bed_mm2": 233.0,
+      "tall_shell_bed_150_pass": true,
       "assembled_lateral_width_y_mm": 151.4,
-      "plate01_skull_oh45_pct": 4.79,
-      "plate02_jaw_oh45_pct": 7.26,
+      "plate01_skull_oh45_pct": 4.48,
+      "plate02_jaw_oh45_pct": 6.81,
       "plate03_neck6_oh45_pct": 5.21,
       "plate03_neck6_min_bed_mm2": 203.2,
       "plate03_neck6_bed_185_pass": true,
@@ -665,6 +707,14 @@
     },
     "gate2c_all6_servos_physical_fit": {
       "max_collision_mm3": 0.0,
+      "jaw_mg90s_vs_jaw_lower_dynamic_mm3": {
+        "0deg": 0.0,
+        "5deg": 0.0,
+        "14deg": 0.0,
+        "25deg": 0.0,
+        "38deg": 0.0
+      },
+      "jaw_mg90s_dynamic_max_mm3": 0.0,
       "hit_count": 0,
       "hits": [],
       "neck_pitch_4x_m25_solid_pla_mm3": {
@@ -779,10 +829,10 @@
     "gate5_stability_and_kinematics": {
       "walk_bare_stable_phases": 20,
       "walk_rc_stable_phases": 20,
-      "walk_rc_min_margin_mm": 13.11,
+      "walk_rc_min_margin_mm": 13.08,
       "run_bare_stable_phases": 20,
       "run_rc_stable_phases": 20,
-      "run_rc_min_margin_mm": 6.38,
+      "run_rc_min_margin_mm": 6.35,
       "walk_max_swing_lift_mm": 43.48,
       "run_max_swing_lift_mm": 47.89,
       "walk_pelvis_x_p2p_mm": 0.0,
@@ -810,18 +860,18 @@
     },
     "gate5b_mass_moment_com_audit": {
       "hip_shaft_x_body_mm": -12.0,
-      "anterior_moment_g_mm": 55881.52,
-      "tail_moment_g_mm": 43131.1,
-      "net_moment_g_mm": 12750.42,
-      "moment_balance_ratio": 0.7718,
-      "com_x_offset_from_hip_mm": 9.451,
+      "anterior_moment_g_mm": 55831.86,
+      "tail_moment_g_mm": 43126.18,
+      "net_moment_g_mm": 12705.69,
+      "moment_balance_ratio": 0.7724,
+      "com_x_offset_from_hip_mm": 9.42,
       "limit_mm": 18.0,
       "pass": true
     },
     "gate6_mass_truth": {
-      "total_polymer_mass_g": 935.93,
+      "total_polymer_mass_g": 935.65,
       "rc_hardware_mass_g": 430.4,
-      "total_ready_to_walk_mass_g": 1366.33
+      "total_ready_to_walk_mass_g": 1366.05
     }
   }
 }
