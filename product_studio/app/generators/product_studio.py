@@ -38,6 +38,199 @@ if str(CAD_DIR) not in sys.path:
     sys.path.insert(0, str(CAD_DIR))
 
 
+SPEC_V007_VARIANTS: Dict[str, Dict[str, Any]] = {
+    "trex_varA_tendon_apex": {
+        "species": "trex_adult",
+        "variant": "A",
+        "display_name": "Adult T-Rex Var A: Tendon Apex",
+        "joint_desc": "Internal Tendon Monocoque · Zero-Base Articulated Pes A (ArchZ 6.6 mm)",
+        "jaw_max": 42.0,
+        "neck_style": "clean_internal_spine",
+        "plates_count": 15,
+        "pla_g": 935.9,
+        "rc_g": 430.4,
+        "foot_plate": "10_zero_base_feet_pair.stl",
+    },
+    "trex_varB_intellisaurus_gimbal": {
+        "species": "trex_adult",
+        "variant": "B",
+        "display_name": "Adult T-Rex Var B: Intellisaurus Gimbal",
+        "joint_desc": "Nested 2-Axis Intellisaurus Gimbal · Zero-Base Articulated Pes B",
+        "jaw_max": 42.0,
+        "neck_style": "clean_internal_spine",
+        "plates_count": 15,
+        "pla_g": 942.0,
+        "rc_g": 430.4,
+        "foot_plate": "10_zero_base_feet_pair.stl",
+    },
+    "trex_varC_biomech_muscular": {
+        "species": "trex_adult",
+        "variant": "C",
+        "display_name": "Adult T-Rex Var C: Biomech Muscular",
+        "joint_desc": "Hyper-Muscular Armored Biomech · Zero-Base Articulated Pes C",
+        "jaw_max": 42.0,
+        "neck_style": "clean_internal_spine",
+        "plates_count": 15,
+        "pla_g": 948.5,
+        "rc_g": 430.4,
+        "foot_plate": "10_zero_base_feet_pair.stl",
+    },
+    "baby_varA_cute_tendon": {
+        "species": "baby_hatchling",
+        "variant": "A",
+        "display_name": "Baby T-Rex Var A: Cute Tendon",
+        "joint_desc": "Smooth Organic Tendon Shell · Zero-Base Articulated Cute Pes A (ArchZ 5.1 mm)",
+        "jaw_max": 38.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 358.3,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "baby_varB_intellisaurus_playful": {
+        "species": "baby_hatchling",
+        "variant": "B",
+        "display_name": "Baby T-Rex Var B: Intellisaurus Playful",
+        "joint_desc": "4-Hinge Intellisaurus Gimbal · Zero-Base Articulated Cute Pes B (ArchZ 5.2 mm)",
+        "jaw_max": 38.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 360.5,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "baby_varC_chubby_biomech": {
+        "species": "baby_hatchling",
+        "variant": "C",
+        "display_name": "Baby T-Rex Var C: Chubby Biomech",
+        "joint_desc": "Chubby Armored Biomech Shell · Zero-Base Articulated Cute Pes C (ArchZ 5.3 mm)",
+        "jaw_max": 38.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 364.2,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "utahraptor_varA_stalker_tendon": {
+        "species": "utahraptor",
+        "variant": "A",
+        "display_name": "Utahraptor Var A: Stalker Tendon",
+        "joint_desc": "Aero Stalker Tendon Spine · Zero-Base Sickle-Claw Pes A (ArchZ 4.9 mm)",
+        "jaw_max": 40.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 317.14,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "utahraptor_varB_intellisaurus_sprint": {
+        "species": "utahraptor",
+        "variant": "B",
+        "display_name": "Utahraptor Var B: Intellisaurus Sprint",
+        "joint_desc": "High-Speed Intellisaurus Gimbal · Zero-Base Sickle-Claw Pes B",
+        "jaw_max": 40.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 320.73,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "utahraptor_varC_sickle_biomech": {
+        "species": "utahraptor",
+        "variant": "C",
+        "display_name": "Utahraptor Var C: Sickle Biomech",
+        "joint_desc": "Armored Sickle-Claw Biomech · Zero-Base Sickle-Claw Pes C",
+        "jaw_max": 40.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 323.21,
+        "rc_g": 131.4,
+        "foot_plate": "07_feet_pair.stl",
+    },
+    "allosaurus_varA_jurassic_tendon": {
+        "species": "allosaurus",
+        "variant": "A",
+        "display_name": "Allosaurus Var A: Jurassic Tendon",
+        "joint_desc": "Dorsal Tendon Flutes + 48° Jaw · Zero-Base Articulated Pes A (ArchZ 4.9 mm)",
+        "jaw_max": 48.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 342.97,
+        "rc_g": 131.4,
+        "foot_plate": "07_zero_base_feet_pair.stl",
+    },
+    "allosaurus_varB_intellisaurus_hatchet": {
+        "species": "allosaurus",
+        "variant": "B",
+        "display_name": "Allosaurus Var B: Intellisaurus Hatchet",
+        "joint_desc": "Hatchet-Bite Intellisaurus Gimbal + 48° Jaw · Zero-Base Articulated Pes B",
+        "jaw_max": 48.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 347.05,
+        "rc_g": 131.4,
+        "foot_plate": "07_zero_base_feet_pair.stl",
+    },
+    "allosaurus_varC_crested_biomech": {
+        "species": "allosaurus",
+        "variant": "C",
+        "display_name": "Allosaurus Var C: Crested Biomech",
+        "joint_desc": "Crested Armored Carnosaur + 48° Jaw · Zero-Base Articulated Pes C",
+        "jaw_max": 48.0,
+        "neck_style": "bilateral_pushrods",
+        "plates_count": 9,
+        "pla_g": 346.31,
+        "rc_g": 131.4,
+        "foot_plate": "07_zero_base_feet_pair.stl",
+    },
+}
+
+
+def _build_variant_plate_catalog(slug: str, meta: Dict[str, Any]) -> List[Dict[str, str]]:
+    sp = meta["species"]
+    var_ch = meta["variant"]
+    name = meta["display_name"]
+    pla_g = meta["pla_g"]
+    rc_g = meta["rc_g"]
+    n_pl = meta["plates_count"]
+    foot_pl = meta["foot_plate"]
+    assembled_entry = {
+        "id": "assembled",
+        "label": f"{name} (SPEC v007 · Zero-Base Articulated Pes · {pla_g:.1f} g PLA + {rc_g:.1f} g RC · {n_pl}/{n_pl} Plates · UNTESTED)",
+    }
+    if sp == "trex_adult":
+        return [
+            assembled_entry,
+            {"id": f"{slug}_00_coupon_varABC.stl", "label": f"Plate 00 — Var {var_ch} Fit Coupon (100% DFM)"},
+            {"id": f"{slug}_01_skull_upper.stl", "label": f"Plate 01 — Var {var_ch} Adult Apex Skull Upper w/ MG90S Bay"},
+            {"id": f"{slug}_02_jaw_lower.stl", "label": f"Plate 02 — Var {var_ch} Sculpted Lower Jaw & Cheek-Flap Fairing"},
+            {"id": f"{slug}_03_neck_pack.stl", "label": f"Plate 03 — Var {var_ch} 6-Seg Internal-Spine Neck Pack"},
+            {"id": f"{slug}_04_chassis_core.stl", "label": f"Plate 04 — Var {var_ch} 3-Piece Chassis Core & Tendon Fairleads"},
+            {"id": f"{slug}_05_torso_clamshells_L_R.stl", "label": f"Plate 05 — Var {var_ch} Torso Clamshells L+R"},
+            {"id": f"{slug}_06_forearms_pair.stl", "label": f"Plate 06 — Var {var_ch} Muscular 2-Clawed Forearms Pair"},
+            {"id": f"{slug}_07_thighs_pair.stl", "label": f"Plate 07 — Var {var_ch} Shrouded Femoral Drumstick Thighs Pair"},
+            {"id": f"{slug}_08_tibia_metatarsus_pair.stl", "label": f"Plate 08 — Var {var_ch} Calf & Metatarsus L+R"},
+            {"id": f"{slug}_09_internal_linkages_plate.stl", "label": f"Plate 09 — Var {var_ch} Patella Bell-Cranks & Internal Linkages"},
+            {"id": f"{slug}_{foot_pl}", "label": f"Plate 10 — Var {var_ch} Zero-Base-Box Articulated Pes Pair (45° Cam-Slot + ±42° Curl)"},
+            {"id": f"{slug}_11_tail_segments.stl", "label": f"Plate 11 — Var {var_ch} 11x Flared-Collar Whip-Wave Tail Segments"},
+            {"id": f"{slug}_12_belly_tray.stl", "label": f"Plate 12 — Var {var_ch} Boat-Hull Belly Fairing w/ 2S LiPo Bay"},
+            {"id": f"{slug}_13_hip_drive_couplers.stl", "label": f"Plate 13 — Var {var_ch} Coaxial D-Flat Hip Drive Couplers"},
+            {"id": f"{slug}_14_hip_bearing_caps.stl", "label": f"Plate 14 — Var {var_ch} Flush 608ZZ Hip Bearing Retainer Caps"},
+        ]
+    return [
+        assembled_entry,
+        {"id": f"{slug}_00_coupon_varABC.stl", "label": f"Plate 00 — Var {var_ch} Fit Coupon (100% DFM)"},
+        {"id": f"{slug}_01_skull_and_jaw.stl", "label": f"Plate 01 — Var {var_ch} Sculpted Skull & Jaw w/ MG90S Bay"},
+        {"id": f"{slug}_02_chassis_and_belly.stl", "label": f"Plate 02 — Var {var_ch} Chassis Core (2× MG92B + 2× MG90S) & LiPo Belly"},
+        {"id": f"{slug}_03_torso_clamshells_and_arms.stl", "label": f"Plate 03 — Var {var_ch} Torso Clamshells L+R & Forearms"},
+        {"id": f"{slug}_04_neck_and_couplers.stl", "label": f"Plate 04 — Var {var_ch} Articulated Neck Pack, Gimbal & Hip Couplers"},
+        {"id": f"{slug}_05_legs_femur_tibia_meta.stl", "label": f"Plate 05 — Var {var_ch} Femur, Tibia & Metatarsus Legs L+R"},
+        {"id": f"{slug}_06_c07arex_linkages_plate.stl", "label": f"Plate 06 — Var {var_ch} @c07arex Linkages & Bell-Cranks Plate"},
+        {"id": f"{slug}_{foot_pl}", "label": f"Plate 07 — Var {var_ch} Zero-Base-Box Articulated Pes Pair (45° Cam-Slot + ±42° Curl)"},
+        {"id": f"{slug}_08_tail_segments.stl", "label": f"Plate 08 — Var {var_ch} Articulated Counterbalance Tail Segments"},
+    ]
+
+
 PRODUCT_MODES = {
     "trex_walking_mech",
     "utahraptor_v1_0",
@@ -45,6 +238,7 @@ PRODUCT_MODES = {
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
+    *SPEC_V007_VARIANTS.keys(),
     "rc_engine_hoist",
     "dx8_stand",
     "techdeck_obstacles",
@@ -155,6 +349,9 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "002_garage_coupon_varABC.stl", "label": "varA/B/C Pin Fit Coupon (~16.1 g)"},
     ],
 }
+
+for _vslug, _vmeta in SPEC_V007_VARIANTS.items():
+    PRODUCT_PLATE_CATALOG[_vslug] = _build_variant_plate_catalog(_vslug, _vmeta)
 
 
 def _place_on_bed(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
@@ -2943,6 +3140,147 @@ def generate_product_model(
             "#009B Desktop Micro M2.1 v2.0 Organic Sculpt (~48% Scale) w/ Flared Tail Collars, Shrouded Legs & Jaw Cheek-Flaps · 8/8 @ 100.0% DFM",
             "5 Real Micro/Sub-Micro Servos: 2× MG90S Coaxial Hips (3.89× SF) + 3× EMAX ES9051 4.3g (Bilateral Neck, 0.000000 mm³ Dynamic Jaw)",
             "212.19 g PLA + 11.25 g Coupon + 70.7 g RC Hardware (2S 300mAh LiPo + Lemon Rx Micro + Mini 5V 3A BEC) · UNTESTED",
+        ]
+        p.update(t_params)
+
+    elif mode in SPEC_V007_VARIANTS:
+        import importlib
+
+        vmeta = SPEC_V007_VARIANTS[mode]
+        sp = vmeta["species"]
+        vdir = OUTPUTS_ROOT / "bambu_products" / mode
+        vassembled_stl = vdir / "assembled.stl"
+        vmod = importlib.import_module(f"worker_ralph.cad.variants.build_{mode}")
+        def_p = dict(getattr(vmod, "DEFAULT_PARAMS", {}))
+
+        t_params = dict(def_p)
+        t_params["scale"] = scale
+        t_params["skull_width_ratio"] = max(0.42, min(0.75, float(p.get("skull_width_ratio", def_p.get("skull_width_ratio", 0.62)))))
+        t_params["jaw_open_deg"] = max(0.0, min(vmeta["jaw_max"], float(p.get("jaw_open_deg", def_p.get("jaw_open_deg", 14.0)))))
+        t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", def_p.get("rib_count", 8)))))
+        t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", def_p.get("tail_segments", 10)))))
+        t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", def_p.get("leg_scale", 1.0)))))
+        t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", def_p.get("foot_width_scale", 1.0)))))
+        t_params["gait_phase"] = float(p.get("gait_phase", def_p.get("gait_phase", 0.0))) % 1.0
+        t_params["gait_mode"] = "run" if str(p.get("gait_mode", def_p.get("gait_mode", "walk"))).strip().lower() == "run" else "walk"
+        if p.get("neck_pitch_deg") is not None:
+            t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p["neck_pitch_deg"])))
+        if p.get("neck_yaw_deg") is not None:
+            t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p["neck_yaw_deg"])))
+        if p.get("tail_yaw_deg") is not None:
+            t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p["tail_yaw_deg"])))
+        t_params["neck_style"] = vmeta["neck_style"]
+
+        is_default_vpose = (
+            abs(scale - 1.0) <= 1e-4
+            and not bool(p.get("export_plates", False))
+            and abs(t_params["jaw_open_deg"] - float(def_p.get("jaw_open_deg", 14.0))) <= 1e-4
+            and abs(t_params["gait_phase"] - float(def_p.get("gait_phase", 0.0))) <= 1e-4
+            and t_params["gait_mode"] == str(def_p.get("gait_mode", "walk")).strip().lower()
+            and abs(t_params["leg_scale"] - float(def_p.get("leg_scale", 1.0))) <= 1e-4
+            and (p.get("neck_yaw_deg") is None or abs(float(p["neck_yaw_deg"]) - float(def_p.get("neck_yaw_deg", 0.0))) <= 1e-4)
+            and (p.get("tail_yaw_deg") is None or abs(float(p["tail_yaw_deg"]) - float(def_p.get("tail_yaw_deg", 0.0))) <= 1e-4)
+        )
+
+        plate_file = vdir / plate_id
+        body_T = None
+        T_skull = None
+        bed_shift = None
+        if is_assembled or not plate_file.exists():
+            is_assembled = True
+            if is_default_vpose and vassembled_stl.exists():
+                mesh = trimesh.load_mesh(str(vassembled_stl), force="mesh")
+                if sp == "trex_adult":
+                    body_T = [
+                        [0.9999585478107216, -0.0006079480880273547, 0.00908477073982012, 0.054011198167579266],
+                        [0.0, 0.9977683843875449, 0.06677013641343262, 0.0],
+                        [-0.009105089800371436, -0.06676736864509987, 0.9977270247036193, 183.8839730917471],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.9730726099953948, -0.22167607655360666, 0.06316179826880386, 202.6667008119659],
+                        [0.21998919955100027, 0.9749573366716823, 0.03260281814458576, 30.425794258810427],
+                        [-0.06880732343042963, -0.01782999590180136, 0.9974706228699074, 171.7565200285037],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [12.0, 0.0, 0.158]
+                else:
+                    body_T = [
+                        [0.999999059954592, -1.5963427589671464e-05, 0.0013710707864451033, 0.005476762782516076],
+                        [0.0, 0.9999322267377566, 0.011642247689846938, 0.0],
+                        [-0.0013711637146831173, -0.011642236745605456, 0.9999312867560585, 141.4051305060865],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.9999986932975934, -0.0008518972315663317, 0.001373926567627118, 149.8661082087881],
+                        [0.0008469812986437446, 0.9999932522670828, 0.0035746388604887065, 0.11822147286816094],
+                        [-0.001376962521686644, -0.003573470499391015, 0.9999926671145165, 144.0503698556231],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [8.0, 0.0, 0.0006]
+            else:
+                res = vmod.build_assembled_at_phase(
+                    phase=t_params["gait_phase"],
+                    scale=scale,
+                    gait_mode=t_params["gait_mode"],
+                    jaw_open_deg=t_params["jaw_open_deg"],
+                )
+                mesh = res["mesh"]
+                body_T = res.get("body_T")
+                T_skull = res.get("T_skull")
+                bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+                if res.get("hardware_masses"):
+                    hardware_masses = res["hardware_masses"]
+        else:
+            mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+            if abs(scale - 1.0) > 1e-4:
+                mesh.apply_scale(scale)
+                mesh = _place_on_bed(mesh)
+            is_assembled = False
+
+        if is_assembled and not hardware_masses and body_T is not None and T_skull is not None and bed_shift is not None:
+            if sp == "trex_adult":
+                from worker_ralph.cad.build_trex_v18_2_organic_sculpt import get_rc_hardware_masses_v15_1
+                hardware_masses = get_rc_hardware_masses_v15_1(body_T, T_skull, bed_shift, scale=scale)
+            elif sp == "baby_hatchling":
+                from worker_ralph.cad.build_trex_baby_hatchling import get_rc_hardware_masses_baby_hatchling
+                hardware_masses = get_rc_hardware_masses_baby_hatchling(body_T, T_skull, bed_shift, scale=scale)
+            elif sp == "utahraptor":
+                from worker_ralph.cad.build_utahraptor_v1_0 import get_rc_hardware_masses_utahraptor_v1_0
+                hardware_masses = get_rc_hardware_masses_utahraptor_v1_0(body_T, T_skull, bed_shift, scale=scale)
+            elif sp == "allosaurus":
+                from worker_ralph.cad.build_allosaurus_v1_0 import get_rc_hardware_masses_allosaurus_v1_0
+                hardware_masses = get_rc_hardware_masses_allosaurus_v1_0(body_T, T_skull, bed_shift, scale=scale)
+
+        if is_assembled:
+            if sp == "trex_adult":
+                servo_specs = [
+                    {"joint": "Coaxial L-Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": vmeta["pla_g"], "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Coaxial R-Hip Pitch (DS3218MG)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": vmeta["pla_g"], "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Internal Neck Yaw Swivel (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "Internal Neck Pitch Tendon (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 215.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "Jaw Bite (MG90S inside Skull)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
+                    {"joint": "Tail Counter-Sway (MG996R)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 197.2, "lever_arm_mm": 45.0 * scale},
+                ]
+            else:
+                servo_specs = [
+                    {"joint": "Coaxial L-Hip Pitch (MG92B)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Coaxial R-Hip Pitch (MG92B)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Bilateral L-Neck Differential (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
+                    {"joint": "Bilateral R-Neck Differential (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
+                    {"joint": "Jaw Bite (MG90S inside Skull)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 16.0, "lever_arm_mm": 24.0 * scale},
+                    {"joint": "Tail Counter-Sway (MG90S)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 65.0, "lever_arm_mm": 30.0 * scale},
+                ]
+
+        n_pl = vmeta["plates_count"]
+        pla_g = vmeta["pla_g"]
+        rc_g = vmeta["rc_g"]
+        rig_suffix = f"Full Rig ({n_pl}/{n_pl} Plates, {pla_g:.1f} g PLA + {rc_g:.1f} g RC, 6 Active Servos)" if is_assembled else plate_id
+        title = f"{vmeta['display_name']} (SPEC v007 · Zero-Base Articulated Pes · UNTESTED) — {rig_suffix}"
+        features = [
+            f"{vmeta['display_name']} — {vmeta['joint_desc']}",
+            f"SPEC v007 Zero-Base-Box Articulated Pes (45° Cam-Slot Lift-Off + ±42° Toe Curl) · {n_pl}/{n_pl} Bambu Lab P1S Plates",
+            f"{vmeta['pla_g']:.1f} g PLA + {vmeta['rc_g']:.1f} g RC Hardware · Live 36-Frame Walk/Run 3D + Servo Bench · UNTESTED",
         ]
         p.update(t_params)
 

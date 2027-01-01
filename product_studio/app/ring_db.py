@@ -199,7 +199,15 @@ def init_ring_db(
         master_params["generator_mode"] = "sandworm_lattice"
         if isinstance(l_state.get("parameters"), dict):
             master_params.update(l_state["parameters"])
-        if master_params.get("generator_mode") in ("trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
+        if master_params.get("generator_mode") in (
+            "trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0",
+            "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
+            "trex_varA_tendon_apex", "trex_varB_intellisaurus_gimbal", "trex_varC_biomech_muscular",
+            "baby_varA_cute_tendon", "baby_varB_intellisaurus_playful", "baby_varC_chubby_biomech",
+            "utahraptor_varA_stalker_tendon", "utahraptor_varB_intellisaurus_sprint", "utahraptor_varC_sickle_biomech",
+            "allosaurus_varA_jurassic_tendon", "allosaurus_varB_intellisaurus_hatchet", "allosaurus_varC_crested_biomech",
+            "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio",
+        ):
             master_params["generator_mode"] = "sandworm_lattice"
         master_image = str(l_state.get("active_image") or "IMG_4325.jpeg")
         master_last_build = l_state.get("last_build") or {}
@@ -526,6 +534,115 @@ def _ensure_p1s_product_tabs_seeded(
             -1,
             0,
         ),
+        # 12 SPEC v007 Zero-Base-Box Articulated Dinosaur Variants (3 per species x 4 species)
+        (
+            "p1s-trex-vara-tendon-apex",
+            "Adult T-Rex · Var A (Tendon Apex · Zero-Base Pes)",
+            "SPEC v007 · Internal Tendon Monocoque · Zero-Base Articulated Feet (ArchZ 6.6 mm) · 15/15 Plates · UNTESTED",
+            "trex_varA_tendon_apex",
+            "assembled",
+            -22,
+            1,
+        ),
+        (
+            "p1s-trex-varb-intellisaurus-gimbal",
+            "Adult T-Rex · Var B (Intellisaurus Gimbal · Zero-Base Pes)",
+            "SPEC v007 · Nested 2-Axis Intellisaurus Gimbal · Zero-Base Articulated Feet · 15/15 Plates · UNTESTED",
+            "trex_varB_intellisaurus_gimbal",
+            "assembled",
+            -21,
+            1,
+        ),
+        (
+            "p1s-trex-varc-biomech-muscular",
+            "Adult T-Rex · Var C (Biomech Muscular · Zero-Base Pes)",
+            "SPEC v007 · Hyper-Muscular Armored Biomech · Zero-Base Articulated Feet · 15/15 Plates · UNTESTED",
+            "trex_varC_biomech_muscular",
+            "assembled",
+            -20,
+            1,
+        ),
+        (
+            "p1s-baby-vara-cute-tendon",
+            "Baby T-Rex · Var A (Cute Tendon · Zero-Base Pes)",
+            "SPEC v007 · Smooth Organic Tendon Shell · Zero-Base Articulated Cute Feet (ArchZ 5.1 mm) · 9/9 Plates · UNTESTED",
+            "baby_varA_cute_tendon",
+            "assembled",
+            -19,
+            1,
+        ),
+        (
+            "p1s-baby-varb-intellisaurus-playful",
+            "Baby T-Rex · Var B (Intellisaurus Playful · Zero-Base Pes)",
+            "SPEC v007 · 4-Hinge Intellisaurus Gimbal · Zero-Base Articulated Cute Feet (ArchZ 5.2 mm) · 9/9 Plates · UNTESTED",
+            "baby_varB_intellisaurus_playful",
+            "assembled",
+            -18,
+            1,
+        ),
+        (
+            "p1s-baby-varc-chubby-biomech",
+            "Baby T-Rex · Var C (Chubby Biomech · Zero-Base Pes)",
+            "SPEC v007 · Chubby Armored Biomech Shell · Zero-Base Articulated Cute Feet (ArchZ 5.3 mm) · 9/9 Plates · UNTESTED",
+            "baby_varC_chubby_biomech",
+            "assembled",
+            -17,
+            1,
+        ),
+        (
+            "p1s-utahraptor-vara-stalker-tendon",
+            "Utahraptor · Var A (Stalker Tendon · Zero-Base Sickle Pes)",
+            "SPEC v007 · Aero Stalker Tendon Spine · Zero-Base Sickle-Claw Feet (ArchZ 4.9 mm) · 9/9 Plates · UNTESTED",
+            "utahraptor_varA_stalker_tendon",
+            "assembled",
+            -16,
+            1,
+        ),
+        (
+            "p1s-utahraptor-varb-intellisaurus-sprint",
+            "Utahraptor · Var B (Intellisaurus Sprint · Zero-Base Sickle Pes)",
+            "SPEC v007 · High-Speed Intellisaurus Gimbal · Zero-Base Sickle-Claw Feet · 9/9 Plates · UNTESTED",
+            "utahraptor_varB_intellisaurus_sprint",
+            "assembled",
+            -15,
+            1,
+        ),
+        (
+            "p1s-utahraptor-varc-sickle-biomech",
+            "Utahraptor · Var C (Sickle Biomech · Zero-Base Sickle Pes)",
+            "SPEC v007 · Armored Sickle-Claw Biomech · Zero-Base Sickle-Claw Feet · 9/9 Plates · UNTESTED",
+            "utahraptor_varC_sickle_biomech",
+            "assembled",
+            -14,
+            1,
+        ),
+        (
+            "p1s-allosaurus-vara-jurassic-tendon",
+            "Allosaurus · Var A (Jurassic Tendon · Zero-Base Pes)",
+            "SPEC v007 · Dorsal Tendon Flutes + 48° Jaw · Zero-Base Articulated Feet (ArchZ 4.9 mm) · 9/9 Plates · UNTESTED",
+            "allosaurus_varA_jurassic_tendon",
+            "assembled",
+            -13,
+            1,
+        ),
+        (
+            "p1s-allosaurus-varb-intellisaurus-hatchet",
+            "Allosaurus · Var B (Intellisaurus Hatchet · Zero-Base Pes)",
+            "SPEC v007 · Hatchet-Bite Intellisaurus Gimbal + 48° Jaw · Zero-Base Articulated Feet · 9/9 Plates · UNTESTED",
+            "allosaurus_varB_intellisaurus_hatchet",
+            "assembled",
+            -12,
+            1,
+        ),
+        (
+            "p1s-allosaurus-varc-crested-biomech",
+            "Allosaurus · Var C (Crested Biomech · Zero-Base Pes)",
+            "SPEC v007 · Crested Armored Carnosaur + 48° Jaw · Zero-Base Articulated Feet · 9/9 Plates · UNTESTED",
+            "allosaurus_varC_crested_biomech",
+            "assembled",
+            -11,
+            1,
+        ),
     ]
     for tab_id, title, subtitle, mode, plate, sort_ord, pinned in p1s_specs:
         existing = conn.execute("SELECT title FROM ring_tabs WHERE tab_id = ?", (tab_id,)).fetchone()
@@ -571,15 +688,16 @@ def _ensure_p1s_product_tabs_seeded(
         tab_params["walls_count"] = 3
         tab_params["infill_pct"] = 15.0
         tab_params["product_scale"] = 1.0
+        tab_image = f"{mode}_preview.png" if "_var" in mode else "IMG_4325.jpeg"
         conn.execute(
             """
             INSERT INTO ring_tabs (
                 tab_id, title, subtitle, category, decalog_slug, active_image,
                 parameters_json, mesh_stats_json, last_build_json, stl_cache_path,
                 history_cursor, checkpoint_count, is_pinned, sort_order, folder_id, created_at, updated_at
-            ) VALUES (?, ?, ?, 'p1s_product', NULL, 'IMG_4325.jpeg', ?, '{}', '{}', '', 0, 1, ?, ?, 'p1s_products', ?, ?)
+            ) VALUES (?, ?, ?, 'p1s_product', NULL, ?, ?, '{}', '{}', '', 0, 1, ?, ?, 'p1s_products', ?, ?)
             """,
-            (tab_id, title, subtitle, json.dumps(tab_params), pinned, sort_ord, now, now),
+            (tab_id, title, subtitle, tab_image, json.dumps(tab_params), pinned, sort_ord, now, now),
         )
         conn.execute(
             """

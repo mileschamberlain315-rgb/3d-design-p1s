@@ -12,6 +12,119 @@
 (function () {
   "use strict";
 
+  const SPEC_V007_VARIANTS = {
+    trex_varA_tendon_apex: {
+      baseEdition: "v18.2",
+      species: "trex_adult",
+      scale: 1.0,
+      badge: "Adult T-Rex · Var A (Tendon Apex · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Adult T-Rex Var A · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> driving a sleek tendon-grooved 6-seg spine · <strong>Zero-Base-Box Articulated Pes A (ArchZ 6.6 mm, 45° lift / ±42° curl)</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
+      archLabel: "Adult T-Rex Var A: Tendon Apex (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+    },
+    trex_varB_intellisaurus_gimbal: {
+      baseEdition: "v18.2",
+      species: "trex_adult",
+      scale: 1.0,
+      badge: "Adult T-Rex · Var B (Intellisaurus Gimbal · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Adult T-Rex Var B · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> w/ Nested 2-Axis Intellisaurus Gimbal · <strong>Zero-Base-Box Articulated Pes B</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
+      archLabel: "Adult T-Rex Var B: Intellisaurus Gimbal (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+    },
+    trex_varC_biomech_muscular: {
+      baseEdition: "v18.2",
+      species: "trex_adult",
+      scale: 1.0,
+      badge: "Adult T-Rex · Var C (Biomech Muscular · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Adult T-Rex Var C · SPEC v007):</strong> 2× DS3218MG Coaxial Hips · <strong>Concealed Internal MG996R Neck Yaw &amp; Pitch</strong> w/ Hyper-Muscular Armored Biomech Shell · <strong>Zero-Base-Box Articulated Pes C</strong> · MG90S Jaw · MG996R Tail · 15/15 Plates",
+      archLabel: "Adult T-Rex Var C: Biomech Muscular (SPEC v007 · Zero-Base Articulated Pes · 15/15 Plates · UNTESTED)",
+    },
+    baby_varA_cute_tendon: {
+      baseEdition: "baby_hatchling",
+      species: "baby_hatchling",
+      scale: 0.65,
+      badge: "Baby T-Rex · Var A (Cute Tendon · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Baby T-Rex Var A · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Smooth Organic Tendon Shell · <strong>Zero-Base-Box Articulated Cute Pes A (ArchZ 5.1 mm)</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Baby T-Rex Var A: Cute Tendon (SPEC v007 · Zero-Base Articulated Pes · 9/9 Plates · UNTESTED)",
+    },
+    baby_varB_intellisaurus_playful: {
+      baseEdition: "baby_hatchling",
+      species: "baby_hatchling",
+      scale: 0.65,
+      badge: "Baby T-Rex · Var B (Intellisaurus Playful · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Baby T-Rex Var B · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + 4-Hinge Intellisaurus Gimbal · <strong>Zero-Base-Box Articulated Cute Pes B (ArchZ 5.2 mm)</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Baby T-Rex Var B: Intellisaurus Playful (SPEC v007 · Zero-Base Articulated Pes · 9/9 Plates · UNTESTED)",
+    },
+    baby_varC_chubby_biomech: {
+      baseEdition: "baby_hatchling",
+      species: "baby_hatchling",
+      scale: 0.65,
+      badge: "Baby T-Rex · Var C (Chubby Biomech · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Baby T-Rex Var C · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Chubby Armored Biomech Shell · <strong>Zero-Base-Box Articulated Cute Pes C (ArchZ 5.3 mm)</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Baby T-Rex Var C: Chubby Biomech (SPEC v007 · Zero-Base Articulated Pes · 9/9 Plates · UNTESTED)",
+    },
+    utahraptor_varA_stalker_tendon: {
+      baseEdition: "utahraptor",
+      species: "utahraptor",
+      scale: 0.65,
+      badge: "Utahraptor · Var A (Stalker Tendon · Zero-Base Sickle Pes)",
+      howItWorks:
+        "<strong>How It Works (Utahraptor Var A · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Aero Stalker Tendon Spine · <strong>Zero-Base-Box Sickle-Claw Pes A (ArchZ 4.9 mm)</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Utahraptor Var A: Stalker Tendon (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+    },
+    utahraptor_varB_intellisaurus_sprint: {
+      baseEdition: "utahraptor",
+      species: "utahraptor",
+      scale: 0.65,
+      badge: "Utahraptor · Var B (Intellisaurus Sprint · Zero-Base Sickle Pes)",
+      howItWorks:
+        "<strong>How It Works (Utahraptor Var B · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + High-Speed Intellisaurus Gimbal · <strong>Zero-Base-Box Sickle-Claw Pes B</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Utahraptor Var B: Intellisaurus Sprint (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+    },
+    utahraptor_varC_sickle_biomech: {
+      baseEdition: "utahraptor",
+      species: "utahraptor",
+      scale: 0.65,
+      badge: "Utahraptor · Var C (Sickle Biomech · Zero-Base Sickle Pes)",
+      howItWorks:
+        "<strong>How It Works (Utahraptor Var C · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Armored Sickle-Claw Biomech Shell · <strong>Zero-Base-Box Sickle-Claw Pes C</strong> · MG90S Jaw · MG90S Tail · 9/9 Plates",
+      archLabel: "Utahraptor Var C: Sickle Biomech (SPEC v007 · Zero-Base Sickle Pes · 9/9 Plates · UNTESTED)",
+    },
+    allosaurus_varA_jurassic_tendon: {
+      baseEdition: "allosaurus",
+      species: "allosaurus",
+      scale: 0.65,
+      badge: "Allosaurus · Var A (Jurassic Tendon · 48° Jaw · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Allosaurus Var A · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Dorsal Tendon Flutes · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes A (ArchZ 4.9 mm)</strong> · MG90S Tail · 9/9 Plates",
+      archLabel: "Allosaurus Var A: Jurassic Tendon (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+    },
+    allosaurus_varB_intellisaurus_hatchet: {
+      baseEdition: "allosaurus",
+      species: "allosaurus",
+      scale: 0.65,
+      badge: "Allosaurus · Var B (Intellisaurus Hatchet · 48° Jaw · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Allosaurus Var B · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Hatchet-Bite Intellisaurus Gimbal · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes B</strong> · MG90S Tail · 9/9 Plates",
+      archLabel: "Allosaurus Var B: Intellisaurus Hatchet (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+    },
+    allosaurus_varC_crested_biomech: {
+      baseEdition: "allosaurus",
+      species: "allosaurus",
+      scale: 0.65,
+      badge: "Allosaurus · Var C (Crested Biomech · 48° Jaw · Zero-Base Pes)",
+      howItWorks:
+        "<strong>How It Works (Allosaurus Var C · SPEC v007):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R)</strong> + Crested Armored Carnosaur Shell · <strong>MG90S 48° Hatchet Jaw</strong> · <strong>Zero-Base-Box Articulated Pes C</strong> · MG90S Tail · 9/9 Plates",
+      archLabel: "Allosaurus Var C: Crested Biomech (SPEC v007 · 48° Jaw · Zero-Base Pes · 9/9 Plates · UNTESTED)",
+    },
+  };
+
+  const SPEC_V007_VARIANT_SLUGS = Object.keys(SPEC_V007_VARIANTS);
+
   const TREX_MODES = new Set([
     "trex_walking_mech",
     "utahraptor_v1_0",
@@ -19,6 +132,7 @@
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
+    ...SPEC_V007_VARIANT_SLUGS,
   ]);
 
   const PRODUCT_MODES = new Set([
@@ -28,6 +142,7 @@
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
+    ...SPEC_V007_VARIANT_SLUGS,
     "rc_engine_hoist",
     "dx8_stand",
     "techdeck_obstacles",
@@ -41,6 +156,7 @@
 
   function getTrexEdition(buildReport) {
     const mode = buildReport && buildReport.generator_mode;
+    if (mode && SPEC_V007_VARIANTS[mode]) return mode;
     if (mode === "utahraptor_v1_0") return "utahraptor";
     if (mode === "allosaurus_v1_0") return "allosaurus";
     if (mode === "trex_baby_hatchling") return "baby_hatchling";
@@ -1928,6 +2044,16 @@
     },
   };
 
+  SPEC_V007_VARIANT_SLUGS.forEach((vslug) => {
+    const vmeta = SPEC_V007_VARIANTS[vslug];
+    SERVO_BENCH_DEFS_BY_EDITION[vslug] = SERVO_BENCH_DEFS_BY_EDITION[vmeta.baseEdition] || SERVO_BENCH_DEFS_BY_EDITION["v18.2"];
+    EDITION_META[vslug] = {
+      badge: vmeta.badge,
+      servoCount: 6,
+      howItWorks: vmeta.howItWorks,
+    };
+  });
+
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
     return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.2"];
@@ -2053,11 +2179,17 @@
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
     const activeEdition = getTrexEdition(addonState.lastBuild);
+    const activeVariantMeta = SPEC_V007_VARIANTS[activeEdition] || null;
     const buildParams = (addonState.lastBuild && addonState.lastBuild.parameters) || {};
     const isCleanInternalSpine =
-      activeEdition === "v18.2" || activeEdition === "v18.1" || buildParams.neck_style === "clean_internal_spine";
+      activeEdition === "v18.2" ||
+      activeEdition === "v18.1" ||
+      (activeVariantMeta && activeVariantMeta.species === "trex_adult") ||
+      buildParams.neck_style === "clean_internal_spine";
     addonState.servoRig.neckStyle = isCleanInternalSpine ? "clean_internal_spine" : "bilateral_pushrods";
-    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0);
+    const editionVisualScale = activeVariantMeta
+      ? activeVariantMeta.scale
+      : (activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0));
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
@@ -2408,7 +2540,7 @@
         const hipLabel =
           activeEdition === "micro_m2"
             ? "L/R Hip MG90S → Coupler → Ø4mm Axle → Femur Crank"
-            : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus")
+            : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" || (activeVariantMeta && activeVariantMeta.scale === 0.65))
             ? "L/R Hip MG92B → Coupler → Ø5mm Axle → Femur Crank"
             : "L/R Hip DS3218MG → Coupler → Ø8mm Axle → Femur Crank";
         pushAnchor(
@@ -4098,6 +4230,18 @@
       if (bpArch) bpArch.textContent = "T-Rex Compact M1.1 (~65% · 2-Axis Neck · 2× MG92B + 4× MG90S · 316.67 g Print + 131.4 g RC · UNTESTED)";
       if (imgSelect) {
         const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_compact_m1_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && SPEC_V007_VARIANTS[buildReport.generator_mode]) {
+      const vslug = buildReport.generator_mode;
+      const vmeta = SPEC_V007_VARIANTS[vslug];
+      const previewFile = `${vslug}_preview.png`;
+      bpImg.src = `/uploads/${previewFile}`;
+      bpImg.alt = `${vmeta.badge} Preview`;
+      if (bpName) bpName.textContent = previewFile;
+      if (bpArch) bpArch.textContent = vmeta.archLabel;
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes(`${vslug}_preview`));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "trex_micro_m2") {

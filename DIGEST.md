@@ -1,7 +1,10 @@
 # DIGEST.md — Studio Calm 1-Page Executive Brief
 
-- **Date:** 2027-01-01 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s` | **Spec:** `SPEC v006` *(Part 3 living spec; root `SPEC.md` remains `v001` baseline)*
-- **Meta-Ralph Governance (`ralph_meta_loop/`):** **`10 / 10` (`100.0%`)** deterministic `meta_critic_audit.py` score — dual `.safety.lock` SHA-256 verified (`a3c9d74f8eeb...`), `0` false `SHIP` claims, `13/13` designs backed by verified watertight CAD (`#001–#008` + `#009A/B/C` + `#010 Utahraptor` + `#011 Allosaurus`), `SPEC v006` active, `LEDGER.jsonl` synced (`24/24` rounds, lag `0`), and **Round 24 All-6-Dinosaur `Organic Sculpt` Tier (`#006 v18.2` + `#009C/#009A/#009B/#010/#011 v2.0`, `0` P0 / `0` P1)** all closed with `100.0%` support-free P1S DFM (strictly **`UNTESTED`**).
+- **Date:** 2027-01-01 UTC | **Repo:** `mileschamberlain315-rgb/3d-design-p1s` | **Spec:** `SPEC v007` *(Part 3 living spec; root `SPEC.md` remains `v001` baseline)*
+- **Meta-Ralph Governance (`ralph_meta_loop/`):** **`10 / 10` (`100.0%`)** deterministic `meta_critic_audit.py` score — dual `.safety.lock` SHA-256 verified (`a3c9d74f8eeb...`), `0` false `SHIP` claims, `13/13` core designs + **`12/12` `SPEC v007` High-Tech Zero-Base-Box Variants** backed by verified watertight CAD, `SPEC v007` active, `LEDGER.jsonl` synced (`25/25` rounds, lag `0`), and **`66/66` pytest PASS** (ALL strictly **`UNTESTED`**).
+- **Round 25 High-Tech Zero-Base-Box 3-Iteration Fleet (`SPEC v007` + `INTELLISAURUS_20_DOS_AND_20_DONTS.md`, `12` Separate Bambu Lab P1S Products, `0` P0 / `0` P1, ALL Strictly `UNTESTED`):**
+  - **Architecture:** `3` distinct iterations (**A:** `concealed_internal_tendon_spine` + `tendon_flexion_grooved_pes` · **B:** `exposed_nested_gimbal_direct_drive` + `dual_clevis_compliant_traction_tripod` · **C:** `heavy_interlocking_ball_and_cup_armor` + `hyper_muscular_tendon_talon_pes`) × `4` species = `12` standalone CAD scripts (`worker_ralph/cad/variants/`), `12` Bambu Lab P1S product folders (`outputs/bambu_products/`, `126/126` watertight `.stl` & `.3mf` plates @ `100.0%` DFM), and `12` selectable tabs in **`Bambu Lab P1S 3D Products`** (`product_studio/`, `66/66` pytest PASS).
+  - **Zero-Base-Box Articulated Pes & Raised Hallux (`ID-DN-03`):** **Adult T-Rex A/B/C** (`15/15`, `908.89 / 920.29 / 938.68 g`, `ArchZ 6.59–7.24 mm`, `hallux 10.74–11.24 mm`); **Baby Hatchling A/B/C** (`9/9`, `354.17 / 358.36 / 361.49 g`, `ArchZ 5.09–5.27 mm`, `hallux 7.73–8.10 mm`); **Utahraptor A/B/C** (`9/9`, `317.25 / 320.84 / 323.40 g`, `ArchZ 4.91–5.29 mm`, `hallux 7.52–7.87 mm`, sickle `12.19–13.64 mm`, `92.5–93.0/100`); **Allosaurus A/B/C** (`9/9`, `343.02 / 347.15 / 346.41 g`, `ArchZ 4.91–5.22 mm`, `hallux 7.52–7.87 mm`, `92.5–93.0/100`).
 - **Flagship 6-Model Theropod Fleet — Unified `Organic Sculpt` Tier (`SPEC v006`, All Strictly `UNTESTED`):**
   - **`#006` Adult Apex `v18.2` (`outputs/trex_v18_2_organic_sculpt/` — Critic #3 `93.5 / 100 READY_FOR_TEST_PRINT`):** `935.93 g` PLA + `430.40 g` RC (`1,366.33 g`, `54.64 h`, `55` shells), **`15/15` `.stl` & `.3mf` `<= 232.54 mm` @ `100.0%` DFM (`max_oh45 = 10.06%`, `03_neck_pack` bed `203.22 mm²`)**, flared overlapping tail collars, refined 3-toed talons, `53/53` OPEN, Gate 5B `COM_x = +9.451 mm`, **Walk `+13.11 mm` RC / Run `+6.38 mm` RC**.
   - **`#009C` Cute Baby Hatchling `v2.0` (`outputs/trex_baby_hatchling/` — Critic `92.5 / 100 READY_FOR_TEST_PRINT`):** `418.6×118.4×194.3 mm`, `358.29 g` PLA + `131.40 g` RC (`489.69 g`, `21.45 h`, `53` shells), **`9/9` @ `100.0%` DFM (`max_oh45 = 9.82%`)**, flared tail collars (`+8.65..+9.99 mm`), shrouded legs, jaw cheek-flaps, **`39/39` OPEN**, **Walk `+16.24 mm` RC / Run `+11.27 mm` RC**.
@@ -31,8 +34,8 @@
 
 ## Ralph Loop Health & Queue Status
 - **Part 2 Continuous (`ralph_part2_continuous/`):** `23` done, `0` open.
-- **Part 3 Self-Improving (`ralph_part3_self_improving/`):** `20` done, `0` open, `24` logged rounds (`SPEC v006` active, `lag=0`).
-- **Meta-Ralph (`ralph_meta_loop/`):** Meta Round `17` / Part 3 Round `24` — all 6 theropods unified at `Organic Sculpt` (`#006 v18.2` + `#009C/#009A/#009B/#010/#011 v2.0`, `0` P0 / `0` P1) and synced across docs, registries, dashboard & `product_studio/` (**`10/10`, `100.0%`**, strictly **`UNTESTED`**).
+- **Part 3 Self-Improving (`ralph_part3_self_improving/`):** `20` done, `0` open, `25` logged rounds (`SPEC v007` active, `lag=0`).
+- **Meta-Ralph (`ralph_meta_loop/`):** Meta Round `18` / Part 3 Round `25` — **12-Variant High-Tech Zero-Base-Box Articulated Dinosaur Fleet (`SPEC v007` + `INTELLISAURUS_20_DOS_AND_20_DONTS.md`, raised Hallux `ID-DN-03`, `12` separate Bambu Lab P1S products, `66/66` pytest PASS, `0` P0 / `0` P1)** synced across `designs/INDEX.md`, `TRACKER.md`, `dashboard/index.html`, `MEMORY.md`, `DIGEST.md`, `product_studio/` & Meta-Ralph logs (**`10/10`, `100.0%`**, strictly **`UNTESTED`**).
 
 ## Mandatory Post-Loop Report
 ### 1. What I Need / Wish I Had (`[NEEDS HUMAN CHECK]`)
@@ -40,5 +43,5 @@
 - Print `#006 v18.2` `00_coupon_varABC.3mf` (`17.26 g`), `03_neck_pack.3mf` (`203.22 mm²` bed), `04_chassis_core.3mf`, and `10_feet_pair.3mf` (or your chosen companion theropod coupon) and log caliper deltas / tendon glide photos in [`idea-to-print/07_track/TRACKER.md`](idea-to-print/07_track/TRACKER.md).
 
 ### 2. Anything Running Wrong or Out of Sync
-- **Honest `UNTESTED` Cap:** All **`13 / 13` designs** remain physically **`UNTESTED`**; zero designs may enter `SHIP` until real Bambu Lab P1S prints are logged in `TRACKER.md`.
+- **Honest `UNTESTED` Cap:** All **`13 / 13` core designs + `12 / 12` `SPEC v007` variants** remain physically **`UNTESTED`**; zero designs may enter `SHIP` until real Bambu Lab P1S prints are logged in `TRACKER.md`.
 - **Legacy `ring_studio/` links:** `ring_studio/rithem_of_my_heart/HEART_ANTHOLOGY.md` retains original upstream macOS links untouched from the clone.

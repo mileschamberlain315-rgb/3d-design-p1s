@@ -185,12 +185,24 @@ def test_02_get_state_seeded_p1s_products(client: TestClient):
         "p1s-trex-baby-hatchling",
         "p1s-trex-compact-m1",
         "p1s-trex-micro-m2",
+        "p1s-trex-vara-tendon-apex",
+        "p1s-trex-varb-intellisaurus-gimbal",
+        "p1s-trex-varc-biomech-muscular",
+        "p1s-baby-vara-cute-tendon",
+        "p1s-baby-varb-intellisaurus-playful",
+        "p1s-baby-varc-chubby-biomech",
+        "p1s-utahraptor-vara-stalker-tendon",
+        "p1s-utahraptor-varb-intellisaurus-sprint",
+        "p1s-utahraptor-varc-sickle-biomech",
+        "p1s-allosaurus-vara-jurassic-tendon",
+        "p1s-allosaurus-varb-intellisaurus-hatchet",
+        "p1s-allosaurus-varc-crested-biomech",
         "p1s-rc-engine-hoist",
         "p1s-dx8-stand",
         "p1s-techdeck-obstacles",
         "p1s-rc-crawler-garage",
     }
-    assert len(p1s_tabs) == 10
+    assert len(p1s_tabs) == 22
     assert p1s_tab_ids == expected_p1s_tabs
 
 
@@ -210,6 +222,18 @@ def test_03_get_product_catalog(client: TestClient):
         "trex_baby_hatchling",
         "trex_compact_m1",
         "trex_micro_m2",
+        "trex_varA_tendon_apex",
+        "trex_varB_intellisaurus_gimbal",
+        "trex_varC_biomech_muscular",
+        "baby_varA_cute_tendon",
+        "baby_varB_intellisaurus_playful",
+        "baby_varC_chubby_biomech",
+        "utahraptor_varA_stalker_tendon",
+        "utahraptor_varB_intellisaurus_sprint",
+        "utahraptor_varC_sickle_biomech",
+        "allosaurus_varA_jurassic_tendon",
+        "allosaurus_varB_intellisaurus_hatchet",
+        "allosaurus_varC_crested_biomech",
         "rc_engine_hoist",
         "dx8_stand",
         "techdeck_obstacles",
@@ -801,4 +825,45 @@ def test_trex_servo_test_stl_endpoint(client: TestClient):
         assert r_ed.headers.get("X-Trex-Pose-Telemetry"), f"{ed_url}: missing X-Trex-Pose-Telemetry header"
         m_ed = trimesh.load(io.BytesIO(r_ed.content), file_type="stl")
         assert len(m_ed.faces) > 0, f"{ed_url}: loaded STL has 0 faces"
+
+
+def test_spec_v007_variants_pose_stl_and_tab_select(client: TestClient):
+    """
+    Verify /api/trex_pose_stl returns 200 OK + valid X-Trex-Pose-Telemetry across
+    a sample of the 12 SPEC v007 zero-base-box articulated dinosaur variants
+    (one per species), and verify tab selection + watertight mesh load.
+    """
+    sample_variants = (
+        "trex_varB_intellisaurus_gimbal",
+        "baby_varC_chubby_biomech",
+        "utahraptor_varA_stalker_tendon",
+        "allosaurus_varB_intellisaurus_hatchet",
+    )
+    for slug in sample_variants:
+        url = f"/api/trex_pose_stl?phase=0.125&scale=1.0&mode=walk&edition={slug}"
+        resp = _timed(f"GET {url}", client.get, url)
+        assert resp.status_code == 200, f"{slug}: {resp.text}"
+        assert len(resp.content) > 84, f"{slug}: expected binary STL (>84 bytes)"
+        t_hdr = resp.headers.get("X-Trex-Pose-Telemetry")
+        assert t_hdr, f"{slug}: missing X-Trex-Pose-Telemetry header"
+        telem = json.loads(t_hdr)
+        for k in ("l_hip_deg", "r_hip_deg", "neck_yaw_deg", "jaw_deg", "tail_yaw_deg"):
+            assert k in telem, f"{slug}: missing telemetry key {k!r}"
+        mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+        assert len(mesh.faces) > 0, f"{slug}: loaded STL has 0 faces"
+
+    # Verify selecting a variant tab loads its watertight mesh and restoring p1s-trex-walking-mech works
+    r_sel = _timed(
+        "POST /api/tabs/select (p1s-trex-varb-intellisaurus-gimbal)",
+        client.post,
+        "/api/tabs/select",
+        json={"tab_id": "p1s-trex-varb-intellisaurus-gimbal"},
+    )
+    assert r_sel.status_code == 200, r_sel.text
+    assert r_sel.json()["build"]["mesh_stats"]["is_watertight"] is True
+    assert "SPEC v007" in r_sel.json()["build"]["design_title"]
+
+    r_back = client.post("/api/tabs/select", json={"tab_id": "p1s-trex-walking-mech"})
+    assert r_back.status_code == 200
+    assert r_back.json()["active_tab_id"] == "p1s-trex-walking-mech"
 

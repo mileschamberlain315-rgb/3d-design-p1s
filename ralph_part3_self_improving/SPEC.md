@@ -1,14 +1,14 @@
-# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v006`)
+# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v007`)
 
 - **Owner:** Miles
 - **Mission:** Continuously engineer, physics-verify, DFM-audit, critique, and catalog **100% original, Bambu Lab P1S-ready (`256³ mm`, stock `0.4 mm` stainless nozzle) 3D products, mechanical kits & animatronics** for adult collectors (`18–45+`) inside our exact `3d_ring_creator` sidecar replica (`product_studio/`) — zero stolen STLs, zero false `SHIP` claims, zero print-breaking or tip-over CAD defects.
 
 ## Current Approach Plan (`approach`)
 - **Primary (`trimesh_dfm`):** Run live Python `trimesh` + `scipy.spatial.ConvexHull` + NumPy Möller–Trumbore raycasting + `product_studio/app/physics_engine.py` & `dfm_engine.py` audits directly on exported STLs (never trust cached `metrics.json` alone!).
-- **Secondary (`critic_200_rules`):** Audit every design against `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200` rules) + `HARD_20_DONTS_AND_20_DOS.md` + `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md` (`TR-01`–`TR-18`).
+- **Secondary (`critic_200_rules`):** Audit every design against `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200` rules) + `HARD_20_DONTS_AND_20_DOS.md` + `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` + `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md` (`TR-01`–`TR-18`).
 - **Third (`cad_engineering`):** Build with reusable watertight Bambu P1S primitives (`worker_ralph/cad/mech_primitives.py`) + parametric Python `manifold3d` generators, and verify visually via multi-angle PNG renders & live `product_studio` WebGL inspection before closing.
 
-## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005` + `SPEC v006`
+## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005` + `SPEC v006` + `SPEC v007`
 - **`[GATE:CAD_DFM_ASSERT]`:** Every printable plate STL must assert:
   1. `is_watertight == True` and `0` negative-volume sealed internal voids.
   2. `actual_components == expected_components` (`0` floating sub-shells).
@@ -30,6 +30,8 @@
 - **`[GATE:DYNAMIC_JAW_SERVO_SWEEP]` (New in `SPEC v006` — Gate 2C-Dynamic):** Never check `jaw_servo` only statically against `skull_upper` — MUST sweep `jaw_servo` against moving `02_jaw_lower` across `[0°, 5°, 14°, 25°, max_jaw°]` and assert **`0.000000 mm³`** collision (caught `365.68 mm³` interference on `#009A` before fixing to `0.000000 mm³`).
 - **`[GATE:CRANIAL_ROOF_AND_OCCIPITAL_WALL]` (New in `SPEC v006` — Gate 2D-Skull):** Every skull housing an internal `MG90S`/`ES9051` jaw servo MUST pass a multi-point probe-grid check proving **`>= 2.0 mm`** solid PLA cranial roof above AND **`>= 2.0 mm`** solid PLA rear occipital wall behind the servo pocket/ears (caught `0.96 mm` roof & `0.17 mm` occipital sliver on `#011`, and `1.92 mm` occipital on `#010` before fixing to `2.77/2.72 mm` & `2.15/2.42 mm`).
 - **`[GATE:TALL_SHELL_BED_ADHESION]` (New in `SPEC v006` — Gate 1-TallBed):** Any printed shell taller than `80 mm` (such as vertical torso clamshells) MUST maintain `>= 150 mm²` coplanar flat bed contact (`0` tipping risk on P1S textured PEI; caught `60.8 mm²` regression on `#010` Plate 03 before restoring `193.6 mm²`).
+- **`[GATE:NO_FLAT_BASE_ARTICULATED_FOOT]` (New in `SPEC v007` — Digitigrade Foot Realism Gate):** Zero blocky rectangular sole slabs, flat ski-plates, or pedestal base boxes under any dinosaur foot! Stability (`tipping_margin_mm > 0.0`) MUST be achieved organically via **wider, larger, sculpted 3-toed articulated tripod toes (Digits II, III, IV + raised non-contact Hallux I)** with coplanar toe/MTP cushion pads (`Z = 0.0 mm`) and visible **arched metatarsal instep daylight (`>= 4 mm`)** (and raised Digit II sickle claw `>= +8 mm` on *Utahraptor*).
+- **`[GATE:INTELLISAURUS_20_DOS_DONTS]` (New in `SPEC v007` — Animatronic Robotics Audit Gate):** Every dinosaur variant (*Adult T. rex*, *Baby Hatchling T. rex*, *Utahraptor*, *Allosaurus*, and future theropods) MUST be audited line-by-line against `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` (`ID-DO-01..20` & `ID-DN-01..20`, grounded in `external_refs/Intellisaurus/` + paleontological deep-dive `ref_ralph/teardowns/theropod_anatomy_and_intellisaurus_deepdive.md`), with `0` critical fails required before `BENCH-READY` or `SHIP`.
 
 ## When to Switch Plans (During `SELF_REVIEW`)
 - If `avg usefulness < 3.5` or `empty/repeat >= 30%`, pivot approaches and tighten `SPEC.md` one concrete gate at a time, then verify with `compare-versions`.

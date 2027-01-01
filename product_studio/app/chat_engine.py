@@ -29,6 +29,10 @@ def parse_feedback_and_update_params(
     product_modes = {
         "trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0",
         "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
+        "trex_varA_tendon_apex", "trex_varB_intellisaurus_gimbal", "trex_varC_biomech_muscular",
+        "baby_varA_cute_tendon", "baby_varB_intellisaurus_playful", "baby_varC_chubby_biomech",
+        "utahraptor_varA_stalker_tendon", "utahraptor_varB_intellisaurus_sprint", "utahraptor_varC_sickle_biomech",
+        "allosaurus_varA_jurassic_tendon", "allosaurus_varB_intellisaurus_hatchet", "allosaurus_varC_crested_biomech",
         "rc_engine_hoist", "dx8_stand",
         "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio",
     }

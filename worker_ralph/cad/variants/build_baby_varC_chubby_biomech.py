@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""
+build_baby_varC_chubby_biomech.py — #009C Cute Baby Hatchling T-Rex: Variant C (`biomech_muscular`)
+Bambu Lab P1S Product Folder: `outputs/bambu_products/baby_varC_chubby_biomech/`
+
+Variant C (`biomech_muscular`):
+  - Chubby armored hatchling with cute dorsal ridge crests & beefy thighs/tail
+  - Zero-Base-Box Articulated Talon Pes C (`ArchZ ~5.3 mm`, `50 deg` lift-off / `+-46 deg` curl)
+  - Energetic sprint + happy tail wag & playful jaw chirp
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+_VARIANTS_DIR = Path(__file__).resolve().parent
+if str(_VARIANTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_VARIANTS_DIR))
+
+from _baby_variant_engine import (
+    build_variant_assembled_at_phase,
+    build_variant_raw_parts,
+    build_variant_servo_test,
+    make_default_params,
+    run_variant_cli,
+)
+
+VARIANT_CODE = "C"
+PRODUCT_SLUG = "baby_varC_chubby_biomech"
+DEFAULT_PARAMS: Dict[str, Any] = make_default_params(VARIANT_CODE)
+
+
+def _build_raw_parts(p: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    return build_variant_raw_parts(VARIANT_CODE, p=p)
+
+
+def build_assembled_at_phase(
+    phase: float = 0.0,
+    scale: float = 1.0,
+    gait_mode: str = "walk",
+    raw_cache: Optional[Dict[str, Any]] = None,
+    **kwargs: Any,
+) -> Dict[str, Any]:
+    return build_variant_assembled_at_phase(
+        VARIANT_CODE, phase=phase, scale=scale, gait_mode=gait_mode, raw_cache=raw_cache, **kwargs
+    )
+
+
+def build_servo_test(
+    l_hip_deg: float = 0.0,
+    r_hip_deg: float = 0.0,
+    neck_yaw_deg: float = 0.0,
+    neck_pitch_deg: float = 0.0,
+    jaw_deg: float = 24.0,
+    tail_yaw_deg: float = 0.0,
+    scale: float = 1.0,
+    raw_cache: Optional[Dict[str, Any]] = None,
+    **extra: Any,
+) -> Dict[str, Any]:
+    return build_variant_servo_test(
+        VARIANT_CODE,
+        l_hip_deg=l_hip_deg,
+        r_hip_deg=r_hip_deg,
+        neck_yaw_deg=neck_yaw_deg,
+        neck_pitch_deg=neck_pitch_deg,
+        jaw_deg=jaw_deg,
+        tail_yaw_deg=tail_yaw_deg,
+        scale=scale,
+        raw_cache=raw_cache,
+        **extra,
+    )
+
+
+if __name__ == "__main__":
+    run_variant_cli(VARIANT_CODE)

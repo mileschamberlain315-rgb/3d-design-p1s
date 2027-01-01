@@ -2071,7 +2071,11 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     if req.parameters:
         base_p.update(req.parameters)
     active_mode = str(base_p.get("generator_mode") or "trex_walking_mech")
-    if active_mode not in ("trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2"):
+    if active_mode not in (
+        "trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0",
+        "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
+        *_SPEC_V007_VARIANT_BUILDERS.keys(),
+    ):
         active_mode = "trex_walking_mech"
     base_p["generator_mode"] = active_mode
     base_p["product_plate"] = "assembled"
@@ -2110,6 +2114,36 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     }
 
 
+_SPEC_V007_VARIANT_SLUGS = (
+    "trex_varA_tendon_apex",
+    "trex_varB_intellisaurus_gimbal",
+    "trex_varC_biomech_muscular",
+    "baby_varA_cute_tendon",
+    "baby_varB_intellisaurus_playful",
+    "baby_varC_chubby_biomech",
+    "utahraptor_varA_stalker_tendon",
+    "utahraptor_varB_intellisaurus_sprint",
+    "utahraptor_varC_sickle_biomech",
+    "allosaurus_varA_jurassic_tendon",
+    "allosaurus_varB_intellisaurus_hatchet",
+    "allosaurus_varC_crested_biomech",
+)
+
+_SPEC_V007_VARIANT_BUILDERS: Dict[str, Any] = {
+    slug: (
+        f"worker_ralph.cad.variants.build_{slug}",
+        "build_assembled_at_phase",
+        "build_servo_test",
+        "_build_raw_parts",
+        "DEFAULT_PARAMS",
+    )
+    for slug in _SPEC_V007_VARIANT_SLUGS
+}
+
+_SPEC_V007_VARIANT_SLUG_BY_LOWER: Dict[str, str] = {
+    slug.lower(): slug for slug in _SPEC_V007_VARIANT_SLUGS
+}
+
 _TREX_POSE_CACHE: Dict[str, Any] = {}
 _TREX_POSE_CACHE_MAX = 144
 _TREX_POSE_SLOTS = 36
@@ -2146,6 +2180,7 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
             "baby_hatchling": ("_build_baby_hatchling_raw_parts", "DEFAULT_BABY_HATCHLING_PARAMS"),
             "compact_m1": ("_build_compact_m1_raw_parts", "DEFAULT_COMPACT_M1_PARAMS"),
             "micro_m2": ("_build_micro_m2_raw_parts", "DEFAULT_MICRO_M2_PARAMS"),
+            **{slug: (spec[3], spec[4]) for slug, spec in _SPEC_V007_VARIANT_BUILDERS.items()},
         }
         _fn_pair = _raw_fn_map.get(ver_tag)
         if _fn_pair is not None:
@@ -2158,7 +2193,11 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
 
 
 def _normalize_trex_edition(edition: str) -> str:
-    ed = str(edition or "v18.2").strip().lower()
+    ed_raw = str(edition or "v18.2").strip()
+    ed = ed_raw.lower()
+    ed_us = ed.replace("-", "_")
+    if ed_us in _SPEC_V007_VARIANT_SLUG_BY_LOWER:
+        return _SPEC_V007_VARIANT_SLUG_BY_LOWER[ed_us]
     if ed in ("utahraptor", "utahraptor_v1_0", "raptor", "010"):
         return "utahraptor"
     if ed in ("allosaurus", "allosaurus_v1_0", "allo", "011"):
@@ -2186,7 +2225,10 @@ def _resolve_trex_pose_builder(ed_key: str):
         if p_str not in sys.path:
             sys.path.insert(0, p_str)
 
-    if ed_key == "utahraptor":
+    if ed_key in _SPEC_V007_VARIANT_BUILDERS:
+        v_mod, v_pose_fn, _, _, _ = _SPEC_V007_VARIANT_BUILDERS[ed_key]
+        _candidates = [(v_mod, v_pose_fn, ed_key)]
+    elif ed_key == "utahraptor":
         _candidates = [
             ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_assembled_at_phase", "utahraptor"),
         ]
@@ -2264,7 +2306,10 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     _pose_builder = None
     _pose_mod = None
     ver_tag = ed_key
-    if ed_key == "utahraptor":
+    if ed_key in _SPEC_V007_VARIANT_BUILDERS:
+        v_mod, v_pose_fn, _, _, _ = _SPEC_V007_VARIANT_BUILDERS[ed_key]
+        _candidates = [(v_mod, v_pose_fn, ed_key)]
+    elif ed_key == "utahraptor":
         _candidates = [
             ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_assembled_at_phase", "utahraptor"),
         ]
@@ -2447,7 +2492,10 @@ def get_trex_servo_test_stl(
 
     _servo_builder = None
     ver_tag = ed_key
-    if ed_key == "utahraptor":
+    if ed_key in _SPEC_V007_VARIANT_BUILDERS:
+        v_mod, _, v_servo_fn, _, _ = _SPEC_V007_VARIANT_BUILDERS[ed_key]
+        _servo_candidates = ((v_mod, v_servo_fn, ed_key),)
+    elif ed_key == "utahraptor":
         _servo_candidates = (
             ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_servo_test", "utahraptor"),
         )
@@ -2493,7 +2541,7 @@ def get_trex_servo_test_stl(
     rh = int(round(max(-35.0, min(35.0, float(r_hip)))))
     ny = int(round(max(-25.0, min(25.0, float(neck_yaw)))))
     np_deg = int(round(max(-18.0, min(18.0, float(neck_pitch)))))
-    jaw_max = 48.0 if ed_key == "allosaurus" else 38.0
+    jaw_max = 48.0 if (ed_key == "allosaurus" or ed_key.startswith("allosaurus_var")) else 38.0
     jw = int(round(max(0.0, min(jaw_max, float(jaw)))))
     ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
     sc = round(max(0.3, min(2.0, float(scale))), 3)
