@@ -256,6 +256,7 @@ def build_servo_test(
         hip_splay_deg=hip_splay_deg,
         scale=scale,
         raw_cache=raw_cache,
+        **_extra,
     )
 
 

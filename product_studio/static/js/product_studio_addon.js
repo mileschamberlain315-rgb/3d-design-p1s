@@ -167,17 +167,19 @@
 
   const WALK_FRAME_COUNT = 36;
   const WALK_MODE_META = {
-    walk:          { label: "🚶 Walk",      playLabel: "🚶 Walk 3D",      hz: 30.0 / 36.0 },
-    run:           { label: "🏃 Run",       playLabel: "🏃 Run 3D",       hz: 42.0 / 36.0 },
-    squat:         { label: "🦵 Squat",     playLabel: "🦵 Squat 3D",     hz: 24.0 / 36.0 },
-    lie_down:      { label: "🛌 Lie Down",  playLabel: "🛌 Lie Down 3D",  hz: 20.0 / 36.0 },
-    curl_ball:     { label: "🌀 Curl Ball", playLabel: "🌀 Curl Ball 3D", hz: 20.0 / 36.0 },
-    omni_demo:     { label: "🎯 Omni Demo", playLabel: "🎯 Omni Demo 3D", hz: 14.0 / 36.0 },
-    super_balance: { label: "⚖️ Balance",   playLabel: "⚖️ Balance 3D",   hz: 24.0 / 36.0 },
+    walk:          { label: "🚶 Walk",            playLabel: "🚶 Walk 3D",            hz: 30.0 / 36.0 },
+    run:           { label: "🏃 Run",             playLabel: "🏃 Run 3D",             hz: 42.0 / 36.0 },
+    sprint:        { label: "🏃‍♂️ Full-Ext Sprint", playLabel: "🏃‍♂️ Full-Ext Sprint 3D", hz: 54.0 / 36.0 },
+    squat:         { label: "🦵 Squat",           playLabel: "🦵 Squat 3D",           hz: 24.0 / 36.0 },
+    lie_down:      { label: "🛌 Lie Down",        playLabel: "🛌 Lie Down 3D",        hz: 20.0 / 36.0 },
+    curl_ball:     { label: "🌀 Curl Ball",       playLabel: "🌀 Curl Ball 3D",       hz: 20.0 / 36.0 },
+    omni_demo:     { label: "🎯 Omni Demo",       playLabel: "🎯 Omni Demo 3D",       hz: 14.0 / 36.0 },
+    super_balance: { label: "⚖️ Balance",         playLabel: "⚖️ Balance 3D",         hz: 24.0 / 36.0 },
   };
   const WALK_MODE_HZ = {
     walk: 30.0 / 36.0,
     run: 42.0 / 36.0,
+    sprint: 54.0 / 36.0,
     squat: 24.0 / 36.0,
     lie_down: 20.0 / 36.0,
     curl_ball: 20.0 / 36.0,
@@ -252,7 +254,7 @@
     },
     servoBench: {
       open: true,
-      values: { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 },
+      values: { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0, eye_blink: 0 },
       activeServoId: null,
       testingServoId: null,
       testRafId: null,
@@ -314,37 +316,50 @@
     bumpCanvas.height = size;
     const bctx = bumpCanvas.getContext("2d");
 
-    // 1. Neutral warm-white cloth base (anatomical colors come from vertex colors so belly stays pale cream-ochre!)
-    dctx.fillStyle = "#e6dcd0";
+    // 1. Neutral alabaster-stone silicone elastomer base (anatomical Papo pigments come from vertex colors)
+    dctx.fillStyle = "#e4e3dc";
     dctx.fillRect(0, 0, size, size);
-    bctx.fillStyle = "#707070";
+    bctx.fillStyle = "#686868";
     bctx.fillRect(0, 0, size, size);
 
-    // 2. Subtle woven stretch-cloth warp & weft micro-texture
-    for (let i = 0; i < size; i += 4) {
-      dctx.fillStyle = (i % 8 === 0) ? "rgba(255,248,238,0.16)" : "rgba(58,36,20,0.10)";
-      dctx.fillRect(i, 0, 2, size);
-      dctx.fillStyle = (i % 8 === 0) ? "rgba(255,248,238,0.12)" : "rgba(58,36,20,0.09)";
-      dctx.fillRect(0, i, size, 2);
-
-      bctx.fillStyle = (i % 8 === 0) ? "rgba(215,215,215,0.22)" : "rgba(45,45,45,0.22)";
-      bctx.fillRect(i, 0, 2, size);
-      bctx.fillRect(0, i, size, 2);
-    }
-
-    // 3. Deterministic organic baby T-Rex pebble-scale cells + mottled cloth dappling
+    // 2. Subtle reptilian silicone skin micro-creases & organic dermal grain (zero woven cloth grid)
     let seed = 133791;
     const rand = () => {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;
     };
 
-    // Soft organic mottled patches (tile-wrapped across edges)
-    for (let p = 0; p < 55; p++) {
+    for (let f = 0; f < 42; f++) {
+      const fy = rand() * size;
+      const amp = 3.0 + rand() * 5.0;
+      const freq = 0.02 + rand() * 0.03;
+      const ph = rand() * Math.PI * 2;
+      dctx.strokeStyle = f % 2 === 0 ? "rgba(28, 32, 22, 0.14)" : "rgba(232, 226, 208, 0.12)";
+      dctx.lineWidth = 1.1 + rand() * 1.2;
+      bctx.strokeStyle = f % 2 === 0 ? "rgba(38, 38, 38, 0.28)" : "rgba(210, 210, 210, 0.22)";
+      bctx.lineWidth = 1.2 + rand() * 1.2;
+      dctx.beginPath();
+      bctx.beginPath();
+      for (let x = 0; x <= size; x += 16) {
+        const y = fy + Math.sin(x * freq + ph) * amp;
+        if (x === 0) {
+          dctx.moveTo(x, y);
+          bctx.moveTo(x, y);
+        } else {
+          dctx.lineTo(x, y);
+          bctx.lineTo(x, y);
+        }
+      }
+      dctx.stroke();
+      bctx.stroke();
+    }
+
+    // 3. Soft organic Papo-style pigmented mottling patches (tile-wrapped across edges)
+    for (let p = 0; p < 64; p++) {
       const px = rand() * size;
       const py = rand() * size;
-      const pr = 18 + rand() * 38;
-      const isDark = rand() > 0.42;
+      const pr = 16 + rand() * 40;
+      const isDark = rand() > 0.40;
       [-size, 0, size].forEach((ox) => {
         [-size, 0, size].forEach((oy) => {
           const cx = px + ox;
@@ -352,11 +367,11 @@
           if (cx < -pr || cx > size + pr || cy < -pr || cy > size + pr) return;
           const grad = dctx.createRadialGradient(cx, cy, 2, cx, cy, pr);
           if (isDark) {
-            grad.addColorStop(0, "rgba(74, 44, 24, 0.22)");
-            grad.addColorStop(1, "rgba(74, 44, 24, 0.0)");
+            grad.addColorStop(0, "rgba(30, 35, 24, 0.28)");
+            grad.addColorStop(1, "rgba(30, 35, 24, 0.0)");
           } else {
-            grad.addColorStop(0, "rgba(255, 228, 196, 0.18)");
-            grad.addColorStop(1, "rgba(255, 228, 196, 0.0)");
+            grad.addColorStop(0, "rgba(235, 224, 194, 0.20)");
+            grad.addColorStop(1, "rgba(235, 224, 194, 0.0)");
           }
           dctx.fillStyle = grad;
           dctx.beginPath();
@@ -366,18 +381,18 @@
       });
     }
 
-    // Staggered hexagonal pebble scales (reptilian hatchling texture + bump relief)
-    const stepX = 16;
-    const stepY = 14;
+    // 4. Staggered Papo-style polygonal reptilian pebble scales (high-contrast silicone bump relief + specular dome)
+    const stepX = 14;
+    const stepY = 12;
     for (let row = 0; row < Math.ceil(size / stepY) + 1; row++) {
       for (let col = 0; col < Math.ceil(size / stepX) + 1; col++) {
-        const jx = (rand() - 0.5) * 4.2;
-        const jy = (rand() - 0.5) * 3.8;
+        const jx = (rand() - 0.5) * 3.8;
+        const jy = (rand() - 0.5) * 3.4;
         const cx = ((col * stepX + (row % 2) * (stepX * 0.5) + jx) % size + size) % size;
         const cy = ((row * stepY + jy) % size + size) % size;
-        const rx = 5.4 + rand() * 2.8;
-        const ry = 4.6 + rand() * 2.4;
-        const shade = 0.86 + rand() * 0.24;
+        const rx = 4.6 + rand() * 2.8;
+        const ry = 3.9 + rand() * 2.4;
+        const shade = 0.84 + rand() * 0.26;
 
         [-size, 0, size].forEach((ox) => {
           [-size, 0, size].forEach((oy) => {
@@ -385,23 +400,23 @@
             const sy = cy + oy;
             if (sx < -rx - 2 || sx > size + rx + 2 || sy < -ry - 2 || sy > size + ry + 2) return;
 
-            // Diffuse scale dome with dark crease ring
-            const dg = dctx.createRadialGradient(sx - rx * 0.22, sy - ry * 0.22, 0.6, sx, sy, Math.max(rx, ry));
-            const hi = Math.min(255, Math.round(248 * shade));
-            const mid = Math.min(255, Math.round(212 * shade));
-            dg.addColorStop(0, `rgba(${hi}, ${Math.round(hi * 0.94)}, ${Math.round(hi * 0.88)}, 0.88)`);
-            dg.addColorStop(0.72, `rgba(${mid}, ${Math.round(mid * 0.88)}, ${Math.round(mid * 0.78)}, 0.82)`);
-            dg.addColorStop(1, "rgba(46, 28, 16, 0.58)");
+            // Diffuse reptilian scale dome with deep inter-scale crease shadow
+            const dg = dctx.createRadialGradient(sx - rx * 0.26, sy - ry * 0.26, 0.5, sx, sy, Math.max(rx, ry));
+            const hi = Math.min(255, Math.round(246 * shade));
+            const mid = Math.min(255, Math.round(198 * shade));
+            dg.addColorStop(0, `rgba(${hi}, ${Math.round(hi * 0.98)}, ${Math.round(hi * 0.92)}, 0.90)`);
+            dg.addColorStop(0.68, `rgba(${mid}, ${Math.round(mid * 0.96)}, ${Math.round(mid * 0.86)}, 0.86)`);
+            dg.addColorStop(1, "rgba(22, 26, 18, 0.72)");
             dctx.fillStyle = dg;
             dctx.beginPath();
             dctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
             dctx.fill();
 
-            // Bump map scale dome
-            const bg = bctx.createRadialGradient(sx - rx * 0.12, sy - ry * 0.12, 0.4, sx, sy, Math.max(rx, ry));
-            bg.addColorStop(0, "rgba(248,248,248,0.92)");
-            bg.addColorStop(0.68, "rgba(182,182,182,0.85)");
-            bg.addColorStop(1, "rgba(28,28,28,0.95)");
+            // Crisp silicone elastomer bump dome
+            const bg = bctx.createRadialGradient(sx - rx * 0.14, sy - ry * 0.14, 0.4, sx, sy, Math.max(rx, ry));
+            bg.addColorStop(0, "rgba(255,255,255,0.96)");
+            bg.addColorStop(0.64, "rgba(176,176,176,0.88)");
+            bg.addColorStop(1, "rgba(18,18,18,0.98)");
             bctx.fillStyle = bg;
             bctx.beginPath();
             bctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
@@ -414,7 +429,7 @@
     const map = new THREE.CanvasTexture(diffCanvas);
     map.wrapS = THREE.RepeatWrapping;
     map.wrapT = THREE.RepeatWrapping;
-    map.repeat.set(3.2, 3.2);
+    map.repeat.set(3.6, 3.6);
     if ("colorSpace" in map && THREE.SRGBColorSpace) {
       map.colorSpace = THREE.SRGBColorSpace;
     }
@@ -422,16 +437,16 @@
     const bumpMap = new THREE.CanvasTexture(bumpCanvas);
     bumpMap.wrapS = THREE.RepeatWrapping;
     bumpMap.wrapT = THREE.RepeatWrapping;
-    bumpMap.repeat.set(3.2, 3.2);
+    bumpMap.repeat.set(3.6, 3.6);
 
     const material = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       map,
       bumpMap,
-      bumpScale: 1.7,
+      bumpScale: 2.35,
       vertexColors: true,
-      roughness: 0.78,
-      metalness: 0.04,
+      roughness: 0.52,
+      metalness: 0.06,
       side: THREE.DoubleSide,
     });
 
@@ -467,17 +482,17 @@
     const uvs = new Float32Array(count * 2);
     const colors = new Float32Array(count * 3);
 
-    // Baby T-Rex hatchling palette (from hatchling_ref_side.jpg & hatchling_ref_front.jpg):
-    //   Belly / throat: warm creamy pale-ochre (#f1dcb8)
-    //   Flanks / cheeks / thighs: burnt-orange / amber-rust (#d46f2b)
-    //   Snout / face highlight: warm rust-orange (#de7b35)
-    //   Dorsal back / tiger stripes / brow: rich mottled charcoal-brown (#382317)
-    //   Feet / lower claws: earthy dark umber (#6e4a2f)
-    const bellyR = 0.95, bellyG = 0.86, bellyB = 0.72;
-    const flankR = 0.84, flankG = 0.44, flankB = 0.18;
-    const snoutR = 0.89, snoutG = 0.49, snoutB = 0.22;
-    const darkR = 0.22, darkG = 0.14, darkB = 0.09;
-    const footR = 0.46, footG = 0.30, footB = 0.19;
+    // Papo-style pigmented scaly silicone elastomer palette:
+    //   Ventral belly / lower throat: warm sandy-cream (#dfd2b3)
+    //   Flanks / thighs / tail sides: muted olive-moss taupe (#686b4c)
+    //   Snout / brow / cheekbones: warm bronze-olive (#736b4a)
+    //   Dorsal spine / tiger-stripe bands / ridge: deep olive-charcoal (#22271d)
+    //   Feet / lower toes: dark earthy umber-slate (#3a342a)
+    const bellyR = 0.87, bellyG = 0.82, bellyB = 0.70;
+    const flankR = 0.41, flankG = 0.42, flankB = 0.30;
+    const snoutR = 0.45, snoutG = 0.42, snoutB = 0.29;
+    const darkR = 0.13, darkG = 0.15, darkB = 0.11;
+    const footR = 0.23, footG = 0.20, footB = 0.16;
 
     const uvScale = 1.0 / Math.max(48.0, spanY * 0.28);
 
@@ -608,7 +623,7 @@
     const btn = document.getElementById("toggle-cloth-view-btn");
     if (btn) {
       btn.classList.toggle("active", next);
-      btn.textContent = next ? "🦖 Cloth Skin ✓" : "🦖 Cloth Skin";
+      btn.textContent = next ? "🦎 Silicone Skin ✓" : "🦎 Silicone Skin";
     }
     syncActiveMeshSkin();
     const ctx = window.__STUDIO_THREE__;
@@ -2098,6 +2113,18 @@
       neutral: 0,
       color: "#34d399",
     },
+    {
+      id: "eye_blink",
+      label: "👁️ Eye Blink",
+      model: "Micro Eyelid",
+      torque: "2.2 kg·cm",
+      drives: "Articulated Upper/Lower Eyelids (0% open ↔ 100% closed)",
+      min: 0,
+      max: 100,
+      neutral: 0,
+      unit: "%",
+      color: "#a855f7",
+    },
   ];
 
   const SERVO_BENCH_QUICK_POSES = [
@@ -2131,6 +2158,12 @@
       title: "Apex roar pose (Jaw 38° / 48° Allosaurus, Neck Pitch +14°, Tail Pitch +22°, Hip Splay +10°)",
       values: { jaw: 38, neck_pitch: 14, tail_pitch: 22, hip_splay: 10 },
       allosaurusJaw: 48,
+    },
+    {
+      id: "blink",
+      label: "👁️ Blink",
+      title: "Articulated eyelid blink pose (Eye Blink 100%, Neck Yaw +10°, Jaw 10°)",
+      values: { eye_blink: 100, neck_yaw: 10, jaw: 10 },
     },
   ];
 
@@ -2776,6 +2809,15 @@
     const tailYawDeg = Number(angles.tail_yaw ?? 0);
     const tailPitchDeg = Number(angles.tail_pitch ?? 0);
     const hipSplayDeg = Number(angles.hip_splay ?? 0);
+    const hasBlinkTelem = angles.eye_blink_01 !== undefined && angles.eye_blink_01 !== null;
+    const eyeBlink01 = hasBlinkTelem
+      ? Number(angles.eye_blink_01)
+      : (angles.eye_blink !== undefined && angles.eye_blink !== null && Number(angles.eye_blink) > 0
+          ? Number(angles.eye_blink) / 100.0
+          : null);
+    const shockMm = angles.shock_compression_mm !== undefined && angles.shock_compression_mm !== null
+      ? Number(angles.shock_compression_mm)
+      : null;
 
     // REAL DIFFERENTIAL V-TAIL / ELEVON MIXING FOR BILATERAL 2-AXIS NECK SERVOS:
     // Use exact CAD telemetry l_neck_servo_deg / r_neck_servo_deg when supplied, else analytical mixing.
@@ -2881,6 +2923,12 @@
       if (Math.abs(hipSplayDeg) > 0.05) {
         auxText += ` | Splay: ${hipSplayDeg.toFixed(1)}°`;
       }
+      if (eyeBlink01 !== null && Number.isFinite(eyeBlink01)) {
+        auxText += ` | Blink: ${Math.round(Math.max(0, Math.min(1, eyeBlink01)) * 100)}%`;
+      }
+      if (shockMm !== null && Number.isFinite(shockMm)) {
+        auxText += ` | Shock: ${shockMm.toFixed(1)}mm`;
+      }
       auxEl.textContent = auxText;
     }
   }
@@ -2889,7 +2937,7 @@
     const phase = (((Number(phase01) || 0) % 1) + 1) % 1;
     const rawMode = mode || addonState.walkMode || "walk";
     const activeMode = WALK_MODE_META[rawMode] ? rawMode : "walk";
-    const isRun = activeMode === "run";
+    const isRun = activeMode === "run" || activeMode === "sprint";
     addonState.lastServoPhase = phase;
 
     const DEG2RAD = Math.PI / 180;
@@ -2955,6 +3003,12 @@
     if (hasTelem && telemetry.r_neck_servo_deg !== undefined && telemetry.r_neck_servo_deg !== null) {
       rigAngles.r_neck_servo_deg = Number(telemetry.r_neck_servo_deg);
     }
+    if (hasTelem && telemetry.eye_blink_01 !== undefined && telemetry.eye_blink_01 !== null) {
+      rigAngles.eye_blink_01 = Number(telemetry.eye_blink_01);
+    }
+    if (hasTelem && telemetry.shock_compression_mm !== undefined && telemetry.shock_compression_mm !== null) {
+      rigAngles.shock_compression_mm = Number(telemetry.shock_compression_mm);
+    }
     applyServoRigAngles(rigAngles, Boolean(addonState.walking3D));
 
     return { hipLDeg, hipRDeg, neckYawDeg, neckPitchDeg, jawCycleDeg, tailDeg, heaveMm, pitchDeg, rollDeg };
@@ -2968,8 +3022,12 @@
     }
     const readout = document.getElementById(`ps-sb-val-${servoId}`);
     if (readout) {
-      const prefix = servoId === "jaw" ? "" : (rounded > 0 ? "+" : "");
-      readout.textContent = `${prefix}${rounded}°`;
+      if (servoId === "eye_blink") {
+        readout.textContent = `${rounded}%`;
+      } else {
+        const prefix = servoId === "jaw" ? "" : (rounded > 0 ? "+" : "");
+        readout.textContent = `${prefix}${rounded}°`;
+      }
     }
   }
 
@@ -2991,8 +3049,9 @@
     const ty = Math.round(Number(values.tail_yaw) || 0);
     const tp = Math.round(Number(values.tail_pitch) || 0);
     const hs = Math.round(Number(values.hip_splay) || 0);
+    const eb = Math.max(0, Math.min(1, (Number(values.eye_blink) || 0) / 100.0)).toFixed(2);
     const sc = activeScale.toFixed(3);
-    const cacheKey = `${activeEdition}:${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${tp}:${hs}:${sc}`;
+    const cacheKey = `${activeEdition}:${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${tp}:${hs}:${eb}:${sc}`;
 
     if (cacheKey === bench.lastFetchedKey && !immediate) return;
 
@@ -3018,7 +3077,7 @@
     const controller = new AbortController();
     bench.abortController = controller;
 
-    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&tail_pitch=${tp}&hip_splay=${hs}&scale=${sc}&edition=${activeEdition}`;
+    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&tail_pitch=${tp}&hip_splay=${hs}&eye_blink=${eb}&scale=${sc}&edition=${activeEdition}`;
     const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
     const statusEl = document.getElementById("ps-sb-status");
     if (statusEl) statusEl.textContent = "Updating 3D pose…";
@@ -3026,6 +3085,24 @@
     try {
       const resp = await fetchFn(url, { signal: controller.signal });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const tHdr = resp.headers && typeof resp.headers.get === "function"
+        ? resp.headers.get("X-Trex-Pose-Telemetry")
+        : null;
+      if (tHdr) {
+        try {
+          const parsedTelem = JSON.parse(tHdr);
+          if (parsedTelem && typeof parsedTelem === "object") {
+            const hudAngles = { ...values };
+            if (parsedTelem.eye_blink_01 !== undefined && parsedTelem.eye_blink_01 !== null) {
+              hudAngles.eye_blink_01 = Number(parsedTelem.eye_blink_01);
+            }
+            if (parsedTelem.shock_compression_mm !== undefined && parsedTelem.shock_compression_mm !== null) {
+              hudAngles.shock_compression_mm = Number(parsedTelem.shock_compression_mm);
+            }
+            applyServoRigAngles(hudAngles, false);
+          }
+        } catch (_) {}
+      }
       const buf = await resp.arrayBuffer();
       if (controller.signal.aborted) return;
       const geo = parseBinaryStlToBufferGeo(THREE, buf);
@@ -3169,7 +3246,7 @@
   function resetAllServoBench() {
     const bench = addonState.servoBench;
     stopServoBenchTest(true);
-    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 };
+    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0, eye_blink: 0 };
     getActiveServoBenchDefs().forEach((def) => {
       bench.values[def.id] = def.neutral;
       updateServoBenchRowUI(def.id, def.neutral);
@@ -3207,7 +3284,7 @@
     const isAllosaurus = ed === "allosaurus" || String(ed).startsWith("allosaurus");
     const defs = getActiveServoBenchDefs();
 
-    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 };
+    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0, eye_blink: 0 };
     defs.forEach((def) => {
       bench.values[def.id] = def.neutral;
     });
@@ -3344,7 +3421,9 @@
     if (!listEl) return;
     listEl.innerHTML = defs.map((d) => {
       const initVal = addonState.servoBench.values[d.id] ?? d.neutral;
-      const prefix = d.id === "jaw" ? "" : (initVal > 0 ? "+" : "");
+      const valText = d.unit === "%"
+        ? `${initVal}%`
+        : `${d.id === "jaw" ? "" : (initVal > 0 ? "+" : "")}${initVal}°`;
       return `
         <div class="ps-sb-row" data-servo-id="${d.id}">
           <div class="ps-sb-row-top">
@@ -3354,7 +3433,7 @@
               <span class="ps-sb-model">${d.model} · ${d.torque}</span>
             </div>
             <div class="ps-sb-ctrl">
-              <span class="ps-sb-val" id="ps-sb-val-${d.id}">${prefix}${initVal}°</span>
+              <span class="ps-sb-val" id="ps-sb-val-${d.id}">${valText}</span>
               <button type="button" class="ps-sb-test-btn" id="ps-sb-test-${d.id}" data-servo-id="${d.id}" title="Sweep ${d.label} back-and-forth and watch the 3D dinosaur move in real time">▶ Test</button>
             </div>
           </div>
@@ -3752,7 +3831,7 @@
           </figure>
         </div>
         <div class="ps-cloth-caption">
-          <strong>Live 3D Cloth Skin + Mechanical Rig:</strong> Click <strong>🦖 Cloth Skin</strong> in the top toolbar to drape the procedural baby <em>T. rex</em> reptilian cloth skin directly onto the live-moving 3D dinosaur! Combine with <strong>🔧 Full Build</strong> X-Ray to smoothly cross-fade (15% → 100%) between the finished cloth hatchling and the internal bilateral 2-axis pushrod servos.
+          <strong>Live 3D Silicone Skin + Mechanical Rig:</strong> Click <strong>🦎 Silicone Skin</strong> in the top toolbar to drape the procedural Papo-style pigmented scaly silicone elastomer skin directly onto the live-moving 3D dinosaur! Combine with <strong>🔧 Full Build</strong> X-Ray to smoothly cross-fade (15% → 100%) between the realistic silicone skin and the internal articulated servos, shocks &amp; joint covers.
         </div>
       </div>
     `;
@@ -4522,8 +4601,8 @@
       clothBtn.id = "toggle-cloth-view-btn";
       clothBtn.type = "button";
       clothBtn.className = physBtn.className;
-      clothBtn.textContent = "🦖 Cloth Skin";
-      clothBtn.title = "Toggle live-moving 3D Baby T-Rex Hatchling Cloth/Reptilian Skin right on the 3D dinosaur (moves live with Walk 3D, Run & Servo Test Bench; combines with Full Build X-Ray slider!)";
+      clothBtn.textContent = "🦎 Silicone Skin";
+      clothBtn.title = "Toggle live-moving Papo-style pigmented scaly Silicone Elastomer Skin right on the 3D dinosaur (moves live with Walk 3D, Full-Ext Sprint, Squat, Lie Down, Curl Ball & Servo Test Bench; combines with Full Build X-Ray slider!)";
       clothBtn.addEventListener("click", () => {
         setClothSkinEnabled(!addonState.clothSkinEnabled);
       });
@@ -4565,7 +4644,7 @@
         if (!document.getElementById("walk-mode-select")) {
           const modeSel = document.createElement("select");
           modeSel.id = "walk-mode-select";
-          modeSel.title = "Select live 3D dinosaur animation mode (Walk, Run, Squat, Lie Down, Curl Ball, Omni Demo, Balance)";
+          modeSel.title = "Select live 3D dinosaur animation mode (Walk, Run, Full-Ext Sprint, Squat, Lie Down, Curl Ball, Omni Demo, Balance)";
           Object.keys(WALK_MODE_META).forEach((mKey) => {
             const opt = document.createElement("option");
             opt.value = mKey;

@@ -59,6 +59,10 @@ from omni_articulation_and_postures import (
     POSTURE_MODES,
     compute_omni_posture_state,
 )
+from v9_sprint_eyelids_shocks_and_covers import (
+    compute_full_extension_sprint_kinematics,
+    compute_sprint_leg_kin_tuple,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -734,6 +738,52 @@ def build_variant_posed_parts(
     ph01 = float(p["gait_phase"]) % 1.0
 
     raw = raw_cache if raw_cache is not None else build_variant_raw_parts(v, p)
+    eye_blink_override = p.get("eye_blink_01", None)
+    joint_covers = bool(p.get("joint_covers", True))
+
+    if gait_mode == "sprint":
+        sp_st = compute_full_extension_sprint_kinematics(ph01, "trex_baby", variant=v)
+        hip_z = 132.0 * ls
+        body_bob_z = float(sp_st["body_heave_mm"])
+        body_pitch_deg = float(sp_st["body_pitch_deg"])
+        body_roll_deg = float(sp_st["body_roll_deg"])
+        neck_yaw_deg = float(sp_st["neck_yaw_deg"]) if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+        neck_pitch_deg = float(sp_st["neck_pitch_deg"]) if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+        tail_yaw_deg = float(sp_st["tail_yaw_deg"]) if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
+        tail_pitch_deg = float(sp_st["tail_pitch_deg"]) if p.get("tail_pitch_deg", None) is None else float(p["tail_pitch_deg"])
+        jaw_deg = float(sp_st["jaw_deg"]) if p.get("jaw_deg", None) is None else float(p["jaw_deg"])
+        eye_blink = float(sp_st["eye_blink_01"]) if eye_blink_override is None else float(eye_blink_override)
+
+        R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
+        hip_local = np.array([base.HIP_SHAFT_X_BABY, 0.0, base.HIP_SHAFT_Z_BABY], dtype=np.float64)
+        hip_rot = R_body @ hip_local
+        body_T = np.eye(4)
+        body_T[:3, :3] = R_body
+        body_T[:3, 3] = [base.HIP_SHAFT_X_BABY - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+
+        leg_kin = {
+            "l": compute_sprint_leg_kin_tuple(sp_st, "l"),
+            "r": compute_sprint_leg_kin_tuple(sp_st, "r"),
+        }
+        arm_pitches = {
+            "l": round(8.0 - 9.5 * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
+            "r": round(8.0 + 9.5 * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
+        }
+        posed, meta = base._pose_baby_hatchling_from_state(
+            raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
+            neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode="sprint",
+            neck_pitch_deg=neck_pitch_deg,
+            tail_pitch_deg=tail_pitch_deg,
+            l_hip_splay_deg=float(sp_st["l_hip_splay_deg"]),
+            r_hip_splay_deg=float(sp_st["r_hip_splay_deg"]),
+            eye_blink_01=eye_blink,
+            joint_covers=joint_covers,
+            shock_compression_mm=float(sp_st["shock_compression_mm"]),
+            sprint_pushoff_ext_deg=float(sp_st["sprint_pushoff_ext_deg"]),
+        )
+        meta["telemetry"]["variant"] = v
+        meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
+        return posed, meta
 
     if gait_mode in POSTURE_MODES:
         st = compute_omni_posture_state(gait_mode, ph01, species="trex_baby", variant=v)
@@ -772,6 +822,8 @@ def build_variant_posed_parts(
             l_hip_splay_deg=l_hip_splay_deg,
             r_hip_splay_deg=r_hip_splay_deg,
             omni_posture_state=st,
+            eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+            joint_covers=joint_covers,
         )
         meta["telemetry"]["variant"] = v
         meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
@@ -845,6 +897,8 @@ def build_variant_posed_parts(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
         neck_pitch_deg=neck_pitch_deg,
+        eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+        joint_covers=joint_covers,
     )
     meta["telemetry"]["variant"] = v
     meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
@@ -861,6 +915,8 @@ def build_variant_servo_test(
     tail_yaw_deg: float = 0.0,
     tail_pitch_deg: float = 0.0,
     hip_splay_deg: float = 0.0,
+    eye_blink_01: float = 0.0,
+    joint_covers: bool = True,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -909,6 +965,8 @@ def build_variant_servo_test(
         tail_pitch_deg=t_pitch,
         l_hip_splay_deg=h_splay,
         r_hip_splay_deg=h_splay,
+        eye_blink_01=max(0.0, min(1.0, float(eye_blink_01))),
+        joint_covers=bool(joint_covers),
     )
     meta["telemetry"]["variant"] = v
     meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
@@ -959,10 +1017,15 @@ def build_variant_assembled_at_phase(
     scale: float = 1.0,
     gait_mode: str = "walk",
     raw_cache: Optional[Dict[str, Any]] = None,
+    eye_blink_01: Optional[float] = None,
+    joint_covers: bool = True,
     **kwargs: Any,
 ) -> Dict[str, Any]:
     p = make_default_params(variant_code)
     p.update(kwargs)
+    if eye_blink_01 is not None:
+        p["eye_blink_01"] = max(0.0, min(1.0, float(eye_blink_01)))
+    p["joint_covers"] = bool(joint_covers)
     p["gait_phase"] = float(phase) % 1.0
     p["scale"] = float(scale)
     p["gait_mode"] = str(gait_mode).lower()

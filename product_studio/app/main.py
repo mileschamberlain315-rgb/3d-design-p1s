@@ -2288,6 +2288,7 @@ def _resolve_trex_pose_builder(ed_key: str):
 _VALID_TREX_GAIT_MODES = (
     "walk",
     "run",
+    "sprint",
     "squat",
     "lie_down",
     "curl_ball",
@@ -2302,8 +2303,15 @@ def _normalize_trex_gait_mode(mode: Optional[str]) -> str:
 
 
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v18.2"):
-    """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, 7 omni-posture modes, 18-dino roster)."""
+def get_trex_pose_stl(
+    phase: float = 0.0,
+    scale: float = 1.0,
+    mode: str = "walk",
+    edition: str = "v18.2",
+    eye_blink: float = 0.0,
+    joint_covers: bool = True,
+):
+    """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, 8 omni-posture modes, 18-dino roster)."""
     from fastapi.responses import Response
     import inspect, io, sys
     from pathlib import Path
@@ -2387,7 +2395,9 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
 
     slot = int(round((float(phase) % 1.0) * float(_TREX_POSE_SLOTS))) % _TREX_POSE_SLOTS
     sc = round(max(0.3, min(2.0, float(scale))), 3)
-    cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc}"
+    eb = round(max(0.0, min(1.0, float(eye_blink))), 2)
+    jc = bool(joint_covers)
+    cache_key = f"{ed_key}:{ver_tag}:{gait_mode}:{slot}:{sc}:{eb:.2f}:{int(jc)}"
     if cache_key in _TREX_POSE_CACHE:
         cached_raw, cached_telem = _TREX_POSE_CACHE[cache_key]
         return Response(
@@ -2404,6 +2414,10 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     _kwargs: Dict[str, Any] = {"phase": slot / float(_TREX_POSE_SLOTS), "scale": sc}
     if "gait_mode" in _sig_params or ver_tag in ("utahraptor", "allosaurus", "baby_hatchling", "compact_m1", "micro_m2", "v18.2", "v18.1", "v17.0", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         _kwargs["gait_mode"] = gait_mode
+    if "eye_blink_01" in _sig_params:
+        _kwargs["eye_blink_01"] = eb
+    if "joint_covers" in _sig_params:
+        _kwargs["joint_covers"] = jc
     if raw_parts is not None and "raw_cache" in _sig_params:
         _kwargs["raw_cache"] = raw_parts
     res = _pose_builder(**_kwargs)
@@ -2427,7 +2441,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
 
 @app.get("/api/trex_walk_telemetry")
 def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: int = 36):
-    """Return exact 1:1 CAD gait telemetry for all N frames of any of the 7 omni-posture modes across all 18 dinosaurs."""
+    """Return exact 1:1 CAD gait telemetry for all N frames of any of the 8 omni-posture modes across all 18 dinosaurs."""
     import inspect
 
     gait_mode = _normalize_trex_gait_mode(mode)
@@ -2453,7 +2467,7 @@ def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: 
         ph = k / float(n_frames)
         # Fast-path reuse from _TREX_POSE_CACHE when frame aligns with 36-slot scale=1.0 cache
         if n_frames == _TREX_POSE_SLOTS:
-            pk = f"{ed_key}:{ver_tag}:{gait_mode}:{k}:1.0"
+            pk = f"{ed_key}:{ver_tag}:{gait_mode}:{k}:1.0:0.00:1"
             if pk in _TREX_POSE_CACHE:
                 try:
                     telem_frames.append(json.loads(_TREX_POSE_CACHE[pk][1]))
@@ -2492,6 +2506,8 @@ def get_trex_servo_test_stl(
     tail_yaw: float = 0.0,
     tail_pitch: float = 0.0,
     hip_splay: float = 0.0,
+    eye_blink: float = 0.0,
+    joint_covers: bool = True,
     scale: float = 1.0,
     edition: str = "v18.2",
 ):
@@ -2564,9 +2580,11 @@ def get_trex_servo_test_stl(
     ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
     tp = int(round(max(-28.0, min(38.0, float(tail_pitch)))))
     hs = int(round(max(0.0, min(18.0, float(hip_splay)))))
+    eb = round(max(0.0, min(1.0, float(eye_blink))), 2)
+    jc = bool(joint_covers)
     sc = round(max(0.3, min(2.0, float(scale))), 3)
 
-    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{tp}:{hs}:{sc}"
+    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{tp}:{hs}:{eb:.2f}:{int(jc)}:{sc}"
     if cache_key in _TREX_SERVO_TEST_CACHE:
         cached_raw, cached_telem = _TREX_SERVO_TEST_CACHE[cache_key]
         return Response(
@@ -2594,6 +2612,10 @@ def get_trex_servo_test_stl(
         _servo_kwargs["tail_pitch_deg"] = float(tp)
     if "hip_splay_deg" in _sig_params:
         _servo_kwargs["hip_splay_deg"] = float(hs)
+    if "eye_blink_01" in _sig_params:
+        _servo_kwargs["eye_blink_01"] = eb
+    if "joint_covers" in _sig_params:
+        _servo_kwargs["joint_covers"] = jc
     if "raw_cache" in _sig_params:
         _servo_kwargs["raw_cache"] = raw_parts
     res = _servo_builder(**_servo_kwargs)

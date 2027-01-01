@@ -1,0 +1,185 @@
+{
+  "spec": "SPEC v009",
+  "plates": {
+    "trex_adult": {
+      "stl": "outputs/v9_upgrade_kits/trex_adult_v9_eyelids_shocks_covers.stl",
+      "3mf": "outputs/v9_upgrade_kits/trex_adult_v9_eyelids_shocks_covers.3mf",
+      "parts_count": 17,
+      "extents_mm": [
+        194.74,
+        50.07,
+        53.76
+      ],
+      "z_min_mm": 0.0,
+      "watertight": true,
+      "oh45_pct": 0.05,
+      "stl_kb": 766.1
+    },
+    "trex_baby": {
+      "stl": "outputs/v9_upgrade_kits/trex_baby_v9_eyelids_shocks_covers.stl",
+      "3mf": "outputs/v9_upgrade_kits/trex_baby_v9_eyelids_shocks_covers.3mf",
+      "parts_count": 17,
+      "extents_mm": [
+        184.34,
+        48.11,
+        38.64
+      ],
+      "z_min_mm": 0.0,
+      "watertight": true,
+      "oh45_pct": 0.07,
+      "stl_kb": 768.4
+    },
+    "utahraptor": {
+      "stl": "outputs/v9_upgrade_kits/utahraptor_v9_eyelids_shocks_covers.stl",
+      "3mf": "outputs/v9_upgrade_kits/utahraptor_v9_eyelids_shocks_covers.3mf",
+      "parts_count": 17,
+      "extents_mm": [
+        185.15,
+        44.36,
+        41.44
+      ],
+      "z_min_mm": 0.0,
+      "watertight": true,
+      "oh45_pct": 0.07,
+      "stl_kb": 766.1
+    },
+    "allosaurus": {
+      "stl": "outputs/v9_upgrade_kits/allosaurus_v9_eyelids_shocks_covers.stl",
+      "3mf": "outputs/v9_upgrade_kits/allosaurus_v9_eyelids_shocks_covers.3mf",
+      "parts_count": 17,
+      "extents_mm": [
+        184.2,
+        44.46,
+        38.08
+      ],
+      "z_min_mm": 0.0,
+      "watertight": true,
+      "oh45_pct": 0.08,
+      "stl_kb": 768.8
+    }
+  },
+  "fleet_verification": {
+    "trex_adult (core)": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 38.0,
+      "sprint_body_pitch_deg": 4.4,
+      "sprint_shock_comp_mm": 2.4,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "trex_baby (core)": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 36.0,
+      "sprint_body_pitch_deg": 4.2,
+      "sprint_shock_comp_mm": 1.85,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "utahraptor (core)": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 41.5,
+      "sprint_body_pitch_deg": 4.9,
+      "sprint_shock_comp_mm": 2.2,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "allosaurus (core)": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 40.5,
+      "sprint_body_pitch_deg": 4.6,
+      "sprint_shock_comp_mm": 2.1,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "trex_varA": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 38.0,
+      "sprint_body_pitch_deg": 4.4,
+      "sprint_shock_comp_mm": 2.4,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "baby_varB": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 37.0,
+      "sprint_body_pitch_deg": 4.4,
+      "sprint_shock_comp_mm": 1.85,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "utahraptor_varC": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 43.5,
+      "sprint_body_pitch_deg": 5.2,
+      "sprint_shock_comp_mm": 2.2,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    },
+    "allosaurus_varA": {
+      "sprint_z_min_mm": 0.0,
+      "sprint_pushoff_ext_deg": 40.5,
+      "sprint_body_pitch_deg": 4.6,
+      "sprint_shock_comp_mm": 2.1,
+      "sprint_eye_col_mm3": 0.0,
+      "sprint_cov_self_col_mm3": 0.0,
+      "sprint_cov_body_col_mm3": 0.0,
+      "servo_z_min_mm": 0.0,
+      "servo_eye_blink_01": 0.85,
+      "servo_eye_col_mm3": 0.0,
+      "servo_cov_self_col_mm3": 0.0,
+      "servo_cov_body_col_mm3": 0.0,
+      "nocov_verified": true
+    }
+  },
+  "showcase_png": "outputs/v9_upgrade_kits/v9_sprint_eyelids_covers_showcase.png",
+  "all_passed": true
+}

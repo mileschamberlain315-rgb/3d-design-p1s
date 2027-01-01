@@ -920,3 +920,34 @@ def test_omni_posture_modes_and_servo_tail_pitch_hip_splay(client: TestClient):
     assert r_sel.status_code == 200
     assert r_sel.json()["active_tab_id"] == "p1s-trex-walking-mech"
 
+
+def test_spec_v009_sprint_and_eye_blink_endpoints(client: TestClient):
+    """
+    Verify SPEC v009 endpoints:
+    - GET /api/trex_pose_stl?mode=sprint&edition=allosaurus returns 200 OK, valid STL,
+      posture_mode == 'sprint', and sprint_pushoff_ext_deg > 0.
+    - GET /api/trex_servo_test_stl?eye_blink=0.85&edition=v18.2 returns 200 OK + valid STL.
+    """
+    sprint_url = "/api/trex_pose_stl?phase=0.25&mode=sprint&edition=allosaurus"
+    resp = _timed(f"GET {sprint_url}", client.get, sprint_url)
+    assert resp.status_code == 200, resp.text
+    assert len(resp.content) > 84, f"Expected binary STL (>84 bytes), got {len(resp.content)}"
+    t_hdr = resp.headers.get("X-Trex-Pose-Telemetry")
+    assert t_hdr, "Expected X-Trex-Pose-Telemetry header on sprint pose"
+    telem = json.loads(t_hdr)
+    assert telem.get("posture_mode") == "sprint", f"Expected posture_mode='sprint', got {telem.get('posture_mode')!r}"
+    assert float(telem.get("sprint_pushoff_ext_deg", 0.0)) > 0.0, (
+        f"Expected sprint_pushoff_ext_deg > 0, got {telem.get('sprint_pushoff_ext_deg')!r}"
+    )
+    mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+    assert len(mesh.faces) > 0, "Sprint STL has 0 faces"
+
+    blink_url = "/api/trex_servo_test_stl?eye_blink=0.85&edition=v18.2"
+    b_resp = _timed(f"GET {blink_url}", client.get, blink_url)
+    assert b_resp.status_code == 200, b_resp.text
+    assert len(b_resp.content) > 84, f"Expected binary STL (>84 bytes), got {len(b_resp.content)}"
+    assert b_resp.headers.get("X-Trex-Pose-Telemetry"), "Expected X-Trex-Pose-Telemetry header on eye_blink servo test"
+    b_mesh = trimesh.load(io.BytesIO(b_resp.content), file_type="stl")
+    assert len(b_mesh.faces) > 0, "Eye blink servo test STL has 0 faces"
+
+

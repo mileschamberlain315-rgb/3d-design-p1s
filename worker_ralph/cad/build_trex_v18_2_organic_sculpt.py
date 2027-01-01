@@ -208,6 +208,12 @@ from omni_articulation_and_postures import (
     compute_omni_leg_kinematics,
     compute_omni_posture_state,
 )
+from v9_sprint_eyelids_shocks_and_covers import (
+    attach_v9_eyelids_and_covers,
+    augment_v9_telemetry,
+    compute_full_extension_sprint_kinematics,
+    compute_sprint_leg_kin_tuple,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -1560,6 +1566,10 @@ def _pose_v18_2_from_state(
     l_hip_splay_deg: float = 0.0,
     r_hip_splay_deg: float = 0.0,
     omni_state: Optional[Dict[str, Any]] = None,
+    eye_blink_01: float = 0.0,
+    joint_covers: bool = True,
+    shock_compression_mm: float = 0.0,
+    sprint_pushoff_ext_deg: float = 0.0,
 ) -> Tuple[Dict[str, trimesh.Trimesh], Dict[str, Any]]:
     ls = float(p["leg_scale"])
     neck_n = len(raw["neck_segs"])
@@ -1737,6 +1747,7 @@ def _pose_v18_2_from_state(
     linkage_closure_errors_mm: List[float] = []
     foot_x_world: Dict[str, float] = {}
     splay_map = {"l": float(l_hip_splay_deg), "r": float(r_hip_splay_deg)}
+    v9_leg_xforms: Dict[str, Dict[str, Any]] = {}
 
     for suffix, side in [("l", 1.0), ("r", -1.0)]:
         hip_ang, knee_rel_ang, meta_ang, f_pitch, t_curl, is_stance, swing_w = leg_kin[suffix]
@@ -1782,9 +1793,18 @@ def _pose_v18_2_from_state(
         leg_parts: Dict[str, trimesh.Trimesh] = {}
 
         T_femur = body_T @ _T_xz_rot(Hx, Hz, hip_ang)
+        T_tibia = body_T @ _T_xz_rot(Kx, Kz, tibia_ang)
+        v9_leg_xforms[suffix] = {
+            "T_femur": T_femur,
+            "T_tibia": T_tibia,
+            "femur_vec": (FEMUR_VEC[0] * ls, FEMUR_VEC[1] * ls),
+            "tibia_vec": (TIBIA_VEC[0] * ls, TIBIA_VEC[1] * ls),
+            "y_femur": 0.5 * (Y_FEMUR_IN + Y_FEMUR_OUT_V8_2),
+            "y_tibia": 0.5 * (Y_TIBIA_IN + Y_TIBIA_OUT),
+        }
         leg_parts[f"thigh_{suffix}"] = xf(raw[f"thigh_{suffix}"], T_femur)
         leg_parts[f"hip_bearing_cap_{suffix}"] = xf(raw[f"hip_bearing_cap_{suffix}"], T_femur)
-        leg_parts[f"shin_{suffix}"] = xf(raw[f"shin_{suffix}"], body_T @ _T_xz_rot(Kx, Kz, tibia_ang))
+        leg_parts[f"shin_{suffix}"] = xf(raw[f"shin_{suffix}"], T_tibia)
         leg_parts[f"metatarsus_{suffix}"] = xf(raw[f"metatarsus_{suffix}"], body_T @ _T_xz_rot(Ax, Az, meta_ang))
 
         leg_parts[f"hip_crank_{suffix}"] = xf(raw[f"hip_crank_{suffix}"], body_T @ _T_xz_rot(Hx, Hz, theta_para))
@@ -1840,6 +1860,34 @@ def _pose_v18_2_from_state(
 
         posed.update(leg_parts)
 
+    # SPEC v009: Articulated blinking eyelids + zero-restriction snap-on joint covers & RC oil-shock dampers
+    v9_parts = attach_v9_eyelids_and_covers(
+        "trex_adult",
+        T_skull,
+        eye_blink_01=eye_blink_01,
+        joint_covers=joint_covers,
+        shock_compression_mm=shock_compression_mm,
+        leg_transforms=v9_leg_xforms if joint_covers else None,
+    )
+    for suffix, side in (("l", 1.0), ("r", -1.0)):
+        if joint_covers and abs(splay_map[suffix]) > 1e-6:
+            v9_lkeys = [k for k in (
+                f"v9_hip_thigh_cover_{suffix}",
+                f"v9_knee_ankle_cover_{suffix}",
+                f"v9_shock_body_{suffix}",
+                f"v9_shock_piston_{suffix}",
+            ) if k in v9_parts]
+            if v9_lkeys:
+                splayed_v9 = apply_omni_leg_splay_transform(
+                    {k: v9_parts[k] for k in v9_lkeys},
+                    body_T=body_T,
+                    side=side,
+                    splay_deg=splay_map[suffix],
+                    species="trex_adult",
+                )
+                v9_parts.update(splayed_v9)
+    posed.update(v9_parts)
+
     foot_z_min = {
         s: min(float(posed[f"foot_hub_{s}"].bounds[0][2]), float(posed[f"toe_rack_{s}"].bounds[0][2]))
         for s in ("l", "r")
@@ -1883,6 +1931,13 @@ def _pose_v18_2_from_state(
         l_hip_splay_deg=l_hip_splay_deg,
         r_hip_splay_deg=r_hip_splay_deg,
         posture_mode=str(gait_mode),
+    )
+    telemetry = augment_v9_telemetry(
+        telemetry,
+        eye_blink_01=eye_blink_01,
+        shock_compression_mm=shock_compression_mm,
+        sprint_pushoff_ext_deg=sprint_pushoff_ext_deg,
+        joint_covers_active=joint_covers,
     )
 
     meta = {
@@ -1939,6 +1994,49 @@ def pose_trex_v18_2(
     ph01 = float(p["gait_phase"]) % 1.0
 
     raw = raw_cache if raw_cache is not None else _build_v18_2_raw_parts(p)
+    eye_blink_override = p.get("eye_blink_01", None)
+    joint_covers = bool(p.get("joint_covers", True))
+
+    if gait_mode == "sprint":
+        sp_st = compute_full_extension_sprint_kinematics(ph01, "trex_adult", variant="A")
+        hip_z = 179.0 * ls
+        body_bob_z = float(sp_st["body_heave_mm"]) * ls
+        body_pitch_deg = float(sp_st["body_pitch_deg"])
+        body_roll_deg = float(sp_st["body_roll_deg"])
+        neck_yaw_deg = float(sp_st["neck_yaw_deg"]) if p.get("neck_yaw_deg") is None else float(p["neck_yaw_deg"])
+        neck_pitch_deg = float(sp_st["neck_pitch_deg"]) if p.get("neck_pitch_deg") is None else float(p["neck_pitch_deg"])
+        tail_yaw_deg = float(sp_st["tail_yaw_deg"]) if p.get("tail_yaw_deg") is None else float(p["tail_yaw_deg"])
+        tail_pitch_deg = float(sp_st["tail_pitch_deg"]) if p.get("tail_pitch_deg") is None else float(p["tail_pitch_deg"])
+        jaw_deg = float(sp_st["jaw_deg"])
+        eye_blink = float(sp_st["eye_blink_01"]) if eye_blink_override is None else float(eye_blink_override)
+
+        R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
+        hip_local = np.array([HIP_SHAFT_X, 0.0, HIP_SHAFT_Z], dtype=np.float64)
+        hip_rot = R_body @ hip_local
+        body_T = np.eye(4)
+        body_T[:3, :3] = R_body
+        body_T[:3, 3] = [HIP_SHAFT_X - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+
+        leg_kin = {
+            "l": compute_sprint_leg_kin_tuple(sp_st, "l"),
+            "r": compute_sprint_leg_kin_tuple(sp_st, "r"),
+        }
+        arm_pitches = {
+            "l": round(8.0 - 11.0 * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
+            "r": round(8.0 + 11.0 * math.cos(2.0 * math.pi * (ph01 + 0.08)), 2),
+        }
+        return _pose_v18_2_from_state(
+            raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
+            neck_yaw_deg, neck_pitch_deg, jaw_deg, tail_yaw_deg,
+            leg_kin, arm_pitches, gait_mode="sprint", ph01=ph01,
+            tail_pitch_deg=tail_pitch_deg,
+            l_hip_splay_deg=float(sp_st["l_hip_splay_deg"]),
+            r_hip_splay_deg=float(sp_st["r_hip_splay_deg"]),
+            eye_blink_01=eye_blink,
+            joint_covers=joint_covers,
+            shock_compression_mm=float(sp_st["shock_compression_mm"]),
+            sprint_pushoff_ext_deg=float(sp_st["sprint_pushoff_ext_deg"]),
+        )
 
     if gait_mode in POSTURE_MODES:
         omni_state = compute_omni_posture_state(gait_mode, ph01, species="trex_adult", variant="A")
@@ -1978,6 +2076,8 @@ def pose_trex_v18_2(
             leg_kin, arm_pitches, gait_mode=gait_mode, ph01=ph01,
             tail_pitch_deg=tail_pitch_deg, l_hip_splay_deg=l_splay, r_hip_splay_deg=r_splay,
             omni_state=omni_state,
+            eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+            joint_covers=joint_covers,
         )
 
     if is_run:
@@ -2038,6 +2138,8 @@ def pose_trex_v18_2(
         raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
         neck_yaw_deg, neck_pitch_deg, jaw_deg, tail_yaw_deg,
         leg_kin, arm_pitches, gait_mode=gait_mode, ph01=ph01,
+        eye_blink_01=0.0 if eye_blink_override is None else float(eye_blink_override),
+        joint_covers=joint_covers,
     )
 
 
@@ -2056,8 +2158,11 @@ def build_trex_v18_2_servo_test(
     tail_yaw_deg: float = 0.0,
     tail_pitch_deg: float = 0.0,
     hip_splay_deg: float = 0.0,
+    eye_blink_01: float = 0.0,
+    joint_covers: bool = True,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
+    **_extra: Any,
 ) -> Dict[str, Any]:
     l_hip = max(-35.0, min(35.0, float(l_hip_deg)))
     r_hip = max(-35.0, min(35.0, float(r_hip_deg)))
@@ -2101,6 +2206,8 @@ def build_trex_v18_2_servo_test(
         n_yaw, n_pitch, j_deg, t_yaw,
         leg_kin, arm_pitches, gait_mode="bench_test", ph01=0.0,
         tail_pitch_deg=t_pitch, l_hip_splay_deg=h_splay, r_hip_splay_deg=h_splay,
+        eye_blink_01=max(0.0, min(1.0, float(eye_blink_01))),
+        joint_covers=bool(joint_covers),
     )
 
     full = trimesh.util.concatenate(list(posed.values()))
@@ -2142,10 +2249,15 @@ def build_trex_v18_2_assembled_at_phase(
     scale: float = 1.0,
     gait_mode: str = "walk",
     raw_cache: Optional[Dict[str, Any]] = None,
+    eye_blink_01: Optional[float] = None,
+    joint_covers: bool = True,
     **kwargs: Any,
 ) -> Dict[str, Any]:
     p = dict(DEFAULT_V18_2_PARAMS)
     p.update(kwargs)
+    if eye_blink_01 is not None:
+        p["eye_blink_01"] = max(0.0, min(1.0, float(eye_blink_01)))
+    p["joint_covers"] = bool(joint_covers)
     p["gait_phase"] = float(phase) % 1.0
     p["scale"] = float(scale)
     p["gait_mode"] = str(gait_mode).lower()
