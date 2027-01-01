@@ -51,7 +51,7 @@ def parse_feedback_and_update_params(
         if params.get("generator_mode") != "trex_walking_mech":
             params["generator_mode"] = "trex_walking_mech"
             params["product_plate"] = "assembled"
-            changes.append("Switched active 3D Product to **Adult Apex T-Rex v18.1** (Clean Organic Spine, Assembled)")
+            changes.append("Switched active 3D Product to **Adult Apex T-Rex v18.2** (Organic Sculpt Spine, Assembled)")
     elif any(k in msg_lower for k in ["engine hoist", "shop crane", "hoist"]):
         params["generator_mode"] = "rc_engine_hoist"
         params["product_plate"] = "assembled"

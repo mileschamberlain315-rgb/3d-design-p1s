@@ -46,7 +46,7 @@
     if (mode === "trex_baby_hatchling") return "baby_hatchling";
     if (mode === "trex_compact_m1") return "compact_m1";
     if (mode === "trex_micro_m2") return "micro_m2";
-    return "v18.1";
+    return "v18.2";
   }
 
   const WALK_FRAME_COUNT = 36;
@@ -1416,7 +1416,7 @@
   }
 
   const SERVO_BENCH_DEFS_BY_EDITION = {
-    "v18.1": [
+    "v18.2": [
       {
         id: "l_hip",
         label: "L-Hip",
@@ -1884,11 +1884,11 @@
   };
 
   const EDITION_META = {
-    "v18.1": {
-      badge: "v18.1 (Clean Organic Internal Spine)",
+    "v18.2": {
+      badge: "v18.2 (Organic Sculpt Spine)",
       servoCount: 6,
       howItWorks:
-        "<strong>How It Works (Adult Apex v18.1 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>Concealed Internal MG996R Neck Yaw (+66mm) &amp; Pitch (+15mm)</strong> driving a <strong>Hinge-Free 6-Seg Organic Internal Spine</strong> via bell-mouthed 04b fairleads · MG90S Jaw Pushrod · MG996R 11-Seg Whip-Wave Tail · Gate 5B COM +10.26 mm",
+        "<strong>How It Works (Adult Apex v18.2 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>Concealed Internal MG996R Neck Yaw (+66mm) &amp; Pitch (+15mm)</strong> driving a <strong>Hinge-Free 6-Seg Organic Internal Spine</strong> via bell-mouthed 04b fairleads · Refined 3-Toed Talons · MG90S Jaw Pushrod · MG996R 11-Seg Flared-Collar Whip-Wave Tail · Gate 5B COM +9.45 mm",
     },
     "v17.0": {
       badge: "v17.0 (Reworked Neck & Skull)",
@@ -1930,7 +1930,7 @@
 
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
-    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.1"];
+    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.2"];
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
@@ -2055,7 +2055,7 @@
     const activeEdition = getTrexEdition(addonState.lastBuild);
     const buildParams = (addonState.lastBuild && addonState.lastBuild.parameters) || {};
     const isCleanInternalSpine =
-      activeEdition === "v18.1" || buildParams.neck_style === "clean_internal_spine";
+      activeEdition === "v18.2" || activeEdition === "v18.1" || buildParams.neck_style === "clean_internal_spine";
     addonState.servoRig.neckStyle = isCleanInternalSpine ? "clean_internal_spine" : "bilateral_pushrods";
     const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0);
     const hwScale = Number(
@@ -3048,7 +3048,7 @@
   function renderServoBenchForEdition(legendCard) {
     if (!legendCard) return;
     const ed = getTrexEdition(addonState.lastBuild);
-    const meta = EDITION_META[ed] || EDITION_META["v18.1"];
+    const meta = EDITION_META[ed] || EDITION_META["v18.2"];
     const defs = getActiveServoBenchDefs();
 
     const hdrBadge = legendCard.querySelector("#ps-fb-edition-title");
@@ -3134,7 +3134,7 @@
 
       legendCard.innerHTML = `
         <div class="ps-fb-legend-hdr">
-          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v18.1</span>
+          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v18.2</span>
           <div class="ps-fb-hdr-actions">
             <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive Servo Test Bench drawer">🎛️ Bench</button>
             <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep active 3D servo horns">▶ Demo</button>
@@ -4051,13 +4051,14 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v18_1_preview.png";
-      bpImg.alt = "Adult Apex T-Rex v18.1 (Clean Organic Internal Spine) Preview";
-      if (bpName) bpName.textContent = "trex_v18_1_preview.png";
-      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v18.1 (Clean Organic Internal Spine · 889.68 g PLA + 430.4 g RC · 15/15 Plates · 53/53 OPEN · Gate 5B COM +10.26 mm · UNTESTED)";
+      bpImg.src = "/uploads/trex_v18_2_preview.png";
+      bpImg.alt = "Adult Apex T-Rex v18.2 (Organic Sculpt Spine) Preview";
+      if (bpName) bpName.textContent = "trex_v18_2_preview.png";
+      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v18.2 (Organic Sculpt Spine · 935.93 g PLA + 430.4 g RC · 15/15 Plates · 53/53 OPEN · Gate 5B COM +9.45 mm · UNTESTED)";
       if (imgSelect) {
         const opts = Array.from(imgSelect.options);
         const match =
+          opts.find((o) => o.value.includes("trex_v18_2_preview")) ||
           opts.find((o) => o.value.includes("trex_v18_1_preview")) ||
           opts.find((o) => o.value.includes("trex_v17_0_preview")) ||
           opts.find((o) => o.value.includes("trex_v16_1_preview"));
