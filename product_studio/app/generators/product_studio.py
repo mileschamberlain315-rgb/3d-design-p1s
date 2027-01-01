@@ -3,11 +3,11 @@ Universal Parametric 3D Product Studio Generator (`app/generators/product_studio
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
   - `trex_walking_mech`  : Adult Apex T-Rex v18.2 (Organic Sculpt Spine · Flared Tail Collars · 935.93 g PLA + 430.4 g RC · 15/15 100% DFM · 53/53 OPEN Bores · Gate 5B COM +9.45 mm · UNTESTED)
-  - `utahraptor_v1_0`    : #010 Utahraptor v1.0 (Sickle Claw 10.67 mm · 6 Servos · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)
-  - `allosaurus_v1_0`    : #011 Allosaurus v1.0 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)
-  - `trex_baby_hatchling`: #009C Baby Hatchling T-Rex (~420mm Cute Edition · 4-Hinge Bilateral Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)
-  - `trex_compact_m1`    : T-Rex Compact M1.1 (~65% Scale · 2-Axis Bilateral Neck · 2× MG92B + 4× MG90S · 316.67 g Polymer + 131.4 g RC · 9 Plates · UNTESTED)
-  - `trex_micro_m2`      : T-Rex Desktop Micro M2.1 (~48% Scale · 2-Axis Bilateral Neck · 2× MG90S + 3× ES9051 4.3g · 199.40 g Polymer + 70.7 g RC · 8 Plates · UNTESTED)
+  - `utahraptor_v1_0`    : #010 Utahraptor v2.0 (Organic Sculpt · Sickle Claw 10.67 mm · 0.000000 mm³ 0..40° Jaw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 543×116×188 mm · UNTESTED)
+  - `allosaurus_v1_0`    : #011 Allosaurus v2.0 (Organic Sculpt · Lacrimal Brow Horns · 0.000000 mm³ 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 513×116×190 mm · UNTESTED)
+  - `trex_baby_hatchling`: #009C Baby Hatchling T-Rex v2.0 (Organic Sculpt · 4-Hinge Neck · Flared Tail Collars · 358.29 g PLA + 131.4 g RC · 9/9 Plates · 419×118×194 mm · UNTESTED)
+  - `trex_compact_m1`    : T-Rex Compact M1.1 v2.0 (Organic Sculpt · ~65% · 0.000000 mm³ 0..38° Jaw · 337.83 g PLA + 131.4 g RC · 9/9 Plates · UNTESTED)
+  - `trex_micro_m2`      : T-Rex Desktop Micro M2.1 v2.0 (Organic Sculpt · ~48% · 0.000000 mm³ 0..38° Jaw · 212.19 g PLA + 70.7 g RC · 8/8 Plates · UNTESTED)
   - `rc_engine_hoist`    : #007 v1.1 1/10 RC Scale Articulated Engine Hoist / Workshop Crane (Assembled + 3 Plates)
   - `dx8_stand`          : #001 v1.3.1 Spektrum DX8 Balanced Desktop Stand (Body / Rails / Coupon)
   - `techdeck_obstacles` : #003 v1.2 Modular Tech Deck Obstacles (Kicker / Manual Box / Keys / Coupon)
@@ -72,7 +72,7 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "trex_v18_2_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
     ],
     "utahraptor_v1_0": [
-        {"id": "assembled", "label": "Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 6 Servos · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)"},
+        {"id": "assembled", "label": "Utahraptor v2.0 #010 (Organic Sculpt · Raised 10.67 mm Sickle Claw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED)"},
         {"id": "utahraptor_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Utahraptor varA/B/C Fit Coupon (100% DFM)"},
         {"id": "utahraptor_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Sleek Dromaeosaur Skull & Serrated Jaw w/ MG90S Bay (100% DFM)"},
         {"id": "utahraptor_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Utahraptor Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
@@ -84,7 +84,7 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "utahraptor_v1_0_08_tail_segments.stl", "label": "Plate 08 — 10x Stiffened Counterbalance Raptor Tail Segments (100% DFM)"},
     ],
     "allosaurus_v1_0": [
-        {"id": "assembled", "label": "Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)"},
+        {"id": "assembled", "label": "Allosaurus v2.0 #011 (Organic Sculpt · Brow Horns · 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED)"},
         {"id": "allosaurus_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Allosaurus varA/B/C Fit Coupon (100% DFM)"},
         {"id": "allosaurus_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Narrow Lacrimal Brow-Horned Skull & 48° Hatchet-Bite Jaw w/ MG90S Bay (100% DFM)"},
         {"id": "allosaurus_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Allosaurus Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
@@ -96,7 +96,7 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "allosaurus_v1_0_08_tail_segments.stl", "label": "Plate 08 — 10x Deep Counterbalance Allosaurus Tail Segments (100% DFM)"},
     ],
     "trex_baby_hatchling": [
-        {"id": "assembled", "label": "Baby Hatchling T-Rex #009C (~420mm Cute Edition · 4-Hinge Neck · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)"},
+        {"id": "assembled", "label": "Baby Hatchling T-Rex v2.0 #009C (Organic Sculpt · 92.5/100 · 358.29 g PLA + 131.4 g RC · 9/9 Plates · 39/39 OPEN · UNTESTED)"},
         {"id": "trex_baby_hatchling_00_coupon_varABC.stl", "label": "Plate 00 — Baby Hatchling varA/B/C Fit Coupon (100% DFM)"},
         {"id": "trex_baby_hatchling_01_skull_and_jaw.stl", "label": "Plate 01 — Oversized Cute Baby Skull & Smiling Jaw w/ MG90S Bay (100% DFM)"},
         {"id": "trex_baby_hatchling_02_chassis_and_belly.stl", "label": "Plate 02 — Plump Baby Chassis Core (4-Hinge Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
@@ -108,7 +108,7 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "trex_baby_hatchling_08_tail_segments.stl", "label": "Plate 08 — 8x Shorter Perky Tapering Baby Tail Segments (100% DFM)"},
     ],
     "trex_compact_m1": [
-        {"id": "assembled", "label": "T-Rex Compact M1.1 (~65% · 2-Axis Bilateral Neck · 2× MG92B + 4× MG90S · 316.67 g Print + 131.4 g RC · 9 Plates · UNTESTED)"},
+        {"id": "assembled", "label": "T-Rex Compact M1.1 v2.0 #009A (Organic Sculpt · 92.5/100 · 337.83 g PLA + 131.4 g RC · 9/9 Plates · 33/33 OPEN · UNTESTED)"},
         {"id": "trex_compact_m1_00_coupon_varABC.stl", "label": "Plate 00 — Compact M1.1 varA/B/C Fit Coupon (100% DFM)"},
         {"id": "trex_compact_m1_01_skull_and_jaw.stl", "label": "Plate 01 — Compact Skull Upper & Jaw Lower w/ MG90S Bay (100% DFM)"},
         {"id": "trex_compact_m1_02_chassis_and_belly.stl", "label": "Plate 02 — Compact Chassis Core (Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly Tray (100% DFM)"},
@@ -120,7 +120,7 @@ PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
         {"id": "trex_compact_m1_08_tail_segments.stl", "label": "Plate 08 — 9x Compact Muscular Tail Segments (100% DFM)"},
     ],
     "trex_micro_m2": [
-        {"id": "assembled", "label": "T-Rex Desktop Micro M2.1 (~48% · 2-Axis Bilateral Neck · 2× MG90S + 3× ES9051 4.3g · 199.40 g Print + 70.7 g RC · 8 Plates · UNTESTED)"},
+        {"id": "assembled", "label": "T-Rex Desktop Micro M2.1 v2.0 #009B (Organic Sculpt · 92.0/100 · 212.19 g PLA + 70.7 g RC · 8/8 Plates · 29/29 OPEN · UNTESTED)"},
         {"id": "trex_micro_m2_00_coupon_varABC.stl", "label": "Plate 00 — Micro M2.1 varA/B/C Fit Coupon (100% DFM)"},
         {"id": "trex_micro_m2_01_head_and_neck.stl", "label": "Plate 01 — Micro Skull, Jaw (ES9051) & 3x Neck Pack w/ 2-Axis Gimbal & Pushrods (100% DFM)"},
         {"id": "trex_micro_m2_02_chassis_and_belly.stl", "label": "Plate 02 — Micro Chassis Core (2× MG90S Hips + Bilateral L/R ES9051 Neck) & 2S 300mAh Belly (100% DFM)"},
@@ -2575,11 +2575,11 @@ def generate_product_model(
                 {"joint": "Raptor Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 16.0, "lever_arm_mm": 24.0 * scale},
                 {"joint": "Stiffened Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 65.0, "lever_arm_mm": 30.0 * scale},
             ]
-        title = f"Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 6 Servos · UNTESTED) — {'Full Rig (9/9 Plates, 296.29 g PLA + 131.4 g RC, 547×116×187 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        title = f"Utahraptor v2.0 #010 (Organic Sculpt · Sickle Claw · UNTESTED) — {'Full Rig (9/9 Plates, 319.25 g PLA + 131.4 g RC, 543×116×188 mm, 35/35 OPEN, 0.000000 mm³ 0..40° Jaw)' if is_assembled else plate_id}"
         features = [
-            "#010 Utahraptor v1.0 (547×116×187 mm) w/ Iconic Raised 10.67 mm Digit-II Sickle Claw, Agile 5-Seg S-Neck & Long 3-Clawed Forearms",
-            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Jaw + 1× MG90S Counterbalance Tail",
-            "296.29 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+            "#010 Utahraptor v2.0 Organic Sculpt (543×116×188 mm) w/ Flared Tail Collars, Shrouded Legs, Jaw Cheek-Flaps & Raised 10.67 mm Sickle Claw",
+            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Jaw (0.000000 mm³ 0..40°) + 1× MG90S Tail",
+            "319.25 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
         ]
         p.update(t_params)
 
@@ -2667,11 +2667,11 @@ def generate_product_model(
                 {"joint": "48° Hatchet-Bite Jaw (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 18.0, "lever_arm_mm": 25.0 * scale},
                 {"joint": "Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 70.0, "lever_arm_mm": 29.0 * scale},
             ]
-        title = f"Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · UNTESTED) — {'Full Rig (9/9 Plates, 315.75 g PLA + 131.4 g RC, 517×116×186 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        title = f"Allosaurus v2.0 #011 (Organic Sculpt · Brow Horns · 0..48° Jaw · UNTESTED) — {'Full Rig (9/9 Plates, 342.54 g PLA + 131.4 g RC, 513×116×190 mm, 35/35 OPEN, 0.000000 mm³ 0..48° Jaw)' if is_assembled else plate_id}"
         features = [
-            "#011 Allosaurus v1.0 (517×116×186 mm) w/ Lacrimal Brow Horns, 48° Wide Hatchet-Bite Jaw & Powerful 3-Clawed Forearms",
-            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S 48° Jaw + 1× MG90S Tail Counter-Sway",
-            "315.75 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+            "#011 Allosaurus v2.0 Organic Sculpt (513×116×190 mm) w/ Lacrimal Brow Horns, Flared Tail Collars, Shrouded Legs & Jaw Cheek-Flaps",
+            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S 48° Jaw (0.000000 mm³) + 1× MG90S Tail",
+            "342.54 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
         ]
         p.update(t_params)
 
@@ -2759,11 +2759,11 @@ def generate_product_model(
                 {"joint": "Baby Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 18.0, "lever_arm_mm": 24.0 * scale},
                 {"joint": "Perky Tail Wag (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 55.0, "lever_arm_mm": 26.0 * scale},
             ]
-        title = f"Baby Hatchling T-Rex #009C (~420mm Cute Edition · 4-Hinge Neck · UNTESTED) — {'Full Rig (9/9 Plates, 338.36 g PLA + 131.4 g RC, 421×118×192 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        title = f"Baby Hatchling T-Rex v2.0 #009C (Organic Sculpt · 92.5/100 · UNTESTED) — {'Full Rig (9/9 Plates, 358.29 g PLA + 131.4 g RC, 419×118×194 mm, 39/39 OPEN)' if is_assembled else plate_id}"
         features = [
-            "#009C Exaggerated Cute Baby Hatchling (421×118×192 mm) w/ Oversized Expressive Head, Plump Torso, Chunky Legs & 4-Hinge Bilateral Neck",
-            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Baby Jaw + 1× MG90S Perky Tail Wag",
-            "338.36 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+            "#009C Baby Hatchling v2.0 Organic Sculpt (419×118×194 mm) w/ Flared Tail Collars (+8.65..+9.99 mm), Shrouded Legs & Jaw Cheek-Flaps",
+            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 2× MG90S 4-Hinge Bilateral Neck + 1× MG90S Jaw + 1× MG90S Perky Tail Wag",
+            "358.29 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
         ]
         p.update(t_params)
 
@@ -2851,11 +2851,11 @@ def generate_product_model(
                 {"joint": "Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 15.0, "lever_arm_mm": 21.0 * scale},
                 {"joint": "Tail Counter-Sway (MG90S @ TAIL_YAW_X=-52.0 mm)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 65.0, "lever_arm_mm": 29.0 * scale},
             ]
-        title = f"T-Rex Compact M1.1 (~65% · 2-Axis Neck · UNTESTED) — {'Full Rig (9 Plates, 316.67 g Polymer + 131.4 g RC, 6 Active Servos)' if is_assembled else plate_id}"
+        title = f"T-Rex Compact M1.1 v2.0 #009A (Organic Sculpt · 92.5/100 · UNTESTED) — {'Full Rig (9/9 Plates, 337.83 g PLA + 131.4 g RC, 33/33 OPEN, 0.000000 mm³ 0..38° Jaw)' if is_assembled else plate_id}"
         features = [
-            "Compact M1.1 ~65% Scale Working Edition w/ Bilateral 2-Axis Differential Gimbal Neck · 9 Plates @ 100.0% P1S DFM",
-            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 4× MG90S (Bilateral L/R Neck, Jaw Bite, Tail Counter-Sway)",
-            "316.67 g Polymer + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · UNTESTED",
+            "#009A Compact M1.1 v2.0 Organic Sculpt (~65% Scale) w/ Flared Tail Collars, Shrouded Legs, Smooth Torso Tapers & Jaw Cheek-Flaps",
+            "6 Real Micro Servos: 2× MG92B Coaxial Hips + 4× MG90S (Bilateral L/R Neck, 0.000000 mm³ Dynamic Jaw, Tail Counter-Sway)",
+            "337.83 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
         ]
         p.update(t_params)
 
@@ -2938,11 +2938,11 @@ def generate_product_model(
                 {"joint": "Bilateral R-Neck Differential (EMAX ES9051 4.3g @ -Y Side)", "servo": "ES9051 @ 5V", "rated_kg_cm": 0.8, "load_mass_g": 45.0, "lever_arm_mm": 18.0 * scale},
                 {"joint": "Jaw Bite (EMAX ES9051 4.3g inside 01_head_and_neck)", "servo": "ES9051 @ 5V", "rated_kg_cm": 0.8, "load_mass_g": 10.0, "lever_arm_mm": 15.0 * scale},
             ]
-        title = f"T-Rex Desktop Micro M2.1 (~48% · 2-Axis Neck · UNTESTED) — {'Full Rig (8 Plates incl. 00_coupon_varABC, 199.40 g Polymer + 70.7 g RC, 5 Active Servos)' if is_assembled else plate_id}"
+        title = f"T-Rex Desktop Micro M2.1 v2.0 #009B (Organic Sculpt · 92.0/100 · UNTESTED) — {'Full Rig (8/8 Plates, 212.19 g PLA + 70.7 g RC, 29/29 OPEN, 0.000000 mm³ 0..38° Jaw)' if is_assembled else plate_id}"
         features = [
-            "Desktop Micro M2.1 ~48% Scale Edition w/ Bilateral 2-Axis Differential Gimbal Neck · 8 Plates incl. 00_coupon_varABC @ 100.0% P1S DFM",
-            "5 Real Micro/Sub-Micro Servos: 2× TowerPro MG90S Coaxial Hips + 3× EMAX ES9051 4.3g (Bilateral L/R Neck, Jaw Bite)",
-            "199.40 g Polymer + 70.7 g RC Hardware (2S 300mAh LiPo + Lemon Rx Micro + Mini 5V 3A BEC) · UNTESTED",
+            "#009B Desktop Micro M2.1 v2.0 Organic Sculpt (~48% Scale) w/ Flared Tail Collars, Shrouded Legs & Jaw Cheek-Flaps · 8/8 @ 100.0% DFM",
+            "5 Real Micro/Sub-Micro Servos: 2× MG90S Coaxial Hips (3.89× SF) + 3× EMAX ES9051 4.3g (Bilateral Neck, 0.000000 mm³ Dynamic Jaw)",
+            "212.19 g PLA + 11.25 g Coupon + 70.7 g RC Hardware (2S 300mAh LiPo + Lemon Rx Micro + Mini 5V 3A BEC) · UNTESTED",
         ]
         p.update(t_params)
 

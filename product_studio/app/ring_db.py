@@ -447,8 +447,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-utahraptor",
-            "Utahraptor v1.0 (Sickle Claw · 6 Servos)",
-            "#010 Raised 10.67 mm Sickle Claw · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED",
+            "Utahraptor v2.0 (Organic Sculpt · Sickle Claw)",
+            "#010 Organic Sculpt · 10.67 mm Sickle Claw · 0.000000 mm³ 0..40° Jaw · 319.25 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED",
             "utahraptor_v1_0",
             "assembled",
             -9,
@@ -456,8 +456,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-allosaurus",
-            "Allosaurus v1.0 (Brow Horns · 48° Jaw)",
-            "#011 Lacrimal Brow Horns · 48° Jaw · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED",
+            "Allosaurus v2.0 (Organic Sculpt · 48° Jaw)",
+            "#011 Organic Sculpt · Brow Horns · 0.000000 mm³ 0..48° Jaw · 342.54 g PLA + 131.4 g RC · 9/9 Plates · 35/35 OPEN · UNTESTED",
             "allosaurus_v1_0",
             "assembled",
             -8,
@@ -465,8 +465,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-trex-baby-hatchling",
-            "Baby Hatchling T-Rex (~420mm · Cute Edition)",
-            "#009C Cute Baby Hatchling · 4-Hinge Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9 Plates · 421×118×192 mm · UNTESTED",
+            "Baby Hatchling T-Rex v2.0 (Organic Sculpt)",
+            "#009C Organic Sculpt · 92.5/100 · Flared Tail Collars · 358.29 g PLA + 131.4 g RC · 9/9 Plates · 39/39 OPEN · UNTESTED",
             "trex_baby_hatchling",
             "assembled",
             -7,
@@ -474,8 +474,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-trex-compact-m1",
-            "T-Rex Compact M1.1 (~65% · 2-Axis Neck)",
-            "Compact M1.1 ~65% Scale · 2× MG92B + 4× MG90S (Bilateral L/R Neck) · 316.67 g Print + 131.4 g RC · 9 Plates · UNTESTED",
+            "T-Rex Compact M1.1 v2.0 (Organic Sculpt · ~65%)",
+            "#009A Organic Sculpt · 92.5/100 · 0.000000 mm³ 0..38° Jaw · 337.83 g PLA + 131.4 g RC · 9/9 Plates · 33/33 OPEN · UNTESTED",
             "trex_compact_m1",
             "assembled",
             -6,
@@ -483,8 +483,8 @@ def _ensure_p1s_product_tabs_seeded(
         ),
         (
             "p1s-trex-micro-m2",
-            "T-Rex Desktop Micro M2.1 (~48% · 2-Axis Neck)",
-            "Desktop Micro M2.1 ~48% Scale · 2× MG90S + 3× ES9051 (Bilateral L/R Neck) · 199.40 g Print + 70.7 g RC · 8 Plates · UNTESTED",
+            "T-Rex Desktop Micro M2.1 v2.0 (Organic Sculpt · ~48%)",
+            "#009B Organic Sculpt · 92.0/100 · 0.000000 mm³ 0..38° Jaw · 212.19 g PLA + 70.7 g RC · 8/8 Plates · 29/29 OPEN · UNTESTED",
             "trex_micro_m2",
             "assembled",
             -5,
@@ -552,12 +552,13 @@ def _ensure_p1s_product_tabs_seeded(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
                     (title, subtitle, sort_ord, now, tab_id),
                 )
-            elif tab_id == "p1s-trex-compact-m1" and "M1.1" not in str(existing["title"]):
-                conn.execute(
-                    "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
-                    (title, subtitle, sort_ord, now, tab_id),
-                )
-            elif tab_id == "p1s-trex-micro-m2" and "M2.1" not in str(existing["title"]):
+            elif tab_id in (
+                "p1s-utahraptor",
+                "p1s-allosaurus",
+                "p1s-trex-baby-hatchling",
+                "p1s-trex-compact-m1",
+                "p1s-trex-micro-m2",
+            ) and "v2.0" not in str(existing["title"]):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",
                     (title, subtitle, sort_ord, now, tab_id),

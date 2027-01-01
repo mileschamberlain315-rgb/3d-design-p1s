@@ -1,4 +1,4 @@
-# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v005`)
+# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v006`)
 
 - **Owner:** Miles
 - **Mission:** Continuously engineer, physics-verify, DFM-audit, critique, and catalog **100% original, Bambu Lab P1S-ready (`256³ mm`, stock `0.4 mm` stainless nozzle) 3D products, mechanical kits & animatronics** for adult collectors (`18–45+`) inside our exact `3d_ring_creator` sidecar replica (`product_studio/`) — zero stolen STLs, zero false `SHIP` claims, zero print-breaking or tip-over CAD defects.
@@ -8,7 +8,7 @@
 - **Secondary (`critic_200_rules`):** Audit every design against `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200` rules) + `HARD_20_DONTS_AND_20_DOS.md` + `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md` (`TR-01`–`TR-18`).
 - **Third (`cad_engineering`):** Build with reusable watertight Bambu P1S primitives (`worker_ralph/cad/mech_primitives.py`) + parametric Python `manifold3d` generators, and verify visually via multi-angle PNG renders & live `product_studio` WebGL inspection before closing.
 
-## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005`
+## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005` + `SPEC v006`
 - **`[GATE:CAD_DFM_ASSERT]`:** Every printable plate STL must assert:
   1. `is_watertight == True` and `0` negative-volume sealed internal voids.
   2. `actual_components == expected_components` (`0` floating sub-shells).
@@ -27,6 +27,9 @@
 - **`[GATE:MASS_MOMENT_BALANCE]` (New in `SPEC v005` — Meta-Ralph Promotion):** Bipedal theropod longitudinal COM offset `|COM_x - hip_x| <= 18.0 mm` (full-size) / `<= 12.0 mm` (compact) with `20/20` Walk & Run RC stability.
 - **`[GATE:RIGID_PUSHROD_9CORNER_SVD]` (New in `SPEC v005` — Meta-Ralph Promotion):** All 2-axis bilateral neck pushrods & head tie-bars must pass `0.000000 mm` rigid SVD length drift & `0.000000 mm³` collision across all 9 extreme `±22° Yaw × ±15° Pitch` corners + `±Y`/`+Z` swept servo insertion (`Gate 2D`).
 - **`[GATE:SPECIES_ANATOMY_FIDELITY]` (New in `SPEC v005` — Meta-Ralph Promotion):** Distinct species editions must verify anatomical signature features (e.g., *T. rex* deep blunt skull & thick seamless neck, *Utahraptor* raised Digit II sickle claw `>= +8 mm` & 3-fingered arms, *Allosaurus* paired lacrimal brow horns & `48°` hatchet jaw).
+- **`[GATE:DYNAMIC_JAW_SERVO_SWEEP]` (New in `SPEC v006` — Gate 2C-Dynamic):** Never check `jaw_servo` only statically against `skull_upper` — MUST sweep `jaw_servo` against moving `02_jaw_lower` across `[0°, 5°, 14°, 25°, max_jaw°]` and assert **`0.000000 mm³`** collision (caught `365.68 mm³` interference on `#009A` before fixing to `0.000000 mm³`).
+- **`[GATE:CRANIAL_ROOF_AND_OCCIPITAL_WALL]` (New in `SPEC v006` — Gate 2D-Skull):** Every skull housing an internal `MG90S`/`ES9051` jaw servo MUST pass a multi-point probe-grid check proving **`>= 2.0 mm`** solid PLA cranial roof above AND **`>= 2.0 mm`** solid PLA rear occipital wall behind the servo pocket/ears (caught `0.96 mm` roof & `0.17 mm` occipital sliver on `#011`, and `1.92 mm` occipital on `#010` before fixing to `2.77/2.72 mm` & `2.15/2.42 mm`).
+- **`[GATE:TALL_SHELL_BED_ADHESION]` (New in `SPEC v006` — Gate 1-TallBed):** Any printed shell taller than `80 mm` (such as vertical torso clamshells) MUST maintain `>= 150 mm²` coplanar flat bed contact (`0` tipping risk on P1S textured PEI; caught `60.8 mm²` regression on `#010` Plate 03 before restoring `193.6 mm²`).
 
 ## When to Switch Plans (During `SELF_REVIEW`)
 - If `avg usefulness < 3.5` or `empty/repeat >= 30%`, pivot approaches and tighten `SPEC.md` one concrete gate at a time, then verify with `compare-versions`.

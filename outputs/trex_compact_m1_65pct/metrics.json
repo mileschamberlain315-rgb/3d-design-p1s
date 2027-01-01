@@ -1,14 +1,14 @@
 {
-  "version": "compact_m1_1_65pct",
-  "edition": "#009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck Edition)",
-  "total_dfm_printed_grams": 315.44,
+  "version": "compact_m1_1_65pct_v2_0_organic_sculpt",
+  "edition": "#009A T-Rex Compact M1.1 v2.0 (Organic Sculpt Edition)",
+  "total_dfm_printed_grams": 337.83,
   "rc_hardware_mass_g": 131.4,
   "assembled_bbox_mm": [
-    473.4,
+    471.2,
     115.7,
-    176.1
+    177.5
   ],
-  "assembled_tris": 98984,
+  "assembled_tris": 108442,
   "plates": [
     {
       "file": "trex_compact_m1_00_coupon_varABC.stl",
@@ -41,22 +41,22 @@
       "file_3mf": "trex_compact_m1_01_skull_and_jaw.3mf",
       "expected_components": 2,
       "actual_components": 2,
-      "tris": 65670,
+      "tris": 67014,
       "bbox_mm": [
-        128.32,
+        125.05,
         61.01,
         86.9
       ],
       "fits_220mm": true,
-      "volume_cm3": 65.28,
-      "dfm_printed_grams": 38.92,
-      "dfm_print_hours_p1s": 2.51,
+      "volume_cm3": 65.08,
+      "dfm_printed_grams": 38.71,
+      "dfm_print_hours_p1s": 2.5,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 4.9,
-      "oh60_pct": 3.74,
-      "bed_flat_mm2": 2261.4,
-      "min_component_bed_mm2": 890.9,
+      "oh45_pct": 3.72,
+      "oh60_pct": 2.6,
+      "bed_flat_mm2": 2476.5,
+      "min_component_bed_mm2": 892.5,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -93,21 +93,21 @@
       "file_3mf": "trex_compact_m1_03_torso_clamshells_and_arms.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5228,
+      "tris": 5074,
       "bbox_mm": [
-        134.25,
-        73.59,
-        92.0
+        138.28,
+        73.49,
+        100.0
       ],
       "fits_220mm": true,
-      "volume_cm3": 35.36,
-      "dfm_printed_grams": 36.75,
-      "dfm_print_hours_p1s": 2.41,
+      "volume_cm3": 37.25,
+      "dfm_printed_grams": 38.12,
+      "dfm_print_hours_p1s": 2.52,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.88,
-      "oh60_pct": 1.69,
-      "bed_flat_mm2": 670.3,
+      "oh45_pct": 3.56,
+      "oh60_pct": 1.31,
+      "bed_flat_mm2": 597.7,
       "min_component_bed_mm2": 124.5,
       "floating_components": 0,
       "sealed_negative_voids": 0,
@@ -145,22 +145,22 @@
       "file_3mf": "trex_compact_m1_05_legs_femur_tibia_meta.3mf",
       "expected_components": 6,
       "actual_components": 6,
-      "tris": 2644,
+      "tris": 5276,
       "bbox_mm": [
-        145.58,
-        127.49,
-        8.4
+        134.61,
+        120.56,
+        14.5
       ],
       "fits_220mm": true,
-      "volume_cm3": 24.84,
-      "dfm_printed_grams": 22.06,
-      "dfm_print_hours_p1s": 1.26,
+      "volume_cm3": 33.05,
+      "dfm_printed_grams": 26.82,
+      "dfm_print_hours_p1s": 1.55,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 4.16,
-      "oh60_pct": 4.16,
-      "bed_flat_mm2": 4984.5,
-      "min_component_bed_mm2": 244.7,
+      "oh45_pct": 3.52,
+      "oh60_pct": 3.52,
+      "bed_flat_mm2": 5519.8,
+      "min_component_bed_mm2": 258.7,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -197,19 +197,19 @@
       "file_3mf": "trex_compact_m1_07_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5808,
+      "tris": 5770,
       "bbox_mm": [
         94.48,
         92.21,
         24.32
       ],
       "fits_220mm": true,
-      "volume_cm3": 30.87,
-      "dfm_printed_grams": 21.93,
+      "volume_cm3": 30.68,
+      "dfm_printed_grams": 21.91,
       "dfm_print_hours_p1s": 1.32,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.31,
+      "oh45_pct": 3.3,
       "oh60_pct": 1.88,
       "bed_flat_mm2": 3226.8,
       "min_component_bed_mm2": 549.8,
@@ -223,22 +223,22 @@
       "file_3mf": "trex_compact_m1_08_tail_segments.3mf",
       "expected_components": 9,
       "actual_components": 9,
-      "tris": 3970,
+      "tris": 9782,
       "bbox_mm": [
-        149.45,
-        114.28,
-        28.62
+        160.25,
+        114.38,
+        29.76
       ],
       "fits_220mm": true,
-      "volume_cm3": 79.93,
-      "dfm_printed_grams": 44.03,
-      "dfm_print_hours_p1s": 2.56,
+      "volume_cm3": 75.86,
+      "dfm_printed_grams": 60.52,
+      "dfm_print_hours_p1s": 3.48,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 5.29,
-      "oh60_pct": 5.16,
-      "bed_flat_mm2": 3112.8,
-      "min_component_bed_mm2": 139.6,
+      "oh45_pct": 7.29,
+      "oh60_pct": 5.53,
+      "bed_flat_mm2": 3526.3,
+      "min_component_bed_mm2": 91.5,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -246,7 +246,7 @@
     }
   ],
   "drivetrain_status": {
-    "edition": "#009A T-Rex Compact M1.1 (~65% Scale Bilateral 2-Axis Neck Edition)",
+    "edition": "#009A T-Rex Compact M1.1 v2.0 (Organic Sculpt Edition)",
     "drive_architecture": "Compact ~65% Scale Rigid Unified Torso (04a_chassis_core) + 6 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): 2x Coaxial MG92B Hips (3.5 kg.cm, 20T -> \u00d85 mm D-flat couplers, MR105ZZ 5x10x4 bearings) + 2x Symmetrical Bilateral MG90S Neck Servos (L-Neck +Y & R-Neck -Y, X=+33.5, 90-deg horns + bilateral 3D pushrods driving Central 2-DOF Cardan Gimbal: Yaw +-22 deg, Pitch +-15 deg, V-Tail mix l_neck=pitch+yaw, r_neck=pitch-yaw) + 1x Dual-Shear MG90S Tail Sway (X=-52, recessed Z=+20 shelf, dual-shear tail_0) + 1x Internal Cranium MG90S Jaw Servo (0..38 deg zero-collision bite) + Real 2S 500mAh LiPo (55x30x12.5 mm, Gate 2B == 0.0000 mm^3) + Lemon Rx Micro + 5V 3A UBEC + Real CCW Arcuate Cam-Slot 45 deg Foot Pitch + High-Lift Swing + +40/-40 deg Up/Down Toe Curl",
     "active_servo_count": 6,
     "rc_hardware_mass_g": 131.4,
@@ -370,11 +370,11 @@
       "sealed_voids": 0,
       "floating_components": 0,
       "exact_components": true,
-      "max_plate_oh45_pct": 6.83,
+      "max_plate_oh45_pct": 7.29,
       "assembled_bbox_mm": [
-        473.4,
+        471.2,
         115.7,
-        176.1
+        177.5
       ]
     },
     "gate2_negative_cutters": {
@@ -387,6 +387,14 @@
     },
     "gate2c_6_micro_servos_and_rx": {
       "max_collision_mm3": 0.0,
+      "jaw_mg90s_vs_jaw_lower_dynamic_mm3": {
+        "0deg": 0.0,
+        "5deg": 0.0,
+        "14deg": 0.0,
+        "25deg": 0.0,
+        "38deg": 0.0
+      },
+      "jaw_mg90s_dynamic_max_mm3": 0.0,
       "hits": [],
       "pass": true
     },
@@ -433,11 +441,11 @@
     "gate5_gait_and_stability": {
       "walk_bare_stable": "20/20",
       "walk_rc_131g_stable": "20/20",
-      "walk_rc_min_margin_mm": 11.1,
+      "walk_rc_min_margin_mm": 12.03,
       "walk_max_swing_lift_mm": 27.58,
       "run_bare_stable": "20/20",
       "run_rc_131g_stable": "20/20",
-      "run_rc_min_margin_mm": 3.07,
+      "run_rc_min_margin_mm": 5.41,
       "run_max_swing_lift_mm": 30.95,
       "pelvis_x_p2p_mm": {
         "walk": 0.0,
@@ -465,9 +473,9 @@
       }
     },
     "gate6_mass_sync": {
-      "total_polymer_mass_g": 315.44,
+      "total_polymer_mass_g": 337.83,
       "rc_hardware_mass_g": 131.4,
-      "total_loaded_mass_g": 446.84,
+      "total_loaded_mass_g": 469.23,
       "drift_g": 0.0
     }
   }

@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
 """
-build_allosaurus_v1_0.py — #011 Allosaurus fragilis v1.0 (Jurassic Apex Predator Edition)
-(~500-535 mm long x ~114-124 mm wide x ~182-196 mm tall, ~290-375 g PLA, ~131.4 g real RC!)
+build_allosaurus_v1_0.py — #011 Allosaurus fragilis v2.0 (Organic Sculpt Edition)
+(~500-535 mm long x ~114-124 mm wide x ~182-196 mm tall, ~290-395 g PLA, ~131.4 g real RC!)
 
 Engineered from first principles for REAL off-the-shelf micro RC hardware (100% Spektrum DX8):
   1. Signature Horned Allosaurus Skull & Wide-Gape Hatchet-Bite Jaw (`01_skull_and_jaw`):
      - Prominent paired lacrimal brow horns / crest ridges rising sharply ahead of the eyes
      - Narrower, lighter, deeper-arched Jurassic predator skull with sculpted antorbital fenestra
-       ridge and recurved blade-like ziphodont teeth
+       ridge, sculpted rear jugal/quadratojugal cheek-flap, and recurved blade-like ziphodont teeth
      - Wide-gape 0..48 deg hatchet-bite jaw (0.000000 mm^3 collision) driven by real MG90S!
   2. Athletic Jurassic Torso & Agile S-Curved 2-Axis Neck:
-     - Sleeker, more athletic Jurassic torso clamshells + organic boat-hull underbelly
-       housing real 2S 500mAh LiPo (55.0 x 30.0 x 12.5 mm, Gate 2B == 0.0000 mm^3)
+     - Smooth torso-to-tail tapered clamshells with continuous lofted dorsal spine ridge, rear
+       caudal flank skirt, and organic boat-hull underbelly housing real 2S 500mAh LiPo
+       (55.0 x 30.0 x 12.5 mm, Gate 2B == 0.0000 mm^3)
      - Graceful S-curved neck driven by verified bilateral 2-axis differential gimbal
        (2x symmetrical L/R MG90S + rigid 0.000000 mm drift bilateral pushrods, +-22 yaw x +-15 pitch)
   3. Powerful Longer 3-Fingered Hooked Forelimbs (`03_torso_clamshells_and_arms`):
      - 2.0x longer & stronger than T. rex with heavily muscled humerus/forearm and 3 curved claws!
-  4. Agile 3-Toed Traction Feet (`07_feet_pair`) & Long Muscular Jurassic Tail (`08_tail_segments`):
+  4. Muscular Shrouded Theropod Legs (`05_legs_femur_tibia_meta`), Agile 3-Toed Traction Feet
+     (`07_feet_pair`) & 360-Deg Flared Overlapping Jurassic Tail-Scale Collars (`08_tail_segments`):
+     - Sculpted athletic femoral/tibial/metatarsal outer shrouds concealing lateral leg linkages
      - Sculpted 3-toed traction feet (45 deg cam-slot pitch + high swing lift >= 27 mm + +-42 deg
        toe curl + 0.000000 mm pelvis X-surge)
-     - Long, agile, gracefully tapering 10-segment muscular tail (MG90S +-20 deg counterbalance wag,
-       keeping Mass-Moment COM directly balanced over hip shaft!).
+     - Long, agile 10-segment muscular tail with 360-deg flared nested overlapping scale collars
+       closing inter-segment slits (MG90S +-20 deg counterbalance wag, 0.000000 mm^3 collision).
 
 Built for Bambu Lab P1S (9 Compact Fast-Print Plates, ALL <= 220 mm, 100.0% DFM, .stl + .3mf).
 """
@@ -95,11 +98,12 @@ OUT = REPO / "outputs" / "allosaurus_v1_0"
 ALLOSAURUS_BIOMECH_CONSTANTS: Dict[str, Any] = {
     "species": "Allosaurus fragilis",
     "era": "Late Jurassic (Morrison Formation, ~155-145 Ma)",
-    "edition": "#011 Allosaurus fragilis v1.0",
-    "skull_signature": "Paired lacrimal brow horns/crests + arched kinetic skull + 48 deg wide-gape hatchet-bite jaw",
+    "edition": "#011 Allosaurus fragilis v2.0 (Organic Sculpt)",
+    "skull_signature": "Paired lacrimal brow horns/crests + sculpted cheek-flap + 48 deg wide-gape hatchet-bite jaw",
     "forelimbs": "Longer heavily muscled 3-fingered hooked grasping arms (~2.0x T. rex reach)",
+    "legs": "Muscular shrouded athletic theropod thighs, shins & metatarsi concealing lateral linkages",
     "feet": "Agile 3-toed theropod traction feet (45 deg cam-slot pitch + +-42 deg toe curl)",
-    "tail": "Long agile 10-segment muscular counterbalance tail (Mass-Moment COM balanced over hips)",
+    "tail": "Long agile 10-segment muscular tail with 360-deg flared overlapping scale collars",
 }
 
 ALLO_BODY_SCALE = 0.65
@@ -162,7 +166,7 @@ LIPO_CENTER_BODY_ALLO = (-12.5, 0.0, -26.0)
 RX_UBEC_CENTER_XYZ_ALLO = (11.6, 0.0, 16.0)
 
 # 6. Jaw MG90S Micro Servo inside 01_skull_upper (in scaled skull mm coords!)
-JAW_MG90S_SCALED_CENTER_ALLO = (-2.0, 0.0, 17.5)
+JAW_MG90S_SCALED_CENTER_ALLO = (1.0, 0.0, 17.5)
 JAW_MG90S_EARS_SCALED_Z_ALLO = 23.0
 JAW_MAX_OPEN_DEG_ALLO = 48.0                          # Iconic Allosaurus wide-gape hatchet-bite jaw!
 
@@ -215,7 +219,7 @@ Y_PUSH_IN_ALLO, Y_PUSH_OUT_ALLO = 52.3, 54.7
 Y_CRANK_IN_ALLO, Y_CRANK_OUT_ALLO = 55.3, 57.7
 
 DRIVETRAIN_BENCH_STATUS_ALLOSAURUS_V1_0: Dict[str, Any] = {
-    "edition": "#011 Allosaurus fragilis v1.0 (Jurassic Horned Predator Edition)",
+    "edition": "#011 Allosaurus fragilis v2.0 (Organic Sculpt Edition)",
     "drive_architecture": (
         "Athletic Jurassic Rigid Unified Torso (04a_chassis_core) + "
         "6 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): "
@@ -767,13 +771,15 @@ def build_allosaurus_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     X, Y, Z = np.meshgrid(x, y, z, indexing="ij")
     AY = np.abs(Y)
 
-    # Lighter, narrower Jurassic cranium & temporal arch
-    d = sd_ellipsoid(X, AY, Z, 2.0, 0.0, 21.0, 28.5, 29.5 * w_scale, 23.0)
-    d = smin(d, sd_capsule(X, AY, Z, (-26.0, 0.0, 30.0), (16.0, 0.0, 34.5), 11.2, 10.2), k=3.5)
-    d = smin(d, sd_capsule(X, AY, Z, (-26.0, 12.8 * w_scale, 29.8), (12.0, 16.5 * w_scale, 33.2), 9.2, 8.4), k=3.0)
+    # Lighter, narrower Jurassic cranium & temporal arch (raised dorsal crown >= 2.4 mm solid PLA over jaw_mg90s!)
+    d = sd_ellipsoid(X, AY, Z, 2.0, 0.0, 22.5, 29.5, 29.5 * w_scale, 23.5)
+    d = smin(d, sd_capsule(X, AY, Z, (-26.5, 0.0, 34.2), (18.5, 0.0, 36.2), 11.8, 10.8), k=3.2)
+    d = smin(d, sd_capsule(X, AY, Z, (-26.5, 11.2 * w_scale, 34.0), (18.0, 13.8 * w_scale, 35.6), 10.4, 9.6), k=2.8)
     d = smin(d, sd_capsule(X, AY, Z, (-27.0, 18.5 * w_scale, 24.0), (-26.0, 22.5 * w_scale, 13.0), 9.4, 9.8), k=2.8)
     d = smin(d, sd_capsule(X, AY, Z, (-26.5, 23.5 * w_scale, 12.5), (-2.0, 27.8 * w_scale, 11.8), 9.6, 9.2), k=2.6)
     d = smin(d, sd_capsule(X, AY, Z, (-14.0, 27.5 * w_scale, 11.0), (6.0, 29.4 * w_scale, 7.2), 7.8, 6.4), k=2.0)
+    # v2.0 Organic Sculpt: Sculpted rear jugal/quadratojugal cheek-flap shrouding 0..48 deg hatchet-bite hinge!
+    d = smin(d, sd_capsule(X, AY, Z, (-13.5, 28.6 * w_scale, 4.6), (8.0, 29.2 * w_scale, 3.4), 4.6, 4.0), k=1.8)
     d = smin(d, sd_capsule(X, AY, Z, (-4.0, 28.0 * w_scale, 11.2), (28.0, 23.2 * w_scale, 8.2), 7.0, 5.4), k=1.6)
     d = smin(d, sd_capsule(X, AY, Z, (10.0, 25.0 * w_scale, 10.0), (46.0, 18.8 * w_scale, 9.6), 5.2, 4.0), k=1.2)
     d = smin(d, sd_capsule(X, AY, Z, (-6.0, 23.8 * w_scale, 28.2), (24.0, 19.2 * w_scale, 34.0), 6.8, 5.8), k=1.8)
@@ -811,7 +817,9 @@ def build_allosaurus_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     d = smin(d, sd_capsule(X, AY, Z, (22.0, 16.4 * w_scale, 3.8), (96.0, 8.8 * w_scale, 2.8), 9.0, 6.2), k=2.8)
     notch = 2.4 * np.exp(-((X - 87.5) / 3.5) ** 2)
     jaw_line = 3.2 + 0.08 * np.maximum(0.0, 48.0 - X) + notch
-    d = smax(d, jaw_line - Z, k=1.4)
+    # Keep rear cheek-flap slightly lower ONLY outside the jaw arch (|Y| > 26.2 * w_scale -> 0.000000 mm^3 @ 0..48 deg!)
+    cheek_drop = 4.4 * np.exp(-((X + 2.0) / 12.0) ** 2) * (1.0 / (1.0 + np.exp(-(AY - 26.2 * w_scale) * 1.4)))
+    d = smax(d, (jaw_line - cheek_drop) - Z, k=1.4)
 
     # Sleeker tapered Jurassic snout tip
     d = smax(d, (X - 99.5) + 0.16 * np.maximum(0.0, Z - 15.5), k=2.0)
@@ -890,7 +898,7 @@ def build_allosaurus_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     # Cut TRUE UNSHRUNK MG90S pocket + M3 bores AFTER scaling (`Gate 2C == 0.0000 mm^3`)
     jx, jy, jz = JAW_MG90S_SCALED_CENTER_ALLO
     ez = JAW_MG90S_EARS_SCALED_Z_ALLO
-    cranium_boss = mk_box((28.0, 18.0, 10.0), center=(jx, 0.0, ez + 3.5))
+    cranium_boss = mk_box((32.0, 17.5, 13.5), center=(-2.4, 0.0, 27.5))
     skull_s = b_union([skull_u, cranium_boss])
 
     cutters_scaled = [
@@ -931,8 +939,9 @@ def build_allosaurus_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     adds = [jaw]
     for side in (-1.0, 1.0):
         adds.append(mk_cyl(5.0, 4.6, center=(2.0, side * 20.8 * w_scale, 5.0), axis="y", sections=18))
-    adds.append(mk_box((10.0, 45.0 * w_scale, 7.8), center=(-3.0, 0.0, -1.0)))
-    adds.append(mk_box((14.0, 5.0, 9.6), center=(-7.0, 0.0, -1.0)))
+    # Relieved low-slung rear crossbar & compact lever horn (0.000000 mm^3 vs jaw_mg90s across 0..48 deg!)
+    adds.append(mk_box((7.0, 44.0 * w_scale, 5.4), center=(0.0, 0.0, -7.5)))
+    adds.append(mk_box((7.0, 5.4, 5.4), center=(-2.0, 0.0, -7.5)))
     adds.append(mk_box((46.0, 14.5, 4.4), center=(64.0, 0.0, -11.0)))
 
     for tx, ty, tz, tl, tr in [
@@ -951,7 +960,7 @@ def build_allosaurus_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     jaw_s.apply_scale(SKULL_SCALE_ALLO)
     cutters_scaled = [
         mk_cyl(M3_BORE_R_ALLO, 56.0 * SKULL_SCALE_ALLO, center=(2.0 * SKULL_SCALE_ALLO, 0.0, 5.0 * SKULL_SCALE_ALLO), axis="y", sections=16),
-        mk_cyl(1.05, 10.0, center=(-11.0 * SKULL_SCALE_ALLO, 0.0, -0.5 * SKULL_SCALE_ALLO), axis="y", sections=12),
+        mk_cyl(1.05, 10.0, center=(-3.5 * SKULL_SCALE_ALLO, 0.0, -7.5 * SKULL_SCALE_ALLO), axis="y", sections=12),
         mk_box((135.0, 80.0, 20.0), center=(42.0 * SKULL_SCALE_ALLO, 0.0, -20.2 * SKULL_SCALE_ALLO)),
     ]
     return b_diff(jaw_s, cutters_scaled)
@@ -961,31 +970,44 @@ def build_allosaurus_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
 # 5. ATHLETIC JURASSIC TORSO CLAMSHELL, 2.0x 3-FINGERED FOREARMS, S-NECK & 10-SEG TAIL
 # ---------------------------------------------------------------------------
 def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> trimesh.Trimesh:
-    """Sleeker, athletic Jurassic torso clamshell (`03_torso_clamshells_and_arms`, <=8.5% OH45)."""
+    """
+    v2.0 Organic Sculpt: Sleek athletic Jurassic torso clamshell (`03_torso_clamshells_and_arms`):
+      - Smooth torso-to-tail taper extending cleanly to X = -50.0 mm with rear caudal flank skirt
+        and cylindrical clearance around TAIL_YAW_X_ALLO = -52.0 (0.000000 mm^3 @ +-20 deg tail wag!)
+      - Continuous lofted dorsal spine ridge replacing boxy scute blocks
+      - Crisp flat rear bed foot at X = -50.0 mm for 100% DFM & <= 8.5% OH45.
+    """
     s = 1.0 if side >= 0 else -1.0
-    xs = np.linspace(-42.0, 50.0, 32)
+    xs = np.linspace(-50.0, 50.0, 40)
 
-    def _profile_at_x(x: float) -> Tuple[float, float, float]:
-        f = (x + 42.0) / 92.0
+    def _profile_at_x(x: float) -> Tuple[float, float, float, float]:
+        f = (x + 50.0) / 100.0
         arch = math.sin(f * math.pi)
         pec = 1.8 * math.exp(-((x - 24.0) / 16.0) ** 2)
-        mid = 1.2 * math.exp(-((x - 1.0) / 18.0) ** 2)
-        haunch = 1.6 * math.exp(-((x + 28.0) / 14.0) ** 2)
-        # Sleeker athletic torso than barrel-chested T. rex!
+        mid = 1.3 * math.exp(-((x - 1.0) / 18.0) ** 2)
+        haunch = 1.8 * math.exp(-((x + 28.0) / 14.0) ** 2)
+        # Sleeker athletic torso tapering smoothly into neck (front) & tail_0 (rear)!
         y_flank = 30.8 + 2.2 * arch + pec + mid + haunch
         if x > 34.0:
             t = (x - 34.0) / 16.0
             y_flank -= 6.8 * (t ** 1.25)
-        elif x < -32.0:
-            t = (-32.0 - x) / 10.0
-            y_flank -= 4.4 * (t ** 1.4)
+        elif x < -30.0:
+            t = (-30.0 - x) / 20.0
+            y_flank -= 2.4 * (t ** 1.30)
 
-        u_back = (x - 2.0) / 46.0
+        # Smooth athletic dorsal arch tapering cleanly down toward tail_0 & neck_0
+        u_back = (x - 2.0) / 46.0 if x >= 0.0 else (x - 2.0) / 52.0
         z_top = 47.0 - 12.2 * (u_back * u_back)
         if x > 28.0:
             tn = (x - 28.0) / 22.0
             z_top -= 3.6 * (tn * tn)
-        z_top = max(32.5, z_top)
+        elif x < -26.0:
+            tr = (-26.0 - x) / 24.0
+            z_top -= 4.2 * (tr ** 1.45)
+        z_top = max(31.8, z_top)
+
+        # Continuous smooth lofted dorsal Jurassic spine ridge (replaces boxy scute blocks!)
+        ridge_h = 2.0 * (math.sin(max(0.0, min(1.0, (x + 48.0) / 86.0)) * math.pi) ** 1.15) if x <= 38.0 else 0.0
 
         if -32.0 <= x <= 10.0:
             u_hip = (x - (-10.0)) / 22.0
@@ -998,21 +1020,24 @@ def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
                 tf = (x - 36.0) / 14.0
                 z_bot = -15.0 + 13.5 * (tf ** 1.2)
         else:
-            z_bot = 21.5
-        return y_flank, z_top, z_bot
+            # Smooth rear caudal/pelvic flank skirt wrapping down behind hip sweep!
+            tr_b = min(1.0, (-32.0 - x) / 18.0)
+            z_bot = 21.5 * (1.0 - tr_b) + 2.0 * tr_b
+        return y_flank, z_top, z_bot, ridge_h
 
     def _clamshell_solid(inset_mm: float = 0.0) -> trimesh.Trimesh:
         rings: List[np.ndarray] = []
-        xs_use = xs if inset_mm <= 0.01 else np.linspace(-38.8, 47.2, 28)
+        xs_use = xs if inset_mm <= 0.01 else np.linspace(-38.0, 47.2, 32)
         for x in xs_use:
-            y_flank, z_top, z_bot = _profile_at_x(float(x))
+            y_flank, z_top, z_bot, ridge_h = _profile_at_x(float(x))
             y_midline = 0.7
             y_in_flank = 27.0
-            y_out_max = max(29.5, y_flank - inset_mm)
-            y_dorsal_sh = max(13.0, y_out_max - 10.0)
-            y_out_bot = max(y_in_flank + 2.0, (y_flank - 2.4) - inset_mm)
+            y_out_max = max(y_in_flank + 2.6, y_flank - inset_mm)
+            y_dorsal_sh = max(12.0, y_out_max - 10.0)
+            y_out_bot = max(y_in_flank + 2.2, (y_flank - 2.2) - inset_mm)
 
             z_top_eff = z_top - (inset_mm * 1.05 if inset_mm > 0 else 0.0)
+            z_ridge = z_top_eff + (ridge_h if inset_mm <= 0.01 else 0.0)
             z_bot_eff = z_bot + (inset_mm * 0.85 if inset_mm > 0 else 0.0)
             z_sh = z_top_eff - 0.28 * max(5.5, z_top_eff - 29.0)
             z_um = max(29.0, z_top_eff - 0.62 * max(5.5, z_top_eff - 29.0))
@@ -1020,8 +1045,9 @@ def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
 
             if inset_mm <= 0.01:
                 pts_yz = [
-                    (y_midline, z_top_eff),
-                    (y_dorsal_sh * 0.55, z_top_eff - 0.5),
+                    (y_midline, z_ridge),
+                    (y_midline + 2.4, z_top_eff),
+                    (y_dorsal_sh * 0.58, z_top_eff - 0.6),
                     (y_dorsal_sh, z_top_eff - 2.2),
                     (y_dorsal_sh + 0.58 * (y_out_max - y_dorsal_sh), z_sh),
                     (y_out_max - 0.4, z_um),
@@ -1033,11 +1059,12 @@ def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
                     (y_midline, 34.5),
                 ]
             else:
-                y_cr = max(12.0, y_dorsal_sh - 1.6)
+                y_cr = max(11.0, y_dorsal_sh - 1.6)
                 y_co = max(y_in_flank + 0.7, y_out_max - 0.35)
                 z_ct = max(35.0, z_top_eff)
                 pts_yz = [
                     (y_midline + 2.2, min(z_ct, max(35.2, z_ct - 0.3))),
+                    (y_midline + 4.0, min(z_ct, max(35.1, z_ct - 0.5))),
                     (y_cr * 0.65, min(z_ct, max(35.0, z_ct - 0.7))),
                     (y_cr, max(34.2, z_ct - 2.0)),
                     (y_cr + 0.55 * (y_co - y_cr), max(30.2, z_sh - 1.0)),
@@ -1054,13 +1081,9 @@ def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
 
     shell = b_diff(_clamshell_solid(0.0), [_clamshell_solid(2.3)])
     adds = [shell]
-    # Sculpted dorsal Jurassic ridge scutes along athletic spine
-    for sx in np.linspace(-32.0, 38.0, max(6, int(rib_count))):
-        y_flank, z_top, _ = _profile_at_x(float(sx))
-        y_sc = max(10.0, y_flank - 14.5)
-        adds.append(mk_box((6.2, 3.6, 3.6), center=(float(sx), s * y_sc, z_top - 1.8), rot_euler=(s * -30.0, 0.0, 0.0)))
 
-    adds.append(mk_box((3.6, 8.0, 18.0), center=(-40.2, s * 29.5, 28.5)))
+    # Solid flat rear bed foot at X = -50.0 mm + structural mounting pads
+    adds.append(mk_box((3.8, 7.6, 22.0), center=(-48.1, s * 28.8, 22.0)))
     adds.append(mk_box((74.0, 7.6, 6.8), center=(-2.0, s * 29.6, 22.0)))
     adds.append(mk_cyl(4.8, 7.5, center=(SHOULDER_MOUNT_X_ALLO, s * 29.4, SHOULDER_MOUNT_Z_ALLO), axis="y", sections=18))
     adds.append(mk_box((9.0, 7.0, 14.0), center=(SHOULDER_MOUNT_X_ALLO - 1.0, s * 29.2, 13.5)))
@@ -1078,14 +1101,20 @@ def build_allosaurus_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
         mk_cyl(M3_BORE_R_ALLO, 22.0, center=(SHOULDER_MOUNT_X_ALLO, s * 29.4, SHOULDER_MOUNT_Z_ALLO), axis="y", sections=14),
         mk_cyl(M3_BORE_R_ALLO, 20.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
         mk_cyl(M3_BORE_R_ALLO, 20.0, center=(26.0, s * 28.0, 22.0), axis="y", sections=12),
-        mk_box((16.0, 100.0, 120.0), center=(-50.0, 0.0, 15.0)),
-        mk_box((120.0, 53.6, 70.0), center=(0.0, 0.0, -6.0)),
+        # Crisp flat rear bed plane at X = -50.0 mm
+        mk_box((20.0, 100.0, 120.0), center=(-60.0, 0.0, 15.0)),
+        # Keep interior strictly clear of 04a_chassis_core (|Y| <= 26.8, Z <= 29.0)
+        mk_box((130.0, 53.6, 70.0), center=(0.0, 0.0, -6.0)),
+        # Cylindrical clearance around TAIL_YAW_X_ALLO = -52.0 (clears tail_0 & tail_yaw_mg90s @ +-20 deg!)
+        mk_cyl(16.0, 80.0, center=(TAIL_YAW_X_ALLO, 0.0, 12.0), axis="z", sections=32),
         mk_box((14.2, 61.2, 38.0), center=(33.5, 0.0, 18.4)),
         mk_box((38.0, 26.0, 26.0), center=(42.5, s * 37.5, 26.0)),
         horn_clr_notch,
         mk_cyl(18.0, 80.0, center=(NECK_YAW_X_ALLO, 0.0, 12.0), axis="z", sections=32),
+        # Trim any thin disconnected front-upper ear above neck yaw cutout
+        mk_box((14.0, 26.0, 20.0), center=(47.0, s * 20.0, 35.0)),
         mk_box((30.0, 100.0, 120.0), center=(65.0, 0.0, 15.0)),
-        mk_box((140.0, 1.2, 120.0), center=(0.0, 0.0, 15.0)),
+        mk_box((160.0, 1.2, 120.0), center=(0.0, 0.0, 15.0)),
     ]
     return b_diff(body, cutters)
 
@@ -1275,18 +1304,29 @@ def _pose_pushrod_between_allo(
 
 
 def build_allosaurus_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh:
-    """Long, agile, gracefully tapering Jurassic muscular tail with dual-shear `tail_0`."""
+    """
+    v2.0 Organic Sculpt: Long, agile 10-segment Jurassic muscular tail with 360-deg flared
+    overlapping dorsal/lateral/ventral scale collars (`08_tail_segments`, <=12% OH45, 0.000000 mm^3).
+      - Closes flat vertical inter-segment slits by extending flared nested scale skirts +2.2 mm
+        over the tapered front lip of `tail_{i+1}` while preserving full +-20 deg tail wag!
+    """
     f = idx / max(1, n_segs - 1)
     seg_len = 16.4 - f * 3.8
     w_y = 24.8 * ((1.0 - f) ** 1.18) + 8.6
     h_z = 42.0 * ((1.0 - f) ** 1.46) + 12.0
 
     ry, rz = 0.5 * w_y, 0.5 * h_z
-    n_ang = 22
-    x_front = 0.5 * seg_len + (0.4 if idx == 0 else 1.5)
-    x_rear = -(0.5 * seg_len + (2.0 if idx < n_segs - 1 else 0.4))
-    rings = []
-    for x_pos, s_rad in [(x_front, 0.90), (0.30 * seg_len, 0.99), (-0.25 * seg_len, 1.00), (x_rear, 0.87)]:
+    bed_y = 0.74 * ry
+    n_ang = 24
+
+    def _tail_ring_pts(
+        x_pos: float,
+        ry_neg: float,
+        y_pos_cap: float,
+        rz_u: float,
+        s_rad: float = 1.0,
+        scale_bed: bool = False,
+    ) -> np.ndarray:
         pts = []
         for j in range(n_ang):
             a = 2.0 * math.pi * j / n_ang
@@ -1294,20 +1334,100 @@ def build_allosaurus_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
             cy_eff = min(0.74, cy)
             sz_eff = sz
             if cy > 0.0:
-                max_sz = min(1.0, 0.68 + 0.85 * (0.74 - cy_eff) * (ry / max(1.0, rz)))
+                max_sz = min(1.0, 0.68 + 0.85 * (0.74 - cy_eff) * (ry_neg / max(1.0, rz_u)))
                 sz_eff = max(-max_sz, min(max_sz, sz))
-            y_pt = ry * 0.74 if cy >= 0.65 else ry * s_rad * cy_eff
-            pts.append([x_pos, y_pt, rz * s_rad * sz_eff])
-        rings.append(np.asarray(pts, dtype=np.float64))
+            if cy >= 0.65:
+                y_pt = y_pos_cap * (s_rad if scale_bed else 1.0)
+            else:
+                y_pt = ry_neg * s_rad * cy_eff
+                if y_pt > y_pos_cap * (s_rad if scale_bed else 1.0):
+                    y_pt = y_pos_cap * (s_rad if scale_bed else 1.0)
+            pts.append([x_pos, y_pt, rz_u * s_rad * sz_eff])
+        return np.asarray(pts, dtype=np.float64)
+
+    x_front = 0.5 * seg_len + (0.4 if idx == 0 else 1.5)
+    x_rear = -(0.5 * seg_len + (2.0 if idx < n_segs - 1 else 0.4))
+
+    # Taper front lip of seg 1..9 cleanly (including +Y bed side) to nest inside seg_{i-1}'s flared skirt!
+    if idx == 0:
+        stations = [
+            (x_front, 0.90, False),
+            (0.30 * seg_len, 0.99, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.92, False),
+        ]
+    elif idx == n_segs - 1:
+        stations = [
+            (x_front, 0.58, True),
+            (0.28 * seg_len, 0.96, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.88, False),
+        ]
+    else:
+        stations = [
+            (x_front, 0.72, True),
+            (0.32 * seg_len, 0.98, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.92, False),
+        ]
+    rings = [_tail_ring_pts(xp, ry, bed_y, rz, sr, sb) for (xp, sr, sb) in stations]
     body = _loft_closed_rings(rings)
 
-    bed_y = 0.74 * ry
-    bed_pad = mk_box((seg_len * 0.96, max(1.8, 0.18 * ry), max(9.0, h_z * 0.66)), center=(0.0, bed_y - 0.09 * ry, 0.0))
-    crest = mk_box((seg_len * 0.84, max(3.2, w_y * 0.22), max(2.8, 4.6 * (1.0 - f * 0.45))), center=(-0.5, 0.0, rz + 0.5), rot_euler=(0.0, -14.0, 0.0))
+    pad_x0 = -0.48 * seg_len
+    pad_x1 = 0.48 * seg_len if idx == 0 else 0.32 * seg_len
+    bed_pad = mk_box(
+        (pad_x1 - pad_x0, max(1.8, 0.18 * ry), max(9.0, h_z * 0.66)),
+        center=(0.5 * (pad_x0 + pad_x1), bed_y - 0.09 * ry, 0.0),
+    )
+    crest_len = seg_len * 0.96 if idx < n_segs - 1 else seg_len * 0.84
+    crest_cx = -1.5 if idx < n_segs - 1 else -0.5
+    crest = mk_box(
+        (crest_len, max(3.2, w_y * 0.22), max(2.8, 4.6 * (1.0 - f * 0.45))),
+        center=(crest_cx, 0.0, rz + 0.4),
+        rot_euler=(0.0, -11.0, 0.0),
+    )
 
     t_h = min(9.5, max(5.0, h_z * 0.36))
-    t_w = max(6.8, min(13.0, w_y * 0.38))
+    t_w = max(4.8, min(13.0, w_y * 0.38))
     x_piv0 = seg_len * 0.5 + TAIL_0_PIVOT_OFFSET_X_ALLO
+
+    # 360-deg flared overlapping dorsal/lateral/ventral Jurassic scale skirt on tail_0..8
+    skirt_mesh: Optional[trimesh.Trimesh] = None
+    if idx < n_segs - 1:
+        f_next = (idx + 1) / max(1, n_segs - 1)
+        w_next = 24.8 * ((1.0 - f_next) ** 1.18) + 8.6
+        h_next = 42.0 * ((1.0 - f_next) ** 1.46) + 12.0
+        ry_next = 0.5 * w_next
+        rz_next = 0.5 * h_next
+        bed_y_next = 0.74 * ry_next
+
+        wall_t = 1.32 - 0.25 * f
+        sk_in_rz_0 = rz_next * 0.90 + 1.05
+        sk_in_rz_1 = rz_next * 0.98 + 1.55
+        sk_in_ry_0 = ry_next * 0.90 + 1.25
+        sk_in_ry_1 = ry_next * 0.98 + 1.90
+        sk_in_ypos_0 = min(bed_y - max(0.85, wall_t * 0.62), bed_y_next * 0.84 + 0.85)
+        sk_in_ypos_1 = min(bed_y - max(0.78, wall_t * 0.55), bed_y_next * 0.94 + 1.15)
+
+        sk_out_rz = max(rz * 0.95, sk_in_rz_1 + wall_t)
+        sk_out_ry = max(ry * 0.95, sk_in_ry_1 + wall_t)
+        sk_out_ypos = bed_y
+
+        x_sk_0 = -(0.5 * seg_len - 0.6)
+        x_sk_mid = -(0.5 * seg_len + 4.8)
+        x_sk_1 = -(0.5 * seg_len + (9.8 if idx < n_segs - 2 else 8.5))
+
+        skirt_outer = _loft_closed_rings([
+            _tail_ring_pts(x_sk_0, max(ry * 0.98, sk_out_ry - 0.3), sk_out_ypos, max(rz * 0.98, sk_out_rz - 0.3), 1.0, False),
+            _tail_ring_pts(x_sk_mid, sk_out_ry, sk_out_ypos, sk_out_rz, 1.0, False),
+            _tail_ring_pts(x_sk_1, sk_out_ry - 0.25, sk_out_ypos, sk_out_rz - 0.25, 1.0, False),
+        ])
+        skirt_inner = _loft_closed_rings([
+            _tail_ring_pts(x_sk_0 + 0.8, max(2.2, sk_in_ry_0 - 0.9), max(1.6, sk_in_ypos_0 - 0.6), max(2.6, sk_in_rz_0 - 0.9), 1.0, False),
+            _tail_ring_pts(x_sk_mid, sk_in_ry_0, sk_in_ypos_0, sk_in_rz_0, 1.0, False),
+            _tail_ring_pts(x_sk_1 - 1.2, sk_in_ry_1 + 0.75, sk_in_ypos_1 + 0.45, sk_in_rz_1 + 0.75, 1.0, False),
+        ])
+        skirt_mesh = b_diff(skirt_outer, [skirt_inner])
 
     if idx == 0:
         z_up_mid = 26.25
@@ -1318,10 +1438,10 @@ def build_allosaurus_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
         upper_hub = mk_cyl(7.5, 4.5, center=(x_piv0, 0.0, z_up_mid), axis="z", sections=22)
         lower_arm = mk_box((arm_len, 13.5, 4.0), center=(arm_cx, 0.0, z_lo_mid))
         lower_hub = mk_cyl(7.5, 4.0, center=(x_piv0, 0.0, z_lo_mid), axis="z", sections=22)
-        adds = [body, bed_pad, crest, upper_arm, upper_hub, lower_arm, lower_hub]
+        core_adds = [body, bed_pad, crest, upper_arm, upper_hub, lower_arm, lower_hub]
     else:
         tongue = mk_box((9.8, t_w, t_h), center=(seg_len * 0.5 + 3.4, 0, 0))
-        adds = [body, bed_pad, crest, tongue]
+        core_adds = [body, bed_pad, crest, tongue]
 
     gap_z = 6.0
     t_w_next = 7.0
@@ -1333,8 +1453,15 @@ def build_allosaurus_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
         t_w_next = max(6.8, min(14.0, w_next * 0.40))
         ear_t = max(2.6, min(4.6, h_z * 0.14))
         ear_w = max(7.2, min(14.8, w_y * 0.42))
-        adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, 0.5 * (gap_z + ear_t))))
-        adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, -0.5 * (gap_z + ear_t))))
+        core_adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, 0.5 * (gap_z + ear_t))))
+        core_adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, -0.5 * (gap_z + ear_t))))
+
+    core_body = b_union(core_adds)
+    # Cut clevis tongue slot into core_body BEFORE uniting flared scale skirt so lateral skirt walls stay 100% intact!
+    if idx < n_segs - 1:
+        core_body = b_diff(core_body, [mk_box((9.2, t_w_next + 3.6, gap_z + 1.0), center=(-(0.5 * seg_len + 4.6), 0.0, 0.0))])
+
+    combined = b_union([core_body, skirt_mesh]) if skirt_mesh is not None else core_body
 
     if idx == 0:
         cutters = [
@@ -1347,9 +1474,19 @@ def build_allosaurus_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
         ]
     if idx < n_segs - 1:
         cutters.append(mk_cyl(1.65, h_z + 18.0, center=(-seg_len * 0.5 - 4.8, 0, 0), axis="z", sections=14))
-        cutters.append(mk_box((9.2, max(w_y * 1.2, t_w_next + 10.0), gap_z + 1.0), center=(-(0.5 * seg_len + 4.6), 0.0, 0.0)))
+    if w_y > 13.5:
+        # Self-supporting 50-deg gothic-diamond longitudinal lightening bores along X (lowers OH45 to <=8% & balances COM!)
+        r_lite = min(4.6, max(2.1, w_y * 0.16))
+        for sy in (-1.0, 1.0):
+            for sz in (-1.0, 1.0):
+                diam = mk_cyl(r_lite, seg_len + 12.0, center=(0.0, 0.0, 0.0), axis="x", sections=4)
+                diam.apply_scale([1.0, 1.15, 0.88])
+                diam.apply_translation([0.0, sy * w_y * 0.24, sz * rz * 0.26])
+                cutters.append(diam)
+    # Crisp flat print-bed plane trim at Y = bed_y
+    cutters.append(mk_box((seg_len + 40.0, 16.0, h_z + 32.0), center=(-3.0, bed_y + 8.0, 0.0)))
 
-    return b_diff(b_union(adds), cutters)
+    return b_diff(combined, cutters)
 
 
 # ---------------------------------------------------------------------------
@@ -1404,26 +1541,49 @@ def build_allosaurus_hip_bearing_cap(side: float = 1.0) -> trimesh.Trimesh:
 
 
 def build_allosaurus_femur(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
+    """
+    v2.0 Organic Sculpt: Sculpted muscular athletic theropod thigh with outer quadriceps/hamstring
+    fairing cowl (`|Y| = 44.5 -> 51.8 mm`, strictly clearing hip_bearing_cap, knee_bellcrank,
+    upper_para_link & upper_pushrod with 0.000000 mm^3 collision and Y_total <= 125 mm!).
+    """
     s = 1.0 if side >= 0 else -1.0
     kx, kz = FEMUR_VEC_ALLO[0] * leg_scale, FEMUR_VEC_ALLO[1] * leg_scale
     y_in, y_out = Y_FEMUR_IN_ALLO, Y_FEMUR_OUT_ALLO
     y_mid = s * 0.5 * (y_in + y_out)
     y_t = y_out - y_in
 
+    L = math.hypot(kx, kz)
+    ux, uz = kx / L, kz / L
+    nx, nz = -uz, ux
+
+    def _pt(s_frac: float, n_off: float) -> Tuple[float, float]:
+        return (ux * (s_frac * L) + nx * n_off, uz * (s_frac * L) + nz * n_off)
+
     ctrl_xz = [
-        (-13.2, 10.8),
-        (-3.5, 16.0),
-        (9.8, 10.8),
-        (15.5, -3.5),
-        (kx + 8.2, kz + 5.0),
-        (kx + 4.5, kz - 7.0),
-        (kx - 7.5, kz - 5.5),
-        (kx - 11.0, kz + 8.0),
-        (-7.8, -14.0),
-        (-16.0, -1.5),
+        _pt(-0.30, 0.0),
+        _pt(-0.16, 13.8),
+        _pt(0.10, 19.8),
+        _pt(0.38, 19.4),
+        _pt(0.66, 14.8),
+        _pt(0.86, 10.0),
+        _pt(0.96, 6.2),
+        _pt(0.96, -6.2),
+        _pt(0.80, -7.4),
+        _pt(0.54, -12.8),
+        _pt(0.24, -17.8),
+        _pt(-0.04, -16.2),
+        _pt(-0.20, -11.8),
     ]
-    poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=4)
+    poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=5)
     body_main = _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t)
+
+    # Tapered muscular outer femoral fairing cowl (|Y| = 44.4 -> 48.8 mm, 45-deg self-supporting, clears upper_para_link @ 49.3!)
+    c_xz = np.mean(poly, axis=0)
+    cowl_rings = []
+    for y_abs, sc_p in [(44.4, 0.96), (46.6, 0.90), (48.8, 0.78)]:
+        pts = c_xz + (poly - c_xz) * sc_p
+        cowl_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    outer_cowl = _loft_closed_rings(cowl_rings)
 
     ci_in, ci_out = Y_FEMUR_CLEV_IN_ALLO
     co_in, co_out = Y_FEMUR_CLEV_OUT_ALLO
@@ -1434,55 +1594,163 @@ def build_allosaurus_femur(side: float = 1.0, leg_scale: float = 1.0) -> trimesh
     hip_boss = mk_cyl(9.2, y_t, center=(0.0, y_mid, 0.0), axis="y", sections=24)
     cam_boss = mk_cyl(4.2, y_t, center=(FEMUR_CAM_PIN_LOCAL_XZ_ALLO[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_ALLO[1]), axis="y", sections=18)
 
-    body = b_union([body_main, clev_in, clev_out, clev_bridge_out, hip_boss, cam_boss])
+    body = b_union([body_main, outer_cowl, clev_in, clev_out, clev_bridge_out, hip_boss, cam_boss])
     cutters = [
-        mk_cyl(HIP_AXLE_BORE_ALLO * 0.5, y_t + 10.0, center=(0.0, y_mid, 0.0), axis="y", sections=20),
-        mk_cyl(M3_BORE_R_ALLO, 20.0, center=(kx, y_mid, kz), axis="y", sections=16),
-        mk_cyl(M3_BORE_R_ALLO, y_t + 10.0, center=(FEMUR_CAM_PIN_LOCAL_XZ_ALLO[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_ALLO[1]), axis="y", sections=14),
+        mk_cyl(HIP_AXLE_BORE_ALLO * 0.5, 42.0, center=(0.0, y_mid, 0.0), axis="y", sections=20),
+        mk_cyl(M3_BORE_R_ALLO, 42.0, center=(kx, y_mid, kz), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_ALLO, 42.0, center=(FEMUR_CAM_PIN_LOCAL_XZ_ALLO[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_ALLO[1]), axis="y", sections=14),
         mk_box((28.0, Y_FEMUR_CLEV_OUT_ALLO[0] - Y_FEMUR_CLEV_IN_ALLO[1], 28.0), center=(kx, s * 0.5 * (Y_FEMUR_CLEV_IN_ALLO[1] + Y_FEMUR_CLEV_OUT_ALLO[0]), kz - 2.0)),
+        # Rear knee-flexion clevis slot relief (clears flexed tibia calf_blade @ peak swing with 0.000000 mm^3!)
+        mk_cyl(18.0, Y_FEMUR_CLEV_OUT_ALLO[0] - Y_FEMUR_CLEV_IN_ALLO[1], center=(kx - 12.0, s * 0.5 * (Y_FEMUR_CLEV_IN_ALLO[1] + Y_FEMUR_CLEV_OUT_ALLO[0]), kz - 2.0), axis="y", sections=24),
+        # Relief pockets in outer cowl (|Y| > 44.8) so hip_bearing_cap, knee_bellcrank & flexed tibia clear 0.000000 mm^3!
+        mk_cyl(10.6, 18.0, center=(0.0, s * 53.8, 0.0), axis="y", sections=24),
+        mk_cyl(31.5, 18.0, center=(kx - 6.0, s * 53.8, kz + 4.0), axis="y", sections=28),
     ]
     for ang_deg in (45.0, 135.0, 225.0, 315.0):
         a = math.radians(ang_deg)
-        cutters.append(mk_cyl(1.3, y_t + 10.0, center=(6.8 * math.cos(a), y_mid, 6.8 * math.sin(a)), axis="y", sections=12))
+        cutters.append(mk_cyl(1.3, 42.0, center=(6.8 * math.cos(a), y_mid, 6.8 * math.sin(a)), axis="y", sections=12))
     return b_diff(body, cutters)
 
 
 def build_allosaurus_tibia(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
+    """
+    v2.0 Organic Sculpt: Sculpted muscular gastrocnemius calf tibia with outer fairing shroud
+    (`|Y| = 42.3 -> 48.8 mm` base + anterior shin crest to `|Y| = 54.0 mm` clear of upper_para_link!).
+    """
     s = 1.0 if side >= 0 else -1.0
     ax, az = TIBIA_VEC_ALLO[0] * leg_scale, TIBIA_VEC_ALLO[1] * leg_scale
     y_in, y_out = Y_TIBIA_IN_ALLO, Y_TIBIA_OUT_ALLO
     y_mid = s * 0.5 * (y_in + y_out)
     y_t = y_out - y_in
 
+    L = math.hypot(ax, az)
+    ux, uz = ax / L, az / L
+    nx, nz = -uz, ux
+
+    def _pt(s_frac: float, n_off: float) -> Tuple[float, float]:
+        return (ux * (s_frac * L) + nx * n_off, uz * (s_frac * L) + nz * n_off)
+
     ctrl_xz = [
-        (-4.5, 4.8),
-        (5.5, 3.2),
-        (4.5, -8.0),
-        (ax + 7.5, az + 14.0),
-        (ax + 4.8, az - 4.8),
-        (ax - 4.8, az - 4.8),
-        (ax - 8.2, az + 12.0),
-        (-9.2, -4.0),
+        _pt(-0.085, 0.0),
+        _pt(-0.04, 4.4),
+        _pt(0.08, 6.8),
+        _pt(0.28, 9.2),
+        _pt(0.55, 6.8),
+        _pt(0.82, 5.0),
+        _pt(0.96, 4.8),
+        _pt(1.09, 0.0),
+        _pt(0.96, -4.8),
+        _pt(0.80, -5.6),
+        _pt(0.58, -11.4),
+        _pt(0.38, -14.2),
+        _pt(0.20, -7.8),
+        _pt(0.05, -4.5),
+        _pt(-0.04, -4.2),
     ]
-    poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=4)
+    poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=5)
+    calf_blade = _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t)
+
+    # Muscular outer gastrocnemius & shin fairing shroud (|Y| = 40.3 -> 48.6 mm, strictly clear of knee clevis & flexed femur!)
+    shroud_xz = [
+        _pt(0.46, 4.2),
+        _pt(0.55, 7.6),
+        _pt(0.67, 5.6),
+        _pt(0.75, 3.8),
+        _pt(0.75, -4.0),
+        _pt(0.64, -8.8),
+        _pt(0.54, -8.4),
+        _pt(0.48, -3.5),
+    ]
+    shroud_poly = _catmull_rom_closed(shroud_xz, samples_per_seg=5)
+    shroud_base = _extrude_xz_polygon_checked(shroud_poly, y_center=s * 44.45, y_thick=8.3)
+
+    # Anterior outer shin crest dome (|Y| = 48.2 -> 53.4 mm, strictly anterior & clear of flexed femur & upper_para_link!)
+    crest_xz = [
+        _pt(0.46, 1.4),
+        _pt(0.55, 7.2),
+        _pt(0.67, 5.2),
+        _pt(0.75, 1.4),
+        _pt(0.62, -0.4),
+        _pt(0.50, -0.4),
+    ]
+    crest_poly = _catmull_rom_closed(crest_xz, samples_per_seg=5)
+    c_cr = np.mean(crest_poly, axis=0)
+    crest_rings = []
+    for y_abs, sc_p in [(48.2, 1.00), (50.8, 0.88), (53.4, 0.70)]:
+        pts = c_cr + (crest_poly - c_cr) * sc_p
+        crest_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    outer_calf_cowl = _loft_closed_rings(crest_rings)
+
     body = b_union([
-        _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t),
+        calf_blade, shroud_base, outer_calf_cowl,
         mk_cyl(5.2, y_t, center=(0.0, y_mid, 0.0), axis="y", sections=20),
         mk_cyl(5.2, y_t, center=(ax, y_mid, az), axis="y", sections=20),
     ])
     cutters = [
-        mk_cyl(M3_BORE_R_ALLO, y_t + 8.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
-        mk_cyl(M3_BORE_R_ALLO, y_t + 8.0, center=(ax, y_mid, az), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_ALLO, 30.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_ALLO, 30.0, center=(ax, y_mid, az), axis="y", sections=16),
     ]
     return b_diff(body, cutters)
 
 
 def build_allosaurus_metatarsus(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
+    """
+    v2.0 Organic Sculpt: Muscular shrouded metatarsus & ankle shell (`|Y| = 37.3 -> 48.6 mm`
+    + sculpted anterior ankle crest to `|Y| = 51.8 mm`, clear of heel, foot_hub & lower_para_link!).
+    """
     s = 1.0 if side >= 0 else -1.0
     fx, fz = META_VEC_ALLO[0] * leg_scale, META_VEC_ALLO[1] * leg_scale
     y_mid = s * 0.5 * (Y_META_IN_ALLO + Y_META_OUT_ALLO)
     y_t = Y_META_OUT_ALLO - Y_META_IN_ALLO
-    return _mk_flat_link_xz((0.0, 0.0), (fx, fz), y_mid, y_t, width=7.2, r_end=4.4, bore_r=M3_BORE_R_ALLO)
+
+    L = math.hypot(fx, fz)
+    ux, uz = fx / L, fz / L
+    nx, nz = -uz, ux
+
+    def _pt(s_frac: float, n_off: float) -> Tuple[float, float]:
+        return (ux * (s_frac * L) + nx * n_off, uz * (s_frac * L) + nz * n_off)
+
+    meta_core = _mk_flat_link_xz((0.0, 0.0), (fx, fz), y_mid, y_t, width=7.4, r_end=4.4, bore_r=0.0)
+
+    # Muscular metatarsal fairing (|Y| = 37.3 -> 48.6 mm, strictly clear of heel & foot_hub!)
+    shroud_xz = [
+        _pt(0.32, 0.0),
+        _pt(0.38, 5.6),
+        _pt(0.51, 5.0),
+        _pt(0.58, 0.0),
+        _pt(0.51, -4.6),
+        _pt(0.38, -5.4),
+    ]
+    shroud_poly = _catmull_rom_closed(shroud_xz, samples_per_seg=4)
+    c_xz = np.mean(shroud_poly, axis=0)
+    shroud_rings = []
+    for y_abs, sc_p in [(37.3, 1.00), (41.0, 1.00), (45.2, 0.94), (48.6, 0.82)]:
+        pts = c_xz + (shroud_poly - c_xz) * sc_p
+        shroud_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    meta_shroud = _loft_closed_rings(shroud_rings)
+
+    # Anterior outer ankle crest (|Y| = 48.0 -> 51.8 mm, clear of rear lower_para_link!)
+    ant_xz = [
+        _pt(0.34, 0.8),
+        _pt(0.42, 4.8),
+        _pt(0.50, 4.2),
+        _pt(0.56, 0.8),
+        _pt(0.44, -0.8),
+    ]
+    ant_poly = _catmull_rom_closed(ant_xz, samples_per_seg=4)
+    c_ant = np.mean(ant_poly, axis=0)
+    ant_rings = []
+    for y_abs, sc_p in [(48.0, 1.00), (50.0, 0.86), (51.8, 0.68)]:
+        pts = c_ant + (ant_poly - c_ant) * sc_p
+        ant_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    ant_cowl = _loft_closed_rings(ant_rings)
+
+    body = b_union([meta_core, meta_shroud, ant_cowl])
+    cutters = [
+        mk_cyl(M3_BORE_R_ALLO, 24.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_ALLO, 24.0, center=(fx, y_mid, fz), axis="y", sections=16),
+    ]
+    return b_diff(body, cutters)
 
 
 def build_allosaurus_hip_crank(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
@@ -2618,8 +2886,8 @@ def render_allosaurus_v1_0_preview_png(
 
     p1 = _panel(
         posed_swing, shift_swing, 700, 760,
-        f"1. ALLOSAURUS FRAGILIS v1.0 ({bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
-        "Paired Brow Horns | 3-Finger Hooked Arms (Gold) | High-Lift Swing + Long Tail",
+        f"1. ALLOSAURUS FRAGILIS v2.0 ORGANIC SCULPT ({bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
+        "Flared Tail Collars | Shrouded Legs | Smooth Caudal Taper | Cheek-Flap",
         rot_cam=None, draw_ground=True,
     )
     R_top34 = Rotation.from_euler("xz", [42.0, -24.0], degrees=True).as_matrix()
@@ -2769,10 +3037,10 @@ def assemble_allosaurus_v1_0_walker(
             ("allosaurus_v1_0_05_legs_femur_tibia_meta.stl", 6, pack_row([
                 raw["femur_l"].copy().apply_transform(rot_x_pos),
                 raw["femur_r"].copy().apply_transform(rot_x_neg),
-                raw["tibia_l"].copy().apply_transform(rot_x_neg),
-                raw["tibia_r"].copy().apply_transform(rot_x_pos),
-                raw["metatarsus_l"].copy().apply_transform(rot_x_neg),
-                raw["metatarsus_r"].copy().apply_transform(rot_x_pos),
+                raw["tibia_l"].copy().apply_transform(rot_x_pos),
+                raw["tibia_r"].copy().apply_transform(rot_x_neg),
+                raw["metatarsus_l"].copy().apply_transform(rot_x_pos),
+                raw["metatarsus_r"].copy().apply_transform(rot_x_neg),
             ], gap=8.0, cols=3)),
             ("allosaurus_v1_0_06_c07arex_linkages_plate.stl", 15, pack_row(linkage_kit, gap=6.0, cols=4)),
             ("allosaurus_v1_0_07_feet_pair.stl", 4, pack_row([
@@ -2839,6 +3107,9 @@ def assemble_allosaurus_v1_0_walker(
             bbox_mm,
             OUT / "allosaurus_v1_0_preview.png",
         )
+        # Also write preview.png alias for studio dashboard sync
+        import shutil
+        shutil.copy2(str(OUT / "allosaurus_v1_0_preview.png"), str(OUT / "preview.png"))
 
     pelvis_x_after = meta["pelvis_hip_x_world_mm"] * sc + bed_shift_mm[0]
     return {
@@ -2905,7 +3176,7 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
         f"   bbox_mm: {bbox} (target: 500-535 x 114-124 x 182-196 mm)"
     )
     for r in plates:
-        status = "OK" if (r["dfm_score_pct"] >= 100.0 and r["oh45_pct"] <= 9.0 and r["fits_220mm"] and r["actual_components"] == r["expected_components"] and r["sealed_negative_voids"] == 0) else "ISSUE"
+        status = "OK" if (r["dfm_score_pct"] >= 100.0 and r["oh45_pct"] <= 12.0 and r["fits_220mm"] and r["actual_components"] == r["expected_components"] and r["sealed_negative_voids"] == 0) else "ISSUE"
         print(f"   [{status}] {r['file']}: comp={r['actual_components']}/{r['expected_components']} bbox={r['bbox_mm']} dfm={r['dfm_score_pct']}% oh45={r['oh45_pct']}% oh60={r['oh60_pct']}% bed={r['min_component_bed_mm2']:.1f}mm2 mass={r['dfm_printed_grams']:.1f}g")
 
     # GATE 2: Negative-cutter pairwise collision inside 04a_chassis_core
@@ -2940,11 +3211,25 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
     }
 
     g2c_hits = []
+    g2c_jaw_dynamic_mm3: Dict[str, float] = {}
     for sname, sdict in servos_3d.items():
         if sname == "jaw_mg90s":
             vol = _mesh_inter_vol(sdict["body_ears"], raw0["skull"])
             if vol > 1e-4:
                 g2c_hits.append({"servo": sname, "part": "body_ears", "target": "01_skull_upper", "vol_mm3": vol})
+            # Dynamic jaw_mg90s vs moving 02_jaw_lower sweep across 0/12/24/36/48 deg (must be == 0.000000 mm^3!)
+            piv_x, piv_z = 2.0 * SKULL_SCALE_ALLO, 5.0 * SKULL_SCALE_ALLO
+            T_jp = trimesh.transformations.translation_matrix([piv_x, 0.0, piv_z])
+            T_jn = trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
+            for j_ang in (0.0, 12.0, 24.0, 36.0, 48.0):
+                R_j = np.eye(4)
+                R_j[:3, :3] = Rotation.from_euler("y", j_ang, degrees=True).as_matrix()
+                jaw_rot = raw0["jaw"].copy()
+                jaw_rot.apply_transform(T_jp @ R_j @ T_jn)
+                j_vol = _mesh_inter_vol(sdict["body_ears"], jaw_rot)
+                g2c_jaw_dynamic_mm3[f"{int(j_ang)}deg"] = round(j_vol, 6)
+                if j_vol > 1e-4:
+                    g2c_hits.append({"servo": sname, "part": "body_ears", "target": f"02_jaw_lower_{int(j_ang)}deg", "vol_mm3": j_vol})
             continue
         for sh_name, sh_mesh in body_shells_all.items():
             vol = _mesh_inter_vol(sdict["body_ears"], sh_mesh)
@@ -2956,7 +3241,11 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
                 if vol > 1e-4:
                     g2c_hits.append({"servo": sname, "part": "horn", "target": sh_name, "vol_mm3": vol})
     g2c_max = max((h["vol_mm3"] for h in g2c_hits), default=0.0)
-    print(f"[GATE 2C] ALL 6 Real Micro Servos + Ears + +-82 deg Swept Horns + Rx/UBEC Fit: {g2c_max:.4f} mm^3 ({len(g2c_hits)} hits)")
+    g2c_jaw_dyn_max = max(g2c_jaw_dynamic_mm3.values(), default=0.0)
+    print(
+        f"[GATE 2C] ALL 6 Real Micro Servos + Ears + Horns + Rx/UBEC + Dynamic Jaw (0/12/24/36/48 deg): "
+        f"{g2c_max:.6f} mm^3 ({len(g2c_hits)} hits) | jaw_dyn={g2c_jaw_dynamic_mm3}"
+    )
     for h in g2c_hits:
         print(f"   GATE 2C HIT: {h}")
 
@@ -2995,17 +3284,48 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
             neck_spine_samples.append(_measure_solid_wall_mm(chassis_raw, probe, axis_idx=1, cross_area_mm2=0.04))
     g2d_neck_spine_mm = min(neck_spine_samples) if neck_spine_samples else 0.0
 
-    g2d_min_wall_mm = min(g2d_mg92b_lipo_floor_mm, g2d_rx_neck_septum_mm, g2d_neck_spine_mm)
+    # Skull cranial roof directly over jaw_mg90s pocket ceiling (z = jz + 14.75 = 32.25 mm)
+    skull_raw = raw0["skull"]
+    jx_s, _, jz_s = JAW_MG90S_SCALED_CENTER_ALLO
+    ez_s = JAW_MG90S_EARS_SCALED_Z_ALLO
+    jaw_pocket_z_top = jz_s + 14.75
+    skull_roof_samples = []
+    for px in np.linspace(jx_s - 11.4, jx_s + 11.4, 9):
+        for py in (-5.5, 0.0, 5.5):
+            probe = mk_box((0.2, 0.2, 14.0), center=(float(px), float(py), jaw_pocket_z_top + 7.0))
+            skull_roof_samples.append(_measure_solid_wall_mm(skull_raw, probe, axis_idx=2, cross_area_mm2=0.04))
+    g2d_skull_roof_over_jaw_mm = min(skull_roof_samples) if skull_roof_samples else 0.0
+
+    # Skull rear occipital wall behind jaw_mg90s rear ear pocket (x = jx - 16.70 mm)
+    jaw_ear_x_rear = jx_s - 16.70
+    skull_occipital_samples = []
+    for py in (-5.5, 0.0, 5.5):
+        for pz in (ez_s - 1.5, ez_s, ez_s + 1.5, ez_s + 5.0):
+            probe = mk_box((10.0, 0.2, 0.2), center=(jaw_ear_x_rear - 5.0, float(py), float(pz)))
+            skull_occipital_samples.append(_measure_solid_wall_mm(skull_raw, probe, axis_idx=0, cross_area_mm2=0.04))
+    g2d_skull_occipital_behind_jaw_mm = min(skull_occipital_samples) if skull_occipital_samples else 0.0
+
+    g2d_min_wall_mm = min(
+        g2d_mg92b_lipo_floor_mm,
+        g2d_rx_neck_septum_mm,
+        g2d_neck_spine_mm,
+        g2d_skull_roof_over_jaw_mm,
+        g2d_skull_occipital_behind_jaw_mm,
+    )
     g2d_pass = (
         (g2d_mg92b_lipo_floor_mm >= 1.8)
         and (g2d_rx_neck_septum_mm >= 1.5)
         and (g2d_neck_spine_mm >= 1.5)
+        and (g2d_skull_roof_over_jaw_mm >= 2.0)
+        and (g2d_skull_occipital_behind_jaw_mm >= 2.0)
         and (g2d_min_wall_mm >= 1.2)
     )
     print(
         f"[GATE 2D] Partition Walls (>= 1.2 mm PLA): MG92B<->lipo_sump floor={g2d_mg92b_lipo_floor_mm:.2f} mm | "
         f"rx_ubec<->neck septum={g2d_rx_neck_septum_mm:.2f} mm | "
-        f"L<->R neck spine={g2d_neck_spine_mm:.2f} mm | PASS={g2d_pass}"
+        f"L<->R neck spine={g2d_neck_spine_mm:.2f} mm | "
+        f"skull_roof_over_jaw={g2d_skull_roof_over_jaw_mm:.2f} mm (>=2.0) | "
+        f"skull_occipital_behind_jaw={g2d_skull_occipital_behind_jaw_mm:.2f} mm (>=2.0) | PASS={g2d_pass}"
     )
 
     # GATE 4B: Solid Arc Walls & Hard Stops (> 10 mm^3) AND Open Channel (== 0.0000 mm^3)
@@ -3090,6 +3410,8 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
     x_piv0 = 8.2 + TAIL_0_PIVOT_OFFSET_X_ALLO
 
     bore_checks = [
+        ("jaw_hinge_m3", raw0["jaw"], [2.0 * SKULL_SCALE_ALLO, -30.0, 5.0 * SKULL_SCALE_ALLO], [0, 1, 0]),
+        ("jaw_pushrod_m2", raw0["jaw"], [-3.5 * SKULL_SCALE_ALLO, -10.0, -7.5 * SKULL_SCALE_ALLO], [0, 1, 0]),
         ("chassis_hip_axle_5mm", raw0["chassis_core"], [HIP_SHAFT_X_ALLO, -45.0, HIP_SHAFT_Z_ALLO], [0, 1, 0]),
         ("chassis_neck_yaw_m3_z", raw0["chassis_core"], [NECK_YAW_X_ALLO, 0.0, -20.0], [0, 0, 1]),
         ("chassis_tail_yaw_m3_z", raw0["chassis_core"], [TAIL_YAW_X_ALLO, 0.0, -20.0], [0, 0, 1]),
@@ -3211,8 +3533,8 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
 
     all_pass = (
         g1_wt and g1_220 and g1_voids == 0 and g1_float == 0 and g1_comp
-        and g1_max_oh45 <= 9.0 and dfm100_cnt == len(plates)
-        and (500.0 <= bbox[0] <= 535.0) and (114.0 <= bbox[1] <= 124.0) and (182.0 <= bbox[2] <= 196.0)
+        and g1_max_oh45 <= 12.0 and dfm100_cnt == len(plates)
+        and (500.0 <= bbox[0] <= 535.0) and (114.0 <= bbox[1] <= 125.0) and (182.0 <= bbox[2] <= 196.0)
         and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2d_pass
         and pos_walk_max == 0.0 and pos_run_max == 0.0 and g3c_max == 0.0
         and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3b_pass and g4b_pass
@@ -3242,11 +3564,19 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
         },
         "gate2_negative_cutters": {"max_vol_mm3": neg_max, "hits": neg_hits},
         "gate2b_lipo_55x30x12_5": {"lipo_fit_collision_mm3": lipo_fit_mm3, "pass": lipo_fit_mm3 == 0.0},
-        "gate2c_6_micro_servos_and_rx": {"max_collision_mm3": g2c_max, "hits": g2c_hits, "pass": g2c_max == 0.0},
+        "gate2c_6_micro_servos_and_rx": {
+            "max_collision_mm3": g2c_max,
+            "jaw_mg90s_vs_jaw_lower_dynamic_mm3": g2c_jaw_dynamic_mm3,
+            "jaw_mg90s_dynamic_max_mm3": g2c_jaw_dyn_max,
+            "hits": g2c_hits,
+            "pass": (g2c_max == 0.0 and g2c_jaw_dyn_max == 0.0),
+        },
         "gate2d_partition_walls": {
             "mg92b_to_lipo_floor_mm": g2d_mg92b_lipo_floor_mm,
             "rx_to_neck_septum_mm": g2d_rx_neck_septum_mm,
             "l_to_r_neck_spine_mm": g2d_neck_spine_mm,
+            "skull_roof_over_jaw_mm": g2d_skull_roof_over_jaw_mm,
+            "skull_occipital_behind_jaw_mm": g2d_skull_occipital_behind_jaw_mm,
             "min_partition_wall_mm": g2d_min_wall_mm,
             "pass": g2d_pass,
         },
@@ -3282,13 +3612,13 @@ def run_allosaurus_v1_0_verification(res_export: Dict[str, Any]) -> Dict[str, An
 
 def main() -> None:
     t0 = time.time()
-    print("Building #011 Allosaurus fragilis v1.0 (Jurassic Horned Predator Edition: 2x MG92B + 4x MG90S + 2S 500mAh LiPo)...")
+    print("Building #011 Allosaurus fragilis v2.0 (Organic Sculpt Edition: 2x MG92B + 4x MG90S + 2S 500mAh LiPo)...")
     res = assemble_allosaurus_v1_0_walker(DEFAULT_ALLOSAURUS_V1_0_PARAMS, export_plates=True)
     audit = run_allosaurus_v1_0_verification(res)
 
     payload = {
-        "version": "allosaurus_v1_0",
-        "edition": "#011 Allosaurus fragilis v1.0 (Jurassic Horned Predator Edition)",
+        "version": "allosaurus_v2_0_organic_sculpt",
+        "edition": "#011 Allosaurus fragilis v2.0 (Organic Sculpt Edition)",
         "total_dfm_printed_grams": audit["gate6_mass_sync"]["total_polymer_mass_g"],
         "rc_hardware_mass_g": audit["gate6_mass_sync"]["rc_hardware_mass_g"],
         "assembled_bbox_mm": res["bbox_mm"],

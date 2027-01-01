@@ -1,17 +1,17 @@
 {
-  "version": "trex_micro_m2_1_48pct",
-  "edition": "#009B T-Rex Desktop Micro M2.1 (~48-50% Scale, Bilateral 2-Axis Differential Gimbal Neck)",
+  "version": "trex_micro_m2_1_v2_0_48pct",
+  "edition": "#009B T-Rex Desktop Micro M2.1 v2.0 (Organic Sculpt, ~48-50% Scale, Bilateral 2-Axis Differential Gimbal Neck)",
   "mass_source": "product_studio/app/dfm_engine.py (PLA, 3 walls, 15% infill, reloaded STLs)",
-  "total_dfm_printed_grams": 199.4,
+  "total_dfm_printed_grams": 212.19,
   "rc_hardware_mass_g": 70.7,
-  "total_loaded_mass_g": 270.1,
+  "total_loaded_mass_g": 282.89,
   "mass_drift_g": 0.0,
   "assembled_bbox_mm": [
-    374.8,
-    108.0,
-    142.2
+    372.0,
+    108.6,
+    140.9
   ],
-  "assembled_tris": 83854,
+  "assembled_tris": 87882,
   "plates": [
     {
       "file": "trex_micro_m2_00_coupon_varABC.stl",
@@ -96,21 +96,21 @@
       "file_3mf": "trex_micro_m2_03_torso_and_arms.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5092,
+      "tris": 4802,
       "bbox_mm": [
-        118.23,
-        56.98,
-        77.0
+        120.46,
+        56.68,
+        84.0
       ],
       "fits_200mm": true,
-      "volume_cm3": 23.29,
-      "dfm_printed_grams": 28.03,
-      "dfm_print_hours_p1s": 1.87,
+      "volume_cm3": 25.45,
+      "dfm_printed_grams": 30.14,
+      "dfm_print_hours_p1s": 2.01,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 2.99,
-      "oh60_pct": 1.09,
-      "bed_flat_mm2": 461.5,
+      "oh45_pct": 2.26,
+      "oh60_pct": 0.67,
+      "bed_flat_mm2": 479.7,
       "min_component_bed_mm2": 87.3,
       "floating_components": 0,
       "sealed_negative_voids": 0,
@@ -122,22 +122,22 @@
       "file_3mf": "trex_micro_m2_04_legs_bones.3mf",
       "expected_components": 6,
       "actual_components": 6,
-      "tris": 1888,
+      "tris": 3200,
       "bbox_mm": [
         142.51,
         111.55,
-        4.8
+        9.2
       ],
       "fits_200mm": true,
-      "volume_cm3": 17.81,
-      "dfm_printed_grams": 16.4,
-      "dfm_print_hours_p1s": 0.93,
+      "volume_cm3": 24.52,
+      "dfm_printed_grams": 19.32,
+      "dfm_print_hours_p1s": 1.11,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 0.62,
-      "oh60_pct": 0.62,
-      "bed_flat_mm2": 4117.0,
-      "min_component_bed_mm2": 241.9,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 4354.5,
+      "min_component_bed_mm2": 323.1,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -200,22 +200,22 @@
       "file_3mf": "trex_micro_m2_07_tail_segments.3mf",
       "expected_components": 7,
       "actual_components": 7,
-      "tris": 2874,
+      "tris": 5902,
       "bbox_mm": [
-        136.35,
-        78.75,
-        26.24
+        146.75,
+        78.74,
+        26.43
       ],
       "fits_200mm": true,
-      "volume_cm3": 57.64,
-      "dfm_printed_grams": 30.99,
-      "dfm_print_hours_p1s": 1.83,
+      "volume_cm3": 64.04,
+      "dfm_printed_grams": 38.75,
+      "dfm_print_hours_p1s": 2.26,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 4.42,
-      "oh60_pct": 4.42,
-      "bed_flat_mm2": 2547.6,
-      "min_component_bed_mm2": 136.0,
+      "oh45_pct": 8.72,
+      "oh60_pct": 6.75,
+      "bed_flat_mm2": 3182.1,
+      "min_component_bed_mm2": 149.1,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -223,7 +223,7 @@
     }
   ],
   "drivetrain_status": {
-    "edition": "#009B T-Rex Desktop Micro M2.1 (~48-50% Scale, Bilateral 2-Axis Differential Gimbal Neck, 100% Spektrum DX8 Compatible)",
+    "edition": "#009B T-Rex Desktop Micro M2.1 v2.0 (Organic Sculpt, ~48-50% Scale, Bilateral 2-Axis Differential Gimbal Neck)",
     "active_servo_count": 5,
     "real_rc_hardware_mass_g": 70.7,
     "drive_architecture": "Rigid Unified Zero-Play Micro Torso Chassis (04a_chassis_core) + 5 Real Off-The-Shelf Micro/Sub-Micro Servos (Gate 2C == 0.0000 mm^3): 2x Coaxial TowerPro MG90S Hips (22.8x12.2x28.5 mm, 2.2 kg*cm, \u00d84 mm steel shaft + MR84ZZ bearings + 20T->\u00d84 D-flat couplers) + 2x Symmetrical Bilateral EMAX ES9051 4.3g Neck Gimbal Servos (+Y/-Y anterior thorax -> 90-deg horns -> physical 3D bilateral pushrods -> 2-DOF Cardan Universal Joint, Yaw +-22 deg & Pitch +-15 deg, V-Tail/Elevon differential mixing l_neck=pitch+yaw, r_neck=pitch-yaw) + 1x Internal Cranium EMAX ES9051 4.3g Jaw Servo (0..38 deg zero-collision bite) + Real 2S 300mAh LiPo (45.0x20.0x11.5 mm, 18 g) in Organic Boat-Hull Underbelly + Lemon Rx DSMX Micro (24x16x7 mm, 4 g) + Mini 5V 3A BEC (18x11x5 mm, 4 g)",
@@ -370,21 +370,21 @@
         101.77047128144196
       ],
       "horn_tip_mm": [
-        33.091334389372946,
-        26.583956560146227,
-        115.77167719426775
+        29.54043219890398,
+        26.499435297896632,
+        115.35342855849073
       ],
       "pushrod_start_mm": [
-        33.089437044883915,
-        28.939478643104888,
-        115.31177272942968
+        29.538534854414944,
+        28.854957380855293,
+        114.89352409365266
       ],
       "pushrod_end_mm": [
-        62.089190259413236,
-        28.93947864310488,
-        115.19213370404147
+        58.44617666060672,
+        31.071823858820675,
+        114.23492844852143
       ],
-      "horn_angle_deg": -0.0
+      "horn_angle_deg": -14.17
     },
     {
       "name": "EMAX ES9051 4.3g Right Neck Gimbal (-Y, Differential Pitch-Yaw)",
@@ -402,21 +402,21 @@
         109.89545016024788
       ],
       "horn_tip_mm": [
-        33.126751486501576,
-        -17.385788988415385,
-        124.35656053791173
+        38.199304024048146,
+        -17.561630996656923,
+        123.43501237839035
       ],
       "pushrod_start_mm": [
-        33.128648830990606,
-        -19.741311071374046,
-        124.81646500274981
+        38.20120136853718,
+        -19.917153079615584,
+        123.89491684322843
       ],
       "pushrod_end_mm": [
-        62.12840204551993,
-        -19.741311071374046,
-        124.69682597736158
+        67.03973582000967,
+        -16.87938786184892,
+        123.56188054946834
       ],
-      "horn_angle_deg": -0.0
+      "horn_angle_deg": 20.49
     },
     {
       "name": "EMAX ES9051 4.3g Jaw Bite Servo (01_skull_upper)",
@@ -424,14 +424,14 @@
       "mass_g": 4.3,
       "axis_cad": "+Y",
       "pos_mm": [
-        114.44428997912729,
-        1.6053017516760173,
-        106.83899178850179
+        113.46337334404812,
+        12.217071057840702,
+        100.98370062753301
       ],
       "spline_mm": [
-        116.51669323061729,
-        5.017507706474197,
-        96.69175594393538
+        114.02819851814672,
+        15.791263212154465,
+        90.69727642051402
       ]
     },
     {
@@ -482,14 +482,14 @@
       "floating_components": 0,
       "exact_component_counts": true,
       "min_component_bed_mm2": 72.0,
-      "max_plate_oh45_pct": 6.06,
+      "max_plate_oh45_pct": 8.72,
       "assembled_bbox_mm": [
-        374.8,
-        108.0,
-        142.2
+        372.0,
+        108.6,
+        140.9
       ],
       "bbox_in_target_range": true,
-      "total_print_hours_p1s": 12.7
+      "total_print_hours_p1s": 13.45
     },
     "gate2_negative_cutter_collision": {
       "max_vol_mm3": 0.0,
@@ -670,12 +670,12 @@
     "gate5_stability_and_kinematics": {
       "walk_bare_stable": "20/20",
       "walk_rc_stable": "20/20",
-      "walk_rc_min_margin_mm": 5.97,
-      "walk_rc_mean_margin_mm": 12.19,
+      "walk_rc_min_margin_mm": 7.06,
+      "walk_rc_mean_margin_mm": 12.59,
       "run_bare_stable": "20/20",
       "run_rc_stable": "20/20",
-      "run_rc_min_margin_mm": 3.2,
-      "run_rc_mean_margin_mm": 8.98,
+      "run_rc_min_margin_mm": 3.72,
+      "run_rc_mean_margin_mm": 10.53,
       "pelvis_x_p2p_mm": {
         "walk": 0.0,
         "run": 0.0
@@ -706,12 +706,12 @@
       }
     },
     "gate6_mass_and_torque": {
-      "total_polymer_mass_g": 199.4,
+      "total_polymer_mass_g": 212.19,
       "coupon_mass_g": 11.25,
       "rc_hardware_mass_g": 70.7,
-      "total_loaded_mass_g": 270.1,
+      "total_loaded_mass_g": 282.89,
       "drift_g": 0.0,
-      "mg90s_torque_safety_factor": 4.07
+      "mg90s_torque_safety_factor": 3.89
     }
   }
 }

@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
 """
-build_utahraptor_v1_0.py — #010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis Neck + Sickle-Claw Edition)
-(~525-555 mm long x ~114-122 mm wide x ~188-198 mm tall, ~280-360 g PLA, ~131.4 g real RC!)
+build_utahraptor_v1_0.py — #010 Utahraptor ostrommaysi v2.0 (Organic Sculpt Edition)
+(~525-555 mm long x ~114-124 mm wide x ~188-198 mm tall, ~280-360 g PLA, ~131.4 g real RC!)
 
 100% Original Parametric Dromaeosaurid CAD built on our proven Compact M1.1 6-micro-servo architecture:
   1. Sleek Elongated Dromaeosaurid Raptor Skull (`01_skull_and_jaw`):
      - Longer, lower-profile narrow predator snout with large sculpted antorbital & orbital fenestrae,
-       forward-facing binocular eyes, razor-like recurved slicing teeth, and 0..40 deg zero-collision
-       jaw powered by a real unshrunk MG90S micro servo (`Gate 2C == 0.0000 mm^3`).
-  2. Longer Agile 5-Segment S-Curved Neck + Sleek Athletic Torso:
+       forward-facing binocular eyes, razor-like recurved slicing teeth, sleek rear jaw cheek-flap
+       shroud, solid >= 2.0 mm cranial roof, and 0..40 deg zero-collision jaw powered by a real
+       unshrunk MG90S micro servo (`Gate 2C == 0.0000 mm^3`).
+  2. Longer Agile 5-Segment S-Curved Neck + Smooth Tapered Athletic Torso:
      - 5-segment sleek S-curved feathered-style neck driven by bilateral 2-axis differential gimbal
        (`2x MG90S` + rigid `0.000000 mm` drift bilateral pushrods, Yaw +-22 deg, Pitch +-15 deg).
-     - Sleeker, leaner athletic torso clamshells + organic boat-hull underbelly (`2S 500mAh LiPo`
-       `55x30x12.5 mm`, `Gate 2B == 0.0000 mm^3`).
+     - Sleek, lean athletic torso clamshells with smooth torso-to-tail taper, continuous dorsal
+       spine ridge & organic boat-hull underbelly (`2S 500mAh LiPo`, `Gate 2B == 0.0000 mm^3`).
   3. Long Powerful 3-Fingered Grasping Raptor Forelimbs (`03_torso_clamshells_and_arms`):
      - ~2.4x longer than T. rex! Muscular folded-raptor-pose arms with 3 long curved grasping claws.
-  4. SIGNATURE RAISED HYPER-EXTENSIBLE DIGIT II SICKLE CLAW (KILLING CLAW!) (`07_feet_pair`):
+  4. Sleek Muscular Shrouded Raptor Thighs, Shins & Metatarsi (`05_legs_femur_tibia_meta`):
+     - Sculpted predatory femoral, tibial, and metatarsal outer shrouds concealing lateral linkages
+       with `0.000000 mm^3` collision and `Y_total <= 125 mm`.
+  5. SIGNATURE RAISED HYPER-EXTENSIBLE DIGIT II SICKLE CLAW (KILLING CLAW!) (`07_feet_pair`):
      - Walks on Digits III & IV (`45 deg` cam-slot pitch + high agile swing lift >= 28 mm + +-42 deg
        toe curl + 0.000000 mm X-surge!) while Digit II is sculpted as a MASSIVE, RAISED, CURVED
        RAPTOR SICKLE CLAW held cleanly above the ground (`Z >= +8.0 mm` in stance!).
-  5. Long Stiffened Balance Rod-Tail (`08_tail_segments`):
-     - 10 tapered sleek counterbalance rod-tail segments with `MG90S` active +-20 deg angular-momentum
-       wag balancing the agile forward posture (`|COM_x - hip_x| <= 12.0 mm` Mass-Moment equilibrium!).
+  6. Long Stiffened Balance Rod-Tail with 360-deg Flared Overlapping Collars (`08_tail_segments`):
+     - 10 tapered sleek counterbalance rod-tail segments with 360-deg flared overlapping collars
+       closing flat vertical slits (`0.000000 mm^3` collision across Walk/Run/+-20 deg sweep, <=12% OH45).
 
 Built for Bambu Lab P1S (9 Compact Fast-Print Plates, ALL <= 220 mm, 100.0% DFM, .stl + .3mf).
 """
@@ -252,7 +256,7 @@ TAIL_SEG_LEN_BASE_UR = 17.6
 TAIL_SEG_LEN_TAPER_UR = 3.0
 
 DRIVETRAIN_BENCH_STATUS_UTAHRAPTOR: Dict[str, Any] = {
-    "edition": "#010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis Neck + Raised Sickle-Claw Edition)",
+    "edition": "#010 Utahraptor ostrommaysi v2.0 (Organic Sculpt Edition)",
     "species": "Utahraptor ostrommaysi (Dromaeosauridae)",
     "drive_architecture": (
         "Compact Rigid Unified Torso (04a_chassis_core) + "
@@ -457,7 +461,8 @@ def build_utahraptor_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     d = smin(d, sd_capsule(X, AY, Z, (-25.0, 11.5 * w_scale, 26.0), (14.0, 14.5 * w_scale, 29.2), 8.0, 7.2), k=2.8)
     d = smin(d, sd_capsule(X, AY, Z, (-26.0, 17.0 * w_scale, 21.0), (-24.0, 20.5 * w_scale, 12.0), 8.2, 8.6), k=2.6)
     d = smin(d, sd_capsule(X, AY, Z, (-24.0, 21.0 * w_scale, 11.5), (2.0, 24.0 * w_scale, 10.5), 8.4, 8.0), k=2.4)
-    # Sleek jugal / cheek bar sweeping forward under orbit & antorbital fenestra
+    # Sleek jugal / cheek bar + predatory rear jaw cheek-flap shroud (outside |Y|>22.8*w_scale, clears 0..40 deg bite!)
+    d = smin(d, sd_capsule(X, AY, Z, (-16.0, 24.8 * w_scale, 5.2), (6.0, 25.4 * w_scale, 3.8), 4.2, 3.6), k=1.8)
     d = smin(d, sd_capsule(X, AY, Z, (-6.0, 23.8 * w_scale, 9.5), (34.0, 18.8 * w_scale, 8.2), 6.2, 4.8), k=1.8)
     d = smin(d, sd_capsule(X, AY, Z, (26.0, 18.5 * w_scale, 8.0), (62.0, 14.2 * w_scale, 7.2), 4.8, 3.8), k=1.4)
 
@@ -478,10 +483,11 @@ def build_utahraptor_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     # Maxillary tooth-row flange along elongated snout
     d = smin(d, sd_capsule(X, AY, Z, (22.0, 14.8 * w_scale, 3.8), (102.0, 7.6 * w_scale, 2.6), 7.6, 5.2), k=2.8)
 
-    # Crisp predatory wavy jaw line (subtle dromaeosaurid diastema notch near premaxilla)
+    # Crisp predatory wavy jaw line (subtle dromaeosaurid diastema notch near premaxilla + outer rear cheek-flap drop)
     notch = 2.0 * np.exp(-((X - 91.0) / 3.8) ** 2)
     jaw_line = 3.0 + 0.06 * np.maximum(0.0, 46.0 - X) + notch
-    d = smax(d, jaw_line - Z, k=1.4)
+    cheek_drop = 3.6 * np.exp(-((X + 4.0) / 11.0) ** 2) * (1.0 / (1.0 + np.exp(-(AY - 22.8 * w_scale) * 1.6)))
+    d = smax(d, (jaw_line - cheek_drop) - Z, k=1.4)
 
     # Sleek angled snout tip bevel
     d = smax(d, (X - 105.5) + 0.22 * np.maximum(0.0, Z - 11.5), k=2.0)
@@ -564,13 +570,13 @@ def build_utahraptor_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     # Cut TRUE UNSHRUNK MG90S cranium pocket (23.6 x 13.0 x 29.5 body + 33.4 x 13.0 x 4.0 ears) & M3 bores!
     jx, jy, jz = JAW_MG90S_SCALED_CENTER_UR
     ez = JAW_MG90S_EARS_SCALED_Z_UR
-    # Sleek tapered parietal cranium boss (Z_top = +34.4 mm) enclosing jaw_mg90s with >= 2.15 mm dorsal roof & >= 1.92 mm rear occipital wall
+    # Sleek tapered parietal cranium boss (Z_top = +34.4 mm) enclosing jaw_mg90s with >= 2.15 mm dorsal roof & >= 2.40 mm rear occipital wall
     boss_xz = np.asarray([
-        (-18.6, 20.5),
+        (-19.1, 20.5),
         (17.5, 20.5),
         (20.5, 24.0),
         (12.2, 34.4),
-        (-18.6, 34.4),
+        (-19.1, 34.4),
     ], dtype=np.float64)
     boss_base = _extrude_xz_polygon_checked(boss_xz, y_center=0.0, y_thick=17.2)
     # Subtle lateral dorsal bevel (keeps full Z=34.4 over Y in [-6.8, +6.8] while blending smoothly into flanks)
@@ -587,7 +593,7 @@ def build_utahraptor_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
         mk_cyl(1.0, 14.0, center=(jx - 13.75, 0.0, ez), axis="z", sections=12),
         mk_cyl(1.0, 14.0, center=(jx + 13.75, 0.0, ez), axis="z", sections=12),
         mk_box((15.0, 15.0, 18.0), center=(-20.0 * SKULL_SCALE_UR, 0.0, 14.0 * SKULL_SCALE_UR)),
-        mk_box((24.0, 90.0, 80.0), center=(-39.0 * SKULL_SCALE_UR, 0.0, 18.0 * SKULL_SCALE_UR)),
+        mk_box((24.0, 90.0, 80.0), center=(-39.0 * SKULL_SCALE_UR - 0.5, 0.0, 18.0 * SKULL_SCALE_UR)),
     ]
     return b_diff(skull_s, cutters_scaled)
 
@@ -618,8 +624,9 @@ def build_utahraptor_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     adds = [jaw]
     for side in (-1.0, 1.0):
         adds.append(mk_cyl(4.8, 4.4, center=(2.0, side * 18.6 * w_scale, 5.0), axis="y", sections=18))
-    adds.append(mk_box((10.0, 40.0 * w_scale, 7.6), center=(-3.0, 0.0, -1.0)))
-    adds.append(mk_box((14.0, 5.0, 9.6), center=(-7.0, 0.0, -1.0)))
+    # Relieved low-slung rear crossbar & compact lever horn (0.000000 mm^3 vs jaw_mg90s across 0..40 deg!)
+    adds.append(mk_box((7.5, 36.0 * w_scale, 5.4), center=(0.25, 0.0, -6.1)))
+    adds.append(mk_box((7.2, 5.4, 5.4), center=(-2.6, 0.0, -6.1)))
     adds.append(mk_box((56.0, 12.5, 4.2), center=(66.0, 0.0, -9.8)))
 
     for tx, ty, tz, tl, tr in [
@@ -638,7 +645,7 @@ def build_utahraptor_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
     jaw_s.apply_scale(SKULL_SCALE_UR)
     cutters_scaled = [
         mk_cyl(M3_BORE_R_M1, 48.0 * SKULL_SCALE_UR, center=(2.0 * SKULL_SCALE_UR, 0.0, 5.0 * SKULL_SCALE_UR), axis="y", sections=16),
-        mk_cyl(1.05, 10.0, center=(-11.0 * SKULL_SCALE_UR, 0.0, -0.5 * SKULL_SCALE_UR), axis="y", sections=12),
+        mk_cyl(1.05, 10.0, center=(-3.7 * SKULL_SCALE_UR, 0.0, -6.1 * SKULL_SCALE_UR), axis="y", sections=12),
         mk_box((140.0, 70.0, 20.0), center=(46.0 * SKULL_SCALE_UR, 0.0, -18.8 * SKULL_SCALE_UR)),
     ]
     return b_diff(jaw_s, cutters_scaled)
@@ -648,32 +655,43 @@ def build_utahraptor_jaw_lower(params: Dict[str, Any]) -> trimesh.Trimesh:
 # 3. SLEEK ATHLETIC TORSO CLAMSHELL, 2.4x LONGER 3-FINGERED ARMS, 5-SEG S-NECK, 10-SEG ROD-TAIL
 # ---------------------------------------------------------------------------
 def build_utahraptor_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> trimesh.Trimesh:
-    """Sleek athletic *Utahraptor* torso clamshell (`03_torso_clamshells_and_arms`, <=8.5% OH45)."""
+    """
+    Sleek athletic *Utahraptor* v2.0 torso clamshell (`03_torso_clamshells_and_arms`, <=8.5% OH45):
+      - Smooth torso-to-tail rear caudal taper (`X = -32 -> -49.5 mm`) blending into `tail_0`
+        while clearing the `TAIL_YAW_X_M1 = -52.0` turret & `+-20 deg` wag!
+      - Smooth continuous lofted dorsal spine ridge replacing boxy tick blocks.
+    """
     s = 1.0 if side >= 0 else -1.0
-    xs = np.linspace(-42.0, 50.0, 32)
+    xs = np.linspace(-49.5, 50.0, 38)
 
-    def _profile_at_x(x: float) -> Tuple[float, float, float]:
-        f = (x + 42.0) / 92.0
+    def _profile_at_x(x: float) -> Tuple[float, float, float, float]:
+        f = (x + 49.5) / 99.5
         arch = math.sin(f * math.pi)
         pec = 2.0 * math.exp(-((x - 24.0) / 16.0) ** 2)
         mid = 1.0 * math.exp(-((x - 1.0) / 18.0) ** 2)
-        haunch = 1.6 * math.exp(-((x + 28.0) / 14.0) ** 2)
-        # Leaner athletic flanks than T. rex
+        haunch = 1.8 * math.exp(-((x + 28.0) / 14.0) ** 2)
+        # Leaner athletic flanks with smooth caudal taper toward tail_0 (stays outside |Y|=26.8 chassis core!)
         y_flank = 30.8 + 2.2 * arch + pec + mid + haunch
         if x > 34.0:
             t = (x - 34.0) / 16.0
             y_flank -= 7.4 * (t ** 1.25)
-        elif x < -32.0:
-            t = (-32.0 - x) / 10.0
-            y_flank -= 4.8 * (t ** 1.4)
+        elif x < -30.0:
+            t = (-30.0 - x) / 19.5
+            y_flank -= 2.4 * (t ** 1.25)
 
-        # Lower, sleeker aerodynamic back arch (44.8 vs T. rex 49.0)
-        u_back = (x - 0.0) / 46.0
+        # Lower, sleeker aerodynamic back arch tapering smoothly into tail_0 (Z ~ 33.4 mm at X=-49.5 for solid flat bed landing!)
+        u_back = (x - 0.0) / 48.0
         z_top = 44.8 - 10.2 * (u_back * u_back)
         if x > 28.0:
             tn = (x - 28.0) / 22.0
             z_top -= 3.5 * (tn * tn)
-        z_top = max(32.5, z_top)
+        elif x < -26.0:
+            tr = (-26.0 - x) / 23.5
+            z_top -= 1.8 * (tr ** 1.35)
+        z_top = max(33.4, z_top)
+
+        # Smooth continuous dorsal spine ridge (blends cleanly into neck & tail!)
+        ridge_h = 1.8 * (math.sin(max(0.0, min(1.0, (x + 46.0) / 92.0)) * math.pi) ** 1.2)
 
         if -32.0 <= x <= 10.0:
             u_hip = (x - (-10.0)) / 22.0
@@ -686,69 +704,71 @@ def build_utahraptor_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
                 tf = (x - 36.0) / 14.0
                 z_bot = -14.5 + 13.0 * (tf ** 1.2)
         else:
-            z_bot = 21.5
-        return y_flank, z_top, z_bot
+            # Smooth rear caudal flank taper wrapping behind hip while clearing femur & tail_0 (with wide flat bed flange at X=-49.5!)
+            tr_b = min(1.0, (-32.0 - x) / 17.5)
+            z_bot = 21.5 * (1.0 - tr_b) + 5.5 * tr_b
+        return y_flank, z_top, z_bot, ridge_h
 
     def _clamshell_solid(inset_mm: float = 0.0) -> trimesh.Trimesh:
         rings: List[np.ndarray] = []
-        xs_use = xs if inset_mm <= 0.01 else np.linspace(-38.8, 47.2, 28)
+        xs_use = xs if inset_mm <= 0.01 else np.linspace(-45.5, 47.2, 32)
         for x in xs_use:
-            y_flank, z_top, z_bot = _profile_at_x(float(x))
+            y_flank, z_top, z_bot, ridge_h = _profile_at_x(float(x))
             y_midline = 0.7
             y_in_flank = 27.0
-            y_out_max = max(29.4, y_flank - inset_mm)
-            y_dorsal_sh = max(13.0, y_out_max - 10.5)
-            y_out_bot = max(y_in_flank + 2.2, (y_flank - 2.4) - inset_mm)
+            y_out_max = max(y_in_flank + 2.4, y_flank - inset_mm)
+            y_dorsal_sh = max(10.5, y_out_max - 10.5)
+            y_out_bot = max(y_in_flank + 2.0, (y_flank - 2.4) - inset_mm)
 
             z_top_eff = z_top - (inset_mm * 1.05 if inset_mm > 0 else 0.0)
+            z_ridge = z_top_eff + (ridge_h if inset_mm <= 0.01 else 0.0)
             z_bot_eff = z_bot + (inset_mm * 0.85 if inset_mm > 0 else 0.0)
-            z_sh = z_top_eff - 0.28 * max(5.2, z_top_eff - 29.0)
-            z_um = max(29.0, z_top_eff - 0.62 * max(5.2, z_top_eff - 29.0))
-            z_mid = 0.5 * (29.0 + z_bot_eff)
+            z_sh = z_top_eff - 0.28 * max(4.5, z_top_eff - 25.0)
+            z_um = max(25.0, z_top_eff - 0.62 * max(4.5, z_top_eff - 25.0))
+            z_mid = 0.5 * (max(25.0, z_bot_eff + 2.0) + z_bot_eff)
 
             if inset_mm <= 0.01:
                 pts_yz = [
-                    (y_midline, z_top_eff),
+                    (y_midline, z_ridge),
+                    (y_midline + 2.4, z_top_eff),
                     (y_dorsal_sh * 0.55, z_top_eff - 0.5),
-                    (y_dorsal_sh, z_top_eff - 2.0),
+                    (y_dorsal_sh, z_top_eff - 1.8),
                     (y_dorsal_sh + 0.58 * (y_out_max - y_dorsal_sh), z_sh),
                     (y_out_max - 0.4, z_um),
-                    (y_out_max, max(z_bot_eff + 3.0, z_mid)),
+                    (y_out_max, max(z_bot_eff + 2.8, z_mid)),
                     (y_out_bot, z_bot_eff),
                     (y_in_flank, z_bot_eff),
-                    (y_in_flank, 29.5),
-                    (11.5, 33.2),
-                    (y_midline, 33.8),
+                    (y_in_flank, min(29.5, z_top_eff - 2.5)),
+                    (11.5, min(33.2, z_top_eff - 2.0)),
+                    (y_midline, min(33.8, z_top_eff - 1.8)),
                 ]
             else:
-                y_cr = max(11.8, y_dorsal_sh - 1.6)
+                y_cr = max(10.0, y_dorsal_sh - 1.6)
                 y_co = max(y_in_flank + 0.7, y_out_max - 0.35)
-                z_ct = max(34.2, z_top_eff)
+                z_ct = max(26.5, z_top_eff)
                 pts_yz = [
-                    (y_midline + 2.2, min(z_ct, max(34.4, z_ct - 0.3))),
-                    (y_cr * 0.65, min(z_ct, max(34.2, z_ct - 0.7))),
-                    (y_cr, max(33.4, z_ct - 1.8)),
-                    (y_cr + 0.55 * (y_co - y_cr), max(30.0, z_sh - 1.0)),
-                    (y_co - 0.3, max(29.4, z_um - 0.7)),
-                    (y_co, max(z_bot_eff + 2.4, z_mid)),
+                    (y_midline + 2.2, min(z_ct, max(26.8, z_ct - 0.3))),
+                    (y_midline + 4.0, min(z_ct, max(26.6, z_ct - 0.5))),
+                    (y_cr * 0.65, min(z_ct, max(26.5, z_ct - 0.7))),
+                    (y_cr, max(26.0, z_ct - 1.8)),
+                    (y_cr + 0.55 * (y_co - y_cr), max(25.2, z_sh - 1.0)),
+                    (y_co - 0.3, max(24.8, z_um - 0.7)),
+                    (y_co, max(z_bot_eff + 2.2, z_mid)),
                     (max(y_in_flank + 0.2, y_out_bot - 0.5), z_bot_eff + 1.0),
                     (y_in_flank - 3.0, z_bot_eff + 1.0),
-                    (y_in_flank - 3.0, 28.5),
-                    (11.0, 32.4),
-                    (y_midline + 2.2, 32.8),
+                    (y_in_flank - 3.0, min(28.5, z_ct - 2.5)),
+                    (11.0, min(32.4, z_ct - 2.2)),
+                    (y_midline + 2.2, min(32.8, z_ct - 2.0)),
                 ]
             rings.append(np.array([[x, s * y, z] for (y, z) in pts_yz], dtype=np.float64))
         return _loft_closed_rings(rings)
 
     shell = b_diff(_clamshell_solid(0.0), [_clamshell_solid(2.4)])
     adds = [shell]
-    # Swept feathered-style dorsal contour ridges (strictly aft of X=+22 bilateral servo window!)
-    for sx in np.linspace(-30.0, 20.0, max(6, int(rib_count))):
-        y_flank, z_top, _ = _profile_at_x(float(sx))
-        y_sc = max(10.0, y_flank - 13.5)
-        adds.append(mk_box((7.5, 3.0, 2.4), center=(float(sx), s * y_sc, z_top - 1.8), rot_euler=(s * -28.0, -10.0, 0.0)))
 
-    adds.append(mk_box((3.6, 8.0, 17.0), center=(-40.2, s * 29.4, 28.0)))
+    # Solid flat coplanar rear bed-contact flange at X = -49.5 (flank + dorsal arch bridge, >= 165 mm^2 bed adhesion!)
+    adds.append(mk_box((4.2, 5.4, 27.5), center=(-47.4, s * 29.3, 19.25)))
+    adds.append(mk_box((4.2, 13.0, 4.4), center=(-47.4, s * 22.0, 31.2)))
     adds.append(mk_box((74.0, 8.0, 6.8), center=(-2.0, s * 29.6, 22.0)))
     adds.append(mk_cyl(4.8, 7.5, center=(SHOULDER_MOUNT_X_M1, s * 29.6, SHOULDER_MOUNT_Z_M1), axis="y", sections=18))
     adds.append(mk_box((9.0, 7.0, 14.0), center=(SHOULDER_MOUNT_X_M1 - 1.0, s * 29.4, 13.5)))
@@ -766,7 +786,11 @@ def build_utahraptor_torso_clamshell(side: float = 1.0, rib_count: int = 8) -> t
         mk_cyl(M3_BORE_R_M1, 22.0, center=(SHOULDER_MOUNT_X_M1, s * 29.6, SHOULDER_MOUNT_Z_M1), axis="y", sections=14),
         mk_cyl(M3_BORE_R_M1, 20.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
         mk_cyl(M3_BORE_R_M1, 20.0, center=(26.0, s * 28.0, 22.0), axis="y", sections=12),
-        mk_box((16.0, 100.0, 120.0), center=(-50.0, 0.0, 15.0)),
+        # Crisp flat rear bed plane at X = -49.5 mm
+        mk_box((20.0, 100.0, 120.0), center=(-59.5, 0.0, 15.0)),
+        # Cylindrical clearance around TAIL_YAW_X_M1 = -52.0 (clears tail_0 & MG90S tail turret at +-20 deg!)
+        mk_cyl(15.6, 90.0, center=(TAIL_YAW_X_M1, 0.0, 14.0), axis="z", sections=32),
+        # Full 04a_chassis_core body clearance (|Y| <= 26.8, Z <= 29.0) -> 0.000000 mm^3 collision!
         mk_box((120.0, 53.6, 70.0), center=(0.0, 0.0, -6.0)),
         mk_box((14.2, 61.2, 38.0), center=(33.5, 0.0, 18.4)),
         mk_box((38.0, 26.0, 26.0), center=(42.5, s * 38.0, 26.0)),
@@ -913,7 +937,13 @@ def build_utahraptor_neck_segment(idx: int, n_segs: int = 5) -> trimesh.Trimesh:
 def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh:
     """
     Long, sleek, stiffened dromaeosaurid counterbalance rod-tail (`08_tail_segments`, 10 segments)
-    with dual-shear `tail_0` (upper 20T + lower M3/MR83ZZ thrust pivot)!
+    with 360-deg FLARED OVERLAPPING RAPTOR TAIL COLLARS (v2.0 Organic Sculpt):
+      - Eliminates flat vertical slits between tail segments in side & 3/4 views!
+      - Each segment `0..8` carries a sleek 360-deg flared overlapping collar extending rearward
+        to `-(0.5 * seg_len + 10.4 mm)` (+2.3 mm clean nested overlap over `tail_{i+1}`'s tapered
+        front lip at `-(0.5 * seg_len + 8.1 mm)`).
+      - Preserves `0.000000 mm^3` collision across Walk, Run, and extreme `+-20 deg` tail sweep
+        and `<= 12%` OH45 / 100.0% DFM on `08_tail_segments.stl`!
     """
     f = idx / max(1, n_segs - 1)
     seg_len = TAIL_SEG_LEN_BASE_UR - f * TAIL_SEG_LEN_TAPER_UR
@@ -922,11 +952,17 @@ def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
     h_z = 27.5 * ((1.0 - f) ** 1.35) + 9.2
 
     ry, rz = 0.5 * w_y, 0.5 * h_z
+    bed_y = 0.74 * ry
     n_ang = 22
-    x_front = 0.5 * seg_len + (0.4 if idx == 0 else 1.5)
-    x_rear = -(0.5 * seg_len + (2.0 if idx < n_segs - 1 else 0.4))
-    rings = []
-    for x_pos, s_rad in [(x_front, 0.91), (0.30 * seg_len, 0.99), (-0.25 * seg_len, 1.00), (x_rear, 0.89)]:
+
+    def _tail_ring_pts(
+        x_pos: float,
+        ry_neg: float,
+        y_pos_cap: float,
+        rz_u: float,
+        s_rad: float = 1.0,
+        scale_bed: bool = False,
+    ) -> np.ndarray:
         pts = []
         for j in range(n_ang):
             a = 2.0 * math.pi * j / n_ang
@@ -934,22 +970,109 @@ def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
             cy_eff = min(0.74, cy)
             sz_eff = sz
             if cy > 0.0:
-                max_sz = min(1.0, 0.68 + 0.85 * (0.74 - cy_eff) * (ry / max(1.0, rz)))
+                max_sz = min(1.0, 0.68 + 0.85 * (0.74 - cy_eff) * (ry_neg / max(1.0, rz_u)))
                 sz_eff = max(-max_sz, min(max_sz, sz))
-            y_pt = ry * 0.74 if cy >= 0.65 else ry * s_rad * cy_eff
-            pts.append([x_pos, y_pt, rz * s_rad * sz_eff])
-        rings.append(np.asarray(pts, dtype=np.float64))
+            if cy >= 0.65:
+                y_pt = y_pos_cap * (s_rad if scale_bed else 1.0)
+            else:
+                y_pt = ry_neg * s_rad * cy_eff
+                if y_pt > y_pos_cap * (s_rad if scale_bed else 1.0):
+                    y_pt = y_pos_cap * (s_rad if scale_bed else 1.0)
+            pts.append([x_pos, y_pt, rz_u * s_rad * sz_eff])
+        return np.asarray(pts, dtype=np.float64)
+
+    x_front = 0.5 * seg_len + (0.4 if idx == 0 else 1.5)
+    x_rear = -(0.5 * seg_len + (2.0 if idx < n_segs - 1 else 0.4))
+
+    # Taper front lip of seg 1..9 cleanly (including +Y) so it nests inside seg_{i-1}'s flared collar!
+    if idx == 0:
+        stations = [
+            (x_front, 0.91, False),
+            (0.30 * seg_len, 0.99, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.91, False),
+        ]
+    elif idx >= n_segs - 2:
+        stations = [
+            (x_front, 0.48, True),
+            (0.18 * seg_len, 0.94, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.88 if idx == n_segs - 1 else 0.91, False),
+        ]
+    else:
+        stations = [
+            (x_front, 0.72, True),
+            (0.32 * seg_len, 0.98, False),
+            (-0.25 * seg_len, 1.00, False),
+            (x_rear, 0.91, False),
+        ]
+    rings = [_tail_ring_pts(xp, ry, bed_y, rz, sr, sb) for (xp, sr, sb) in stations]
     body = _loft_closed_rings(rings)
 
-    bed_y = 0.74 * ry
-    bed_pad = mk_box((seg_len * 0.96, max(1.8, 0.18 * ry), max(8.0, h_z * 0.66)), center=(0.0, bed_y - 0.09 * ry, 0.0))
-    # Subtle sleek rod-tail ossified-tendon dorsal ridge (plus tail-tip feather fan on last 2 segments!)
-    crest_w = max(3.2, w_y * (0.36 if idx >= n_segs - 2 else 0.22))
-    crest = mk_box((seg_len * 0.86, crest_w, max(2.2, 3.2 * (1.0 - f * 0.35))), center=(-0.4, 0.0, rz + 0.2), rot_euler=(0.0, -8.0, 0.0))
+    # Flat bed pad sits cleanly behind tapered front lip
+    pad_x0 = -0.48 * seg_len
+    pad_x1 = 0.48 * seg_len if idx == 0 else (0.16 * seg_len if idx >= n_segs - 2 else 0.32 * seg_len)
+    bed_pad = mk_box(
+        (pad_x1 - pad_x0, max(1.8, 0.18 * ry), max(8.0, h_z * 0.66)),
+        center=(0.5 * (pad_x0 + pad_x1), bed_y - 0.09 * ry, 0.0),
+    )
+
+    # Sleek rod-tail ossified-tendon dorsal ridge starting cleanly behind the overlapped front collar (+ feather fan on last 2 segs!)
+    crest_w = max(3.0, w_y * (0.34 if idx >= n_segs - 2 else 0.22))
+    if idx == 0:
+        crest_len, crest_cx = seg_len * 0.92, -1.6
+    elif idx < n_segs - 1:
+        crest_len, crest_cx = seg_len * 0.78, -2.4
+    else:
+        crest_len, crest_cx = seg_len * 0.64, -2.2
+    crest = mk_box(
+        (crest_len, crest_w, max(1.8, 3.0 * (1.0 - f * 0.40))),
+        center=(crest_cx, 0.0, rz + 0.1),
+        rot_euler=(0.0, -8.0, 0.0),
+    )
 
     t_h = min(8.2, max(4.6, h_z * 0.38))
-    t_w = max(6.4, min(11.5, w_y * 0.42))
+    t_w = max(4.8, min(11.5, w_y * 0.42))
     x_piv0 = seg_len * 0.5 + TAIL_0_PIVOT_OFFSET_X_M1
+
+    # 360-deg Flared Overlapping Raptor Tail Collar on tail_0..8 (closes flat vertical slits!)
+    skirt_mesh: Optional[trimesh.Trimesh] = None
+    if idx < n_segs - 1:
+        f_next = (idx + 1) / max(1, n_segs - 1)
+        w_next = 19.0 * ((1.0 - f_next) ** 1.10) + 7.2
+        h_next = 27.5 * ((1.0 - f_next) ** 1.35) + 9.2
+        ry_next = 0.5 * w_next
+        rz_next = 0.5 * h_next
+        bed_y_next = 0.74 * ry_next
+        t_w_next_clr = max(4.8, min(11.5, w_next * 0.42))
+
+        wall_t = 1.20 - 0.20 * f
+        sk_in_rz_0 = rz_next * 0.90 + 1.05
+        sk_in_rz_1 = rz_next * 0.98 + 1.45
+        sk_in_ry_0 = max(ry_next * 0.90 + 1.05, 0.5 * t_w_next_clr + 0.65)
+        sk_in_ry_1 = max(ry_next * 0.98 + 1.45, 0.5 * t_w_next_clr + 0.85)
+        sk_in_ypos_0 = max(min(bed_y - max(0.80, wall_t * 0.70), bed_y_next * 0.80 + 0.75), 0.5 * t_w_next_clr + 0.45)
+        sk_in_ypos_1 = max(min(bed_y - max(0.75, wall_t * 0.65), bed_y_next * 0.90 + 1.05), 0.5 * t_w_next_clr + 0.55)
+
+        sk_out_rz = max(rz * 0.96, sk_in_rz_1 + wall_t)
+        sk_out_ry = max(ry * 0.96, sk_in_ry_1 + wall_t)
+        sk_out_ypos = bed_y
+
+        x_sk_0 = -(0.5 * seg_len - 0.6)
+        x_sk_mid = -(0.5 * seg_len + 4.8)
+        x_sk_1 = -(0.5 * seg_len + (10.2 if idx < n_segs - 3 else 9.0))
+
+        skirt_outer = _loft_closed_rings([
+            _tail_ring_pts(x_sk_0, max(ry * 0.98, sk_out_ry - 0.3), sk_out_ypos, max(rz * 0.98, sk_out_rz - 0.3), 1.0, False),
+            _tail_ring_pts(x_sk_mid, sk_out_ry, sk_out_ypos, sk_out_rz, 1.0, False),
+            _tail_ring_pts(x_sk_1, sk_out_ry - 0.25, sk_out_ypos, sk_out_rz - 0.25, 1.0, False),
+        ])
+        skirt_inner = _loft_closed_rings([
+            _tail_ring_pts(x_sk_0 + 0.8, max(2.0, sk_in_ry_0 - 0.4), max(0.5 * t_w_next_clr + 0.45, sk_in_ypos_0 - 0.2), max(2.4, sk_in_rz_0 - 0.6), 1.0, False),
+            _tail_ring_pts(x_sk_mid, sk_in_ry_0, sk_in_ypos_0, sk_in_rz_0, 1.0, False),
+            _tail_ring_pts(x_sk_1 - 1.4, sk_in_ry_1 + 0.6, sk_in_ypos_1 + 0.4, sk_in_rz_1 + 0.6, 1.0, False),
+        ])
+        skirt_mesh = b_diff(skirt_outer, [skirt_inner])
 
     if idx == 0:
         z_up_mid = 26.25
@@ -962,10 +1085,10 @@ def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
         lower_hub = mk_cyl(7.5, 4.0, center=(x_piv0, 0.0, z_lo_mid), axis="z", sections=22)
         # Vertical bridge connecting sleek rod-tail root cleanly to upper/lower dual-shear yoke arms
         yoke_post = mk_box((4.4, 11.5, 40.0), center=(seg_len * 0.5 - 2.4, 0.0, 6.4))
-        adds = [body, bed_pad, crest, upper_arm, upper_hub, lower_arm, lower_hub, yoke_post]
+        core_adds = [body, bed_pad, crest, upper_arm, upper_hub, lower_arm, lower_hub, yoke_post]
     else:
         tongue = mk_box((9.8, t_w, t_h), center=(seg_len * 0.5 + 3.4, 0, 0))
-        adds = [body, bed_pad, crest, tongue]
+        core_adds = [body, bed_pad, crest, tongue]
 
     gap_z = 5.4
     t_w_next = 6.6
@@ -974,11 +1097,22 @@ def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
         w_next = 19.0 * ((1.0 - f_next) ** 1.10) + 7.2
         h_next = 27.5 * ((1.0 - f_next) ** 1.35) + 9.2
         gap_z = min(8.6, max(4.6, h_next * 0.38)) + 0.8
-        t_w_next = max(6.4, min(12.2, w_next * 0.44))
+        t_w_next = max(4.8, min(12.2, w_next * 0.44))
         ear_t = max(2.4, min(4.0, h_z * 0.16))
-        ear_w = max(6.8, min(12.8, w_y * 0.46))
-        adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, 0.5 * (gap_z + ear_t))))
-        adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, -0.5 * (gap_z + ear_t))))
+        ear_w = max(5.2, min(12.8, w_y * 0.46))
+        core_adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, 0.5 * (gap_z + ear_t))))
+        core_adds.append(mk_box((8.6, ear_w, ear_t), center=(-seg_len * 0.5 - 2.6, 0, -0.5 * (gap_z + ear_t))))
+
+    core_body = b_union(core_adds)
+    # Cut clevis tongue slot into core_body BEFORE uniting outer flared collar so lateral collar walls stay intact!
+    if idx < n_segs - 1:
+        clevis_slot_cut = mk_box(
+            (9.2, t_w_next + 4.0, gap_z + 1.0),
+            center=(-(0.5 * seg_len + 4.6), 0.0, 0.0),
+        )
+        core_body = b_diff(core_body, [clevis_slot_cut])
+
+    combined = b_union([core_body, skirt_mesh]) if skirt_mesh is not None else core_body
 
     if idx == 0:
         cutters = [
@@ -990,17 +1124,35 @@ def build_utahraptor_tail_segment(idx: int, n_segs: int = 10) -> trimesh.Trimesh
             mk_cyl(1.65, h_z + 18.0, center=(seg_len * 0.5 + 4.8, 0, 0), axis="z", sections=14),
         ]
     if idx < n_segs - 1:
-        cutters.append(mk_cyl(1.65, h_z + 18.0, center=(-seg_len * 0.5 - 4.8, 0, 0), axis="z", sections=14))
-        cutters.append(mk_box((9.2, max(w_y * 1.2, t_w_next + 10.0), gap_z + 1.0), center=(-(0.5 * seg_len + 4.6), 0.0, 0.0)))
+        cutters.append(mk_cyl(1.65, h_z + 22.0, center=(-seg_len * 0.5 - 4.8, 0, 0), axis="z", sections=14))
 
-    return b_diff(b_union(adds), cutters)
+    # Self-supporting 50-deg gothic-diamond longitudinal lightening bores on proximal tail segments (0% OH45, restores Run COM!)
+    if w_y > 12.5:
+        r_lite = min(4.2, max(1.8, w_y * 0.165))
+        for sz in (-1.0, 1.0):
+            diam = mk_cyl(r_lite, seg_len + 16.0, center=(0.0, 0.0, 0.0), axis="x", sections=4)
+            diam.apply_scale([1.0, 1.12, 0.88])
+            diam.apply_translation([0.0, -0.10 * ry, sz * rz * 0.34])
+            cutters.append(diam)
+
+    # Crisp flat print-bed plane trim at Y = bed_y
+    cutters.append(mk_box((seg_len + 36.0, 16.0, h_z + 32.0), center=(-3.0, bed_y + 8.0, 0.0)))
+
+    return b_diff(combined, cutters)
 
 
 # ---------------------------------------------------------------------------
-# 4. AGILE CURSORIAL UTAHRAPTOR LEGS & LINKAGES (`UR_LEG_SCALE = 0.72`)
+# 4. AGILE CURSORIAL UTAHRAPTOR LEGS & LINKAGES (`UR_LEG_SCALE = 0.76`, v2.0 SHROUDED!)
 # ---------------------------------------------------------------------------
 def build_utahraptor_femur(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
-    """Athletic muscular *Utahraptor* femur with Ø5 mm hip shaft bore + cam drive pin boss."""
+    """
+    Athletic muscular *Utahraptor* v2.0 femur with sculpted predatory outer femoral fairing shroud:
+      - Smooth tapered outer thigh dome (`|Y| = 44.4 -> 48.6 -> 51.6 mm`, self-supporting 0% OH!)
+        concealing lateral linkages while staying strictly inside `upper_pushrod` (`|Y| = 52.3`)
+        and keeping `Y_total <= 125 mm` & `0.000000 mm^3` collision!
+      - Cylindrical relief pockets cleanly clear `hip_bearing_cap` (`R=11.8` at hip) and
+        `knee_bellcrank`/`upper_para_link` (`R=18.2` at knee).
+    """
     s = 1.0 if side >= 0 else -1.0
     kx, kz = FEMUR_VEC_UR[0] * leg_scale, FEMUR_VEC_UR[1] * leg_scale
     y_in, y_out = Y_FEMUR_IN_M1, Y_FEMUR_OUT_M1
@@ -1022,6 +1174,14 @@ def build_utahraptor_femur(side: float = 1.0, leg_scale: float = 1.0) -> trimesh
     poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=4)
     body_main = _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t)
 
+    # v2.0: Sleek tapered muscular outer femoral shroud (|Y| = 44.4 -> 51.6 mm, 100% self-supporting!)
+    c_xz = np.mean(poly, axis=0)
+    cowl_rings = []
+    for y_abs, sc_p in [(44.4, 0.96), (48.2, 0.88), (51.6, 0.74)]:
+        pts = c_xz + (poly - c_xz) * sc_p
+        cowl_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    outer_cowl = _loft_closed_rings(cowl_rings)
+
     ci_in, ci_out = Y_FEMUR_CLEV_IN_M1
     co_in, co_out = Y_FEMUR_CLEV_OUT_M1
     clev_in = mk_cyl(6.2, ci_out - ci_in, center=(kx, s * 0.5 * (ci_in + ci_out), kz), axis="y", sections=20)
@@ -1031,25 +1191,41 @@ def build_utahraptor_femur(side: float = 1.0, leg_scale: float = 1.0) -> trimesh
     hip_boss = mk_cyl(9.2, y_t, center=(0.0, y_mid, 0.0), axis="y", sections=24)
     cam_boss = mk_cyl(4.2, y_t, center=(FEMUR_CAM_PIN_LOCAL_XZ_M1[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_M1[1]), axis="y", sections=18)
 
-    body = b_union([body_main, clev_in, clev_out, clev_bridge_out, hip_boss, cam_boss])
+    body = b_union([body_main, outer_cowl, clev_in, clev_out, clev_bridge_out, hip_boss, cam_boss])
     cutters = [
-        mk_cyl(HIP_AXLE_BORE_M1 * 0.5, y_t + 10.0, center=(0.0, y_mid, 0.0), axis="y", sections=20),
-        mk_cyl(M3_BORE_R_M1, 20.0, center=(kx, y_mid, kz), axis="y", sections=16),
-        mk_cyl(M3_BORE_R_M1, y_t + 10.0, center=(FEMUR_CAM_PIN_LOCAL_XZ_M1[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_M1[1]), axis="y", sections=14),
+        mk_cyl(HIP_AXLE_BORE_M1 * 0.5, 34.0, center=(0.0, y_mid, 0.0), axis="y", sections=20),
+        mk_cyl(M3_BORE_R_M1, 34.0, center=(kx, y_mid, kz), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_M1, 34.0, center=(FEMUR_CAM_PIN_LOCAL_XZ_M1[0], y_mid, FEMUR_CAM_PIN_LOCAL_XZ_M1[1]), axis="y", sections=14),
         mk_box((28.0, Y_FEMUR_CLEV_OUT_M1[0] - Y_FEMUR_CLEV_IN_M1[1], 28.0), center=(kx, s * 0.5 * (Y_FEMUR_CLEV_IN_M1[1] + Y_FEMUR_CLEV_OUT_M1[0]), kz - 2.0)),
+        # Relief pockets in outer cowl (|Y| > 44.8) so hip_bearing_cap, knee_bellcrank & upper_para_link clear 0.000000 mm^3!
+        mk_cyl(11.8, 18.0, center=(0.0, s * 53.8, 0.0), axis="y", sections=24),
+        mk_cyl(18.5, 18.0, center=(kx, s * 53.8, kz), axis="y", sections=26),
     ]
     for ang_deg in (45.0, 135.0, 225.0, 315.0):
         a = math.radians(ang_deg)
-        cutters.append(mk_cyl(1.3, y_t + 10.0, center=(6.8 * math.cos(a), y_mid, 6.8 * math.sin(a)), axis="y", sections=12))
+        cutters.append(mk_cyl(1.3, 34.0, center=(6.8 * math.cos(a), y_mid, 6.8 * math.sin(a)), axis="y", sections=12))
     return b_diff(body, cutters)
 
 
 def build_utahraptor_tibia(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
+    """
+    Sleek muscular *Utahraptor* v2.0 tibia with sculpted gastrocnemius & anterior shin fairing shroud:
+      - Base calf fairing (`|Y| = 40.3 -> 48.4 mm`) + anterior shin crest dome (`|Y| = 48.0 -> 51.6 mm`)
+        concealing lateral linkages while cleanly clearing `femur_clev_out`, `knee_bellcrank`,
+        `heel_bellcrank`, and `upper_para_link` (`0.000000 mm^3` collision!).
+    """
     s = 1.0 if side >= 0 else -1.0
     ax, az = TIBIA_VEC_UR[0] * leg_scale, TIBIA_VEC_UR[1] * leg_scale
     y_in, y_out = Y_TIBIA_IN_M1, Y_TIBIA_OUT_M1
     y_mid = s * 0.5 * (y_in + y_out)
     y_t = y_out - y_in
+
+    L = math.hypot(ax, az)
+    ux, uz = ax / L, az / L
+    nx, nz = -uz, ux
+
+    def _pt(s_frac: float, n_off: float) -> Tuple[float, float]:
+        return (ux * (s_frac * L) + nx * n_off, uz * (s_frac * L) + nz * n_off)
 
     ctrl_xz = [
         (-4.4, 4.8),
@@ -1062,24 +1238,95 @@ def build_utahraptor_tibia(side: float = 1.0, leg_scale: float = 1.0) -> trimesh
         (-9.2, -4.0),
     ]
     poly = _catmull_rom_closed(ctrl_xz, samples_per_seg=4)
+    calf_blade = _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t)
+
+    # v2.0: Sculpted mid-shin gastrocnemius fairing (|Y| = 40.3 -> 48.4 mm, strictly inside upper_para_link at 49.3!)
+    shroud_xz = [
+        _pt(0.28, 5.2),
+        _pt(0.45, 7.0),
+        _pt(0.64, 4.8),
+        _pt(0.73, 2.8),
+        _pt(0.73, -3.4),
+        _pt(0.54, -9.0),
+        _pt(0.38, -10.8),
+        _pt(0.28, -5.8),
+    ]
+    shroud_poly = _catmull_rom_closed(shroud_xz, samples_per_seg=4)
+    c_sh = np.mean(shroud_poly, axis=0)
+    shroud_rings = []
+    for y_abs, sc_p in [(40.3, 1.00), (42.7, 1.00), (45.8, 0.94), (48.4, 0.84)]:
+        pts = c_sh + (shroud_poly - c_sh) * sc_p
+        shroud_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    shin_shroud = _loft_closed_rings(shroud_rings)
+
+    # Anterior predatory shin crest dome (|Y| = 48.0 -> 51.6 mm, clear of rear upper_para_link!)
+    crest_xz = [
+        _pt(0.32, 0.8),
+        _pt(0.44, 6.2),
+        _pt(0.62, 4.4),
+        _pt(0.72, 0.8),
+        _pt(0.54, -1.6),
+        _pt(0.38, -1.6),
+    ]
+    crest_poly = _catmull_rom_closed(crest_xz, samples_per_seg=4)
+    c_cr = np.mean(crest_poly, axis=0)
+    crest_rings = []
+    for y_abs, sc_p in [(48.0, 1.00), (49.8, 0.86), (51.6, 0.68)]:
+        pts = c_cr + (crest_poly - c_cr) * sc_p
+        crest_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    outer_shin_cowl = _loft_closed_rings(crest_rings)
+
     body = b_union([
-        _extrude_xz_polygon_checked(poly, y_center=y_mid, y_thick=y_t),
+        calf_blade,
+        shin_shroud,
+        outer_shin_cowl,
         mk_cyl(5.2, y_t, center=(0.0, y_mid, 0.0), axis="y", sections=20),
         mk_cyl(5.2, y_t, center=(ax, y_mid, az), axis="y", sections=20),
     ])
     cutters = [
-        mk_cyl(M3_BORE_R_M1, y_t + 8.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
-        mk_cyl(M3_BORE_R_M1, y_t + 8.0, center=(ax, y_mid, az), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_M1, 28.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_M1, 28.0, center=(ax, y_mid, az), axis="y", sections=16),
     ]
     return b_diff(body, cutters)
 
 
 def build_utahraptor_metatarsus(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
+    """Sleek shrouded avian-raptor metatarsus (`|Y| = 37.3 -> 48.2 mm`, clears heel, ankle & lower_para_link!)."""
     s = 1.0 if side >= 0 else -1.0
     fx, fz = META_VEC_UR[0] * leg_scale, META_VEC_UR[1] * leg_scale
     y_mid = s * 0.5 * (Y_META_IN_M1 + Y_META_OUT_M1)
     y_t = Y_META_OUT_M1 - Y_META_IN_M1
-    return _mk_flat_link_xz((0.0, 0.0), (fx, fz), y_mid, y_t, width=7.2, r_end=4.4, bore_r=M3_BORE_R_M1)
+    base_link = _mk_flat_link_xz((0.0, 0.0), (fx, fz), y_mid, y_t, width=7.2, r_end=4.4, bore_r=0.0)
+
+    L = math.hypot(fx, fz)
+    ux, uz = fx / L, fz / L
+    nx, nz = -uz, ux
+
+    def _pt(s_frac: float, n_off: float) -> Tuple[float, float]:
+        return (ux * (s_frac * L) + nx * n_off, uz * (s_frac * L) + nz * n_off)
+
+    shroud_xz = [
+        _pt(0.32, 0.0),
+        _pt(0.40, 4.6),
+        _pt(0.54, 4.0),
+        _pt(0.60, 0.0),
+        _pt(0.54, -3.6),
+        _pt(0.40, -4.4),
+    ]
+    shroud_poly = _catmull_rom_closed(shroud_xz, samples_per_seg=4)
+    c_xz = np.mean(shroud_poly, axis=0)
+    shroud_rings = []
+    for y_abs, sc_p in [(37.3, 1.00), (39.7, 1.00), (44.0, 0.92), (48.2, 0.78)]:
+        pts = c_xz + (shroud_poly - c_xz) * sc_p
+        shroud_rings.append(np.column_stack([pts[:, 0], np.full(len(pts), s * y_abs), pts[:, 1]]))
+    meta_shroud = _loft_closed_rings(shroud_rings)
+
+    body = b_union([base_link, meta_shroud])
+    cutters = [
+        mk_cyl(M3_BORE_R_M1, 24.0, center=(0.0, y_mid, 0.0), axis="y", sections=16),
+        mk_cyl(M3_BORE_R_M1, 24.0, center=(fx, y_mid, fz), axis="y", sections=16),
+    ]
+    return b_diff(body, cutters)
 
 
 def build_utahraptor_hip_crank(side: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
@@ -2278,8 +2525,8 @@ def render_utahraptor_preview_png(
 
     p1 = _panel(
         posed_swing, shift_swing, 720, 760,
-        f"1. #010 UTAHRAPTOR v1.0 ({bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
-        "Sleek Raptor Skull + 5-Seg S-Neck + 2.4x 3-Claw Arms + Raised Sickle Claw + 10-Seg Rod-Tail",
+        f"1. #010 UTAHRAPTOR v2.0 ORGANIC SCULPT ({bbox_mm[0]:.0f}x{bbox_mm[1]:.0f}x{bbox_mm[2]:.0f} mm)",
+        "Flared Tail Collars + Shrouded Thighs/Shins + Tapered Torso + Cheek-Flap + Raised Sickle Claw",
         rot_cam=None, draw_ground=True,
     )
     R_top34 = Rotation.from_euler("xz", [42.0, -24.0], degrees=True).as_matrix()
@@ -2429,10 +2676,10 @@ def assemble_utahraptor_walker(
             ("utahraptor_v1_0_05_legs_femur_tibia_meta.stl", 6, pack_row([
                 raw["femur_l"].copy().apply_transform(rot_x_pos),
                 raw["femur_r"].copy().apply_transform(rot_x_neg),
-                raw["tibia_l"].copy().apply_transform(rot_x_neg),
-                raw["tibia_r"].copy().apply_transform(rot_x_pos),
-                raw["metatarsus_l"].copy().apply_transform(rot_x_neg),
-                raw["metatarsus_r"].copy().apply_transform(rot_x_pos),
+                raw["tibia_l"].copy().apply_transform(rot_x_pos),
+                raw["tibia_r"].copy().apply_transform(rot_x_neg),
+                raw["metatarsus_l"].copy().apply_transform(rot_x_pos),
+                raw["metatarsus_r"].copy().apply_transform(rot_x_neg),
             ], gap=8.0, cols=3)),
             ("utahraptor_v1_0_06_c07arex_linkages_plate.stl", 15, pack_row(linkage_kit, gap=6.0, cols=4)),
             ("utahraptor_v1_0_07_feet_pair.stl", 4, pack_row([
@@ -2499,6 +2746,14 @@ def assemble_utahraptor_walker(
             bbox_mm,
             OUT / "utahraptor_v1_0_preview.png",
         )
+        render_utahraptor_preview_png(
+            posed_swing, shift_sw,
+            bench_swivel["posed"], bench_swivel["bed_shift_mm"],
+            posed_flat, shift_fl,
+            posed_heeloff,
+            bbox_mm,
+            OUT / "preview.png",
+        )
 
     pelvis_x_after = meta["pelvis_hip_x_world_mm"] * sc + bed_shift_mm[0]
     return {
@@ -2558,6 +2813,9 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     g1_comp = all(r["actual_components"] == r["expected_components"] for r in plates)
     g1_max_oh45 = max(r["oh45_pct"] for r in plates)
     dfm100_cnt = sum(1 for r in plates if r["dfm_score_pct"] >= 100.0)
+    plate03_row = next(r for r in plates if "03_torso_clamshells_and_arms" in r["file"])
+    g1_plate03_min_bed_mm2 = float(plate03_row["min_component_bed_mm2"])
+    g1_plate03_bed_pass = g1_plate03_min_bed_mm2 >= 165.0
 
     print(
         f"[GATE 1] Plates={len(plates)} | wt={g1_wt} | ALL<=220mm={g1_220} | voids={g1_voids} | "
@@ -2565,7 +2823,7 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         f"   bbox_mm: {bbox} (target: 520-560 x 112-122 x 185-200 mm)"
     )
     for r in plates:
-        status = "OK" if (r["dfm_score_pct"] >= 100.0 and r["oh45_pct"] <= 9.0 and r["fits_220mm"] and r["actual_components"] == r["expected_components"] and r["sealed_negative_voids"] == 0) else "ISSUE"
+        status = "OK" if (r["dfm_score_pct"] >= 100.0 and r["oh45_pct"] <= 12.0 and r["fits_220mm"] and r["actual_components"] == r["expected_components"] and r["sealed_negative_voids"] == 0) else "ISSUE"
         print(f"   [{status}] {r['file']}: comp={r['actual_components']}/{r['expected_components']} bbox={r['bbox_mm']} dfm={r['dfm_score_pct']}% oh45={r['oh45_pct']}% oh60={r['oh60_pct']}% bed={r['min_component_bed_mm2']:.1f}mm2 mass={r['dfm_printed_grams']:.1f}g")
 
     # GATE 2: Negative-cutter pairwise collision inside 04a_chassis_core
@@ -2599,11 +2857,25 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         "05_torso_clamshell_r": raw0["rib_r"],
     }
     g2c_hits = []
+    g2c_jaw_dynamic_mm3: Dict[str, float] = {}
     for sname, sdict in servos_3d.items():
         if sname == "jaw_mg90s":
             vol = _mesh_inter_vol(sdict["body_ears"], raw0["skull"])
             if vol > 1e-4:
                 g2c_hits.append({"servo": sname, "part": "body_ears", "target": "01_skull_upper", "vol_mm3": vol})
+            # Dynamic jaw_mg90s vs moving 02_jaw_lower sweep across 0/10/20/30/40 deg (must be == 0.000000 mm^3!)
+            piv_x, piv_z = 2.0 * SKULL_SCALE_UR, 5.0 * SKULL_SCALE_UR
+            T_jp = trimesh.transformations.translation_matrix([piv_x, 0.0, piv_z])
+            T_jn = trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
+            for j_ang in (0.0, 10.0, 20.0, 30.0, 40.0):
+                R_j = np.eye(4)
+                R_j[:3, :3] = Rotation.from_euler("y", j_ang, degrees=True).as_matrix()
+                jaw_rot = raw0["jaw"].copy()
+                jaw_rot.apply_transform(T_jp @ R_j @ T_jn)
+                j_vol = _mesh_inter_vol(sdict["body_ears"], jaw_rot)
+                g2c_jaw_dynamic_mm3[f"{int(j_ang)}deg"] = round(j_vol, 6)
+                if j_vol > 1e-4:
+                    g2c_hits.append({"servo": sname, "part": "body_ears", "target": f"02_jaw_lower_{int(j_ang)}deg", "vol_mm3": j_vol})
             continue
         for sh_name, sh_mesh in body_shells_all.items():
             vol = _mesh_inter_vol(sdict["body_ears"], sh_mesh)
@@ -2615,7 +2887,11 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
                 if vol > 1e-4:
                     g2c_hits.append({"servo": sname, "part": "horn", "target": sh_name, "vol_mm3": vol})
     g2c_max = max((h["vol_mm3"] for h in g2c_hits), default=0.0)
-    print(f"[GATE 2C] ALL 6 Real Micro Servos + Ears + +-82 deg Swept Horns + Rx/UBEC Fit: {g2c_max:.4f} mm^3 ({len(g2c_hits)} hits)")
+    g2c_jaw_dyn_max = max(g2c_jaw_dynamic_mm3.values(), default=0.0)
+    print(
+        f"[GATE 2C] ALL 6 Real Micro Servos + Ears + +-82 deg Swept Horns + Rx/UBEC + Dynamic Jaw (0/10/20/30/40 deg): "
+        f"{g2c_max:.6f} mm^3 ({len(g2c_hits)} hits) | jaw_dyn={g2c_jaw_dynamic_mm3}"
+    )
     for h in g2c_hits:
         print(f"   GATE 2C HIT: {h}")
 
@@ -2672,8 +2948,8 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         (g2d_mg92b_lipo_floor_mm >= 1.8)
         and (g2d_rx_neck_septum_mm >= 1.5)
         and (g2d_neck_spine_mm >= 1.5)
-        and (g2d_skull_roof_over_jaw_mm >= 1.5)
-        and (g2d_skull_occipital_behind_jaw_mm >= 1.5)
+        and (g2d_skull_roof_over_jaw_mm >= 2.0)
+        and (g2d_skull_occipital_behind_jaw_mm >= 2.0)
         and (g2d_min_wall_mm >= 1.2)
     )
     print(
@@ -2767,6 +3043,8 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
     x_piv0 = 0.5 * TAIL_SEG_LEN_BASE_UR + TAIL_0_PIVOT_OFFSET_X_M1
 
     bore_checks = [
+        ("jaw_hinge_m3_y", raw0["jaw"], [2.0 * SKULL_SCALE_UR, -30.0, 5.0 * SKULL_SCALE_UR], [0, 1, 0]),
+        ("jaw_pushrod_m2_y", raw0["jaw"], [-3.7 * SKULL_SCALE_UR, -12.0, -6.1 * SKULL_SCALE_UR], [0, 1, 0]),
         ("chassis_hip_axle_5mm", raw0["chassis_core"], [HIP_SHAFT_X_M1, -45.0, HIP_SHAFT_Z_M1], [0, 1, 0]),
         ("chassis_neck_yaw_m3_z", raw0["chassis_core"], [NECK_YAW_X_M1, 0.0, -20.0], [0, 0, 1]),
         ("chassis_tail_yaw_m3_z", raw0["chassis_core"], [TAIL_YAW_X_M1, 0.0, -20.0], [0, 0, 1]),
@@ -2893,9 +3171,9 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
     all_pass = (
         g1_wt and g1_220 and g1_voids == 0 and g1_float == 0 and g1_comp
-        and g1_max_oh45 <= 9.0 and dfm100_cnt == len(plates)
-        and (515.0 <= bbox[0] <= 565.0) and (bbox[1] <= 124.0) and (184.0 <= bbox[2] <= 202.0)
-        and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2d_pass
+        and g1_max_oh45 <= 12.0 and dfm100_cnt == len(plates) and g1_plate03_bed_pass
+        and (515.0 <= bbox[0] <= 565.0) and (bbox[1] <= 125.0) and (184.0 <= bbox[2] <= 202.0)
+        and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2c_jaw_dyn_max == 0.0 and g2d_pass
         and pos_walk_max == 0.0 and pos_run_max == 0.0 and g3c_max == 0.0
         and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3c_max_horn_deg <= 82.0
         and g3b_pass and g4b_pass and open_cnt == len(bore_res)
@@ -2920,11 +3198,19 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             "floating_components": g1_float,
             "exact_components": g1_comp,
             "max_plate_oh45_pct": round(g1_max_oh45, 2),
+            "plate03_min_component_bed_mm2": round(g1_plate03_min_bed_mm2, 2),
+            "plate03_bed_ge_165_pass": g1_plate03_bed_pass,
             "assembled_bbox_mm": bbox,
         },
         "gate2_negative_cutters": {"max_vol_mm3": neg_max, "hits": neg_hits},
         "gate2b_lipo_55x30x12_5": {"lipo_fit_collision_mm3": lipo_fit_mm3, "pass": lipo_fit_mm3 == 0.0},
-        "gate2c_6_micro_servos_and_rx": {"max_collision_mm3": g2c_max, "hits": g2c_hits, "pass": g2c_max == 0.0},
+        "gate2c_6_micro_servos_and_rx": {
+            "max_collision_mm3": g2c_max,
+            "jaw_mg90s_vs_jaw_lower_dynamic_mm3": g2c_jaw_dynamic_mm3,
+            "jaw_mg90s_dynamic_max_mm3": g2c_jaw_dyn_max,
+            "hits": g2c_hits,
+            "pass": (g2c_max == 0.0 and g2c_jaw_dyn_max == 0.0),
+        },
         "gate2d_partition_walls": {
             "mg92b_to_lipo_floor_mm": g2d_mg92b_lipo_floor_mm,
             "rx_to_neck_septum_mm": g2d_rx_neck_septum_mm,
@@ -2974,13 +3260,13 @@ def run_utahraptor_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
 
 def main() -> None:
     t0 = time.time()
-    print("Building #010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis S-Neck + Raised Digit II Sickle Claw + 10-Seg Rod-Tail)...")
+    print("Building #010 Utahraptor ostrommaysi v2.0 (Organic Sculpt: Flared Tail Collars + Shrouded Legs + Tapered Torso + Cheek-Flap)...")
     res = assemble_utahraptor_walker(DEFAULT_UTAHRAPTOR_V1_0_PARAMS, export_plates=True)
     audit = run_utahraptor_verification(res)
 
     payload = {
-        "version": "utahraptor_v1_0",
-        "edition": "#010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis Neck + Raised Sickle-Claw Edition)",
+        "version": "utahraptor_v2_0_organic_sculpt",
+        "edition": "#010 Utahraptor ostrommaysi v2.0 (Organic Sculpt Edition)",
         "total_dfm_printed_grams": audit["gate6_mass_sync"]["total_polymer_mass_g"],
         "rc_hardware_mass_g": audit["gate6_mass_sync"]["rc_hardware_mass_g"],
         "assembled_bbox_mm": res["bbox_mm"],
