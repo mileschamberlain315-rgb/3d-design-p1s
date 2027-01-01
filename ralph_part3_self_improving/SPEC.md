@@ -1,4 +1,4 @@
-# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v004`)
+# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v005`)
 
 - **Owner:** Miles
 - **Mission:** Continuously engineer, physics-verify, DFM-audit, critique, and catalog **100% original, Bambu Lab P1S-ready (`256³ mm`, stock `0.4 mm` stainless nozzle) 3D products, mechanical kits & animatronics** for adult collectors (`18–45+`) inside our exact `3d_ring_creator` sidecar replica (`product_studio/`) — zero stolen STLs, zero false `SHIP` claims, zero print-breaking or tip-over CAD defects.
@@ -8,7 +8,7 @@
 - **Secondary (`critic_200_rules`):** Audit every design against `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200` rules) + `HARD_20_DONTS_AND_20_DOS.md` + `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md` (`TR-01`–`TR-18`).
 - **Third (`cad_engineering`):** Build with reusable watertight Bambu P1S primitives (`worker_ralph/cad/mech_primitives.py`) + parametric Python `manifold3d` generators, and verify visually via multi-angle PNG renders & live `product_studio` WebGL inspection before closing.
 
-## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004`
+## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005`
 - **`[GATE:CAD_DFM_ASSERT]`:** Every printable plate STL must assert:
   1. `is_watertight == True` and `0` negative-volume sealed internal voids.
   2. `actual_components == expected_components` (`0` floating sub-shells).
@@ -24,6 +24,9 @@
 - **`[GATE:REGISTRY_AND_SPEC_SYNC]`:** Whenever any design version, physics margin, or weight changes, atomically sync `designs/INDEX.md`, `idea-to-print/07_track/TRACKER.md`, `critic_ralph/reviews/`, `DIGEST.md`, `MEMORY.md`, and `dashboard/`.
 - **`[GATE:INTERNAL_CAVITY_ZERO_OVERLAP]` (New in `SPEC v004` — Meta-Ralph Promotion):** Multi-servo CAD chassis must run a pairwise `manifold3d` intersection audit across ALL **negative boolean cutter volumes** (servo bays, battery sumps, pushrod slots, wire channels) and assert **`0.0000 mm³`** overlap with `>= 2.0 mm` solid separating walls.
 - **`[GATE:DRIVETRAIN_LOAD_PATH]` (New in `SPEC v004` — Meta-Ralph Promotion):** Any motorized gear or linkage drive must verify real servo output-spline offsets (e.g., `DS3218MG` `10.0 mm` offset), unified shaft/bearing bore diameters across mating parts, positive torque couplings (`4× M3` bolt circles / keyways / D-flats), and double-supported bearing cheeks (`0` unsupported cantilevers).
+- **`[GATE:MASS_MOMENT_BALANCE]` (New in `SPEC v005` — Meta-Ralph Promotion):** Bipedal theropod longitudinal COM offset `|COM_x - hip_x| <= 18.0 mm` (full-size) / `<= 12.0 mm` (compact) with `20/20` Walk & Run RC stability.
+- **`[GATE:RIGID_PUSHROD_9CORNER_SVD]` (New in `SPEC v005` — Meta-Ralph Promotion):** All 2-axis bilateral neck pushrods & head tie-bars must pass `0.000000 mm` rigid SVD length drift & `0.000000 mm³` collision across all 9 extreme `±22° Yaw × ±15° Pitch` corners + `±Y`/`+Z` swept servo insertion (`Gate 2D`).
+- **`[GATE:SPECIES_ANATOMY_FIDELITY]` (New in `SPEC v005` — Meta-Ralph Promotion):** Distinct species editions must verify anatomical signature features (e.g., *T. rex* deep blunt skull & thick seamless neck, *Utahraptor* raised Digit II sickle claw `>= +8 mm` & 3-fingered arms, *Allosaurus* paired lacrimal brow horns & `48°` hatchet jaw).
 
 ## When to Switch Plans (During `SELF_REVIEW`)
 - If `avg usefulness < 3.5` or `empty/repeat >= 30%`, pivot approaches and tighten `SPEC.md` one concrete gate at a time, then verify with `compare-versions`.

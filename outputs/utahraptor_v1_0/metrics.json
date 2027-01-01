@@ -1,0 +1,418 @@
+{
+  "version": "utahraptor_v1_0",
+  "edition": "#010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis Neck + Raised Sickle-Claw Edition)",
+  "total_dfm_printed_grams": 297.78,
+  "rc_hardware_mass_g": 131.4,
+  "assembled_bbox_mm": [
+    547.0,
+    115.7,
+    187.0
+  ],
+  "assembled_tris": 96966,
+  "plates": [
+    {
+      "file": "utahraptor_v1_0_00_coupon_varABC.stl",
+      "file_3mf": "utahraptor_v1_0_00_coupon_varABC.3mf",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 768,
+      "bbox_mm": [
+        74.0,
+        26.0,
+        12.0
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 18.78,
+      "dfm_printed_grams": 12.01,
+      "dfm_print_hours_p1s": 0.72,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 1565.0,
+      "min_component_bed_mm2": 1565.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_01_skull_and_jaw.stl",
+      "file_3mf": "utahraptor_v1_0_01_skull_and_jaw.3mf",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 61536,
+      "bbox_mm": [
+        137.46,
+        49.74,
+        100.71
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 42.25,
+      "dfm_printed_grams": 32.36,
+      "dfm_print_hours_p1s": 2.2,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.2,
+      "oh60_pct": 3.41,
+      "bed_flat_mm2": 2157.4,
+      "min_component_bed_mm2": 724.2,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_02_chassis_and_belly.stl",
+      "file_3mf": "utahraptor_v1_0_02_chassis_and_belly.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5116,
+      "bbox_mm": [
+        200.0,
+        84.8,
+        56.5
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 179.46,
+      "dfm_printed_grams": 94.95,
+      "dfm_print_hours_p1s": 5.51,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 6.83,
+      "oh60_pct": 3.89,
+      "bed_flat_mm2": 3335.4,
+      "min_component_bed_mm2": 249.8,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_03_torso_clamshells_and_arms.stl",
+      "file_3mf": "utahraptor_v1_0_03_torso_clamshells_and_arms.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5658,
+      "bbox_mm": [
+        134.59,
+        97.6,
+        92.0
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 32.57,
+      "dfm_printed_grams": 34.13,
+      "dfm_print_hours_p1s": 2.27,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.19,
+      "oh60_pct": 2.38,
+      "bed_flat_mm2": 734.6,
+      "min_component_bed_mm2": 167.4,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_04_neck_and_couplers.stl",
+      "file_3mf": "utahraptor_v1_0_04_neck_and_couplers.3mf",
+      "expected_components": 9,
+      "actual_components": 9,
+      "tris": 6706,
+      "bbox_mm": [
+        85.0,
+        110.8,
+        43.29
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 26.25,
+      "dfm_printed_grams": 29.73,
+      "dfm_print_hours_p1s": 1.83,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 7.99,
+      "oh60_pct": 5.46,
+      "bed_flat_mm2": 1009.1,
+      "min_component_bed_mm2": 75.4,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_05_legs_femur_tibia_meta.stl",
+      "file_3mf": "utahraptor_v1_0_05_legs_femur_tibia_meta.3mf",
+      "expected_components": 6,
+      "actual_components": 6,
+      "tris": 2652,
+      "bbox_mm": [
+        151.99,
+        137.3,
+        8.4
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 26.85,
+      "dfm_printed_grams": 23.48,
+      "dfm_print_hours_p1s": 1.34,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.86,
+      "oh60_pct": 3.86,
+      "bed_flat_mm2": 5360.4,
+      "min_component_bed_mm2": 267.9,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_06_c07arex_linkages_plate.stl",
+      "file_3mf": "utahraptor_v1_0_06_c07arex_linkages_plate.3mf",
+      "expected_components": 15,
+      "actual_components": 15,
+      "tris": 5556,
+      "bbox_mm": [
+        183.76,
+        94.98,
+        3.6
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 8.33,
+      "dfm_printed_grams": 10.33,
+      "dfm_print_hours_p1s": 0.59,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 3432.2,
+      "min_component_bed_mm2": 136.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_07_feet_pair.stl",
+      "file_3mf": "utahraptor_v1_0_07_feet_pair.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 6120,
+      "bbox_mm": [
+        97.4,
+        91.6,
+        27.19
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 33.67,
+      "dfm_printed_grams": 24.01,
+      "dfm_print_hours_p1s": 1.44,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.99,
+      "oh60_pct": 1.96,
+      "bed_flat_mm2": 3210.2,
+      "min_component_bed_mm2": 447.7,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "utahraptor_v1_0_08_tail_segments.stl",
+      "file_3mf": "utahraptor_v1_0_08_tail_segments.3mf",
+      "expected_components": 10,
+      "actual_components": 10,
+      "tris": 4522,
+      "bbox_mm": [
+        159.9,
+        94.45,
+        22.44
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 59.96,
+      "dfm_printed_grams": 36.78,
+      "dfm_print_hours_p1s": 2.14,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 5.78,
+      "oh60_pct": 5.64,
+      "bed_flat_mm2": 2976.9,
+      "min_component_bed_mm2": 158.9,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    }
+  ],
+  "drivetrain_status": {
+    "edition": "#010 Utahraptor ostrommaysi v1.0 (Bilateral 2-Axis Neck + Raised Sickle-Claw Edition)",
+    "species": "Utahraptor ostrommaysi (Dromaeosauridae)",
+    "drive_architecture": "Compact Rigid Unified Torso (04a_chassis_core) + 6 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): 2x Coaxial MG92B Hips (3.5 kg.cm, 20T -> \u00d85 mm D-flat couplers, MR105ZZ 5x10x4 bearings) + 2x Symmetrical Bilateral MG90S Neck Servos (L-Neck +Y & R-Neck -Y, 5-segment agile S-neck, Cardan Gimbal Yaw +-22 deg, Pitch +-15 deg, V-Tail mix l_neck=pitch+yaw, r_neck=pitch-yaw) + 1x Dual-Shear MG90S Rod-Tail Counter-Wag (+-20 deg, 10 tapered segments) + 1x Internal Cranium MG90S Jaw Servo (0..40 deg zero-collision raptor bite) + Real 2S 500mAh LiPo (55x30x12.5 mm, Gate 2B == 0.0000 mm^3) + Lemon Rx Micro + 5V 3A UBEC + Raised Hyper-Extensible Digit II Sickle Claw (Z >= +8 mm in stance) + Walking Digits III & IV with 45 deg Cam-Slot Pitch + >= 28 mm Agile Swing Lift + +-42 deg Toe Curl",
+    "active_servo_count": 6,
+    "rc_hardware_mass_g": 131.4,
+    "hip_torque_safety_factor": "> 3.5x (MG92B 3.5 kg.cm @ 6V)",
+    "signature_anatomy": {
+      "skull": "Sleek elongated dromaeosaurid predator skull with large antorbital & orbital fenestrae, binocular eyes, razor slicing teeth, 0..40 deg jaw",
+      "neck": "5-segment sleek S-curved feathered-style neck (bilateral 2-axis differential gimbal)",
+      "forelimbs": "2.4x longer muscular 3-fingered grasping raptor arms with long curved talons",
+      "feet": "Walking Digits III & IV + SIGNATURE RAISED DIGIT II SICKLE CLAW (killing claw, Z >= +8.0 mm clear in stance)",
+      "tail": "10-segment long stiffened counterbalance rod-tail (MG90S active +-20 deg angular-momentum wag)"
+    },
+    "bilateral_2axis_neck": {
+      "servos": "2x Symmetrical MG90S Metal-Gear Micro (L-Neck +Y & R-Neck -Y, 13.4 g each)",
+      "cardan_yaw_axis_x_mm": 51.0,
+      "cardan_pitch_axis_xz_mm": [
+        67.5,
+        6.0
+      ],
+      "horn_radius_mm": 18.0,
+      "pushrod_len_mm": 52.2132,
+      "yaw_sweep_deg": [
+        -22.0,
+        22.0
+      ],
+      "pitch_sweep_deg": [
+        -15.0,
+        15.0
+      ]
+    },
+    "jaw_servo": {
+      "servo": "1x MG90S Micro (22.8 x 12.2 x 28.5 mm, 13.4 g) inside 01_skull_upper",
+      "bench_sweep_deg": [
+        0.0,
+        40.0
+      ]
+    },
+    "tail_sway_servo": {
+      "servo": "1x MG90S Metal-Gear Micro (22.8 x 12.2 x 28.5 mm, 13.4 g)",
+      "bench_sweep_deg": [
+        -20.0,
+        20.0
+      ]
+    }
+  },
+  "audit": {
+    "all_utahraptor_gates_pass": true,
+    "gate1_dfm": {
+      "plate_count": 9,
+      "plates_at_100_pct_dfm": 9,
+      "all_watertight": true,
+      "all_le_220mm": true,
+      "sealed_voids": 0,
+      "floating_components": 0,
+      "exact_components": true,
+      "max_plate_oh45_pct": 7.99,
+      "assembled_bbox_mm": [
+        547.0,
+        115.7,
+        187.0
+      ]
+    },
+    "gate2_negative_cutters": {
+      "max_vol_mm3": 0.0,
+      "hits": []
+    },
+    "gate2b_lipo_55x30x12_5": {
+      "lipo_fit_collision_mm3": 0.0,
+      "pass": true
+    },
+    "gate2c_6_micro_servos_and_rx": {
+      "max_collision_mm3": 0.0,
+      "hits": [],
+      "pass": true
+    },
+    "gate2d_partition_walls": {
+      "mg92b_to_lipo_floor_mm": 2.0,
+      "rx_to_neck_septum_mm": 7.1,
+      "l_to_r_neck_spine_mm": 2.2,
+      "skull_roof_over_jaw_mm": 2.15,
+      "skull_occipital_behind_jaw_mm": 1.92,
+      "min_partition_wall_mm": 1.92,
+      "pass": true
+    },
+    "gate3_walk_run_collisions": {
+      "walk_max_mm3": 0.0,
+      "run_max_mm3": 0.0,
+      "closure_err_mm": 0.0
+    },
+    "gate3b_arc_slot_closure": {
+      "radial_err_mm": 0.0,
+      "angle_range_deg": [
+        -12.76,
+        44.21
+      ],
+      "pass": true
+    },
+    "gate3c_6servo_bench_sweep": {
+      "max_collision_mm3": 0.0,
+      "max_pushrod_length_err_mm": 0.0,
+      "max_solved_horn_deg": 77.73,
+      "poses_tested": 17,
+      "hits": [],
+      "pass": true
+    },
+    "gate4_raycast_bores": {
+      "open_count": 33,
+      "total": 33,
+      "blocked": []
+    },
+    "gate4b_arc_slot_walls": {
+      "outer_mm3": 79.3482,
+      "inner_mm3": 56.5436,
+      "rear_mm3": 16.7802,
+      "front_mm3": 16.7837,
+      "open_channel_mm3": 0.0,
+      "pass": true
+    },
+    "gate5_gait_and_stability": {
+      "walk_bare_stable": "20/20",
+      "walk_rc_131g_stable": "20/20",
+      "walk_rc_min_margin_mm": 9.58,
+      "walk_max_swing_lift_mm": 31.71,
+      "run_bare_stable": "20/20",
+      "run_rc_131g_stable": "20/20",
+      "run_rc_min_margin_mm": 4.2,
+      "run_max_swing_lift_mm": 36.37,
+      "pelvis_x_p2p_mm": {
+        "walk": 0.0,
+        "run": 0.0
+      },
+      "com_hip_offset_mean_mm": 11.98,
+      "com_hip_offset_max_mm": 12.46,
+      "com_balance_pass": true,
+      "sickle_claw_clearance_mm": {
+        "left": 10.671,
+        "right": 10.671,
+        "min": 10.671,
+        "pass": true
+      },
+      "foot_pitch_range_deg": {
+        "walk": [
+          -12.0,
+          45.0
+        ],
+        "run": [
+          -12.0,
+          45.0
+        ]
+      },
+      "toe_curl_range_deg": {
+        "walk": [
+          -42.0,
+          41.0
+        ],
+        "run": [
+          -42.0,
+          39.3
+        ]
+      }
+    },
+    "gate6_mass_sync": {
+      "total_polymer_mass_g": 297.78,
+      "rc_hardware_mass_g": 131.4,
+      "total_loaded_mass_g": 429.18,
+      "drift_g": 0.0
+    }
+  }
+}

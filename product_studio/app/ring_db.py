@@ -199,7 +199,7 @@ def init_ring_db(
         master_params["generator_mode"] = "sandworm_lattice"
         if isinstance(l_state.get("parameters"), dict):
             master_params.update(l_state["parameters"])
-        if master_params.get("generator_mode") in ("trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
+        if master_params.get("generator_mode") in ("trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2", "rc_engine_hoist", "dx8_stand", "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio"):
             master_params["generator_mode"] = "sandworm_lattice"
         master_image = str(l_state.get("active_image") or "IMG_4325.jpeg")
         master_last_build = l_state.get("last_build") or {}
@@ -433,14 +433,32 @@ def _ensure_p1s_product_tabs_seeded(
     conn: sqlite3.Connection,
     default_params: Dict[str, Any],
 ) -> None:
-    """Seed the 8 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
+    """Seed the 10 Bambu Lab P1S 3D Product Studio starter tabs if missing."""
     now = _now_iso()
     p1s_specs = [
         (
             "p1s-trex-walking-mech",
-            "Adult Apex T-Rex v16.1 (4-Hinge Neck)",
-            "4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 70/70 OPEN · 15 Plates · UNTESTED",
+            "Adult Apex T-Rex v17.0 (Reworked Neck & Skull)",
+            "Reworked Neck & Skull · 859.37 g PLA + 430.4 g RC · 15/15 Plates · 60/60 OPEN · Gate 5B COM +11.89 mm · UNTESTED",
             "trex_walking_mech",
+            "assembled",
+            -10,
+            1,
+        ),
+        (
+            "p1s-utahraptor",
+            "Utahraptor v1.0 (Sickle Claw · 6 Servos)",
+            "#010 Raised 10.67 mm Sickle Claw · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED",
+            "utahraptor_v1_0",
+            "assembled",
+            -9,
+            1,
+        ),
+        (
+            "p1s-allosaurus",
+            "Allosaurus v1.0 (Brow Horns · 48° Jaw)",
+            "#011 Lacrimal Brow Horns · 48° Jaw · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED",
+            "allosaurus_v1_0",
             "assembled",
             -8,
             1,
@@ -525,6 +543,7 @@ def _ensure_p1s_product_tabs_seeded(
                 or "v15.1" in str(existing["title"])
                 or "v15.2" in str(existing["title"])
                 or "v16.0" in str(existing["title"])
+                or "v16.1" in str(existing["title"])
             ):
                 conn.execute(
                     "UPDATE ring_tabs SET title = ?, subtitle = ?, sort_order = ?, updated_at = ? WHERE tab_id = ?",

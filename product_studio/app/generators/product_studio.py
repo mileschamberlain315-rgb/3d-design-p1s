@@ -2,7 +2,9 @@
 Universal Parametric 3D Product Studio Generator (`app/generators/product_studio.py`).
 
 Unifies ALL non-ring 3D printable products inside the exact `3d_ring_creator` sidecar pipeline:
-  - `trex_walking_mech`  : Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · High-Lift 40+/44+ mm · ±42° Toe Curl · 812.16 g PLA + 430.4 g RC · 15/15 100% DFM · 70/70 OPEN Bores · UNTESTED)
+  - `trex_walking_mech`  : Adult Apex T-Rex v17.0 (Reworked Neck & Skull · 4-Hinge Bilateral Neck · 859.37 g PLA + 430.4 g RC · 15/15 100% DFM · 60/60 OPEN Bores · Gate 5B COM +11.89 mm · UNTESTED)
+  - `utahraptor_v1_0`    : #010 Utahraptor v1.0 (Sickle Claw 10.67 mm · 6 Servos · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)
+  - `allosaurus_v1_0`    : #011 Allosaurus v1.0 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)
   - `trex_baby_hatchling`: #009C Baby Hatchling T-Rex (~420mm Cute Edition · 4-Hinge Bilateral Neck · 2× MG92B + 4× MG90S · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)
   - `trex_compact_m1`    : T-Rex Compact M1.1 (~65% Scale · 2-Axis Bilateral Neck · 2× MG92B + 4× MG90S · 316.67 g Polymer + 131.4 g RC · 9 Plates · UNTESTED)
   - `trex_micro_m2`      : T-Rex Desktop Micro M2.1 (~48% Scale · 2-Axis Bilateral Neck · 2× MG90S + 3× ES9051 4.3g · 199.40 g Polymer + 70.7 g RC · 8 Plates · UNTESTED)
@@ -38,6 +40,8 @@ if str(CAD_DIR) not in sys.path:
 
 PRODUCT_MODES = {
     "trex_walking_mech",
+    "utahraptor_v1_0",
+    "allosaurus_v1_0",
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
@@ -50,22 +54,46 @@ PRODUCT_MODES = {
 
 PRODUCT_PLATE_CATALOG: Dict[str, List[Dict[str, str]]] = {
     "trex_walking_mech": [
-        {"id": "assembled", "label": "Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 15/15 100% DFM · 70/70 OPEN · UNTESTED)"},
-        {"id": "trex_v16_1_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (100% DFM)"},
-        {"id": "trex_v16_1_01_skull_upper.stl", "label": "Plate 01 — Adult Apex Horned Sue/Stan Skull + 2 Head-Side Bilateral Hinges & MG90S Bay (100% DFM)"},
-        {"id": "trex_v16_1_02_jaw_lower.stl", "label": "Plate 02 — Deeper Heavy Sculpted Chin, Tongue & Pterygoideus Jaw (100% DFM)"},
-        {"id": "trex_v16_1_03_neck_pack.stl", "label": "Plate 03 — 4x Articulated Middle Neck + Bilateral Pushrods, Head Tie-Bars & Cardan Gimbal (100% DFM)"},
-        {"id": "trex_v16_1_04_chassis_core.stl", "label": "Plate 04 — Rigid Torso Core + 2 Body-Side Bilateral Hinges & All 6 Verified Servo Bays (100% DFM)"},
-        {"id": "trex_v16_1_05_torso_clamshells_L_R.stl", "label": "Plate 05 — Muscular Epaxial Dorsal Ridge Torso Clamshells L+R (100% DFM)"},
-        {"id": "trex_v16_1_06_forearms_pair.stl", "label": "Plate 06 — Real 3-Segment Muscular 2-Clawed T. rex Arms L+R (100% DFM)"},
-        {"id": "trex_v16_1_07_thighs_pair.stl", "label": "Plate 07 — Beefy Drumstick Quadriceps Thighs Pair w/ Cam Drive Boss (100% DFM)"},
-        {"id": "trex_v16_1_08_tibia_metatarsus_pair.stl", "label": "Plate 08 — Beefy Cloth-Ready Calf & Metatarsus L+R (100% DFM)"},
-        {"id": "trex_v16_1_09_c07arex_linkages_plate.stl", "label": "Plate 09 — Organic Patella Bell-Cranks, High-Lift Linkages & M3 Spacers (100% DFM)"},
-        {"id": "trex_v16_1_10_feet_pair.stl", "label": "Plate 10 — Sculpted 45° Cam-Slot Bird-of-Prey Feet + ±42° Plantar Toe Hooks (100% DFM)"},
-        {"id": "trex_v16_1_11_tail_segments.stl", "label": "Plate 11 — 11x Massive Caudofemoralis S-Curve Tail Segments (100% DFM)"},
-        {"id": "trex_v16_1_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ Verified 2S LiPo Bay (100% DFM)"},
-        {"id": "trex_v16_1_13_hip_drive_couplers.stl", "label": "Plate 13 — Stepped Coaxial D-Flat Hip Drive Couplers (100% DFM)"},
-        {"id": "trex_v16_1_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
+        {"id": "assembled", "label": "Adult Apex T-Rex v17.0 (Reworked Neck & Skull · 859.37 g PLA + 430.4 g RC · 15/15 100% DFM · 60/60 OPEN · Gate 5B COM +11.89 mm · UNTESTED)"},
+        {"id": "trex_v17_0_00_coupon_varABC.stl", "label": "Plate 00 — varA/B/C Fit Coupon (100% DFM)"},
+        {"id": "trex_v17_0_01_skull_upper.stl", "label": "Plate 01 — Reworked Adult Apex Skull + 2 Head-Side Bilateral Hinges & MG90S Bay (100% DFM)"},
+        {"id": "trex_v17_0_02_jaw_lower.stl", "label": "Plate 02 — Reworked Heavy Sculpted Chin, Tongue & Pterygoideus Jaw (100% DFM)"},
+        {"id": "trex_v17_0_03_neck_pack.stl", "label": "Plate 03 — Reworked Intellisaurus 4-Hinge Neck Pack + Bilateral Pushrods, Head Tie-Bars & Cardan Gimbal (100% DFM)"},
+        {"id": "trex_v17_0_04_chassis_core.stl", "label": "Plate 04 — Rigid Torso Core + 2 Body-Side Bilateral Hinges & All 6 Verified Servo Bays (100% DFM)"},
+        {"id": "trex_v17_0_05_torso_clamshells_L_R.stl", "label": "Plate 05 — Muscular Epaxial Dorsal Ridge Torso Clamshells L+R (100% DFM)"},
+        {"id": "trex_v17_0_06_forearms_pair.stl", "label": "Plate 06 — Real 3-Segment Muscular 2-Clawed T. rex Arms L+R (100% DFM)"},
+        {"id": "trex_v17_0_07_thighs_pair.stl", "label": "Plate 07 — Beefy Drumstick Quadriceps Thighs Pair w/ Cam Drive Boss (100% DFM)"},
+        {"id": "trex_v17_0_08_tibia_metatarsus_pair.stl", "label": "Plate 08 — Beefy Cloth-Ready Calf & Metatarsus L+R (100% DFM)"},
+        {"id": "trex_v17_0_09_c07arex_linkages_plate.stl", "label": "Plate 09 — Organic Patella Bell-Cranks, High-Lift Linkages & M3 Spacers (100% DFM)"},
+        {"id": "trex_v17_0_10_feet_pair.stl", "label": "Plate 10 — Sculpted 45° Cam-Slot Bird-of-Prey Feet + ±42° Plantar Toe Hooks (100% DFM)"},
+        {"id": "trex_v17_0_11_tail_segments.stl", "label": "Plate 11 — 11x Massive Caudofemoralis S-Curve Tail Segments (100% DFM)"},
+        {"id": "trex_v17_0_12_belly_tray.stl", "label": "Plate 12 — Organic Boat-Hull Belly Fairing w/ Verified 2S LiPo Bay (100% DFM)"},
+        {"id": "trex_v17_0_13_hip_drive_couplers.stl", "label": "Plate 13 — Stepped Coaxial D-Flat Hip Drive Couplers (100% DFM)"},
+        {"id": "trex_v17_0_14_hip_bearing_caps.stl", "label": "Plate 14 — Flush 608ZZ Hip Bearing Retainer Caps (100% DFM)"},
+    ],
+    "utahraptor_v1_0": [
+        {"id": "assembled", "label": "Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 6 Servos · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)"},
+        {"id": "utahraptor_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Utahraptor varA/B/C Fit Coupon (100% DFM)"},
+        {"id": "utahraptor_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Sleek Dromaeosaur Skull & Serrated Jaw w/ MG90S Bay (100% DFM)"},
+        {"id": "utahraptor_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Utahraptor Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
+        {"id": "utahraptor_v1_0_03_torso_clamshells_and_arms.stl", "label": "Plate 03 — Streamlined Raptor Torso Clamshells L+R & Long 3-Clawed Forearms (100% DFM)"},
+        {"id": "utahraptor_v1_0_04_neck_and_couplers.stl", "label": "Plate 04 — 5-Seg Agile Raptor S-Neck Pack, Cardan Gimbal, Pushrods & Hip Couplers (100% DFM)"},
+        {"id": "utahraptor_v1_0_05_legs_femur_tibia_meta.stl", "label": "Plate 05 — Long Cursorial Raptor Femur, Tibia & Metatarsus Legs L+R (100% DFM)"},
+        {"id": "utahraptor_v1_0_06_c07arex_linkages_plate.stl", "label": "Plate 06 — Utahraptor @c07arex Linkages & Bell-Cranks Plate (100% DFM)"},
+        {"id": "utahraptor_v1_0_07_feet_pair.stl", "label": "Plate 07 — Iconic Raised 10.67 mm Digit-II Sickle Claw Raptor Feet Pair (100% DFM)"},
+        {"id": "utahraptor_v1_0_08_tail_segments.stl", "label": "Plate 08 — 10x Stiffened Counterbalance Raptor Tail Segments (100% DFM)"},
+    ],
+    "allosaurus_v1_0": [
+        {"id": "assembled", "label": "Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)"},
+        {"id": "allosaurus_v1_0_00_coupon_varABC.stl", "label": "Plate 00 — Allosaurus varA/B/C Fit Coupon (100% DFM)"},
+        {"id": "allosaurus_v1_0_01_skull_and_jaw.stl", "label": "Plate 01 — Narrow Lacrimal Brow-Horned Skull & 48° Hatchet-Bite Jaw w/ MG90S Bay (100% DFM)"},
+        {"id": "allosaurus_v1_0_02_chassis_and_belly.stl", "label": "Plate 02 — Allosaurus Chassis Core (2× MG92B Hips + Bilateral L/R MG90S Neck) & 2S 500mAh LiPo Belly (100% DFM)"},
+        {"id": "allosaurus_v1_0_03_torso_clamshells_and_arms.stl", "label": "Plate 03 — Muscular Jurassic Torso Clamshells L+R & Powerful 3-Clawed Forearms (100% DFM)"},
+        {"id": "allosaurus_v1_0_04_neck_and_couplers.stl", "label": "Plate 04 — 4-Seg S-Curve Neck Pack, Cardan Gimbal, Pushrods & Hip Couplers (100% DFM)"},
+        {"id": "allosaurus_v1_0_05_legs_femur_tibia_meta.stl", "label": "Plate 05 — Agile Allosaurus Femur, Tibia & Metatarsus Legs L+R (100% DFM)"},
+        {"id": "allosaurus_v1_0_06_c07arex_linkages_plate.stl", "label": "Plate 06 — Allosaurus @c07arex Linkages & Bell-Cranks Plate (100% DFM)"},
+        {"id": "allosaurus_v1_0_07_feet_pair.stl", "label": "Plate 07 — 3-Toed 45° Cam-Slot Jurassic Predator Feet Pair (100% DFM)"},
+        {"id": "allosaurus_v1_0_08_tail_segments.stl", "label": "Plate 08 — 10x Deep Counterbalance Allosaurus Tail Segments (100% DFM)"},
     ],
     "trex_baby_hatchling": [
         {"id": "assembled", "label": "Baby Hatchling T-Rex #009C (~420mm Cute Edition · 4-Hinge Neck · 338.36 g PLA + 131.4 g RC · 9/9 Plates · 421×118×192 mm · UNTESTED)"},
@@ -171,6 +199,8 @@ def generate_product_model(
     features: List[str] = []
 
     if mode == "trex_walking_mech":
+        v17_0_dir = OUTPUTS_ROOT / "trex_v17_0_intellisaurus_neck"
+        v17_0_assembled_stl = v17_0_dir / "trex_v17_0_assembled.stl"
         v16_1_dir = OUTPUTS_ROOT / "trex_v16_1_adult_4hinge"
         v16_1_assembled_stl = v16_1_dir / "trex_v16_1_assembled.stl"
         v16_0_dir = OUTPUTS_ROOT / "trex_v16_0_bilateral_2axis"
@@ -215,30 +245,127 @@ def generate_product_model(
         v8_1_assembled_stl = v8_1_dir / "trex_v8_1_assembled.stl"
         v8_dir = OUTPUTS_ROOT / "trex_v8_c07arex_leg"
         v8_assembled_stl = v8_dir / "trex_v8_assembled.stl"
-        use_v16_1 = v16_1_assembled_stl.exists()
-        use_v16_0 = (not use_v16_1) and v16_0_assembled_stl.exists()
-        use_v15_2 = (not use_v16_1) and (not use_v16_0) and v15_2_assembled_stl.exists()
-        use_v15_1 = (not use_v16_0) and (not use_v15_2) and v15_1_assembled_stl.exists()
-        use_v15_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and v15_0_assembled_stl.exists()
-        use_v14_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and v14_1_assembled_stl.exists()
-        use_v14_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and v14_0_assembled_stl.exists()
-        use_v13_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and v13_1_assembled_stl.exists()
-        use_v13_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and v13_0_assembled_stl.exists()
-        use_v12_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and v12_1_assembled_stl.exists()
-        use_v12_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and v12_0_assembled_stl.exists()
-        use_v11_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and v11_1_assembled_stl.exists()
-        use_v11_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and v11_0_assembled_stl.exists()
-        use_v10_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and v10_1_assembled_stl.exists()
-        use_v10_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and v10_0_assembled_stl.exists()
-        use_v9_2 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and v9_2_assembled_stl.exists()
-        use_v9_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and v9_1_assembled_stl.exists()
-        use_v9_0 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and v9_0_assembled_stl.exists()
-        use_v8_3 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and v8_3_assembled_stl.exists()
-        use_v8_2 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and v8_2_assembled_stl.exists()
-        use_v8_1 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and v8_1_assembled_stl.exists()
-        use_v8 = (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and (not use_v8_1) and v8_assembled_stl.exists()
+        use_v17_0 = v17_0_assembled_stl.exists()
+        use_v16_1 = (not use_v17_0) and v16_1_assembled_stl.exists()
+        use_v16_0 = (not use_v17_0) and (not use_v16_1) and v16_0_assembled_stl.exists()
+        use_v15_2 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and v15_2_assembled_stl.exists()
+        use_v15_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and v15_1_assembled_stl.exists()
+        use_v15_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and v15_0_assembled_stl.exists()
+        use_v14_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and v14_1_assembled_stl.exists()
+        use_v14_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and v14_0_assembled_stl.exists()
+        use_v13_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and v13_1_assembled_stl.exists()
+        use_v13_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and v13_0_assembled_stl.exists()
+        use_v12_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and v12_1_assembled_stl.exists()
+        use_v12_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and v12_0_assembled_stl.exists()
+        use_v11_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and v11_1_assembled_stl.exists()
+        use_v11_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and v11_0_assembled_stl.exists()
+        use_v10_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and v10_1_assembled_stl.exists()
+        use_v10_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and v10_0_assembled_stl.exists()
+        use_v9_2 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and v9_2_assembled_stl.exists()
+        use_v9_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and v9_1_assembled_stl.exists()
+        use_v9_0 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and v9_0_assembled_stl.exists()
+        use_v8_3 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and v8_3_assembled_stl.exists()
+        use_v8_2 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and v8_2_assembled_stl.exists()
+        use_v8_1 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and v8_1_assembled_stl.exists()
+        use_v8 = (not use_v17_0) and (not use_v16_1) and (not use_v16_0) and (not use_v15_2) and (not use_v15_1) and (not use_v15_0) and (not use_v14_1) and (not use_v14_0) and (not use_v13_1) and (not use_v13_0) and (not use_v12_1) and (not use_v12_0) and (not use_v11_1) and (not use_v11_0) and (not use_v10_1) and (not use_v10_0) and (not use_v9_2) and (not use_v9_1) and (not use_v9_0) and (not use_v8_3) and (not use_v8_2) and (not use_v8_1) and v8_assembled_stl.exists()
 
-        if use_v16_1:
+        if use_v17_0:
+            from worker_ralph.cad.build_trex_v17_0_intellisaurus_neck import (
+                assemble_v17_0_walker,
+                DEFAULT_V17_0_PARAMS,
+                get_rc_hardware_masses_v17_0,
+            )
+
+            t_params = dict(DEFAULT_V17_0_PARAMS)
+            t_params["scale"] = scale
+            t_params["skull_width_ratio"] = max(0.56, min(0.70, float(p.get("skull_width_ratio", DEFAULT_V17_0_PARAMS["skull_width_ratio"]))))
+            t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_V17_0_PARAMS["jaw_open_deg"]))))
+            t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_V17_0_PARAMS["rib_count"]))))
+            t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", DEFAULT_V17_0_PARAMS["tail_segments"]))))
+            t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_V17_0_PARAMS["leg_scale"]))))
+            t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_V17_0_PARAMS["foot_width_scale"]))))
+            t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_V17_0_PARAMS["gait_phase"])) % 1.0
+            t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_V17_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+            t_params["neck_pitch_deg"] = max(-22.0, min(20.0, float(p.get("neck_pitch_deg", DEFAULT_V17_0_PARAMS["neck_pitch_deg"]))))
+            t_params["neck_yaw_deg"] = max(-35.0, min(35.0, float(p.get("neck_yaw_deg", DEFAULT_V17_0_PARAMS["neck_yaw_deg"]))))
+            t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_V17_0_PARAMS["tail_yaw_deg"]))))
+
+            is_default_v17_0_pose = (
+                abs(scale - 1.0) <= 1e-4
+                and not bool(p.get("export_plates", False))
+                and abs(t_params["skull_width_ratio"] - DEFAULT_V17_0_PARAMS["skull_width_ratio"]) <= 1e-4
+                and abs(t_params["jaw_open_deg"] - DEFAULT_V17_0_PARAMS["jaw_open_deg"]) <= 1e-4
+                and t_params["rib_count"] == DEFAULT_V17_0_PARAMS["rib_count"]
+                and t_params["tail_segments"] == DEFAULT_V17_0_PARAMS["tail_segments"]
+                and abs(t_params["leg_scale"] - DEFAULT_V17_0_PARAMS["leg_scale"]) <= 1e-4
+                and abs(t_params["foot_width_scale"] - DEFAULT_V17_0_PARAMS["foot_width_scale"]) <= 1e-4
+                and abs(t_params["gait_phase"] - DEFAULT_V17_0_PARAMS["gait_phase"]) <= 1e-4
+                and t_params["gait_mode"] == DEFAULT_V17_0_PARAMS["gait_mode"]
+                and abs(t_params["neck_pitch_deg"] - DEFAULT_V17_0_PARAMS["neck_pitch_deg"]) <= 1e-4
+                and abs(t_params["neck_yaw_deg"] - DEFAULT_V17_0_PARAMS["neck_yaw_deg"]) <= 1e-4
+                and abs(t_params["tail_yaw_deg"] - DEFAULT_V17_0_PARAMS["tail_yaw_deg"]) <= 1e-4
+            )
+
+            plate_file = v17_0_dir / plate_id
+            if not is_assembled and not plate_file.exists():
+                for fallback_dir in (v16_1_dir, v16_0_dir, v15_2_dir, v15_1_dir, v15_0_dir, v14_1_dir, v14_0_dir, v13_1_dir, v13_0_dir, v12_1_dir, v12_0_dir, v11_1_dir, v11_0_dir, v10_1_dir, v10_0_dir, v9_2_dir, v9_1_dir, v9_0_dir, v8_3_dir, v8_2_dir, v8_1_dir, v8_dir, OUTPUTS_ROOT / "trex_v7_2_bench_ready"):
+                    cand = fallback_dir / plate_id
+                    if cand.exists():
+                        plate_file = cand
+                        break
+
+            res = None
+            body_T = None
+            T_skull = None
+            bed_shift = None
+            if is_assembled or not plate_file.exists():
+                is_assembled = True
+                if is_default_v17_0_pose and v17_0_assembled_stl.exists():
+                    mesh = trimesh.load_mesh(str(v17_0_assembled_stl), force="mesh")
+                    body_T = [
+                        [0.9999585478107216, -0.0006079480880273547, 0.00908477073982012, 0.054011198167579266],
+                        [0.0, 0.9977683843875449, 0.06677013641343262, 0.0],
+                        [-0.009105089800371436, -0.06676736864509987, 0.9977270247036193, 183.8839730917471],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    T_skull = [
+                        [0.9945587681631431, -0.004081421115381145, 0.10409706370253806, 201.26455139036534],
+                        [0.0020365187170504027, 0.9998030155267648, 0.019742916073930895, 0.28687234362189973],
+                        [-0.10415713735182264, -0.019423494671816824, 0.9943711674185889, 171.11953598706444],
+                        [0.0, 0.0, 0.0, 1.0],
+                    ]
+                    bed_shift = [12.0, 0.0, 0.158]
+                else:
+                    res = assemble_v17_0_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+                    mesh = res["mesh"]
+                    body_T = res.get("body_T")
+                    T_skull = res.get("T_skull")
+                    bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+            else:
+                mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+                if abs(scale - 1.0) > 1e-4:
+                    mesh.apply_scale(scale)
+                    mesh = _place_on_bed(mesh)
+                is_assembled = False
+
+            if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
+                hardware_masses = get_rc_hardware_masses_v17_0(body_T, T_skull, bed_shift, scale=scale)
+                servo_specs = [
+                    {"joint": "Coaxial L-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 859.0, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "Coaxial R-Hip Pitch (DS3218MG @ X=-12.0, Z=-6.0 mm)", "servo": "DS3218MG @ 6V", "rated_kg_cm": 20.0, "load_mass_g": 859.0, "lever_arm_mm": 65.0 * t_params["leg_scale"] * scale},
+                    {"joint": "4-Hinge Bilateral L-Neck Differential (SPT4412LV @ +Y Side)", "servo": "SPT4412LV @ 6V", "rated_kg_cm": 12.0, "load_mass_g": 220.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "4-Hinge Bilateral R-Neck Differential (SPT4412LV @ -Y Side)", "servo": "SPT4412LV @ 6V", "rated_kg_cm": 12.0, "load_mass_g": 220.0, "lever_arm_mm": 38.0 * scale},
+                    {"joint": "Jaw Bite (MG90S inside 01_skull_upper)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 25.0, "lever_arm_mm": 32.0 * scale},
+                    {"joint": "Tail Counter-Sway (MG996R @ TAIL_YAW_X=-76.0 mm)", "servo": "MG996R @ 6V", "rated_kg_cm": 11.0, "load_mass_g": 160.0, "lever_arm_mm": 45.0 * scale},
+                ]
+            title = f"Adult Apex T-Rex v17.0 (Reworked Neck & Skull · Gate 5B COM +11.89 mm · UNTESTED) — {'Full Rig (15/15 Plates, 859.37 g PLA + 430.4 g RC, 60/60 OPEN, 6 Active Servos)' if is_assembled else plate_id}"
+            features = [
+                "Reworked Intellisaurus 4-Hinge Bilateral Neck & Sculpted Adult Apex Skull w/ Gaze Stabilization",
+                "All 6 Servos Physically Verified: Coaxial L/R DS3218MG Hips + Bilateral L/R SPT4412LV Neck + MG90S Jaw + MG996R S-Curve Tail",
+                "859.37 g PLA + 430.4 g RC Hardware · 15/15 Plates @ 100.0% DFM · 60/60 OPEN Bores · Gate 5B COM +11.89 mm · UNTESTED",
+            ]
+            p.update(t_params)
+        elif use_v16_1:
             from worker_ralph.cad.build_trex_v16_1_adult_4hinge import (
                 assemble_v16_1_walker,
                 DEFAULT_V16_1_PARAMS,
@@ -2157,6 +2284,190 @@ def generate_product_model(
                 "756.43 g Synced Mass (0.0 g Drift) · 20/20 Stable (Min +4.32 mm RC Loaded)",
             ]
             p.update(t_params)
+
+    elif mode == "utahraptor_v1_0":
+        from worker_ralph.cad.build_utahraptor_v1_0 import (
+            assemble_utahraptor_walker,
+            DEFAULT_UTAHRAPTOR_V1_0_PARAMS,
+            get_rc_hardware_masses_utahraptor_v1_0,
+        )
+
+        ur_dir = OUTPUTS_ROOT / "utahraptor_v1_0"
+        ur_assembled_stl = ur_dir / "utahraptor_v1_0_assembled.stl"
+
+        t_params = dict(DEFAULT_UTAHRAPTOR_V1_0_PARAMS)
+        t_params["scale"] = scale
+        t_params["skull_width_ratio"] = max(0.42, min(0.70, float(p.get("skull_width_ratio", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["skull_width_ratio"]))))
+        t_params["jaw_open_deg"] = max(0.0, min(42.0, float(p.get("jaw_open_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["jaw_open_deg"]))))
+        t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["rib_count"]))))
+        t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_segments"]))))
+        t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["leg_scale"]))))
+        t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["foot_width_scale"]))))
+        t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_phase"])) % 1.0
+        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_pitch_deg", 0.0)))))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["neck_yaw_deg"]))))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_yaw_deg"]))))
+
+        is_default_ur_pose = (
+            abs(scale - 1.0) <= 1e-4
+            and not bool(p.get("export_plates", False))
+            and abs(t_params["skull_width_ratio"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["skull_width_ratio"]) <= 1e-4
+            and abs(t_params["jaw_open_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["jaw_open_deg"]) <= 1e-4
+            and t_params["rib_count"] == DEFAULT_UTAHRAPTOR_V1_0_PARAMS["rib_count"]
+            and t_params["tail_segments"] == DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_segments"]
+            and abs(t_params["leg_scale"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["leg_scale"]) <= 1e-4
+            and abs(t_params["foot_width_scale"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["foot_width_scale"]) <= 1e-4
+            and abs(t_params["gait_phase"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_phase"]) <= 1e-4
+            and t_params["gait_mode"] == DEFAULT_UTAHRAPTOR_V1_0_PARAMS["gait_mode"]
+            and abs(t_params["neck_pitch_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["neck_yaw_deg"]) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - DEFAULT_UTAHRAPTOR_V1_0_PARAMS["tail_yaw_deg"]) <= 1e-4
+        )
+
+        plate_file = ur_dir / plate_id
+        body_T = None
+        T_skull = None
+        bed_shift = None
+        if is_assembled or not plate_file.exists():
+            is_assembled = True
+            if is_default_ur_pose and ur_assembled_stl.exists():
+                mesh = trimesh.load_mesh(str(ur_assembled_stl), force="mesh")
+                body_T = [
+                    [0.999999059954592, -1.5963427589671464e-05, 0.0013710707864451033, 0.005476762782516076],
+                    [0.0, 0.9999322267377566, 0.011642247689846938, 0.0],
+                    [-0.0013711637146831173, -0.011642236745605456, 0.9999312867560585, 141.4051305060865],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                T_skull = [
+                    [0.9999986932975934, -0.0008518972315663317, 0.001373926567627118, 149.8661082087881],
+                    [0.0008469812986437446, 0.9999932522670828, 0.0035746388604887065, 0.11822147286816094],
+                    [-0.001376962521686644, -0.003573470499391015, 0.9999926671145165, 144.0503698556231],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                bed_shift = [8.0, 0.0, 0.0006]
+            else:
+                res = assemble_utahraptor_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+                mesh = res["mesh"]
+                body_T = res.get("body_T")
+                T_skull = res.get("T_skull")
+                bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+        else:
+            mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+            if abs(scale - 1.0) > 1e-4:
+                mesh.apply_scale(scale)
+                mesh = _place_on_bed(mesh)
+            is_assembled = False
+
+        if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
+            hardware_masses = get_rc_hardware_masses_utahraptor_v1_0(body_T, T_skull, bed_shift, scale=scale)
+            servo_specs = [
+                {"joint": "Coaxial L-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "Coaxial R-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 240.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "Bilateral L-Neck Differential (MG90S @ +Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "Bilateral R-Neck Differential (MG90S @ -Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 95.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "Raptor Jaw Bite (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 16.0, "lever_arm_mm": 24.0 * scale},
+                {"joint": "Stiffened Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 65.0, "lever_arm_mm": 30.0 * scale},
+            ]
+        title = f"Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 6 Servos · UNTESTED) — {'Full Rig (9/9 Plates, 296.29 g PLA + 131.4 g RC, 547×116×187 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        features = [
+            "#010 Utahraptor v1.0 (547×116×187 mm) w/ Iconic Raised 10.67 mm Digit-II Sickle Claw, Agile 5-Seg S-Neck & Long 3-Clawed Forearms",
+            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S Jaw + 1× MG90S Counterbalance Tail",
+            "296.29 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+        ]
+        p.update(t_params)
+
+    elif mode == "allosaurus_v1_0":
+        from worker_ralph.cad.build_allosaurus_v1_0 import (
+            assemble_allosaurus_v1_0_walker,
+            DEFAULT_ALLOSAURUS_V1_0_PARAMS,
+            get_rc_hardware_masses_allosaurus_v1_0,
+        )
+
+        al_dir = OUTPUTS_ROOT / "allosaurus_v1_0"
+        al_assembled_stl = al_dir / "allosaurus_v1_0_assembled.stl"
+
+        t_params = dict(DEFAULT_ALLOSAURUS_V1_0_PARAMS)
+        t_params["scale"] = scale
+        t_params["skull_width_ratio"] = max(0.45, min(0.70, float(p.get("skull_width_ratio", DEFAULT_ALLOSAURUS_V1_0_PARAMS["skull_width_ratio"]))))
+        t_params["jaw_open_deg"] = max(0.0, min(48.0, float(p.get("jaw_open_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["jaw_open_deg"]))))
+        t_params["rib_count"] = max(6, min(12, int(p.get("rib_count", DEFAULT_ALLOSAURUS_V1_0_PARAMS["rib_count"]))))
+        t_params["tail_segments"] = max(6, min(12, int(p.get("tail_segments", DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_segments"]))))
+        t_params["leg_scale"] = max(0.85, min(1.20, float(p.get("leg_scale", DEFAULT_ALLOSAURUS_V1_0_PARAMS["leg_scale"]))))
+        t_params["foot_width_scale"] = max(0.85, min(1.25, float(p.get("foot_width_scale", DEFAULT_ALLOSAURUS_V1_0_PARAMS["foot_width_scale"]))))
+        t_params["gait_phase"] = float(p.get("gait_phase", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_phase"])) % 1.0
+        t_params["gait_mode"] = "run" if str(p.get("gait_mode", DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"])).strip().lower() == "run" else "walk"
+        t_params["neck_pitch_deg"] = max(-18.0, min(18.0, float(p.get("neck_pitch_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_pitch_deg", 0.0)))))
+        t_params["neck_yaw_deg"] = max(-25.0, min(25.0, float(p.get("neck_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["neck_yaw_deg"]))))
+        t_params["tail_yaw_deg"] = max(-22.0, min(22.0, float(p.get("tail_yaw_deg", DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_yaw_deg"]))))
+
+        is_default_al_pose = (
+            abs(scale - 1.0) <= 1e-4
+            and not bool(p.get("export_plates", False))
+            and abs(t_params["skull_width_ratio"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["skull_width_ratio"]) <= 1e-4
+            and abs(t_params["jaw_open_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["jaw_open_deg"]) <= 1e-4
+            and t_params["rib_count"] == DEFAULT_ALLOSAURUS_V1_0_PARAMS["rib_count"]
+            and t_params["tail_segments"] == DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_segments"]
+            and abs(t_params["leg_scale"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["leg_scale"]) <= 1e-4
+            and abs(t_params["foot_width_scale"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["foot_width_scale"]) <= 1e-4
+            and abs(t_params["gait_phase"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_phase"]) <= 1e-4
+            and t_params["gait_mode"] == DEFAULT_ALLOSAURUS_V1_0_PARAMS["gait_mode"]
+            and abs(t_params["neck_pitch_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS.get("neck_pitch_deg", 0.0)) <= 1e-4
+            and abs(t_params["neck_yaw_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["neck_yaw_deg"]) <= 1e-4
+            and abs(t_params["tail_yaw_deg"] - DEFAULT_ALLOSAURUS_V1_0_PARAMS["tail_yaw_deg"]) <= 1e-4
+        )
+
+        plate_file = al_dir / plate_id
+        body_T = None
+        T_skull = None
+        bed_shift = None
+        if is_assembled or not plate_file.exists():
+            is_assembled = True
+            if is_default_al_pose and al_assembled_stl.exists():
+                mesh = trimesh.load_mesh(str(al_assembled_stl), force="mesh")
+                body_T = [
+                    [0.9999842631336984, 6.633493763005669e-05, -0.005609731244054294, -0.022564819906630618],
+                    [-6.776263578034403e-21, 0.9999300923019745, 0.011824149397098343, 0.0],
+                    [0.0056101234348692654, -0.011823963322040148, 0.9999143565358009, 134.60473585177215],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                T_skull = [
+                    [0.9935293525071088, -0.0007305316942522929, -0.11357328924640944, 141.56477232150291],
+                    [0.0011363941014470998, 0.9999931981886254, 0.003508872316143898, 0.09511094239629515],
+                    [0.11356995339988073, -0.0036152316562701346, 0.9935234248797662, 137.96416546435114],
+                    [0.0, 0.0, 0.0, 1.0],
+                ]
+                bed_shift = [8.0, 0.0, -0.0017]
+            else:
+                res = assemble_allosaurus_v1_0_walker(t_params, export_plates=bool(p.get("export_plates", False)))
+                mesh = res["mesh"]
+                body_T = res.get("body_T")
+                T_skull = res.get("T_skull")
+                bed_shift = res.get("bed_shift_mm", [0.0, 0.0, 0.0])
+        else:
+            mesh = trimesh.load_mesh(str(plate_file), force="mesh")
+            if abs(scale - 1.0) > 1e-4:
+                mesh.apply_scale(scale)
+                mesh = _place_on_bed(mesh)
+            is_assembled = False
+
+        if is_assembled and body_T is not None and T_skull is not None and bed_shift is not None:
+            hardware_masses = get_rc_hardware_masses_allosaurus_v1_0(body_T, T_skull, bed_shift, scale=scale)
+            servo_specs = [
+                {"joint": "Coaxial L-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 260.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "Coaxial R-Hip Pitch (MG92B @ X=-8.0 mm)", "servo": "MG92B @ 6V", "rated_kg_cm": 3.5, "load_mass_g": 260.0, "lever_arm_mm": 44.0 * t_params["leg_scale"] * scale},
+                {"joint": "Bilateral L-Neck Differential (MG90S @ +Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 100.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "Bilateral R-Neck Differential (MG90S @ -Y Side)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 100.0, "lever_arm_mm": 26.0 * scale},
+                {"joint": "48° Hatchet-Bite Jaw (MG90S inside 01_skull_and_jaw)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 18.0, "lever_arm_mm": 25.0 * scale},
+                {"joint": "Tail Counter-Sway (MG90S @ Rear Pelvis)", "servo": "MG90S @ 6V", "rated_kg_cm": 2.2, "load_mass_g": 70.0, "lever_arm_mm": 29.0 * scale},
+            ]
+        title = f"Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 6 Servos · UNTESTED) — {'Full Rig (9/9 Plates, 315.75 g PLA + 131.4 g RC, 517×116×186 mm, 6 Active Servos)' if is_assembled else plate_id}"
+        features = [
+            "#011 Allosaurus v1.0 (517×116×186 mm) w/ Lacrimal Brow Horns, 48° Wide Hatchet-Bite Jaw & Powerful 3-Clawed Forearms",
+            "6 Real Micro Servos: 2× TowerPro MG92B Coaxial Hips + 2× MG90S Bilateral Neck + 1× MG90S 48° Jaw + 1× MG90S Tail Counter-Sway",
+            "315.75 g PLA + 131.4 g RC Hardware (2S 500mAh LiPo + Lemon Rx Micro + 5V 3A UBEC) · 9/9 Plates @ 100.0% P1S DFM · UNTESTED",
+        ]
+        p.update(t_params)
 
     elif mode == "trex_baby_hatchling":
         from worker_ralph.cad.build_trex_baby_hatchling import (

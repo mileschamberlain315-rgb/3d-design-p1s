@@ -14,6 +14,8 @@
 
   const TREX_MODES = new Set([
     "trex_walking_mech",
+    "utahraptor_v1_0",
+    "allosaurus_v1_0",
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
@@ -21,6 +23,8 @@
 
   const PRODUCT_MODES = new Set([
     "trex_walking_mech",
+    "utahraptor_v1_0",
+    "allosaurus_v1_0",
     "trex_baby_hatchling",
     "trex_compact_m1",
     "trex_micro_m2",
@@ -37,10 +41,12 @@
 
   function getTrexEdition(buildReport) {
     const mode = buildReport && buildReport.generator_mode;
+    if (mode === "utahraptor_v1_0") return "utahraptor";
+    if (mode === "allosaurus_v1_0") return "allosaurus";
     if (mode === "trex_baby_hatchling") return "baby_hatchling";
     if (mode === "trex_compact_m1") return "compact_m1";
     if (mode === "trex_micro_m2") return "micro_m2";
-    return "v16.1";
+    return "v17.0";
   }
 
   const WALK_FRAME_COUNT = 36;
@@ -1392,7 +1398,7 @@
   }
 
   const SERVO_BENCH_DEFS_BY_EDITION = {
-    "v16.1": [
+    "v17.0": [
       {
         id: "l_hip",
         label: "L-Hip",
@@ -1454,6 +1460,142 @@
         model: "MG996R",
         torque: "11 kg·cm",
         drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → S-Curve Tail Root",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
+    "utahraptor": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Raptor Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Raptor Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw (L/R Differential)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "L-Neck Pulls + R-Neck Pushes → Bilateral Pushrods + Cardan Gimbal (5-Seg S-Neck)",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "neck_pitch",
+        label: "Neck Pitch (Both Pull/Push)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "Both L & R Neck Servos Pull/Push Together → Agile 5-Seg Raptor S-Neck",
+        min: -15,
+        max: 15,
+        neutral: 0,
+        color: "#a78bfa",
+      },
+      {
+        id: "jaw",
+        label: "Raptor Jaw Bite",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Dromaeosaur Skull Horn → Metallic Jaw Pushrod → Serrated Mandible Crank",
+        min: 0,
+        max: 38,
+        neutral: 20,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Counterbalance Tail Sway",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → 10-Seg Stiffened Tail",
+        min: -20,
+        max: 20,
+        neutral: 0,
+        color: "#f59e0b",
+      },
+    ],
+    "allosaurus": [
+      {
+        id: "l_hip",
+        label: "L-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Allosaurus Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#38bdf8",
+      },
+      {
+        id: "r_hip",
+        label: "R-Hip",
+        model: "MG92B",
+        torque: "3.5 kg·cm",
+        drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Allosaurus Femur Crank",
+        min: -30,
+        max: 30,
+        neutral: 0,
+        color: "#60a5fa",
+      },
+      {
+        id: "neck_yaw",
+        label: "Neck Yaw (L/R Differential)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "L-Neck Pulls + R-Neck Pushes → Bilateral Pushrods + Cardan Gimbal",
+        min: -22,
+        max: 22,
+        neutral: 0,
+        color: "#f97316",
+      },
+      {
+        id: "neck_pitch",
+        label: "Neck Pitch (Both Pull/Push)",
+        model: "2× MG90S Bilateral",
+        torque: "2× 2.2 kg·cm",
+        drives: "Both L & R Neck Servos Pull/Push Together → 4-Seg Jurassic Predator Neck",
+        min: -15,
+        max: 15,
+        neutral: 0,
+        color: "#a78bfa",
+      },
+      {
+        id: "jaw",
+        label: "48° Hatchet-Bite Jaw",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Brow-Horned Skull Horn → Metallic Jaw Pushrod → Wide 48° Hatchet Mandible",
+        min: 0,
+        max: 48,
+        neutral: 24,
+        color: "#22d3ee",
+      },
+      {
+        id: "tail_yaw",
+        label: "Tail Counter-Sway",
+        model: "MG90S",
+        torque: "2.2 kg·cm",
+        drives: "Vertical Horn → Coaxial Tail Drive Yoke + Thrust Bearing → 10-Seg Allosaurus Tail",
         min: -20,
         max: 20,
         neutral: 0,
@@ -1656,11 +1798,23 @@
   };
 
   const EDITION_META = {
-    "v16.1": {
-      badge: "v16.1 (4-Hinge Neck)",
+    "v17.0": {
+      badge: "v17.0 (Reworked Neck & Skull)",
       servoCount: 6,
       howItWorks:
-        "<strong>How It Works (Adult Apex v16.1 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>2× Bilateral SPT4412LV Neck Servos (L &amp; R Sides)</strong> driving a <strong>4-Hinge Bilateral Neck + Head Tie-Bars + 2-DOF Cardan Gimbal</strong> · MG90S Jaw Pushrod · MG996R S-Curve Tail Yoke",
+        "<strong>How It Works (Adult Apex v17.0 1.00×):</strong> 2× DS3218MG Coaxial Hips (Stepped Coupler + Axle) · <strong>2× Bilateral SPT4412LV Neck Servos (L &amp; R Sides)</strong> driving the <strong>Reworked Intellisaurus 4-Hinge Neck &amp; Sculpted Skull</strong> · MG90S Jaw Pushrod · MG996R S-Curve Tail Yoke · Gate 5B COM +11.89 mm",
+    },
+    "utahraptor": {
+      badge: "Utahraptor v1.0 #010 (Sickle Claw)",
+      servoCount: 6,
+      howItWorks:
+        "<strong>How It Works (Utahraptor v1.0 #010):</strong> 2× MG92B Coaxial Hips + Raised 10.67 mm Digit-II Sickle Claw Feet · <strong>2× Bilateral MG90S Neck Servos (L &amp; R Sides)</strong> driving a <strong>5-Seg Agile Raptor S-Neck</strong> · MG90S Serrated Jaw · MG90S Stiffened Counterbalance Tail · 2S 500mAh LiPo",
+    },
+    "allosaurus": {
+      badge: "Allosaurus v1.0 #011 (Brow Horns · 48° Jaw)",
+      servoCount: 6,
+      howItWorks:
+        "<strong>How It Works (Allosaurus v1.0 #011):</strong> 2× MG92B Coaxial Hips · <strong>2× Bilateral MG90S Neck Servos (L &amp; R Sides)</strong> + Lacrimal Brow-Horned Skull · <strong>MG90S 48° Hatchet-Bite Jaw</strong> · MG90S Tail Counter-Sway · 2S 500mAh LiPo",
     },
     "baby_hatchling": {
       badge: "Baby Hatchling #009C (~420mm · Cute)",
@@ -1684,7 +1838,7 @@
 
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
-    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v16.1"];
+    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v17.0"];
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
@@ -1807,7 +1961,7 @@
 
     const toThree = (cx, cy, cz) => new THREE.Vector3(cx, cz, -cy);
     const activeEdition = getTrexEdition(addonState.lastBuild);
-    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" ? 0.65 : 1.0);
+    const editionVisualScale = activeEdition === "micro_m2" ? 0.48 : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus" ? 0.65 : 1.0);
     const hwScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
@@ -2090,7 +2244,7 @@
         const hipLabel =
           activeEdition === "micro_m2"
             ? "L/R Hip MG90S → Coupler → Ø4mm Axle → Femur Crank"
-            : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling")
+            : (activeEdition === "compact_m1" || activeEdition === "baby_hatchling" || activeEdition === "utahraptor" || activeEdition === "allosaurus")
             ? "L/R Hip MG92B → Coupler → Ø5mm Axle → Femur Crank"
             : "L/R Hip DS3218MG → Coupler → Ø8mm Axle → Femur Crank";
         pushAnchor(
@@ -2701,7 +2855,7 @@
   function renderServoBenchForEdition(legendCard) {
     if (!legendCard) return;
     const ed = getTrexEdition(addonState.lastBuild);
-    const meta = EDITION_META[ed] || EDITION_META["v16.1"];
+    const meta = EDITION_META[ed] || EDITION_META["v17.0"];
     const defs = getActiveServoBenchDefs();
 
     const hdrBadge = legendCard.querySelector("#ps-fb-edition-title");
@@ -2787,7 +2941,7 @@
 
       legendCard.innerHTML = `
         <div class="ps-fb-legend-hdr">
-          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v16.1</span>
+          <span id="ps-fb-edition-title">🔧 FULL BUILD X-RAY · v17.0</span>
           <div class="ps-fb-hdr-actions">
             <button type="button" id="ps-fb-bench-toggle" class="ps-fb-mini-btn active" title="Toggle Interactive Servo Test Bench drawer">🎛️ Bench</button>
             <button type="button" id="ps-fb-demo-servos" class="ps-fb-mini-btn" title="Continuously sweep active 3D servo horns">▶ Demo</button>
@@ -3704,12 +3858,30 @@
     const bpArch = document.getElementById("blueprint-archetype");
     const imgSelect = document.getElementById("source-image-select");
     if (bpImg && buildReport.generator_mode === "trex_walking_mech") {
-      bpImg.src = "/uploads/trex_v16_1_preview.png";
-      bpImg.alt = "Adult Apex T-Rex v16.1 (4-Hinge Neck) Preview";
-      if (bpName) bpName.textContent = "trex_v16_1_preview.png";
-      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v16.1 (4-Hinge Bilateral Neck · Ultra-Fluid C2 Gait · 812.16 g PLA + 430.4 g RC · 70/70 OPEN · UNTESTED)";
+      bpImg.src = "/uploads/trex_v17_0_preview.png";
+      bpImg.alt = "Adult Apex T-Rex v17.0 (Reworked Neck & Skull) Preview";
+      if (bpName) bpName.textContent = "trex_v17_0_preview.png";
+      if (bpArch) bpArch.textContent = "Adult Apex T-Rex v17.0 (Reworked Neck & Skull · 859.37 g PLA + 430.4 g RC · 15/15 Plates · 60/60 OPEN · Gate 5B COM +11.89 mm · UNTESTED)";
       if (imgSelect) {
-        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v16_1_preview") || o.value.includes("trex_v16_0_preview") || o.value.includes("trex_v15_2_preview"));
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("trex_v17_0_preview") || o.value.includes("trex_v16_1_preview") || o.value.includes("trex_v16_0_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && buildReport.generator_mode === "utahraptor_v1_0") {
+      bpImg.src = "/uploads/utahraptor_v1_0_preview.png";
+      bpImg.alt = "Utahraptor v1.0 #010 (Sickle Claw · 6 Servos) Preview";
+      if (bpName) bpName.textContent = "utahraptor_v1_0_preview.png";
+      if (bpArch) bpArch.textContent = "Utahraptor v1.0 #010 (Raised 10.67 mm Sickle Claw · 2× MG92B + 4× MG90S · 296.29 g PLA + 131.4 g RC · 9/9 Plates · 547×116×187 mm · UNTESTED)";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("utahraptor_v1_0_preview"));
+        if (match) imgSelect.value = match.value;
+      }
+    } else if (bpImg && buildReport.generator_mode === "allosaurus_v1_0") {
+      bpImg.src = "/uploads/allosaurus_v1_0_preview.png";
+      bpImg.alt = "Allosaurus v1.0 #011 (Brow Horns · 48° Jaw) Preview";
+      if (bpName) bpName.textContent = "allosaurus_v1_0_preview.png";
+      if (bpArch) bpArch.textContent = "Allosaurus v1.0 #011 (Lacrimal Brow Horns · 48° Jaw · 2× MG92B + 4× MG90S · 315.75 g PLA + 131.4 g RC · 9/9 Plates · 517×116×186 mm · UNTESTED)";
+      if (imgSelect) {
+        const match = Array.from(imgSelect.options).find((o) => o.value.includes("allosaurus_v1_0_preview"));
         if (match) imgSelect.value = match.value;
       }
     } else if (bpImg && buildReport.generator_mode === "trex_baby_hatchling") {

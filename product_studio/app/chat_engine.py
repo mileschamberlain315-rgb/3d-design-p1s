@@ -27,11 +27,22 @@ def parse_feedback_and_update_params(
 
     # 0. Product Studio & Physics NLP commands (T-Rex, Engine Hoist, DX8 Stand, Tech Deck, Crawler Garage, Custom STL)
     product_modes = {
-        "trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
+        "trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0",
+        "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2",
         "rc_engine_hoist", "dx8_stand",
         "techdeck_obstacles", "rc_crawler_garage", "custom_stl_studio",
     }
-    if any(k in msg_lower for k in ["baby hatchling", "baby t-rex", "baby trex", "hatchling", "cute dino", "009c"]):
+    if any(k in msg_lower for k in ["utahraptor", "raptor", "sickle claw", "#010"]):
+        if params.get("generator_mode") != "utahraptor_v1_0":
+            params["generator_mode"] = "utahraptor_v1_0"
+            params["product_plate"] = "assembled"
+            changes.append("Switched active 3D Product to **Utahraptor v1.0 #010** (Sickle Claw · 6 Servos, Assembled)")
+    elif any(k in msg_lower for k in ["allosaurus", "brow horn", "brow horns", "#011"]):
+        if params.get("generator_mode") != "allosaurus_v1_0":
+            params["generator_mode"] = "allosaurus_v1_0"
+            params["product_plate"] = "assembled"
+            changes.append("Switched active 3D Product to **Allosaurus v1.0 #011** (Brow Horns · 48° Jaw, Assembled)")
+    elif any(k in msg_lower for k in ["baby hatchling", "baby t-rex", "baby trex", "hatchling", "cute dino", "009c"]):
         if params.get("generator_mode") != "trex_baby_hatchling":
             params["generator_mode"] = "trex_baby_hatchling"
             params["product_plate"] = "assembled"
@@ -40,7 +51,7 @@ def parse_feedback_and_update_params(
         if params.get("generator_mode") != "trex_walking_mech":
             params["generator_mode"] = "trex_walking_mech"
             params["product_plate"] = "assembled"
-            changes.append("Switched active 3D Product to **Adult Apex T-Rex v16.1** (4-Hinge Neck, Assembled)")
+            changes.append("Switched active 3D Product to **Adult Apex T-Rex v17.0** (Reworked Neck & Skull, Assembled)")
     elif any(k in msg_lower for k in ["engine hoist", "shop crane", "hoist"]):
         params["generator_mode"] = "rc_engine_hoist"
         params["product_plate"] = "assembled"
@@ -60,9 +71,10 @@ def parse_feedback_and_update_params(
     if params.get("generator_mode") in product_modes:
         jaw_m = re.search(r"jaw\s*(?:open|angle|to)?\s*(\d+(?:\.\d+)?)\s*(?:deg|°)?", msg_lower)
         if jaw_m:
-            v = round(max(0.0, min(42.0, float(jaw_m.group(1)))), 1)
+            jaw_cap = 48.0 if params.get("generator_mode") == "allosaurus_v1_0" else 42.0
+            v = round(max(0.0, min(jaw_cap, float(jaw_m.group(1)))), 1)
             params["jaw_open_deg"] = v
-            changes.append(f"Set T-Rex hinged jaw opening angle to **{v}°**")
+            changes.append(f"Set hinged jaw opening angle to **{v}°**")
         elif "open jaw" in msg_lower or "roar" in msg_lower:
             params["jaw_open_deg"] = 38.0
             changes.append("Opened T-Rex jaw to full **38° roar pose**")

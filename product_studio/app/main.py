@@ -2071,7 +2071,7 @@ def physics_gait_sweep_endpoint(req: PhysicsSweepRequest):
     if req.parameters:
         base_p.update(req.parameters)
     active_mode = str(base_p.get("generator_mode") or "trex_walking_mech")
-    if active_mode not in ("trex_walking_mech", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2"):
+    if active_mode not in ("trex_walking_mech", "utahraptor_v1_0", "allosaurus_v1_0", "trex_baby_hatchling", "trex_compact_m1", "trex_micro_m2"):
         active_mode = "trex_walking_mech"
     base_p["generator_mode"] = active_mode
     base_p["product_plate"] = "assembled"
@@ -2130,11 +2130,14 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
         if raw_parts is not None:
             return raw_parts
         _raw_fn_map = {
+            "v17.0": ("_build_v17_0_raw_parts", "DEFAULT_V17_0_PARAMS"),
             "v16.1": ("_build_v16_1_raw_parts", "DEFAULT_V16_1_PARAMS"),
             "v16.0": ("_build_v16_0_raw_parts", "DEFAULT_V16_0_PARAMS"),
             "v15.2": ("_build_v15_2_raw_parts", "DEFAULT_V15_2_PARAMS"),
             "v15.1": ("_build_v15_1_raw_parts", "DEFAULT_V15_1_PARAMS"),
             "v15.0": ("_build_v15_0_raw_parts", "DEFAULT_V15_0_PARAMS"),
+            "utahraptor": ("_build_utahraptor_v1_0_raw_parts", "DEFAULT_UTAHRAPTOR_V1_0_PARAMS"),
+            "allosaurus": ("_build_allosaurus_v1_0_raw_parts", "DEFAULT_ALLOSAURUS_V1_0_PARAMS"),
             "baby_hatchling": ("_build_baby_hatchling_raw_parts", "DEFAULT_BABY_HATCHLING_PARAMS"),
             "compact_m1": ("_build_compact_m1_raw_parts", "DEFAULT_COMPACT_M1_PARAMS"),
             "micro_m2": ("_build_micro_m2_raw_parts", "DEFAULT_MICRO_M2_PARAMS"),
@@ -2150,19 +2153,23 @@ def _get_trex_raw_parts_cached(mod: Any, ed_key: str, ver_tag: str) -> Any:
 
 
 def _normalize_trex_edition(edition: str) -> str:
-    ed = str(edition or "v16.1").strip().lower()
+    ed = str(edition or "v17.0").strip().lower()
+    if ed in ("utahraptor", "utahraptor_v1_0", "raptor", "010"):
+        return "utahraptor"
+    if ed in ("allosaurus", "allosaurus_v1_0", "allo", "011"):
+        return "allosaurus"
     if ed in ("baby_hatchling", "trex_baby_hatchling", "baby", "hatchling", "009c", "cute"):
         return "baby_hatchling"
     if ed in ("compact_m1", "trex_compact_m1", "m1", "m1.1", "65pct"):
         return "compact_m1"
     if ed in ("micro_m2", "trex_micro_m2", "m2", "m2.1", "48pct"):
         return "micro_m2"
-    return "v16.1"
+    return "v17.0"
 
 
 @app.get("/api/trex_pose_stl")
-def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v16.1"):
-    """Return binary STL bytes for an exact posed Walking T-Rex Mech frame (36-slot LRU-cached, Walk/Run, multi-size)."""
+def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v17.0"):
+    """Return binary STL bytes for an exact posed Walking Dinosaur frame (36-slot LRU-cached, Walk/Run, 6-dino roster)."""
     from fastapi.responses import Response
     import inspect, io, sys
     from pathlib import Path
@@ -2181,7 +2188,15 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     _pose_builder = None
     _pose_mod = None
     ver_tag = ed_key
-    if ed_key == "baby_hatchling":
+    if ed_key == "utahraptor":
+        _candidates = [
+            ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_assembled_at_phase", "utahraptor"),
+        ]
+    elif ed_key == "allosaurus":
+        _candidates = [
+            ("worker_ralph.cad.build_allosaurus_v1_0", "build_allosaurus_v1_0_assembled_at_phase", "allosaurus"),
+        ]
+    elif ed_key == "baby_hatchling":
         _candidates = [
             ("worker_ralph.cad.build_trex_baby_hatchling", "build_trex_baby_hatchling_assembled_at_phase", "baby_hatchling"),
         ]
@@ -2195,6 +2210,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
         ]
     else:
         _candidates = [
+            ("worker_ralph.cad.build_trex_v17_0_intellisaurus_neck", "build_trex_v17_0_assembled_at_phase", "v17.0"),
             ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_assembled_at_phase", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_assembled_at_phase", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_assembled_at_phase", "v15.2"),
@@ -2239,7 +2255,7 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
     raw_parts = _get_trex_raw_parts_cached(_pose_mod, ed_key, ver_tag) if _pose_mod is not None else None
     _sig_params = inspect.signature(_pose_builder).parameters
     _kwargs: Dict[str, Any] = {"phase": slot / float(_TREX_POSE_SLOTS), "scale": sc}
-    if "gait_mode" in _sig_params or ver_tag in ("baby_hatchling", "compact_m1", "micro_m2", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
+    if "gait_mode" in _sig_params or ver_tag in ("utahraptor", "allosaurus", "baby_hatchling", "compact_m1", "micro_m2", "v17.0", "v16.1", "v16.0", "v15.2", "v15.1", "v15.0", "v14.1", "v14.0", "v13.1", "v13.0", "v12.1", "v12.0", "v11.1", "v11.0", "v10.1", "v10.0"):
         _kwargs["gait_mode"] = gait_mode
     if raw_parts is not None and "raw_cache" in _sig_params:
         _kwargs["raw_cache"] = raw_parts
@@ -2266,9 +2282,9 @@ def get_trex_servo_test_stl(
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
     scale: float = 1.0,
-    edition: str = "v16.1",
+    edition: str = "v17.0",
 ):
-    """Return binary STL bytes for an individual servo bench-test T-Rex pose across v16.1, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
+    """Return binary STL bytes for an individual servo bench-test pose across v17.0, utahraptor, allosaurus, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
     from fastapi.responses import Response
     import importlib, io, sys
     from pathlib import Path
@@ -2283,7 +2299,15 @@ def get_trex_servo_test_stl(
 
     _servo_builder = None
     ver_tag = ed_key
-    if ed_key == "baby_hatchling":
+    if ed_key == "utahraptor":
+        _servo_candidates = (
+            ("worker_ralph.cad.build_utahraptor_v1_0", "build_utahraptor_v1_0_servo_test", "utahraptor"),
+        )
+    elif ed_key == "allosaurus":
+        _servo_candidates = (
+            ("worker_ralph.cad.build_allosaurus_v1_0", "build_allosaurus_v1_0_servo_test", "allosaurus"),
+        )
+    elif ed_key == "baby_hatchling":
         _servo_candidates = (
             ("worker_ralph.cad.build_trex_baby_hatchling", "build_trex_baby_hatchling_servo_test", "baby_hatchling"),
         )
@@ -2297,6 +2321,7 @@ def get_trex_servo_test_stl(
         )
     else:
         _servo_candidates = (
+            ("worker_ralph.cad.build_trex_v17_0_intellisaurus_neck", "build_trex_v17_0_servo_test", "v17.0"),
             ("worker_ralph.cad.build_trex_v16_1_adult_4hinge", "build_trex_v16_1_servo_test", "v16.1"),
             ("worker_ralph.cad.build_trex_v16_0_bilateral_2axis", "build_trex_v16_0_servo_test", "v16.0"),
             ("worker_ralph.cad.build_trex_v15_2_high_lift_curl", "build_trex_v15_2_servo_test", "v15.2"),
@@ -2318,7 +2343,8 @@ def get_trex_servo_test_stl(
     rh = int(round(max(-35.0, min(35.0, float(r_hip)))))
     ny = int(round(max(-25.0, min(25.0, float(neck_yaw)))))
     np_deg = int(round(max(-18.0, min(18.0, float(neck_pitch)))))
-    jw = int(round(max(0.0, min(38.0, float(jaw)))))
+    jaw_max = 48.0 if ed_key == "allosaurus" else 38.0
+    jw = int(round(max(0.0, min(jaw_max, float(jaw)))))
     ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
     sc = round(max(0.3, min(2.0, float(scale))), 3)
 

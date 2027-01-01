@@ -1,0 +1,477 @@
+{
+  "version": "allosaurus_v1_0",
+  "edition": "#011 Allosaurus fragilis v1.0 (Jurassic Horned Predator Edition)",
+  "total_dfm_printed_grams": 315.75,
+  "rc_hardware_mass_g": 131.4,
+  "assembled_bbox_mm": [
+    517.1,
+    115.7,
+    186.2
+  ],
+  "assembled_tris": 110128,
+  "plates": [
+    {
+      "file": "allosaurus_v1_0_00_coupon_varABC.stl",
+      "file_3mf": "allosaurus_v1_0_00_coupon_varABC.3mf",
+      "expected_components": 1,
+      "actual_components": 1,
+      "tris": 768,
+      "bbox_mm": [
+        74.0,
+        26.0,
+        12.0
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 18.78,
+      "dfm_printed_grams": 12.01,
+      "dfm_print_hours_p1s": 0.72,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 1565.0,
+      "min_component_bed_mm2": 1565.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_01_skull_and_jaw.stl",
+      "file_3mf": "allosaurus_v1_0_01_skull_and_jaw.3mf",
+      "expected_components": 2,
+      "actual_components": 2,
+      "tris": 75338,
+      "bbox_mm": [
+        144.09,
+        51.41,
+        96.03
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 51.65,
+      "dfm_printed_grams": 35.94,
+      "dfm_print_hours_p1s": 2.38,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.94,
+      "oh60_pct": 3.56,
+      "bed_flat_mm2": 1973.5,
+      "min_component_bed_mm2": 679.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_02_chassis_and_belly.stl",
+      "file_3mf": "allosaurus_v1_0_02_chassis_and_belly.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5116,
+      "bbox_mm": [
+        200.0,
+        84.8,
+        56.5
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 179.46,
+      "dfm_printed_grams": 94.95,
+      "dfm_print_hours_p1s": 5.51,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 6.83,
+      "oh60_pct": 3.89,
+      "bed_flat_mm2": 3335.4,
+      "min_component_bed_mm2": 249.8,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_03_torso_clamshells_and_arms.stl",
+      "file_3mf": "allosaurus_v1_0_03_torso_clamshells_and_arms.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 6430,
+      "bbox_mm": [
+        130.98,
+        96.81,
+        92.0
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 34.01,
+      "dfm_printed_grams": 36.38,
+      "dfm_print_hours_p1s": 2.39,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.76,
+      "oh60_pct": 2.15,
+      "bed_flat_mm2": 986.7,
+      "min_component_bed_mm2": 176.3,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_04_neck_and_couplers.stl",
+      "file_3mf": "allosaurus_v1_0_04_neck_and_couplers.3mf",
+      "expected_components": 8,
+      "actual_components": 8,
+      "tris": 5958,
+      "bbox_mm": [
+        88.6,
+        78.2,
+        52.7
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 30.64,
+      "dfm_printed_grams": 32.08,
+      "dfm_print_hours_p1s": 1.99,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 6.34,
+      "oh60_pct": 4.29,
+      "bed_flat_mm2": 1068.8,
+      "min_component_bed_mm2": 98.6,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_05_legs_femur_tibia_meta.stl",
+      "file_3mf": "allosaurus_v1_0_05_legs_femur_tibia_meta.3mf",
+      "expected_components": 6,
+      "actual_components": 6,
+      "tris": 2644,
+      "bbox_mm": [
+        145.92,
+        129.43,
+        8.4
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 24.63,
+      "dfm_printed_grams": 21.98,
+      "dfm_print_hours_p1s": 1.26,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 4.05,
+      "oh60_pct": 4.05,
+      "bed_flat_mm2": 4964.8,
+      "min_component_bed_mm2": 250.5,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_06_c07arex_linkages_plate.stl",
+      "file_3mf": "allosaurus_v1_0_06_c07arex_linkages_plate.3mf",
+      "expected_components": 15,
+      "actual_components": 15,
+      "tris": 5556,
+      "bbox_mm": [
+        177.43,
+        94.5,
+        3.6
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 7.93,
+      "dfm_printed_grams": 9.84,
+      "dfm_print_hours_p1s": 0.56,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 0.0,
+      "oh60_pct": 0.0,
+      "bed_flat_mm2": 3266.5,
+      "min_component_bed_mm2": 136.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_07_feet_pair.stl",
+      "file_3mf": "allosaurus_v1_0_07_feet_pair.3mf",
+      "expected_components": 4,
+      "actual_components": 4,
+      "tris": 5616,
+      "bbox_mm": [
+        97.49,
+        91.93,
+        24.32
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 30.24,
+      "dfm_printed_grams": 21.77,
+      "dfm_print_hours_p1s": 1.31,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 3.28,
+      "oh60_pct": 1.88,
+      "bed_flat_mm2": 3219.1,
+      "min_component_bed_mm2": 546.0,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    },
+    {
+      "file": "allosaurus_v1_0_08_tail_segments.stl",
+      "file_3mf": "allosaurus_v1_0_08_tail_segments.3mf",
+      "expected_components": 10,
+      "actual_components": 10,
+      "tris": 4394,
+      "bbox_mm": [
+        154.57,
+        119.37,
+        28.71
+      ],
+      "fits_220mm": true,
+      "volume_cm3": 94.08,
+      "dfm_printed_grams": 50.8,
+      "dfm_print_hours_p1s": 2.94,
+      "dfm_score_pct": 100.0,
+      "dfm_overall_pass": true,
+      "oh45_pct": 5.28,
+      "oh60_pct": 5.17,
+      "bed_flat_mm2": 3708.5,
+      "min_component_bed_mm2": 146.7,
+      "floating_components": 0,
+      "sealed_negative_voids": 0,
+      "watertight": true,
+      "safe_240_margin": true
+    }
+  ],
+  "drivetrain_status": {
+    "edition": "#011 Allosaurus fragilis v1.0 (Jurassic Horned Predator Edition)",
+    "drive_architecture": "Athletic Jurassic Rigid Unified Torso (04a_chassis_core) + 6 Real Off-The-Shelf Micro Servos (100% Spektrum DX8, Gate 2C == 0.0000 mm^3): 2x Coaxial MG92B Hips (3.5 kg.cm, 20T -> \u00d85 mm D-flat couplers, MR105ZZ 5x10x4 bearings) + 2x Symmetrical Bilateral MG90S Neck Servos (L-Neck +Y & R-Neck -Y, X=+33.5, 90-deg horns + rigid 0.000000 mm drift bilateral pushrods driving Central 2-DOF Cardan Gimbal: Yaw +-22 deg, Pitch +-15 deg, V-Tail mix l_neck=pitch+yaw, r_neck=pitch-yaw) + 1x Dual-Shear MG90S Tail Sway (X=-52, recessed Z=+20 shelf, dual-shear 10-seg Jurassic tail) + 1x Internal Cranium MG90S Wide-Gape Hatchet-Bite Jaw Servo (0..48 deg zero-collision bite) + Real 2S 500mAh LiPo (55x30x12.5 mm, Gate 2B == 0.0000 mm^3) + Lemon Rx Micro + 5V 3A UBEC + Real CCW Arcuate Cam-Slot 45 deg Foot Pitch + High-Lift Swing (>= 27 mm) + +-42 deg Toe Curl",
+    "active_servo_count": 6,
+    "rc_hardware_mass_g": 131.4,
+    "hip_torque_safety_factor": "> 3.4x (MG92B 3.5 kg.cm @ 6V vs ~480 g total loaded mass)",
+    "coaxial_hip_servos": {
+      "servo": "2x TowerPro MG92B Metal-Gear Micro (22.8 x 12.2 x 31.0 mm, 32.5 x 12.2 x 2.5 mm ears, 13.8 g)",
+      "body_center_xyz_mm": [
+        -13.5,
+        16.5,
+        -4.0
+      ],
+      "output_spline_xyz_mm": [
+        -8.0,
+        32.5,
+        -4.0
+      ],
+      "shaft_and_bearings": "\u00d85.0 mm D-flat steel hip shaft + MR105ZZ (5x10x4 mm) bearings",
+      "axis_cad": "+Y / -Y"
+    },
+    "bilateral_2axis_neck": {
+      "servos": "2x Symmetrical MG90S Metal-Gear Micro (L-Neck +Y & R-Neck -Y, 13.4 g each)",
+      "cardan_yaw_axis_x_mm": 51.0,
+      "cardan_pitch_axis_xz_mm": [
+        67.5,
+        6.0
+      ],
+      "l_servo_body_center_xyz_mm": [
+        33.5,
+        15.75,
+        11.5
+      ],
+      "r_servo_body_center_xyz_mm": [
+        33.5,
+        -15.75,
+        11.5
+      ],
+      "l_spline_xyz_mm": [
+        33.5,
+        30.0,
+        17.0
+      ],
+      "r_spline_xyz_mm": [
+        33.5,
+        -30.0,
+        17.0
+      ],
+      "horn_radius_mm": 18.0,
+      "pushrod_len_mm": 53.6167,
+      "control_horn_lever_mm": 17.5,
+      "mechanical_advantage": 0.97,
+      "differential_mix": "l_neck = pitch + yaw; r_neck = pitch - yaw (Spektrum DX8 V-Tail)",
+      "yaw_sweep_deg": [
+        -22.0,
+        22.0
+      ],
+      "pitch_sweep_deg": [
+        -15.0,
+        15.0
+      ],
+      "axis_cad": "+Y / -Y (Cardan Yaw Z + Pitch Y)"
+    },
+    "tail_sway_servo": {
+      "servo": "1x MG90S Metal-Gear Micro (22.8 x 12.2 x 28.5 mm, 32.5 x 12.2 x 2.5 mm ears, 13.4 g)",
+      "hinge_axis_x_mm": -52.0,
+      "servo_body_center_xyz_mm": [
+        -46.5,
+        0.0,
+        14.25
+      ],
+      "recessed_flange_shelf_z_mm": 20.0,
+      "bench_sweep_deg": [
+        -20.0,
+        20.0
+      ],
+      "axis_cad": "+Z"
+    },
+    "jaw_servo": {
+      "servo": "1x SG90 / MG90S Micro (22.8 x 12.2 x 28.5 mm, 13.4 g) inside 01_skull_upper",
+      "bench_sweep_deg": [
+        0.0,
+        48.0
+      ],
+      "axis_cad": "+Y"
+    },
+    "power_and_radio": {
+      "battery": "2S 500mAh LiPo (55.0 x 30.0 x 12.5 mm, 30 g, XT30)",
+      "receiver": "Lemon Rx DSMX Micro 6-ch (24.0 x 16.0 x 7.0 mm, 4 g, Spektrum DX8)",
+      "ubec": "5V 3A Micro UBEC (22.0 x 12.0 x 6.0 mm, 5 g)"
+    },
+    "real_physical_foot_45deg_actuation": {
+      "pelvis_arcuate_cam_slot": {
+        "center_xz_mm": [
+          -8.0,
+          -4.0
+        ],
+        "radius_mm": 17.3349,
+        "angular_span_deg": [
+          -15.0,
+          48.0
+        ],
+        "slot_width_mm": 3.5
+      },
+      "foot_pitch_range_deg": [
+        -12.0,
+        45.0
+      ],
+      "toe_bend_up_down_range_deg": [
+        -42.0,
+        42.0
+      ],
+      "pelvis_x_surge_mm": 0.0
+    }
+  },
+  "audit": {
+    "all_allosaurus_gates_pass": true,
+    "gate1_dfm": {
+      "plate_count": 9,
+      "plates_at_100_pct_dfm": 9,
+      "all_watertight": true,
+      "all_le_220mm": true,
+      "sealed_voids": 0,
+      "floating_components": 0,
+      "exact_components": true,
+      "max_plate_oh45_pct": 6.83,
+      "assembled_bbox_mm": [
+        517.1,
+        115.7,
+        186.2
+      ]
+    },
+    "gate2_negative_cutters": {
+      "max_vol_mm3": 0.0,
+      "hits": []
+    },
+    "gate2b_lipo_55x30x12_5": {
+      "lipo_fit_collision_mm3": 0.0,
+      "pass": true
+    },
+    "gate2c_6_micro_servos_and_rx": {
+      "max_collision_mm3": 0.0,
+      "hits": [],
+      "pass": true
+    },
+    "gate2d_partition_walls": {
+      "mg92b_to_lipo_floor_mm": 2.0,
+      "rx_to_neck_septum_mm": 7.1,
+      "l_to_r_neck_spine_mm": 2.2,
+      "min_partition_wall_mm": 2.0,
+      "pass": true
+    },
+    "gate3_walk_run_collisions": {
+      "walk_max_mm3": 0.0,
+      "run_max_mm3": 0.0,
+      "closure_err_mm": 0.0
+    },
+    "gate3b_arc_slot_closure": {
+      "radial_err_mm": 0.0,
+      "angle_range_deg": [
+        -12.56,
+        44.61
+      ],
+      "pass": true
+    },
+    "gate3c_6servo_bench_sweep": {
+      "max_collision_mm3": 0.0,
+      "max_pushrod_length_err_mm": 0.0,
+      "poses_tested": 17,
+      "hits": [],
+      "pass": true
+    },
+    "gate4_raycast_bores": {
+      "open_count": 33,
+      "total": 33,
+      "blocked": []
+    },
+    "gate4b_arc_slot_walls": {
+      "outer_mm3": 79.3482,
+      "inner_mm3": 56.5436,
+      "rear_mm3": 16.7802,
+      "front_mm3": 16.7837,
+      "open_channel_mm3": 0.0,
+      "pass": true
+    },
+    "gate5_gait_and_stability": {
+      "walk_bare_stable": "20/20",
+      "walk_rc_131g_stable": "20/20",
+      "walk_rc_min_margin_mm": 7.45,
+      "walk_max_swing_lift_mm": 30.94,
+      "run_bare_stable": "20/20",
+      "run_rc_131g_stable": "20/20",
+      "run_rc_min_margin_mm": 4.98,
+      "run_max_swing_lift_mm": 33.27,
+      "mean_com_x_offset_from_hip_mm": 7.34,
+      "max_abs_com_x_offset_from_hip_mm": 7.71,
+      "com_balance_pass": true,
+      "pelvis_x_p2p_mm": {
+        "walk": 0.0,
+        "run": 0.0
+      },
+      "foot_pitch_range_deg": {
+        "walk": [
+          -12.0,
+          45.0
+        ],
+        "run": [
+          -12.0,
+          45.0
+        ]
+      },
+      "toe_curl_range_deg": {
+        "walk": [
+          -42.0,
+          42.0
+        ],
+        "run": [
+          -42.0,
+          42.0
+        ]
+      }
+    },
+    "gate6_mass_sync": {
+      "total_polymer_mass_g": 315.75,
+      "rc_hardware_mass_g": 131.4,
+      "total_loaded_mass_g": 447.15,
+      "drift_g": 0.0
+    }
+  }
+}
