@@ -2,16 +2,16 @@
   "version": "trex_micro_m2_1_v2_0_48pct",
   "edition": "#009B T-Rex Desktop Micro M2.1 v2.0 (Organic Sculpt, ~48-50% Scale, Bilateral 2-Axis Differential Gimbal Neck)",
   "mass_source": "product_studio/app/dfm_engine.py (PLA, 3 walls, 15% infill, reloaded STLs)",
-  "total_dfm_printed_grams": 212.19,
+  "total_dfm_printed_grams": 208.89,
   "rc_hardware_mass_g": 70.7,
-  "total_loaded_mass_g": 282.89,
+  "total_loaded_mass_g": 279.59,
   "mass_drift_g": 0.0,
   "assembled_bbox_mm": [
     372.0,
-    108.6,
-    140.9
+    113.0,
+    141.2
   ],
-  "assembled_tris": 87882,
+  "assembled_tris": 89732,
   "plates": [
     {
       "file": "trex_micro_m2_00_coupon_varABC.stl",
@@ -174,22 +174,22 @@
       "file_3mf": "trex_micro_m2_06_feet_45deg.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5186,
+      "tris": 7036,
       "bbox_mm": [
-        80.2,
-        80.17,
-        22.85
+        95.55,
+        93.43,
+        22.9
       ],
       "fits_200mm": true,
-      "volume_cm3": 20.6,
-      "dfm_printed_grams": 16.94,
-      "dfm_print_hours_p1s": 1.03,
+      "volume_cm3": 12.12,
+      "dfm_printed_grams": 13.64,
+      "dfm_print_hours_p1s": 0.85,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.26,
-      "oh60_pct": 1.84,
-      "bed_flat_mm2": 3029.1,
-      "min_component_bed_mm2": 448.6,
+      "oh45_pct": 10.38,
+      "oh60_pct": 5.76,
+      "bed_flat_mm2": 1031.6,
+      "min_component_bed_mm2": 137.9,
       "floating_components": 0,
       "sealed_negative_voids": 0,
       "watertight": true,
@@ -330,12 +330,12 @@
       "pos_mm": [
         -5.9121639470696365,
         14.588787935813183,
-        90.76456726143195
+        91.02946726143195
       ],
       "spline_mm": [
         -0.02347963805178921,
         28.574700303380215,
-        88.00954414801485
+        88.27444414801485
       ]
     },
     {
@@ -346,12 +346,12 @@
       "pos_mm": [
         -5.887735636773332,
         -15.738558882279538,
-        96.6858372462221
+        96.9507372462221
       ],
       "spline_mm": [
         0.02347963805178921,
         -29.72447124984657,
-        99.3921796527571
+        99.65707965275709
       ]
     },
     {
@@ -362,27 +362,27 @@
       "pos_mm": [
         27.241368999065656,
         13.009200559292022,
-        103.67234231794173
+        103.93724231794172
       ],
       "spline_mm": [
         33.03357215197463,
         22.627582398039873,
-        101.77047128144196
+        102.03537128144195
       ],
       "horn_tip_mm": [
         29.54043219890398,
         26.499435297896632,
-        115.35342855849073
+        115.61832855849073
       ],
       "pushrod_start_mm": [
         29.538534854414944,
         28.854957380855293,
-        114.89352409365266
+        115.15842409365266
       ],
       "pushrod_end_mm": [
         58.44617666060672,
         31.071823858820675,
-        114.23492844852143
+        114.49982844852143
       ],
       "horn_angle_deg": -14.17
     },
@@ -394,27 +394,27 @@
       "pos_mm": [
         27.259393771711473,
         -9.36825922881523,
-        108.0414347339034
+        108.3063347339034
       ],
       "spline_mm": [
         33.06709190461422,
         -18.98664106756308,
-        109.89545016024788
+        110.16035016024787
       ],
       "horn_tip_mm": [
         38.199304024048146,
         -17.561630996656923,
-        123.43501237839035
+        123.69991237839035
       ],
       "pushrod_start_mm": [
         38.20120136853718,
         -19.917153079615584,
-        123.89491684322843
+        124.15981684322843
       ],
       "pushrod_end_mm": [
         67.03973582000967,
         -16.87938786184892,
-        123.56188054946834
+        123.82678054946834
       ],
       "horn_angle_deg": 20.49
     },
@@ -426,12 +426,12 @@
       "pos_mm": [
         113.46337334404812,
         12.217071057840702,
-        100.98370062753301
+        101.24860062753301
       ],
       "spline_mm": [
         114.02819851814672,
         15.791263212154465,
-        90.69727642051402
+        90.96217642051401
       ]
     },
     {
@@ -440,7 +440,7 @@
       "pos_mm": [
         -6.574851708662944,
         -4.120012558171107,
-        75.57068266903994
+        75.83558266903994
       ]
     },
     {
@@ -449,7 +449,7 @@
       "pos_mm": [
         -4.92302591400755,
         3.0660558572436143,
-        112.36921378473923
+        112.63411378473923
       ]
     },
     {
@@ -458,7 +458,7 @@
       "pos_mm": [
         -30.424833427115843,
         2.9702416117047514,
-        111.98368402619285
+        112.24858402619284
       ]
     },
     {
@@ -467,7 +467,7 @@
       "pos_mm": [
         0.0,
         -0.5748854732331776,
-        93.70086190038597
+        93.96576190038597
       ]
     }
   ],
@@ -482,14 +482,14 @@
       "floating_components": 0,
       "exact_component_counts": true,
       "min_component_bed_mm2": 72.0,
-      "max_plate_oh45_pct": 8.72,
+      "max_plate_oh45_pct": 10.38,
       "assembled_bbox_mm": [
         372.0,
-        108.6,
-        140.9
+        113.0,
+        141.2
       ],
       "bbox_in_target_range": true,
-      "total_print_hours_p1s": 13.45
+      "total_print_hours_p1s": 13.27
     },
     "gate2_negative_cutter_collision": {
       "max_vol_mm3": 0.0,
@@ -670,19 +670,19 @@
     "gate5_stability_and_kinematics": {
       "walk_bare_stable": "20/20",
       "walk_rc_stable": "20/20",
-      "walk_rc_min_margin_mm": 7.06,
-      "walk_rc_mean_margin_mm": 12.59,
+      "walk_rc_min_margin_mm": 5.06,
+      "walk_rc_mean_margin_mm": 12.75,
       "run_bare_stable": "20/20",
       "run_rc_stable": "20/20",
-      "run_rc_min_margin_mm": 3.72,
-      "run_rc_mean_margin_mm": 10.53,
+      "run_rc_min_margin_mm": 4.43,
+      "run_rc_mean_margin_mm": 11.45,
       "pelvis_x_p2p_mm": {
         "walk": 0.0,
         "run": 0.0
       },
       "max_swing_lift_mm": {
-        "walk": 24.66,
-        "run": 28.21
+        "walk": 22.02,
+        "run": 26.16
       },
       "foot_pitch_deg": {
         "walk": [
@@ -705,13 +705,22 @@
         ]
       }
     },
+    "gate5b_zero_base_foot": {
+      "arch_min_z_l_mm": 4.76,
+      "arch_min_z_r_mm": 5.43,
+      "hallux_z_min_l_mm": 6.28,
+      "hallux_z_min_r_mm": 6.28,
+      "support_width_mm": 47.9,
+      "support_area_mm2": 2643.0,
+      "pass": true
+    },
     "gate6_mass_and_torque": {
-      "total_polymer_mass_g": 212.19,
+      "total_polymer_mass_g": 208.89,
       "coupon_mass_g": 11.25,
       "rc_hardware_mass_g": 70.7,
-      "total_loaded_mass_g": 282.89,
+      "total_loaded_mass_g": 279.59,
       "drift_g": 0.0,
-      "mg90s_torque_safety_factor": 3.89
+      "mg90s_torque_safety_factor": 3.93
     }
   }
 }

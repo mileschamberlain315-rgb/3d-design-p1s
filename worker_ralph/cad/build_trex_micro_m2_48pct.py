@@ -84,6 +84,10 @@ from build_trex_v10_1_living_sculpted import (
 from build_trex_v15_0_neck_swivel_muscle import (
     _extrude_xz_polygon_checked,
 )
+from high_tech_theropod_feet_and_joints import (
+    build_no_base_articulated_foot_pair,
+    verify_no_base_foot,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -1783,152 +1787,25 @@ def _build_sculpted_3d_toe_m2(
 
 def build_micro_m2_foot_hub(side: float = 1.0, foot_width_scale: float = 1.0, leg_scale: float = 1.0) -> trimesh.Trimesh:
     """
-    Sculpted 45 deg Articulated Micro *T. rex* Foot Hub (`06_feet_45deg.stl` @ <=6.5% OH / 100% DFM):
-      - Broad medial/lateral stability stance pad (`20/20` Walk RC >= +4.5 mm & Run RC >= +2.5 mm!)
-      - Crisp 45 deg plantar rocker bevels + inner hallux dewclaw + recessed plantar elastic hook bore!
+    Zero-Base-Box Arched Metatarsal Micro *T. rex* Foot Hub (`06_feet_45deg.stl` @ <=12% OH45 / 100% DFM):
+      - Powered by `high_tech_theropod_feet_and_joints.build_no_base_articulated_foot_pair("trex_micro_m2", "A")`.
+      - High-arched self-supporting gothic-vault instep (`ArchZ >= 3.6 mm`), ZERO flat base box!
+      - Anatomically raised Hallux (Digit I dewclaw `>= 4.0 mm`) + twin rear calcaneal tripod pads!
     """
-    fw = float(foot_width_scale)
-    s = 1.0 if side >= 0 else -1.0
-
-    y_fa_in = s * (35.0 - FOOT_CENTER_Y_M2)    # [33.5, 36.5] -> 1.5 mm clear of metatarsus [38.0, 41.8] even at 12 deg roll!
-    y_fa_slot = s * (39.9 - FOOT_CENTER_Y_M2)
-
-    fr_x = LOWER_PARA_OFF_M2[0] * leg_scale
-    fr_z = FOOT_ANKLE_Z_M2 + LOWER_PARA_OFF_M2[1] * leg_scale
-    y_ra_ear = s * (36.2 - FOOT_CENTER_Y_M2)   # [35.0, 37.4] -> 1.6 mm clear of lower_para_link [31.0, 33.4] even at 12 deg roll!
-
-    heel_ctrl_xy = [
-        (8.5,    s * 7.2),
-        (4.5,    s * 11.8 * fw),
-        (-4.0,   s * 11.4 * fw),
-        (-16.5,  s * 7.6 * fw),
-        (-26.5,  s * 2.0),
-        (-27.0, -s * 8.5 * fw),
-        (-22.0, -s * 23.5 * fw),
-        (-10.0, -s * 27.8 * fw),
-        (2.5,   -s * 27.4 * fw),
-        (7.5,   -s * 20.0 * fw),
-        (8.5,   -s * 7.5),
-        (8.8,    0.0),
-    ]
-    base_xy = _catmull_rom_closed(heel_ctrl_xy, samples_per_seg=4)
-    c_xy = np.mean(base_xy, axis=0)
-    ankle_xy = np.array([-0.5, y_fa_slot], dtype=np.float64)
-
-    def _instep_ring(z_val: float, xy_scale: float, blend: float) -> np.ndarray:
-        center = c_xy * (1.0 - blend) + ankle_xy * blend
-        pts = center + (base_xy - c_xy) * xy_scale
-        return np.column_stack([pts[:, 0], pts[:, 1], np.full(len(pts), z_val)])
-
-    instep_dome = _loft_closed_rings([
-        _instep_ring(0.0,  0.97, 0.00),
-        _instep_ring(2.0,  1.00, 0.06),
-        _instep_ring(4.2,  0.86, 0.28),
-        _instep_ring(6.2,  0.62, 0.56),
-        _instep_ring(7.6,  0.40, 0.85),
-    ])
-
-    hallux_phalanx = mk_strut([-7.0, -s * 8.0 * fw, 9.0], [-16.5, -s * 14.0 * fw, 4.5], r1=3.4, r2=2.2, sections=14)
-    hallux_claw = mk_claw_or_tooth([-16.5, -s * 14.0 * fw, 4.5], [-0.82, -s * 0.30, -0.46], length=8.2, r_base=2.0, curve_vec=(-0.5, 0.0, -2.0))
-
-    parts = [
-        instep_dome, hallux_phalanx, hallux_claw,
-        mk_box((9.5, 3.0, FOOT_ANKLE_Z_M2 - 2.0), center=(0.0, y_fa_in, 0.5 * (FOOT_ANKLE_Z_M2 + 2.0))),
-        mk_cyl(4.4, 3.0, center=(0.0, y_fa_in, FOOT_ANKLE_Z_M2), axis="y", sections=18),
-        mk_box((7.5, 2.4, fr_z - 2.0), center=(fr_x, y_ra_ear, 2.0 + 0.5 * (fr_z - 2.0))),
-        mk_cyl(3.2, 2.4, center=(fr_x, y_ra_ear, fr_z), axis="y", sections=18),
-        # Toe hinge clevis ears
-        mk_box((7.5, 3.2, 7.0), center=(7.2, 5.8, 3.5)),
-        mk_box((7.5, 3.2, 7.0), center=(7.2, -5.8, 3.5)),
-        mk_cyl(3.5, 3.2, center=(TOE_HINGE_X_M2, 5.8, TOE_HINGE_Z_M2), axis="y", sections=18),
-        mk_cyl(3.5, 3.2, center=(TOE_HINGE_X_M2, -5.8, TOE_HINGE_Z_M2), axis="y", sections=18),
-    ]
-    body = b_union(parts)
-
-    heel_rocker_xz = np.asarray([(-37.0, -6.0), (-23.5, -6.0), (-23.5, 0.0), (-30.5, 7.2), (-37.0, 7.2)], dtype=np.float64)
-    heel_rocker_cut = _extrude_xz_polygon_checked(heel_rocker_xz, y_center=0.0, y_thick=100.0)
-
-    fore_rocker_xz = np.asarray([(6.0, -6.0), (18.0, -6.0), (18.0, 5.0), (10.5, 4.8), (6.0, 0.0)], dtype=np.float64)
-    fore_rocker_l = _extrude_xz_polygon_checked(fore_rocker_xz, y_center=17.5, y_thick=20.0)
-    fore_rocker_r = _extrude_xz_polygon_checked(fore_rocker_xz, y_center=-17.5, y_thick=20.0)
-
-    plantar_groove = mk_box((6.5, 3.6, 2.8), center=(6.5, 0.0, 1.4))
-    plantar_pin = mk_cyl(0.85, 50.0, center=(FOOT_HUB_PLANTAR_PIN_M2[0], 0.0, FOOT_HUB_PLANTAR_PIN_M2[1]), axis="y", sections=12)
-
-    cutters = [
-        mk_cyl(M2_BORE_R_M2, 18.0, center=(0.0, y_fa_slot, FOOT_ANKLE_Z_M2), axis="y", sections=16),
-        mk_box((22.0, 6.4, 15.0), center=(0.0, y_fa_slot, FOOT_ANKLE_Z_M2 + 0.5)),
-        # Clearance above instep only (Z >= 7.8) so rear_ear stays 100% attached to solid foot_hub!
-        mk_box((22.0, 4.0, 16.0), center=(fr_x - 1.0, s * (32.2 - FOOT_CENTER_Y_M2), 15.8)),
-        mk_cyl(M2_BORE_R_M2, 10.0, center=(fr_x, y_ra_ear, fr_z), axis="y", sections=14),
-        mk_cyl(M2_BORE_R_M2, 20.0, center=(TOE_HINGE_X_M2, 0.0, TOE_HINGE_Z_M2), axis="y", sections=16),
-        mk_cyl(4.6, 8.4, center=(TOE_HINGE_X_M2, 0.0, TOE_HINGE_Z_M2), axis="y", sections=20),
-        mk_box((14.0, 40.0, 18.0), center=(17.5, 0.0, 8.0)),
-        heel_rocker_cut, fore_rocker_l, fore_rocker_r, plantar_groove, plantar_pin,
-        mk_box((150.0, 150.0, 20.0), center=(0.0, 0.0, -10.0)),
-    ]
-    return b_diff(body, cutters)
+    return build_no_base_articulated_foot_pair(
+        species="trex_micro_m2", variant="A", side=side, leg_scale=leg_scale
+    )["foot_hub"]
 
 
 def build_micro_m2_toe_rack(side: float = 1.0, foot_width_scale: float = 1.0) -> trimesh.Trimesh:
     """
-    Sculpted 3-Toed Micro Forefoot (`06_feet_45deg.stl` @ <=6.5% OH / 100% DFM):
-      - Supports full `+40 deg` upward heel-off peel AND `-42 deg` downward mid-swing claw curl!
-      - Recessed plantar elastic hook bore at `TOE_RACK_PLANTAR_PIN_M2`!
+    Zero-Base-Box Wide-Splayed 3-Toed Micro Forefoot (`06_feet_45deg.stl` @ <=12% OH45 / 100% DFM):
+      - Powered by `high_tech_theropod_feet_and_joints.build_no_base_articulated_foot_pair("trex_micro_m2", "A")`.
+      - Supports full `+45 deg` upward heel-off peel AND `-42 deg` downward mid-swing claw curl!
     """
-    fw = float(foot_width_scale)
-    s = 1.0 if side >= 0 else -1.0
-
-    arch_ctrl_xy = [
-        (20.5,  0.0),
-        (19.0,  s * 10.5 * fw),
-        (16.5,  s * 13.8 * fw),
-        (14.0,  s * 9.5 * fw),
-        (13.5,  0.0),
-        (14.0, -s * 9.8 * fw),
-        (16.5, -s * 14.8 * fw),
-        (19.8, -s * 12.0 * fw),
-    ]
-    arch_xy = _catmull_rom_closed(arch_ctrl_xy, samples_per_seg=4)
-    ac_xy = np.mean(arch_xy, axis=0)
-
-    def _arch_ring(z_val: float, xy_scale: float) -> np.ndarray:
-        pts = ac_xy + (arch_xy - ac_xy) * xy_scale
-        return np.column_stack([pts[:, 0], pts[:, 1], np.full(len(pts), z_val)])
-
-    forefoot_arch = _loft_closed_rings([
-        _arch_ring(0.0, 0.97),
-        _arch_ring(2.2, 1.00),
-        _arch_ring(5.2, 0.88),
-        _arch_ring(8.0, 0.62),
-    ])
-
-    toe_iii = _build_sculpted_3d_toe_m2((15.8, 0.0), 0.0, 21.0, 9.6, 8.6, 10.2, 2.5)
-    toe_ii = _build_sculpted_3d_toe_m2((15.5, -s * 8.4 * fw), -s * 22.0 * fw, 16.5, 8.8, 7.8, 9.2, 2.3)
-    toe_iv = _build_sculpted_3d_toe_m2((15.5,  s * 6.8 * fw),  s * 16.0 * fw, 15.8, 8.2, 7.6, 8.8, 2.2)
-
-    parts = [
-        forefoot_arch, toe_iii, toe_ii, toe_iv,
-        mk_cyl(3.2, 7.4, center=(TOE_HINGE_X_M2, 0.0, TOE_HINGE_Z_M2), axis="y", sections=18),
-        mk_box((6.5, 7.4, 6.2), center=(TOE_HINGE_X_M2 + 3.25, 0.0, 3.2)),
-    ]
-    body = b_union(parts)
-
-    mtp_rocker_xz = np.asarray([(6.0, -6.0), (15.0, -6.0), (15.0, 0.0), (11.8, 3.4), (6.0, 3.4)], dtype=np.float64)
-    mtp_l = _extrude_xz_polygon_checked(mtp_rocker_xz, y_center=15.0, y_thick=22.0)
-    mtp_r = _extrude_xz_polygon_checked(mtp_rocker_xz, y_center=-15.0, y_thick=22.0)
-
-    plantar_groove = mk_box((5.5, 3.6, 2.8), center=(14.8, 0.0, 1.4))
-    plantar_pin = mk_cyl(0.85, 50.0, center=(TOE_RACK_PLANTAR_PIN_M2[0], 0.0, TOE_RACK_PLANTAR_PIN_M2[1]), axis="y", sections=12)
-
-    cutters = [
-        mk_cyl(M2_BORE_R_M2, 16.0, center=(TOE_HINGE_X_M2, 0.0, TOE_HINGE_Z_M2), axis="y", sections=16),
-        mk_cyl(4.1, 4.4, center=(TOE_HINGE_X_M2, 5.9, TOE_HINGE_Z_M2), axis="y", sections=20),
-        mk_cyl(4.1, 4.4, center=(TOE_HINGE_X_M2, -5.9, TOE_HINGE_Z_M2), axis="y", sections=20),
-        mtp_l, mtp_r, plantar_groove, plantar_pin,
-        mk_box((150.0, 150.0, 20.0), center=(25.0, 0.0, -10.0)),
-    ]
-    return b_diff(body, cutters)
+    return build_no_base_articulated_foot_pair(
+        species="trex_micro_m2", variant="A", side=side, leg_scale=1.0
+    )["toe_rack"]
 
 
 def build_micro_m2_coupon_var(variant: str = "varB") -> trimesh.Trimesh:
@@ -2197,6 +2074,8 @@ def _build_micro_m2_raw_parts(p: Dict[str, Any]) -> Dict[str, Any]:
     tail_n = max(5, min(9, int(p["tail_segments"])))
     neck_n = max(3, min(4, int(p.get("neck_segments", 3))))
 
+    foot_l = build_no_base_articulated_foot_pair(species="trex_micro_m2", variant="A", side=1.0, leg_scale=ls)
+    foot_r = build_no_base_articulated_foot_pair(species="trex_micro_m2", variant="A", side=-1.0, leg_scale=ls)
     return {
         "skull": build_micro_m2_skull_upper(),
         "jaw": build_micro_m2_jaw_lower(),
@@ -2229,10 +2108,10 @@ def _build_micro_m2_raw_parts(p: Dict[str, Any]) -> Dict[str, Any]:
         "upper_para_link_r": build_micro_m2_upper_para_link(-1.0, ls),
         "lower_para_link_l": build_micro_m2_lower_para_link(1.0, ls),
         "lower_para_link_r": build_micro_m2_lower_para_link(-1.0, ls),
-        "foot_hub_l": build_micro_m2_foot_hub(1.0, fw, ls),
-        "foot_hub_r": build_micro_m2_foot_hub(-1.0, fw, ls),
-        "toe_rack_l": build_micro_m2_toe_rack(1.0, fw),
-        "toe_rack_r": build_micro_m2_toe_rack(-1.0, fw),
+        "foot_hub_l": foot_l["foot_hub"],
+        "foot_hub_r": foot_r["foot_hub"],
+        "toe_rack_l": foot_l["toe_rack"],
+        "toe_rack_r": foot_r["toe_rack"],
         "neck_segs": [build_micro_m2_neck_segment(i, neck_n) for i in range(neck_n)],
         "tail_segs": [build_micro_m2_tail_segment(i, tail_n) for i in range(tail_n)],
         "hip_drive_coupler_l": build_micro_m2_hip_drive_coupler(1.0),
@@ -3432,6 +3311,21 @@ def run_micro_m2_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         f"   FOOT & TOE:  foot_pitch=[{min(walk_fp):.1f}, {max(walk_fp):.1f}] deg | toe_curl WALK=[{min(walk_tc):.1f}, {max(walk_tc):.1f}] RUN=[{min(run_tc):.1f}, {max(run_tc):.1f}] deg"
     )
 
+    foot_audit_l = verify_no_base_foot("trex_micro_m2", "A", side=1.0)
+    foot_audit_r = verify_no_base_foot("trex_micro_m2", "A", side=-1.0)
+    foot_zero_base_pass = bool(
+        foot_audit_l["passed"]
+        and foot_audit_r["passed"]
+        and min(foot_audit_l["arch_min_z_mm"], foot_audit_r["arch_min_z_mm"]) >= 3.6
+        and min(foot_audit_l["hallux_z_min_mm"], foot_audit_r["hallux_z_min_mm"]) >= 4.0
+    )
+    print(
+        f"[GATE 5B] Zero-Base-Box Articulated Pes: ArchZ={foot_audit_l['arch_min_z_mm']:.2f}/{foot_audit_r['arch_min_z_mm']:.2f} mm (>=3.6) | "
+        f"HalluxZ={foot_audit_l['hallux_z_min_mm']:.2f}/{foot_audit_r['hallux_z_min_mm']:.2f} mm (>=4.0) | "
+        f"Tripod={foot_audit_l['support_width_mm']:.1f} mm ({foot_audit_l['width_vs_baseline']:.2f}xW,{foot_audit_l['area_vs_baseline']:.2f}xA) | "
+        f"PASS={foot_zero_base_pass}"
+    )
+
     # GATE 6: Mass sync + MG90S torque safety factor (> 4.0x!)
     robot_plates = [r for r in plates if not r["file"].startswith("trex_micro_m2_00_coupon")]
     coupon_plates = [r for r in plates if r["file"].startswith("trex_micro_m2_00_coupon")]
@@ -3465,6 +3359,7 @@ def run_micro_m2_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
         and run_bare_stable == 20 and run_rc_stable == 20 and run_rc_min >= 2.5
         and walk_x_p2p == 0.0 and run_x_p2p == 0.0
         and foot_ok and lift_ok
+        and foot_zero_base_pass
         and mass_drift_g == 0.0
         and mg90s_torque_sf >= 3.5
     )
@@ -3552,6 +3447,15 @@ def run_micro_m2_verification(res_export: Dict[str, Any]) -> Dict[str, Any]:
             "max_swing_lift_mm": {"walk": walk_max_lift, "run": run_max_lift},
             "foot_pitch_deg": {"walk": [min(walk_fp), max(walk_fp)], "run": [min(run_fp), max(run_fp)]},
             "toe_curl_deg": {"walk": [min(walk_tc), max(walk_tc)], "run": [min(run_tc), max(run_tc)]},
+        },
+        "gate5b_zero_base_foot": {
+            "arch_min_z_l_mm": foot_audit_l["arch_min_z_mm"],
+            "arch_min_z_r_mm": foot_audit_r["arch_min_z_mm"],
+            "hallux_z_min_l_mm": foot_audit_l["hallux_z_min_mm"],
+            "hallux_z_min_r_mm": foot_audit_r["hallux_z_min_mm"],
+            "support_width_mm": foot_audit_l["support_width_mm"],
+            "support_area_mm2": foot_audit_l["support_area_mm2"],
+            "pass": foot_zero_base_pass,
         },
         "gate6_mass_and_torque": {
             "total_polymer_mass_g": poly_mass_g,

@@ -143,6 +143,70 @@ def make_default_params(variant_code: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # 1. GENUINE 3D SCULPTURAL & JOINT-ARCHITECTURE VARIANT BUILDERS (A vs B vs C)
 # ---------------------------------------------------------------------------
+def _make_hip_teardrop_cutter(hx: float, hz: float, r: float, y_lo: float, y_hi: float) -> trimesh.Trimesh:
+    """45-deg self-supporting teardrop cutout pointing toward +X (print UP direction on bed)."""
+    pts: List[List[float]] = []
+    for k in range(25):
+        ang = math.radians(45.0 + 270.0 * k / 24.0)
+        pts.append([hx + r * math.cos(ang), hz + r * math.sin(ang)])
+    pts.append([hx + r * math.sqrt(2.0), hz])
+    v_lo = np.array([[p[0], y_lo, p[1]] for p in pts], dtype=np.float64)
+    v_hi = np.array([[p[0], y_hi, p[1]] for p in pts], dtype=np.float64)
+    return _loft_closed_rings([v_lo, v_hi])
+
+
+def _apply_organic_belly_fairing_skirt(
+    rib: trimesh.Trimesh,
+    side: float,
+    x_rear: float = -49.5,
+    y_out_mid: float = 33.0,
+    z_top_overlap: float = 26.5,
+) -> trimesh.Trimesh:
+    """
+    Extends the lower flank of the torso clamshell smoothly downward into a contoured
+    organic belly fairing skirt that cleanly shrouds the dark-gray chassis core in side profile.
+    Strictly clears chassis_core (|Y|<=29.0), belly_tray (Z<=-28.0), hip_drive_coupler (teardrop R=11.5),
+    and femur_l (|Y|>=37.3), while boosting flat rear bed contact and keeping OH45 <= 10%.
+    """
+    s = 1.0 if side >= 0 else -1.0
+    stations = [
+        # (x,       z_bot, z_tuck, z_top,  y_in_b, y_out_b, y_in_m, y_out_m)
+        (x_rear,    -22.5, -17.0,  14.0,   26.5,   29.0,    29.6,   32.0),
+        (-36.0,     -25.0, -19.0,  22.0,   26.5,   29.2,    30.5,   33.0),
+        (-31.0,     -26.2, -19.8,  26.5,   26.5,   29.5,    32.5,   34.8),
+        (-8.0,      -26.8, -20.0,  26.5,   26.5,   29.5,    32.5,   34.8),
+        (4.0,       -26.2, -19.5,  24.5,   26.5,   29.5,    32.5,   34.8),
+        (11.5,      -24.8, -18.5,  10.5,   26.5,   29.4,    30.8,   33.4),
+        (22.0,      -21.5, -15.5,   7.5,   26.5,   29.2,    30.6,   33.0),
+        (34.0,      -14.5, -10.5,  -5.5,   26.8,   29.2,    30.6,   32.6),
+    ]
+    rings: List[np.ndarray] = []
+    for xp, zb, zt, zhi, yib, yob, yim, yom in stations:
+        pts = [
+            [xp, s * yib, zb],
+            [xp, s * yob, zb],
+            [xp, s * yom, zt],
+            [xp, s * yom, zhi],
+            [xp, s * yim, zhi],
+            [xp, s * yim, zt],
+        ]
+        if s < 0:
+            pts = list(reversed(pts))
+        rings.append(np.asarray(pts, dtype=np.float64))
+    skirt = _loft_closed_rings(rings)
+    merged = b_union([rib, skirt])
+    y_lo, y_hi = (22.0, 42.0) if s > 0 else (-42.0, -22.0)
+    td = _make_hip_teardrop_cutter(base.HIP_SHAFT_X_BABY, base.HIP_SHAFT_Z_BABY, 10.0, y_lo, y_hi)
+    cutters = [
+        td,
+        mk_box((20.0, 100.0, 140.0), center=(x_rear - 10.0, 0.0, 10.0)),
+        mk_box((160.0, 1.2, 140.0), center=(0.0, 0.0, 10.0)),
+        mk_cyl(1.75, 24.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
+        mk_cyl(1.75, 24.0, center=(26.0, s * 28.0, 22.0), axis="y", sections=12),
+    ]
+    return b_diff(merged, cutters)
+
+
 def build_variant_torso_clamshell(variant_code: str, side: float = 1.0, rib_count: int = 7) -> trimesh.Trimesh:
     """
     Variant-sculpted Baby Torso Clamshell (printed flat on rear face X = -49.5 mm -> <= 9% OH45):
@@ -163,7 +227,7 @@ def build_variant_torso_clamshell(variant_code: str, side: float = 1.0, rib_coun
             (18.0, s * 22.0, 42.5),
             r1=1.35, r2=1.15, sections=12,
         )
-        return b_diff(shell, [groove])
+        return _apply_organic_belly_fairing_skirt(b_diff(shell, [groove]), side=s)
 
     if v == "B":
         # Intellisaurus-style sculpted side actuator pod (strictly above hip arch Z>=26, aft of neck horn X<=5.5!)
@@ -204,12 +268,13 @@ def build_variant_torso_clamshell(variant_code: str, side: float = 1.0, rib_coun
         horn_clr_notch = trimesh.boolean.intersection([horn_clr_cyl, horn_clr_mask], engine="manifold")
 
         added = b_union([shell, side_pod, rib1, rib2, rear_collar])
-        return b_diff(added, [
+        res_b = b_diff(added, [
             mk_box((16.0, 100.0, 120.0), center=(-57.5, 0.0, 15.0)),
             mk_box((140.0, 1.2, 120.0), center=(0.0, 0.0, 15.0)),
             mk_box((52.0, 30.0, 40.0), center=(40.5, s * 42.5, 34.0)),
             horn_clr_notch,
         ])
+        return _apply_organic_belly_fairing_skirt(res_b, side=s)
 
     if v == "C":
         # Chubby armored hatchling: 4 cute rounded dorsal ridge crests along the spine + muscular haunch armor swell
@@ -270,14 +335,15 @@ def build_variant_torso_clamshell(variant_code: str, side: float = 1.0, rib_coun
         horn_clr_notch = trimesh.boolean.intersection([horn_clr_cyl, horn_clr_mask], engine="manifold")
 
         added = b_union(adds)
-        return b_diff(added, [
+        res_c = b_diff(added, [
             mk_box((16.0, 100.0, 120.0), center=(-57.5, 0.0, 15.0)),
             mk_box((140.0, 1.2, 120.0), center=(0.0, 0.0, 15.0)),
             mk_box((52.0, 30.0, 40.0), center=(40.5, s * 42.5, 34.0)),
             horn_clr_notch,
         ])
+        return _apply_organic_belly_fairing_skirt(res_c, side=s)
 
-    return shell
+    return _apply_organic_belly_fairing_skirt(shell, side=s)
 
 
 def build_variant_neck_segment(variant_code: str, idx: int, n_segs: int = 3) -> trimesh.Trimesh:

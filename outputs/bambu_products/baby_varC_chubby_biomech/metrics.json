@@ -10,15 +10,15 @@
   "print_status": "UNTESTED",
   "gate2d_skull_roof_mm": 10.541,
   "gate2d_skull_occipital_mm": 5.24,
-  "com_x_offset_mm": 28.13,
-  "hip_torque_sf": 3.42,
+  "com_x_offset_mm": 27.6,
+  "hip_torque_sf": 3.31,
   "zero_base_foot_audit": {
     "species": "trex_baby",
     "variant": "C",
     "variant_slug": "biomech_muscular",
     "passed": true,
     "watertight": true,
-    "hub_oh45_pct": 11.2,
+    "hub_oh45_pct": 11.47,
     "toe_oh45_pct": 8.37,
     "arch_min_z_mm": 5.27,
     "hallux_z_min_mm": 7.73,
@@ -50,7 +50,7 @@
     "floating_components": 0,
     "exact_components": true,
     "max_plate_oh45_pct": 10.05,
-    "tall_shell_min_bed_mm2": 170.0,
+    "tall_shell_min_bed_mm2": 251.6,
     "tall_shell_bed_150_pass": true,
     "assembled_bbox_mm": [
       418.2,
@@ -82,20 +82,20 @@
   "gate5_stability": {
     "walk_bare_stable": "20/20",
     "walk_rc_131g_stable": "20/20",
-    "walk_rc_min_margin_mm": 12.98,
+    "walk_rc_min_margin_mm": 12.83,
     "walk_max_swing_lift_mm": 31.04,
     "run_bare_stable": "20/20",
     "run_rc_131g_stable": "20/20",
-    "run_rc_min_margin_mm": 8.82,
+    "run_rc_min_margin_mm": 8.62,
     "run_max_swing_lift_mm": 34.15,
     "foot_lift_off_target_deg": 50.0,
     "toe_curl_target_deg": 46.0
   },
   "gate6_mass_and_time": {
-    "total_polymer_mass_g": 361.49,
+    "total_polymer_mass_g": 377.7,
     "rc_hardware_mass_g": 131.4,
-    "total_loaded_mass_g": 492.89,
-    "est_total_print_hours_p1s": 21.65
+    "total_loaded_mass_g": 509.1,
+    "est_total_print_hours_p1s": 22.55
   },
   "variant_spec": {
     "code": "C",
@@ -229,21 +229,21 @@
       "file_3mf": "baby_varC_chubby_biomech_03_torso_clamshells_and_arms.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 6244,
+      "tris": 6986,
       "bbox_mm": [
-        150.42,
+        173.6,
         73.33,
         99.5
       ],
       "fits_220mm": true,
-      "volume_cm3": 39.71,
-      "dfm_printed_grams": 41.32,
-      "dfm_print_hours_p1s": 2.7,
+      "volume_cm3": 53.57,
+      "dfm_printed_grams": 57.53,
+      "dfm_print_hours_p1s": 3.6,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.74,
-      "oh60_pct": 1.5,
-      "bed_flat_mm2": 629.3,
+      "oh45_pct": 2.62,
+      "oh60_pct": 1.07,
+      "bed_flat_mm2": 792.4,
       "min_component_bed_mm2": 144.6,
       "floating_components": 0,
       "sealed_negative_voids": 0,
@@ -333,19 +333,19 @@
       "file_3mf": "baby_varC_chubby_biomech_07_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 7920,
+      "tris": 7912,
       "bbox_mm": [
         136.0,
         97.79,
         24.8
       ],
       "fits_220mm": true,
-      "volume_cm3": 32.14,
+      "volume_cm3": 32.16,
       "dfm_printed_grams": 25.13,
       "dfm_print_hours_p1s": 1.5,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 9.57,
+      "oh45_pct": 9.68,
       "oh60_pct": 4.03,
       "bed_flat_mm2": 2146.4,
       "min_component_bed_mm2": 166.4,
@@ -381,5 +381,5 @@
       "safe_240_margin": true
     }
   ],
-  "build_seconds": 15.5
+  "build_seconds": 15.42
 }

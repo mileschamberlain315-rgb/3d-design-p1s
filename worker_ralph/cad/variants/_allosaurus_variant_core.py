@@ -271,12 +271,56 @@ def _enhance_torso_clamshell_for_variant(
         adds.append(mk_strut((-14.0, s * 33.2, 35.0), (14.0, s * 32.2, 36.8), r1=2.6, r2=2.0, sections=12))
 
     merged = b_union(adds)
-    # Re-apply midline, rear bed plane, chassis interior, and tail clearance trims!
+    # Organic lower belly fairing skirt cleanly shrouding the dark-gray chassis rim in side profile
+    # Strictly clears chassis_core (|Y|<=29.0), belly_tray (Z<=-28.0), hip_drive_coupler (teardrop R=11.5),
+    # and femur_l (|Y|>=37.3), while boosting flat rear bed contact (X=-50.0) and keeping OH45 <= 10%.
+    skirt_stations = [
+        (-50.0, -21.5, -17.0, 14.0, 27.2, 29.0, 30.2, 32.0),
+        (-36.0, -24.5, -19.0, 22.0, 27.2, 29.0, 31.0, 32.8),
+        (-31.0, -26.0, -19.8, 26.5, 27.0, 29.2, 32.5, 34.4),
+        (-8.0,  -26.6, -20.0, 26.5, 26.8, 29.2, 32.5, 34.6),
+        (4.0,   -26.2, -19.5, 24.5, 26.5, 29.5, 32.5, 34.8),
+        (11.5,  -24.8, -18.5, 10.5, 26.5, 29.6, 30.8, 33.8),
+        (22.0,  -21.8, -15.5,  7.5, 26.5, 29.6, 30.6, 33.6),
+        (34.0,  -15.0, -10.5, -5.5, 26.8, 29.6, 30.6, 33.4),
+    ]
+    skirt_rings: List[np.ndarray] = []
+    for xp, zb, zt, zhi, yib, yob, yim, yom in skirt_stations:
+        pts = [
+            [xp, s * yib, zb],
+            [xp, s * yob, zb],
+            [xp, s * yom, zt],
+            [xp, s * yom, zhi],
+            [xp, s * yim, zhi],
+            [xp, s * yim, zt],
+        ]
+        if s < 0:
+            pts = list(reversed(pts))
+        skirt_rings.append(np.asarray(pts, dtype=np.float64))
+    merged = b_union([merged, _loft_closed_rings(skirt_rings)])
+
+    # 45-deg self-supporting hip teardrop cutout pointing toward +X (print UP direction!)
+    td_pts: List[List[float]] = []
+    hx, hz, hr = base.HIP_SHAFT_X_ALLO, base.HIP_SHAFT_Z_ALLO, 10.0
+    for k in range(25):
+        ang = math.radians(45.0 + 270.0 * k / 24.0)
+        td_pts.append([hx + hr * math.cos(ang), hz + hr * math.sin(ang)])
+    td_pts.append([hx + hr * math.sqrt(2.0), hz])
+    y_lo, y_hi = (22.0, 42.0) if s > 0 else (-42.0, -22.0)
+    hip_td = _loft_closed_rings([
+        np.array([[p[0], y_lo, p[1]] for p in td_pts], dtype=np.float64),
+        np.array([[p[0], y_hi, p[1]] for p in td_pts], dtype=np.float64),
+    ])
+
+    # Re-apply midline, rear bed plane, chassis interior, hip teardrop, M3 bores, and tail clearance trims!
     trims = [
+        hip_td,
         mk_box((160.0, 1.2, 140.0), center=(0.0, 0.0, 15.0)),
         mk_box((20.0, 100.0, 140.0), center=(-60.0, 0.0, 15.0)),
         mk_box((130.0, 53.6, 70.0), center=(0.0, 0.0, -6.0)),
         mk_cyl(16.0, 80.0, center=(base.TAIL_YAW_X_ALLO, 0.0, 12.0), axis="z", sections=32),
+        mk_cyl(1.75, 24.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
+        mk_cyl(1.75, 24.0, center=(26.0, s * 28.0, 22.0), axis="y", sections=12),
     ]
     return b_diff(merged, trims)
 

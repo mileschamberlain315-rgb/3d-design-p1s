@@ -1,25 +1,25 @@
 # Intellisaurus Ralph Critic Loop — Machine-Verified Scorecard
 
-- **Timestamp (UTC):** `2027-01-01T06:49:14Z`
+- **Timestamp (UTC):** `2027-01-01T06:59:53Z`
 - **Rubric Gate:** `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` (`ID-DO-01..20` & `ID-DN-01..20`)
-- **Overall Verdict:** **PASS** (`12/12` variants passed, `0` critical fails, elapsed `27.97s`)
+- **Overall Verdict:** **PASS** (`12/12` variants passed, `0` critical fails, elapsed `25.83s`)
 
 ## Executive Summary (All Audited Variants)
 
 | Variant Slug | Species | Do's (20) | Don'ts (20) | ArchZ | HalluxZ | SickleZ | Plates WT (.stl/.3mf) | Max Ext | Max OH45 | Collisions | Walk/Run | Status | Verdict |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `allosaurus_varA_jurassic_tendon` | `allosaurus` | 20/20 | 20/20 | 4.91 mm | 7.87 mm | — | 9/9 & 9/9 | 200.0 mm | 10.30% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `allosaurus_varB_intellisaurus_hatchet` | `allosaurus` | 20/20 | 20/20 | 4.93 mm | 7.77 mm | — | 9/9 & 9/9 | 200.0 mm | 10.56% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `allosaurus_varC_crested_biomech` | `allosaurus` | 20/20 | 20/20 | 5.22 mm | 7.52 mm | — | 9/9 & 9/9 | 200.0 mm | 10.03% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `baby_varA_cute_tendon` | `trex_baby` | 20/20 | 20/20 | 5.09 mm | 8.10 mm | — | 9/9 & 9/9 | 200.0 mm | 9.90% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `baby_varB_intellisaurus_playful` | `trex_baby` | 20/20 | 20/20 | 5.18 mm | 7.99 mm | — | 9/9 & 9/9 | 200.0 mm | 10.22% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `allosaurus_varA_jurassic_tendon` | `allosaurus` | 20/20 | 20/20 | 4.91 mm | 7.87 mm | — | 9/9 & 9/9 | 200.0 mm | 10.43% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `allosaurus_varB_intellisaurus_hatchet` | `allosaurus` | 20/20 | 20/20 | 4.93 mm | 7.77 mm | — | 9/9 & 9/9 | 200.0 mm | 10.69% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `allosaurus_varC_crested_biomech` | `allosaurus` | 20/20 | 20/20 | 5.22 mm | 7.52 mm | — | 9/9 & 9/9 | 200.0 mm | 10.16% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `baby_varA_cute_tendon` | `trex_baby` | 20/20 | 20/20 | 5.09 mm | 8.10 mm | — | 9/9 & 9/9 | 200.0 mm | 10.00% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `baby_varB_intellisaurus_playful` | `trex_baby` | 20/20 | 20/20 | 5.18 mm | 7.99 mm | — | 9/9 & 9/9 | 200.0 mm | 10.33% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
 | `baby_varC_chubby_biomech` | `trex_baby` | 20/20 | 20/20 | 5.27 mm | 7.73 mm | — | 9/9 & 9/9 | 200.0 mm | 10.05% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `trex_varA_tendon_apex` | `trex_adult` | 20/20 | 20/20 | 6.59 mm | 11.24 mm | — | 15/15 & 15/15 | 232.5 mm | 10.09% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `trex_varB_intellisaurus_gimbal` | `trex_adult` | 20/20 | 20/20 | 7.04 mm | 11.10 mm | — | 15/15 & 15/15 | 232.5 mm | 10.46% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `trex_varA_tendon_apex` | `trex_adult` | 20/20 | 20/20 | 6.59 mm | 11.24 mm | — | 15/15 & 15/15 | 232.5 mm | 10.20% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `trex_varB_intellisaurus_gimbal` | `trex_adult` | 20/20 | 20/20 | 7.04 mm | 11.10 mm | — | 15/15 & 15/15 | 232.5 mm | 10.58% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
 | `trex_varC_biomech_muscular` | `trex_adult` | 20/20 | 20/20 | 7.24 mm | 10.74 mm | — | 15/15 & 15/15 | 232.5 mm | 10.11% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `utahraptor_varA_stalker_tendon` | `utahraptor` | 20/20 | 20/20 | 4.91 mm | 7.87 mm | 12.24 | 9/9 & 9/9 | 200.0 mm | 10.20% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `utahraptor_varB_intellisaurus_sprint` | `utahraptor` | 20/20 | 20/20 | 5.00 mm | 7.77 mm | 12.19 | 9/9 & 9/9 | 200.0 mm | 10.28% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
-| `utahraptor_varC_sickle_biomech` | `utahraptor` | 20/20 | 20/20 | 5.29 mm | 7.52 mm | 13.64 | 9/9 & 9/9 | 200.0 mm | 9.96% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `utahraptor_varA_stalker_tendon` | `utahraptor` | 20/20 | 20/20 | 4.91 mm | 7.87 mm | 12.24 | 9/9 & 9/9 | 200.0 mm | 10.31% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `utahraptor_varB_intellisaurus_sprint` | `utahraptor` | 20/20 | 20/20 | 5.00 mm | 7.77 mm | 12.19 | 9/9 & 9/9 | 200.0 mm | 10.40% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
+| `utahraptor_varC_sickle_biomech` | `utahraptor` | 20/20 | 20/20 | 5.29 mm | 7.52 mm | 13.64 | 9/9 & 9/9 | 200.0 mm | 10.09% | 0.0000 | 20/20 & 20/20 | `UNTESTED` | **PASS** |
 
 ## Cross-Variant Telemetry Distinctness (Per Species)
 

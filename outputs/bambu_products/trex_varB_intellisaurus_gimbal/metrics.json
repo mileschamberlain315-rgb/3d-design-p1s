@@ -6,6 +6,10 @@
   "slug": "trex_varB_intellisaurus_gimbal",
   "variant": "B",
   "title": "#006 Adult Apex T-Rex \u2014 Variant B: Intellisaurus Nested-Gimbal (SPEC v007)",
+  "gate2d_skull_roof_mm": 16.9307,
+  "gate2d_skull_occipital_mm": 7.02,
+  "com_x_offset_mm": 10.98,
+  "hip_torque_sf": 5.49,
   "variant_spec": {
     "code": "B",
     "slug": "intellisaurus_gimbal",
@@ -54,13 +58,13 @@
       "gait_cadence_hz": 1.25
     }
   },
-  "elapsed_s": 26.92,
+  "elapsed_s": 26.67,
   "bbox_mm": [
     734.3,
     194.5,
     256.0
   ],
-  "tris": 162530,
+  "tris": 162528,
   "telemetry_sample": {
     "l_hip_deg": -26.066,
     "r_hip_deg": 15.11,
@@ -337,18 +341,18 @@
       "file_3mf": "trex_varB_intellisaurus_gimbal_10_zero_base_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 9940,
+      "tris": 9938,
       "bbox_mm": [
         173.04,
         130.68,
         36.5
       ],
-      "volume_cm3": 71.46,
-      "dfm_printed_grams": 46.58,
+      "volume_cm3": 71.51,
+      "dfm_printed_grams": 46.6,
       "dfm_print_hours_p1s": 2.74,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 10.46,
+      "oh45_pct": 10.58,
       "oh60_pct": 4.8,
       "bed_flat_mm2": 3496.9,
       "min_component_bed_mm2": 320.0,
@@ -469,7 +473,7 @@
       "variant_slug": "intellisaurus_gimbal",
       "passed": true,
       "watertight": true,
-      "hub_oh45_pct": 10.87,
+      "hub_oh45_pct": 11.12,
       "toe_oh45_pct": 10.2,
       "arch_min_z_mm": 7.04,
       "hallux_z_min_mm": 11.1,
@@ -501,7 +505,7 @@
       "floating_components": 0,
       "exact_component_counts": true,
       "min_component_bed_mm2": 174.6,
-      "max_plate_oh45_pct": 10.46,
+      "max_plate_oh45_pct": 10.58,
       "skull_roof_wall_over_mg90s_mm": 16.9307,
       "skull_occipital_wall_behind_mg90s_mm": 7.02,
       "skull_roof_wall_pass": true,
@@ -540,13 +544,15 @@
       "run_rc_stable": 20,
       "run_rc_min_margin_mm": 7.49,
       "run_max_swing_lift_mm": 39.55,
+      "com_x_offset_mm": 10.98,
+      "hip_torque_sf": 5.49,
       "pass": true
     },
     "telemetry_ok": true,
     "mass_and_time": {
-      "total_polymer_mass_g": 920.29,
+      "total_polymer_mass_g": 920.31,
       "rc_hardware_mass_g": 430.4,
-      "total_ready_to_walk_mass_g": 1350.69,
+      "total_ready_to_walk_mass_g": 1350.71,
       "est_total_print_hours_p1s": 53.71
     }
   },

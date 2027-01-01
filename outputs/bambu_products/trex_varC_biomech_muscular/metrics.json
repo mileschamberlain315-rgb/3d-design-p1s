@@ -6,6 +6,10 @@
   "slug": "trex_varC_biomech_muscular",
   "variant": "C",
   "title": "#006 Adult Apex T-Rex \u2014 Variant C: Hyper-Muscular Biomech Apex (SPEC v007)",
+  "gate2d_skull_roof_mm": 16.9307,
+  "gate2d_skull_occipital_mm": 7.02,
+  "com_x_offset_mm": 10.23,
+  "hip_torque_sf": 5.06,
   "variant_spec": {
     "code": "C",
     "slug": "biomech_muscular",
@@ -54,13 +58,13 @@
       "gait_cadence_hz": 1.35
     }
   },
-  "elapsed_s": 18.36,
+  "elapsed_s": 22.7,
   "bbox_mm": [
     732.2,
     205.6,
     275.1
   ],
-  "tris": 157248,
+  "tris": 157238,
   "telemetry_sample": {
     "l_hip_deg": -23.78,
     "r_hip_deg": 16.723,
@@ -337,18 +341,18 @@
       "file_3mf": "trex_varC_biomech_muscular_10_zero_base_feet_pair.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 8174,
+      "tris": 8164,
       "bbox_mm": [
         182.13,
         133.05,
         35.0
       ],
-      "volume_cm3": 75.84,
-      "dfm_printed_grams": 48.92,
+      "volume_cm3": 75.9,
+      "dfm_printed_grams": 48.94,
       "dfm_print_hours_p1s": 2.86,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 9.87,
+      "oh45_pct": 9.99,
       "oh60_pct": 4.32,
       "bed_flat_mm2": 3561.5,
       "min_component_bed_mm2": 320.0,
@@ -469,7 +473,7 @@
       "variant_slug": "biomech_muscular",
       "passed": true,
       "watertight": true,
-      "hub_oh45_pct": 11.04,
+      "hub_oh45_pct": 11.31,
       "toe_oh45_pct": 8.88,
       "arch_min_z_mm": 7.24,
       "hallux_z_min_mm": 10.74,
@@ -540,13 +544,15 @@
       "run_rc_stable": 20,
       "run_rc_min_margin_mm": 5.35,
       "run_max_swing_lift_mm": 42.6,
+      "com_x_offset_mm": 10.23,
+      "hip_torque_sf": 5.06,
       "pass": true
     },
     "telemetry_ok": true,
     "mass_and_time": {
-      "total_polymer_mass_g": 938.68,
+      "total_polymer_mass_g": 938.7,
       "rc_hardware_mass_g": 430.4,
-      "total_ready_to_walk_mass_g": 1369.08,
+      "total_ready_to_walk_mass_g": 1369.1,
       "est_total_print_hours_p1s": 54.71
     }
   },

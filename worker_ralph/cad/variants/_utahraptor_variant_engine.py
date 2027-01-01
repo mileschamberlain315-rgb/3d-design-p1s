@@ -297,6 +297,95 @@ def compute_variant_leg_angles(
     return ha, kr, ma, foot_pitch, toe_curl, is_stance, sw
 
 
+def _loft_closed_rings_belly(rings: List[np.ndarray]) -> trimesh.Trimesh:
+    n_rings = len(rings)
+    n_pts = len(rings[0])
+    verts = np.vstack(rings)
+    faces = []
+    for i in range(n_rings - 1):
+        b0, b1 = i * n_pts, (i + 1) * n_pts
+        for j in range(n_pts):
+            jn = (j + 1) % n_pts
+            faces.append([b0 + j, b1 + j, b1 + jn])
+            faces.append([b0 + j, b1 + jn, b0 + jn])
+    c0 = np.mean(rings[0], axis=0)
+    c1 = np.mean(rings[-1], axis=0)
+    i0, i1 = len(verts), len(verts) + 1
+    verts = np.vstack([verts, c0, c1])
+    for j in range(n_pts):
+        jn = (j + 1) % n_pts
+        faces.append([i0, jn, j])
+        faces.append([i1, (n_rings - 1) * n_pts + j, (n_rings - 1) * n_pts + jn])
+    m = trimesh.Trimesh(vertices=verts, faces=np.asarray(faces, dtype=np.int64), process=True)
+    trimesh.repair.fix_normals(m)
+    if m.volume < 0:
+        m.invert()
+    return m
+
+
+def _apply_organic_belly_fairing_skirt(
+    rib: trimesh.Trimesh,
+    side: float,
+    x_rear: float = -49.5,
+    y_out_mid: float = 32.2,
+    z_top_overlap: float = 27.5,
+) -> trimesh.Trimesh:
+    """
+    Contoured organic lower belly fairing skirt on the Utahraptor torso clamshells
+    cleanly shrouding the dark-gray chassis core in side profile.
+    Strictly clears chassis_core (|Y|<=29.0), belly_tray (Z<=-28.0), hip_drive_coupler
+    (45-deg self-supporting teardrop R=11.5), and femur_l (|Y|>=37.3), while boosting
+    rear bed contact and preserving OH45 <= 10%.
+    """
+    s = 1.0 if side >= 0 else -1.0
+    stations = [
+        (x_rear, -22.5, -17.0, 14.0, 26.5, 29.0, 29.6, 32.0),
+        (-36.0,  -25.0, -19.0, 22.0, 26.5, 29.2, 30.5, 33.0),
+        (-31.0,  -26.2, -19.8, 26.5, 26.5, 29.5, 32.5, 34.8),
+        (-8.0,   -26.8, -20.0, 26.5, 26.5, 29.5, 32.5, 34.8),
+        (4.0,    -26.2, -19.5, 24.5, 26.5, 29.5, 32.5, 34.8),
+        (11.5,   -24.8, -18.5, 10.5, 26.5, 29.4, 30.8, 33.4),
+        (22.0,   -21.5, -15.5,  7.5, 26.5, 29.2, 30.6, 33.0),
+        (34.0,   -14.5, -10.5, -5.5, 26.8, 29.2, 30.6, 32.6),
+    ]
+    rings: List[np.ndarray] = []
+    for xp, zb, zt, zhi, yib, yob, yim, yom in stations:
+        pts = [
+            [xp, s * yib, zb],
+            [xp, s * yob, zb],
+            [xp, s * yom, zt],
+            [xp, s * yom, zhi],
+            [xp, s * yim, zhi],
+            [xp, s * yim, zt],
+        ]
+        if s < 0:
+            pts = list(reversed(pts))
+        rings.append(np.asarray(pts, dtype=np.float64))
+    merged = b_union([rib, _loft_closed_rings_belly(rings)])
+
+    # 45-deg self-supporting hip teardrop cutout pointing toward +X (print UP direction!)
+    td_pts: List[List[float]] = []
+    hx, hz, hr = HIP_SHAFT_X_M1, HIP_SHAFT_Z_M1, 10.0
+    for k in range(25):
+        ang = math.radians(45.0 + 270.0 * k / 24.0)
+        td_pts.append([hx + hr * math.cos(ang), hz + hr * math.sin(ang)])
+    td_pts.append([hx + hr * math.sqrt(2.0), hz])
+    y_lo, y_hi = (22.0, 42.0) if s > 0 else (-42.0, -22.0)
+    hip_td = _loft_closed_rings_belly([
+        np.array([[p[0], y_lo, p[1]] for p in td_pts], dtype=np.float64),
+        np.array([[p[0], y_hi, p[1]] for p in td_pts], dtype=np.float64),
+    ])
+
+    cutters = [
+        hip_td,
+        mk_box((20.0, 100.0, 140.0), center=(x_rear - 10.0, 0.0, 10.0)),
+        mk_box((160.0, 1.2, 140.0), center=(0.0, 0.0, 10.0)),
+        mk_cyl(1.75, 24.0, center=(-32.0, s * 28.0, 22.0), axis="y", sections=12),
+        mk_cyl(1.75, 24.0, center=(26.0, s * 28.0, 22.0), axis="y", sections=12),
+    ]
+    return b_diff(merged, cutters)
+
+
 def build_variant_raw_parts_base(
     p: Dict[str, Any],
     variant_code: str,
@@ -324,8 +413,8 @@ def build_variant_raw_parts_base(
         "neck_swivel_yoke": build_compact_m1_neck_swivel_yoke(),
         "neck_thrust_strap": build_compact_m1_neck_thrust_strap(),
         "belly_tray": build_compact_m1_belly_fairing(),
-        "rib_l": torso_builder(1.0, rib_n),
-        "rib_r": torso_builder(-1.0, rib_n),
+        "rib_l": _apply_organic_belly_fairing_skirt(torso_builder(1.0, rib_n), side=1.0),
+        "rib_r": _apply_organic_belly_fairing_skirt(torso_builder(-1.0, rib_n), side=-1.0),
         "arm_l": build_utahraptor_forearm(1.0),
         "arm_r": build_utahraptor_forearm(-1.0),
         "femur_l": femur_builder(1.0, ls),

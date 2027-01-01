@@ -10,15 +10,15 @@
   "print_status": "UNTESTED",
   "gate2d_skull_roof_mm": 10.541,
   "gate2d_skull_occipital_mm": 5.24,
-  "com_x_offset_mm": 27.93,
-  "hip_torque_sf": 3.64,
+  "com_x_offset_mm": 27.39,
+  "hip_torque_sf": 3.52,
   "zero_base_foot_audit": {
     "species": "trex_baby",
     "variant": "A",
     "variant_slug": "tendon_apex",
     "passed": true,
     "watertight": true,
-    "hub_oh45_pct": 11.25,
+    "hub_oh45_pct": 11.48,
     "toe_oh45_pct": 8.86,
     "arch_min_z_mm": 5.09,
     "hallux_z_min_mm": 8.1,
@@ -49,8 +49,8 @@
     "sealed_voids": 0,
     "floating_components": 0,
     "exact_components": true,
-    "max_plate_oh45_pct": 9.9,
-    "tall_shell_min_bed_mm2": 170.0,
+    "max_plate_oh45_pct": 10.0,
+    "tall_shell_min_bed_mm2": 251.6,
     "tall_shell_bed_150_pass": true,
     "assembled_bbox_mm": [
       418.9,
@@ -82,20 +82,20 @@
   "gate5_stability": {
     "walk_bare_stable": "20/20",
     "walk_rc_131g_stable": "20/20",
-    "walk_rc_min_margin_mm": 9.77,
+    "walk_rc_min_margin_mm": 9.63,
     "walk_max_swing_lift_mm": 32.29,
     "run_bare_stable": "20/20",
     "run_rc_131g_stable": "20/20",
-    "run_rc_min_margin_mm": 6.33,
+    "run_rc_min_margin_mm": 6.15,
     "run_max_swing_lift_mm": 36.21,
     "foot_lift_off_target_deg": 45.0,
     "toe_curl_target_deg": 42.0
   },
   "gate6_mass_and_time": {
-    "total_polymer_mass_g": 354.17,
+    "total_polymer_mass_g": 370.39,
     "rc_hardware_mass_g": 131.4,
-    "total_loaded_mass_g": 485.57,
-    "est_total_print_hours_p1s": 21.23
+    "total_loaded_mass_g": 501.79,
+    "est_total_print_hours_p1s": 22.13
   },
   "variant_spec": {
     "code": "A",
@@ -229,21 +229,21 @@
       "file_3mf": "baby_varA_cute_tendon_03_torso_clamshells_and_arms.3mf",
       "expected_components": 4,
       "actual_components": 4,
-      "tris": 5378,
+      "tris": 6120,
       "bbox_mm": [
-        144.2,
+        167.38,
         73.33,
         99.5
       ],
       "fits_220mm": true,
-      "volume_cm3": 36.98,
-      "dfm_printed_grams": 39.47,
-      "dfm_print_hours_p1s": 2.59,
+      "volume_cm3": 50.83,
+      "dfm_printed_grams": 55.68,
+      "dfm_print_hours_p1s": 3.49,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 3.86,
-      "oh60_pct": 1.53,
-      "bed_flat_mm2": 629.3,
+      "oh45_pct": 2.66,
+      "oh60_pct": 1.08,
+      "bed_flat_mm2": 792.4,
       "min_component_bed_mm2": 144.6,
       "floating_components": 0,
       "sealed_negative_voids": 0,
@@ -340,12 +340,12 @@
         24.8
       ],
       "fits_220mm": true,
-      "volume_cm3": 27.16,
-      "dfm_printed_grams": 22.07,
+      "volume_cm3": 27.17,
+      "dfm_printed_grams": 22.08,
       "dfm_print_hours_p1s": 1.33,
       "dfm_score_pct": 100.0,
       "dfm_overall_pass": true,
-      "oh45_pct": 9.9,
+      "oh45_pct": 10.0,
       "oh60_pct": 4.47,
       "bed_flat_mm2": 1891.4,
       "min_component_bed_mm2": 166.4,
@@ -381,5 +381,5 @@
       "safe_240_margin": true
     }
   ],
-  "build_seconds": 13.84
+  "build_seconds": 13.47
 }

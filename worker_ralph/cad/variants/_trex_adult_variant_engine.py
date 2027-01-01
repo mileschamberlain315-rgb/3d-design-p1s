@@ -2264,6 +2264,7 @@ def run_spec_v007_verification(
     # 7. Gate 5: 20/20 Walk & Run Stability + Swing Lift + Kinematics
     walk_bare_margins, walk_rc_margins, run_bare_margins, run_rc_margins = [], [], [], []
     walk_lifts, run_lifts = [], []
+    com_x_offsets_mm = []
     for i in range(20):
         ph = i / 20.0
         pose_w = build_variant_assembled_at_phase(v, phase=ph, scale=1.0, gait_mode="walk", raw_cache=raw0)
@@ -2273,6 +2274,9 @@ def run_spec_v007_verification(
         walk_bare_margins.append(float(phys_wb["stability"]["tipping_margin_mm"]))
         walk_rc_margins.append(float(phys_wr["stability"]["tipping_margin_mm"]))
         walk_lifts.append(float(pose_w["swing_lift_mm"]))
+        body_T_w = np.asarray(pose_w["body_T"], dtype=np.float64)
+        hip_world_x_w = float((body_T_w[:3, :3] @ np.array([HIP_SHAFT_X, 0.0, HIP_SHAFT_Z]) + body_T_w[:3, 3])[0]) + float(pose_w["bed_shift_mm"][0])
+        com_x_offsets_mm.append(abs(float(phys_wr["center_of_mass_mm"][0]) - hip_world_x_w))
 
         pose_r = build_variant_assembled_at_phase(v, phase=ph, scale=1.0, gait_mode="run", raw_cache=raw0)
         phys_rb = analyze_mesh_physics(pose_r["mesh"], material="pla", walls=3, infill_pct=15.0, hardware_masses=[])
@@ -2294,9 +2298,14 @@ def run_spec_v007_verification(
 
     total_polymer_g = round(sum(float(r["dfm_printed_grams"]) for r in plates if "00_coupon" not in r["file"]), 2)
     total_print_h = round(sum(float(r["dfm_print_hours_p1s"]) for r in plates if "00_coupon" not in r["file"]), 2)
+    com_x_offset_mm = round(float(np.mean(com_x_offsets_mm)), 2)
+    # DS3218MG 20.0 kg.cm @ 6V single-leg stance hip torque safety factor
+    total_loaded_kg = (total_polymer_g + 430.4) / 1000.0
+    femur_lever_cm = abs(float(FEMUR_VEC[0]) * ls) / 10.0
+    hip_torque_sf = round(20.0 / max(1e-6, total_loaded_kg * femur_lever_cm), 2)
 
     print(
-        f"[GATE 5 STABILITY] Walk Bare={walk_bare_stable}/20, RC={walk_rc_stable}/20 (min={walk_rc_min}mm, lift={walk_max_lift}mm) | "
+        f"[GATE 5 STABILITY] Walk Bare={walk_bare_stable}/20, RC={walk_rc_stable}/20 (min={walk_rc_min}mm, lift={walk_max_lift}mm, COM_off={com_x_offset_mm:.2f}mm, hip_SF={hip_torque_sf:.2f}x) | "
         f"Run Bare={run_bare_stable}/20, RC={run_rc_stable}/20 (min={run_rc_min}mm, lift={run_max_lift}mm) | "
         f"Polymer={total_polymer_g}g ({total_print_h}h P1S)"
     )
@@ -2362,6 +2371,8 @@ def run_spec_v007_verification(
             "run_rc_stable": run_rc_stable,
             "run_rc_min_margin_mm": run_rc_min,
             "run_max_swing_lift_mm": run_max_lift,
+            "com_x_offset_mm": com_x_offset_mm,
+            "hip_torque_sf": hip_torque_sf,
             "pass": stability_ok,
         },
         "telemetry_ok": telem_ok,
@@ -2408,6 +2419,10 @@ def run_variant_cli(
         "slug": slug,
         "variant": v,
         "title": title,
+        "gate2d_skull_roof_mm": verif["gate1_dfm"]["skull_roof_wall_over_mg90s_mm"],
+        "gate2d_skull_occipital_mm": verif["gate1_dfm"]["skull_occipital_wall_behind_mg90s_mm"],
+        "com_x_offset_mm": verif["gate5_stability"]["com_x_offset_mm"],
+        "hip_torque_sf": verif["gate5_stability"]["hip_torque_sf"],
         "variant_spec": get_variant_spec(v),
         "elapsed_s": elapsed,
         "bbox_mm": res["bbox_mm"],

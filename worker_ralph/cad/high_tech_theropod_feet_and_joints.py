@@ -403,6 +403,99 @@ SPECIES_FOOT_CONFIGS: Dict[str, Dict[str, Any]] = {
         "baseline_support_width_mm": 45.0,
         "baseline_support_area_mm2": 2150.0,
     },
+    "trex_compact_m1": {
+        "species": "trex_compact_m1",
+        "display_name": "#009A T-Rex Compact M1.1 (~65% Scale)",
+        "scale_ref": 0.68,
+        "foot_ankle_z": 19.2,
+        "foot_center_y": 36.5,
+        "lower_para_off": (-15.27 * 0.68, -4.76 * 0.68),
+        "y_fa_slot_pos": 38.5 - 36.5,      # +2.0
+        "y_fa_in_pos": (38.5 - 36.5) - 4.9,
+        "y_fa_out_pos": (38.5 - 36.5) + 4.9,
+        "fa_slot_w": 6.4,
+        "fa_wall_t": 3.4,
+        "fa_boss_r": 5.2,
+        "fa_col_x": 11.2,
+        "y_ra_ear_pos": 49.3 - 36.5 - 5.2, # +7.6
+        "ra_wall_t": 3.4,
+        "ra_boss_r": 4.2,
+        "ra_col_x": 8.4,
+        "toe_hinge_x": 12.2,
+        "toe_hinge_z": 4.4,
+        "toe_ear_y": 6.2,
+        "toe_ear_t": 3.4,
+        "toe_ear_r": 3.8,
+        "toe_slot_w": 8.8,
+        "toe_slot_r": 4.6,
+        "toe_tongue_w": 7.6,
+        "toe_tongue_r": 3.6,
+        "m3_bore_r": 1.70,
+        "hub_pin_xz": (6.8, 2.1),
+        "toe_pin_xz": (19.0, 2.1),
+        "heel_med_y_pos": 29.0,
+        "heel_med_x_pos": -12.0,
+        "toe_ii_splay_extra": 12.0,
+        "base_toe_iii_len": 20.4,
+        "base_toe_ii_len": 19.6,
+        "base_toe_iv_len": 18.2,
+        "base_toe_w": 10.4,
+        "base_toe_h": 9.4,
+        "base_claw_len": 10.5,
+        "base_claw_r": 2.6,
+        "is_raptor_sickle": False,
+        "baseline_support_width_mm": 44.0,
+        "baseline_support_area_mm2": 2050.0,
+    },
+    "trex_micro_m2": {
+        "species": "trex_micro_m2",
+        "display_name": "#009B T-Rex Desktop Micro M2.1 (~48% Scale)",
+        "scale_ref": 0.56,
+        "foot_ankle_z": 16.2,
+        "foot_center_y": 31.2,
+        "lower_para_off": (-8.0, 3.5),
+        "has_outer_ankle_ear": False,
+        "y_fa_slot_pos": 39.9 - 31.2,      # +8.7
+        "y_fa_in_pos": 35.0 - 31.2,        # +3.8 ([33.5, 36.5] body Y, 1.5 mm clear of metatarsus [37.6, 41.8])
+        "y_fa_out_pos": 35.0 - 31.2,       # unused when has_outer_ankle_ear=False
+        "fa_slot_w": 7.0,
+        "fa_wall_t": 3.0,
+        "fa_boss_r": 4.4,
+        "fa_col_x": 9.5,
+        "y_ra_ear_pos": 36.2 - 31.2,       # +5.0 ([35.0, 37.4] body Y, 1.6 mm clear of lower_para_link [31.0, 33.4])
+        "ra_inboard_clear_y_pos": 32.2 - 31.2,  # +1.0 clears lower_para_link [31.0, 33.4] above instep
+        "ra_wall_t": 2.4,
+        "ra_boss_r": 3.2,
+        "ra_col_x": 7.5,
+        "toe_hinge_x": 10.5,
+        "toe_hinge_z": 4.2,
+        "toe_ear_y": 5.8,
+        "toe_ear_t": 3.2,
+        "toe_ear_r": 3.5,
+        "toe_slot_w": 8.4,
+        "toe_slot_r": 4.6,
+        "toe_tongue_w": 7.4,
+        "toe_tongue_r": 3.2,
+        "m3_bore_r": 1.15,                 # M2 linkage bolt clearance
+        "hub_pin_xz": (5.2, 1.8),
+        "toe_pin_xz": (15.5, 1.8),
+        "heel_med_y_pos": 25.8,
+        "heel_med_x_pos": -20.2,
+        "heel_med_front_pad": (-3.0, 27.4),
+        "hallux_knuckle_x_mult": -42.0,
+        "toe_ii_splay_extra": 16.0,
+        "toe_iv_splay_extra": -6.0,
+        "base_toe_iii_len": 19.6,
+        "base_toe_ii_len": 17.5,
+        "base_toe_iv_len": 13.5,
+        "base_toe_w": 8.6,
+        "base_toe_h": 8.0,
+        "base_claw_len": 9.8,
+        "base_claw_r": 2.2,
+        "is_raptor_sickle": False,
+        "baseline_support_width_mm": 36.0,
+        "baseline_support_area_mm2": 1400.0,
+    },
 }
 
 
@@ -636,6 +729,7 @@ def build_no_base_foot_hub(
     sf = float(fspec["scale_foot"])
 
     ankle_z = float(cfg["foot_ankle_z"])
+    has_outer_ear = bool(cfg.get("has_outer_ankle_ear", True))
     y_fa_slot = s * float(cfg["y_fa_slot_pos"])
     y_fa_in = s * float(cfg["y_fa_in_pos"])
     y_fa_out = s * float(cfg["y_fa_out_pos"])
@@ -668,15 +762,15 @@ def build_no_base_foot_hub(
     # Lofted along X from rear calcaneal bridge -> high arched mid-instep -> MTP knuckle bridge.
     # Every cross-section under the mid-arch has a self-supporting ~50 deg V/gothic vault!
     # -----------------------------------------------------------------------
-    y_mid_ankle = 0.5 * (y_fa_in + y_fa_out)
+    y_mid_ankle = 0.5 * (y_fa_in + y_fa_out) if has_outer_ear else (y_fa_in * 0.55)
     # Keep bridge centered between ankle clevis & toe hinge so it bridges both cleanly
     arch_stations = [
         # (x_pos, y_center, half_w, z_bottom_center, z_bottom_edge, z_top)
         (-22.0 * k, -s * 5.0 * k,  10.5 * k, 0.0,         0.0,         11.5 * k),  # Rear calcaneal heel pad (touches Z=0)
         (-15.5 * k, y_mid_ankle * 0.4, 12.5 * k, arch_z * 0.55, 0.0,   16.5 * k),  # Self-supporting rear arch rise
         (-7.0 * k,  y_mid_ankle * 0.85, 13.5 * k, arch_z + 1.8, arch_z * 0.85, 21.5 * k),  # High open metatarsal arch!
-        (0.0,       y_mid_ankle,   14.2 * k, arch_z + 2.0, arch_z * 0.90, 22.8 * k),  # Ankle arch apex (open air below!)
-        (6.5 * k,   y_mid_ankle * 0.5, 13.2 * k, arch_z + 1.2, arch_z * 0.60, 17.5 * k),  # Descending anterior arch
+        (0.0,       y_mid_ankle,   14.2 * k if has_outer_ear else 10.5 * k, arch_z + 2.0, arch_z * 0.90, 22.8 * k),  # Ankle arch apex (open air below!)
+        (6.5 * k,   y_mid_ankle * 0.5, 13.2 * k if has_outer_ear else 10.5 * k, arch_z + 1.2, arch_z * 0.60, 17.5 * k),  # Descending anterior arch
         (th_x - 3.5 * k, 0.0,      te_y + 0.5 * te_t + 1.0, arch_z * 0.85, 0.0, 11.2 * k),  # MTP twin knuckle bridge
     ]
 
@@ -707,23 +801,75 @@ def build_no_base_foot_hub(
     # medial + lateral calcaneal/MTP cushion pads at Z = 0.00 mm for rock-solid tripod stability.
     # -----------------------------------------------------------------------
     # Rear medial calcaneal/MTP cushion pad (Z = 0.00 mm, tucked under rear arch for rock-solid tripod stability)
-    heel_med_y = -s * 16.5 * k * (sf / 1.24)
+    heel_med_x = float(cfg["heel_med_x_pos"]) if "heel_med_x_pos" in cfg else ((-22.0 if k < 0.62 else -24.0) * k)
+    heel_med_y = -s * float(cfg["heel_med_y_pos"]) if "heel_med_y_pos" in cfg else (-s * 16.5 * k * (sf / 1.24))
     heel_pad_med = mk_cyl(
         6.0 * k, 6.8 * k,
-        center=(-24.0 * k, heel_med_y, 3.4 * k),
+        center=(heel_med_x, heel_med_y, 3.4 * k),
         axis="z", sections=18,
     )
-    heel_strut_med = mk_strut(
-        [-23.0 * k, heel_med_y, 4.8 * k],
-        [-13.0 * k, -s * 7.0 * k, 13.8 * k],
-        r1=4.4 * k, r2=3.5 * k, sections=14,
-    )
+    if "heel_med_y_pos" in cfg:
+        # Compact self-supporting medial tripod buttress (narrow underside keeps hub OH45 <= 11.5%!)
+        med_strut_rings = [
+            np.array([
+                [heel_med_x - 2.6 * k, heel_med_y, 0.0],
+                [heel_med_x + 2.6 * k, heel_med_y, 0.0],
+                [heel_med_x + 2.2 * k, heel_med_y, 6.8 * k],
+                [heel_med_x - 2.2 * k, heel_med_y, 6.8 * k],
+            ], dtype=np.float64),
+            np.array([
+                [heel_med_x - 2.4 * k, heel_med_y * 0.56, 6.8 * k],
+                [heel_med_x + 2.4 * k, heel_med_y * 0.56, 6.8 * k],
+                [heel_med_x + 2.0 * k, heel_med_y * 0.56, 13.4 * k],
+                [heel_med_x - 2.0 * k, heel_med_y * 0.56, 13.4 * k],
+            ], dtype=np.float64),
+            np.array([
+                [-7.5 * k, -s * 6.0 * k, 12.2 * k],
+                [-1.5 * k, -s * 6.0 * k, 12.2 * k],
+                [-2.0 * k, -s * 6.0 * k, 18.2 * k],
+                [-7.0 * k, -s * 6.0 * k, 18.2 * k],
+            ], dtype=np.float64),
+        ]
+        heel_strut_med = _loft_closed_rings(med_strut_rings)
+        if "heel_med_front_pad" in cfg:
+            fx_p, fy_p = cfg["heel_med_front_pad"]
+            front_med_pad = mk_cyl(5.2 * k, 7.6 * k, center=(fx_p, -s * fy_p, 3.8 * k), axis="z", sections=16)
+            # Compact buttress tying front medial pad cleanly into the upper ankle arch
+            # (passes cleanly ABOVE arch_vault_cut so hub stays 1 single watertight component!)
+            front_med_buttress = _loft_closed_rings([
+                np.array([
+                    [fx_p - 2.4 * k, -s * fy_p, 0.0],
+                    [fx_p + 2.4 * k, -s * fy_p, 0.0],
+                    [fx_p + 2.0 * k, -s * fy_p, 6.6 * k],
+                    [fx_p - 2.0 * k, -s * fy_p, 6.6 * k],
+                ], dtype=np.float64),
+                np.array([
+                    [fx_p - 2.2 * k, -s * fy_p * 0.58, 7.0 * k],
+                    [fx_p + 2.2 * k, -s * fy_p * 0.58, 7.0 * k],
+                    [fx_p + 1.8 * k, -s * fy_p * 0.58, 13.4 * k],
+                    [fx_p - 1.8 * k, -s * fy_p * 0.58, 13.4 * k],
+                ], dtype=np.float64),
+                np.array([
+                    [-4.5 * k, -s * 5.0 * k, 12.6 * k],
+                    [2.5 * k,  -s * 5.0 * k, 12.6 * k],
+                    [2.0 * k,  -s * 5.0 * k, 18.4 * k],
+                    [-4.0 * k, -s * 5.0 * k, 18.4 * k],
+                ], dtype=np.float64),
+            ])
+            heel_pad_med = b_union([heel_pad_med, front_med_pad, front_med_buttress])
+    else:
+        heel_strut_med = mk_strut(
+            [heel_med_x + 1.0 * k, heel_med_y, 4.8 * k],
+            [-11.0 * k, -s * 6.5 * k, 13.8 * k],
+            r1=4.4 * k, r2=3.5 * k, sections=14,
+        )
 
     # Anatomically raised Hallux (Digit I dewclaw): steeply self-supporting pedestal (>= 46 deg)
     # rising from upper rear medial metatarsal shaft -> curved rearward-medial dewclaw clear of Z=0!
     hallux_y_spread = 16.8 * k * (sf / 1.24)
     hallux_root = [-18.0 * k, -s * 8.5 * k, 11.2 * k]
-    hallux_knuckle = [-26.0 * k * (sf / 1.24), -s * hallux_y_spread, 17.8 * k]
+    hk_x_mult = float(cfg.get("hallux_knuckle_x_mult", -28.5 if k < 0.62 else -26.0))
+    hallux_knuckle = [hk_x_mult * k * (sf / 1.24), -s * hallux_y_spread, 17.8 * k]
     hallux_phalanx = mk_strut(hallux_root, hallux_knuckle, r1=4.2 * k, r2=2.9 * k, sections=16)
     hallux_claw = mk_claw_or_tooth(
         hallux_knuckle,
@@ -769,12 +915,10 @@ def build_no_base_foot_hub(
         heel_pad_med, heel_strut_med,
         hallux_phalanx, hallux_claw,
         heel_pad_lat, heel_strut_lat,
-        achilles_in, achilles_out, ra_buttress,
-        # Front ankle clevis columns & bosses (elevated above arch!)
+        achilles_in, ra_buttress,
+        # Front ankle clevis column(s) & boss(es) (elevated above arch!)
         mk_box((fa_col_x, fa_wall_t, clev_h), center=(0.0, y_fa_in, clev_z_mid)),
-        mk_box((fa_col_x, fa_wall_t, clev_h), center=(0.0, y_fa_out, clev_z_mid)),
         mk_cyl(fa_boss_r, fa_wall_t, center=(0.0, y_fa_in, ankle_z), axis="y", sections=20),
-        mk_cyl(fa_boss_r, fa_wall_t, center=(0.0, y_fa_out, ankle_z), axis="y", sections=20),
         # Rear parallel-link ear (elevated above arch!)
         mk_box((ra_col_x, ra_wall_t, ra_h), center=(fr_x, y_ra_ear, ra_z_mid)),
         mk_cyl(ra_boss_r, ra_wall_t, center=(fr_x, y_ra_ear, fr_z), axis="y", sections=20),
@@ -785,8 +929,14 @@ def build_no_base_foot_hub(
         mk_cyl(te_r, te_t, center=(th_x, -te_y, th_z), axis="y", sections=20),
         # Sculpted diagonal tendon bridges from ankle clevis to twin MTP knuckles (frames the open arch!)
         mk_strut((1.5 * k, y_fa_in, ankle_z - 7.5 * k), (th_x - 2.5 * k, -s * te_y, th_z + 1.5 * k), r1=3.2 * k, r2=2.6 * k, sections=14),
-        mk_strut((1.5 * k, y_fa_out, ankle_z - 7.5 * k), (th_x - 2.5 * k, s * te_y, th_z + 1.5 * k), r1=3.2 * k, r2=2.6 * k, sections=14),
+        mk_strut((1.5 * k, y_fa_out if has_outer_ear else y_fa_in, ankle_z - 7.5 * k), (th_x - 2.5 * k, s * te_y, th_z + 1.5 * k), r1=3.2 * k, r2=2.6 * k, sections=14),
     ]
+    if has_outer_ear:
+        parts.extend([
+            achilles_out,
+            mk_box((fa_col_x, fa_wall_t, clev_h), center=(0.0, y_fa_out, clev_z_mid)),
+            mk_cyl(fa_boss_r, fa_wall_t, center=(0.0, y_fa_out, ankle_z), axis="y", sections=20),
+        ])
 
     # Variant-specific ankle/metatarsal high-tech features
     if vcode == "B":
@@ -830,7 +980,8 @@ def build_no_base_foot_hub(
             (arch_x_mid, peak_z),
             (arch_x_rear, 0.2),
         ], dtype=np.float64)
-    arch_vault_cut = _extrude_xz_polygon_checked(arch_vault_xz, y_center=0.0, y_thick=120.0)
+    arch_y_thick = 28.0 * k if "heel_med_front_pad" in cfg else 120.0
+    arch_vault_cut = _extrude_xz_polygon_checked(arch_vault_xz, y_center=0.0, y_thick=arch_y_thick)
 
     # Dorsal & anterior clearance so toe_rack rotates +50 deg / -46 deg with 0.000000 mm^3 collision!
     dorsal_relief_xz = np.asarray([
@@ -841,12 +992,15 @@ def build_no_base_foot_hub(
     ], dtype=np.float64)
 
     cutters: List[trimesh.Trimesh] = [
-        # 1. Open M3 front ankle bore & metatarsus clevis slot
-        mk_cyl(m3_r, 32.0 * k, center=(0.0, y_fa_slot, ankle_z), axis="y", sections=18),
-        mk_box((26.0 * k, fa_slot_w, 24.0 * k), center=(0.0, y_fa_slot, ankle_z - 4.0 * k)),
-        # 2. Open M3 rear parallel-link ear bore
+        # 1. Open M3/M2 front ankle bore & metatarsus clevis slot
+        mk_cyl(m3_r, 32.0 * k, center=(0.0, y_fa_slot if has_outer_ear else y_fa_in, ankle_z), axis="y", sections=18),
+        mk_box(
+            (26.0 * k if has_outer_ear else 24.0, fa_slot_w, 24.0 * k if has_outer_ear else 17.5),
+            center=(0.0, y_fa_slot, ankle_z - (4.0 * k if has_outer_ear else -0.5)),
+        ),
+        # 2. Open M3/M2 rear parallel-link ear bore
         mk_cyl(m3_r, 16.0 * k, center=(fr_x, y_ra_ear, fr_z), axis="y", sections=18),
-        # 3. Open M3 toe-hinge bore & central tongue clearance pocket
+        # 3. Open M3/M2 toe-hinge bore & central tongue clearance pocket
         mk_cyl(m3_r, 34.0 * k, center=(th_x, 0.0, th_z), axis="y", sections=18),
         mk_cyl(ts_r, ts_w, center=(th_x, 0.0, th_z), axis="y", sections=24),
         # 4. Clear everything forward of toe hinge clevis ears
@@ -855,10 +1009,14 @@ def build_no_base_foot_hub(
         _extrude_xz_polygon_checked(dorsal_relief_xz, y_center=0.0, y_thick=100.0 * k),
         arch_vault_cut,
         # 6. Plantar elastic return pin bore
-        mk_cyl(1.05, 80.0 * k, center=(float(cfg["hub_pin_xz"][0]), 0.0, float(cfg["hub_pin_xz"][1])), axis="y", sections=12),
+        mk_cyl(1.05 if m3_r >= 1.5 else 0.85, 80.0 * k, center=(float(cfg["hub_pin_xz"][0]), 0.0, float(cfg["hub_pin_xz"][1])), axis="y", sections=12),
         # 7. Clean flat Z=0 bed plane trim (clips any downward claw/pad protrusion cleanly at Z=0)
         mk_box((260.0 * k, 240.0 * k, 30.0), center=(0.0, 0.0, -15.0)),
     ]
+    if "ra_inboard_clear_y_pos" in cfg:
+        cutters.append(
+            mk_box((22.0, 4.0, 16.0), center=(fr_x - 1.0, s * float(cfg["ra_inboard_clear_y_pos"]), 15.8))
+        )
 
     # Variant A: Sculpted dorsal flexion tendon groove along metatarsal crest
     if fspec["dorsal_tendon_groove"]:
@@ -928,7 +1086,7 @@ def build_no_base_toe_rack(
     )
 
     # Lateral Digit IV (+s * splay; wider for Utahraptor to widen tripod!)
-    iv_splay = splay + (10.0 if cfg["is_raptor_sickle"] else 0.0)
+    iv_splay = splay + (10.0 if cfg["is_raptor_sickle"] else float(cfg.get("toe_iv_splay_extra", 0.0)))
     toe_iv_y = s * (te_y + (4.6 if cfg["is_raptor_sickle"] else 3.2) * k)
     toe_iv = _build_organic_phalangeal_toe(
         origin_xy=(x_knuckle - 0.8 * k, toe_iv_y),
@@ -963,10 +1121,11 @@ def build_no_base_toe_rack(
         parts.extend([sickle_ii, medial_stab_pad, medial_bridge])
     else:
         # Medial Digit II (-s * splay)
+        ii_splay = splay + float(cfg.get("toe_ii_splay_extra", 0.0))
         toe_ii_y = -s * (te_y + 3.4 * k)
         toe_ii = _build_organic_phalangeal_toe(
             origin_xy=(x_knuckle - 0.6 * k, toe_ii_y),
-            ang_deg=-s * splay,
+            ang_deg=-s * ii_splay,
             toe_len=float(cfg["base_toe_ii_len"]) * sf,
             base_w=toe_w * 0.92,
             base_h=toe_h * 0.92,
@@ -1030,7 +1189,7 @@ def build_no_base_toe_rack(
         _extrude_xz_polygon_checked(mtp_rocker_xz, y_center=te_y + 12.0 * k, y_thick=32.0 * k),
         _extrude_xz_polygon_checked(mtp_rocker_xz, y_center=-(te_y + 12.0 * k), y_thick=32.0 * k),
         # Plantar elastic pin bore
-        mk_cyl(1.05, 80.0 * k, center=(float(cfg["toe_pin_xz"][0]), 0.0, float(cfg["toe_pin_xz"][1])), axis="y", sections=12),
+        mk_cyl(1.05 if m3_r >= 1.5 else 0.85, 80.0 * k, center=(float(cfg["toe_pin_xz"][0]), 0.0, float(cfg["toe_pin_xz"][1])), axis="y", sections=12),
         # Clean flat Z=0 bed plane trim
         mk_box((280.0 * k, 260.0 * k, 30.0), center=(45.0 * k, 0.0, -15.0)),
     ]
