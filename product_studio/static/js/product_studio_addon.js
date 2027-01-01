@@ -1560,8 +1560,8 @@
         model: "DS3218MG",
         torque: "20 kg·cm",
         drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Left Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1571,8 +1571,8 @@
         model: "DS3218MG",
         torque: "20 kg·cm",
         drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Right Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1628,8 +1628,8 @@
         model: "DS3218MG",
         torque: "20 kg·cm",
         drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Left Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1639,8 +1639,8 @@
         model: "DS3218MG",
         torque: "20 kg·cm",
         drives: "Horn → Stepped Coupler → Steel Axle + 608ZZ → Right Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1696,8 +1696,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Raptor Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1707,8 +1707,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Raptor Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1764,8 +1764,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Allosaurus Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1775,8 +1775,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Allosaurus Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1832,8 +1832,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Left Baby Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1843,8 +1843,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle + MR105ZZ → Right Baby Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1900,8 +1900,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle → Left Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1911,8 +1911,8 @@
         model: "MG92B",
         torque: "3.5 kg·cm",
         drives: "Horn → Stepped Coupler → Ø5mm Steel Axle → Right Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -1968,8 +1968,8 @@
         model: "MG90S",
         torque: "2.2 kg·cm",
         drives: "Horn → Stepped Coupler → Ø4mm Steel Axle → Left Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#38bdf8",
       },
@@ -1979,8 +1979,8 @@
         model: "MG90S",
         torque: "2.2 kg·cm",
         drives: "Horn → Stepped Coupler → Ø4mm Steel Axle → Right Femur Crank",
-        min: -30,
-        max: 30,
+        min: -35,
+        max: 35,
         neutral: 0,
         color: "#60a5fa",
       },
@@ -2097,6 +2097,40 @@
       max: 18,
       neutral: 0,
       color: "#34d399",
+    },
+  ];
+
+  const SERVO_BENCH_QUICK_POSES = [
+    {
+      id: "squat",
+      label: "🦵 Squat",
+      title: "Deep omni squat pose (L/R Hip -35°, Neck Pitch -10°, Tail Pitch +4°, Hip Splay +8°)",
+      values: { l_hip: -35, r_hip: -35, neck_pitch: -10, tail_pitch: 4, hip_splay: 8 },
+    },
+    {
+      id: "tail_up",
+      label: "🎯 Tail Up",
+      title: "High counterbalance tail sweep (Tail Pitch +35°, Tail Yaw 0°, Hip Splay +6°)",
+      values: { tail_pitch: 35, tail_yaw: 0, hip_splay: 6 },
+    },
+    {
+      id: "tail_down",
+      label: "🎯 Tail Down",
+      title: "Low tail tuck sweep (Tail Pitch -26°, Tail Yaw 0°, Hip Splay +6°)",
+      values: { tail_pitch: -26, tail_yaw: 0, hip_splay: 6 },
+    },
+    {
+      id: "wide_splay",
+      label: "🦵 Wide Splay",
+      title: "Wide stance abduction splay (Hip Splay +18°, L/R Hip -18°, Tail Yaw +16°, Neck Yaw -16°)",
+      values: { hip_splay: 18, l_hip: -18, r_hip: -18, tail_yaw: 16, neck_yaw: -16 },
+    },
+    {
+      id: "roar",
+      label: "🦖 Roar",
+      title: "Apex roar pose (Jaw 38° / 48° Allosaurus, Neck Pitch +14°, Tail Pitch +22°, Hip Splay +10°)",
+      values: { jaw: 38, neck_pitch: 14, tail_pitch: 22, hip_splay: 10 },
+      allosaurusJaw: 48,
     },
   ];
 
@@ -3149,12 +3183,59 @@
         applyFullBuildCoverOpacity(addonState.fullBuildCoverOpacity);
       }
     }
+    document.querySelectorAll(".ps-sb-preset-btn").forEach((b) => b.classList.remove("active"));
     const statusEl = document.getElementById("ps-sb-status");
     if (statusEl) statusEl.textContent = "Neutral Reset ✓";
     const ctx = window.__STUDIO_THREE__;
     if (ctx && ctx.renderer && ctx.scene && ctx.camera) {
       ctx.renderer.render(ctx.scene, ctx.camera);
     }
+  }
+
+  function applyServoBenchQuickPose(poseId) {
+    const pose = SERVO_BENCH_QUICK_POSES.find((p) => p.id === poseId);
+    if (!pose) return;
+    const bench = addonState.servoBench;
+    if (addonState.walking3D) {
+      const walkBtn = document.getElementById("toggle-walk-3d-btn");
+      if (walkBtn) walkBtn.click();
+    }
+    stopServoDemoLoop();
+    stopServoBenchTest(true);
+
+    const ed = getTrexEdition(addonState.lastBuild);
+    const isAllosaurus = ed === "allosaurus" || String(ed).startsWith("allosaurus");
+    const defs = getActiveServoBenchDefs();
+
+    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 };
+    defs.forEach((def) => {
+      bench.values[def.id] = def.neutral;
+    });
+    Object.keys(pose.values).forEach((axisId) => {
+      let targetVal = pose.values[axisId];
+      if (axisId === "jaw" && isAllosaurus && typeof pose.allosaurusJaw === "number") {
+        targetVal = pose.allosaurusJaw;
+      }
+      const def = defs.find((d) => d.id === axisId);
+      if (def) {
+        targetVal = Math.max(def.min, Math.min(def.max, targetVal));
+      }
+      bench.values[axisId] = targetVal;
+    });
+
+    defs.forEach((def) => {
+      updateServoBenchRowUI(def.id, bench.values[def.id]);
+    });
+    document.querySelectorAll(".ps-sb-preset-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.poseId === poseId);
+    });
+
+    applyServoRigAngles(bench.values, false);
+    const ctx = window.__STUDIO_THREE__;
+    if (ctx && ctx.renderer && ctx.scene && ctx.camera) {
+      ctx.renderer.render(ctx.scene, ctx.camera);
+    }
+    fetchServoBenchMesh(bench.values, true);
   }
 
   function stopServoDemoLoop() {
@@ -3298,6 +3379,7 @@
           const val = Number(sl.value);
           addonState.servoBench.values[def.id] = val;
           updateServoBenchRowUI(def.id, val);
+          document.querySelectorAll(".ps-sb-preset-btn").forEach((b) => b.classList.remove("active"));
           setServoHighlight(def.id);
           applyServoRigAngles(addonState.servoBench.values, false);
           const ctx = window.__STUDIO_THREE__;
@@ -3352,6 +3434,9 @@
             <span id="ps-sb-hdr-label">🎛️ 6-SERVO TEST BENCH <small id="ps-sb-status">Ready</small></span>
             <button type="button" id="ps-sb-reset-all" class="ps-fb-mini-btn" title="Reset all servos to neutral">↺ Reset All</button>
           </div>
+          <div class="ps-sb-presets" id="ps-servo-bench-presets">
+            ${SERVO_BENCH_QUICK_POSES.map((p) => `<button type="button" class="ps-sb-preset-btn" data-pose-id="${p.id}" title="${p.title}">${p.label}</button>`).join("")}
+          </div>
           <div class="ps-sb-list" id="ps-servo-bench-list"></div>
         </div>
         <div class="ps-fb-slider-row">
@@ -3380,6 +3465,10 @@
       if (resetAllBtn) {
         resetAllBtn.addEventListener("click", () => resetAllServoBench());
       }
+
+      legendCard.querySelectorAll(".ps-sb-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyServoBenchQuickPose(btn.dataset.poseId));
+      });
 
       renderServoBenchForEdition(legendCard);
 
@@ -4350,6 +4439,10 @@
       ".ps-sb-drawer { margin: 6px 0; padding: 7px 8px; border-radius: 7px; background: rgba(2, 6, 23, 0.78); border: 1px solid rgba(56, 189, 248, 0.32); }",
       ".ps-sb-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; color: #38bdf8; }",
       ".ps-sb-hdr small { font-weight: 500; color: #34d399; margin-left: 4px; font-size: 9.2px; }",
+      ".ps-sb-presets { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }",
+      ".ps-sb-preset-btn { flex: 1 1 auto; cursor: pointer; font-size: 9.2px; font-weight: 700; padding: 3px 6px; border-radius: 5px; border: 1px solid rgba(56, 189, 248, 0.36); background: rgba(15, 23, 42, 0.88); color: #cbd5e1; white-space: nowrap; transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease; }",
+      ".ps-sb-preset-btn:hover { border-color: rgba(56, 189, 248, 0.78); color: #e0f2fe; background: rgba(14, 165, 233, 0.18); }",
+      ".ps-sb-preset-btn.active { border-color: rgba(52, 211, 153, 0.85); color: #6ee7b7; background: rgba(16, 185, 129, 0.2); }",
       ".ps-sb-list { display: flex; flex-direction: column; gap: 5px; max-height: 240px; overflow-y: auto; padding-right: 2px; }",
       ".ps-sb-row { padding: 5px 6px; border-radius: 6px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.2); transition: border-color 0.15s ease, background 0.15s ease; }",
       ".ps-sb-row.active { border-color: rgba(34, 211, 238, 0.85); background: rgba(8, 47, 73, 0.72); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35); }",
