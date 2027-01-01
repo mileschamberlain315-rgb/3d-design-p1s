@@ -1,4 +1,4 @@
-# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v007`)
+# Living Spec: 3D P1S Studio Self-Improving Ralph (`SPEC v008` — Omni-Articulation & Super-Balance)
 
 - **Owner:** Miles
 - **Mission:** Continuously engineer, physics-verify, DFM-audit, critique, and catalog **100% original, Bambu Lab P1S-ready (`256³ mm`, stock `0.4 mm` stainless nozzle) 3D products, mechanical kits & animatronics** for adult collectors (`18–45+`) inside our exact `3d_ring_creator` sidecar replica (`product_studio/`) — zero stolen STLs, zero false `SHIP` claims, zero print-breaking or tip-over CAD defects.
@@ -8,7 +8,7 @@
 - **Secondary (`critic_200_rules`):** Audit every design against `critic_ralph/RUBRIC_200_RULES.md` (`10×20 = 200` rules) + `HARD_20_DONTS_AND_20_DOS.md` + `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` + `rules/TREX_ANATOMY_AND_MOVEMENT_RULES.md` (`TR-01`–`TR-18`).
 - **Third (`cad_engineering`):** Build with reusable watertight Bambu P1S primitives (`worker_ralph/cad/mech_primitives.py`) + parametric Python `manifold3d` generators, and verify visually via multi-angle PNG renders & live `product_studio` WebGL inspection before closing.
 
-## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005` + `SPEC v006` + `SPEC v007`
+## Mandatory Quality Gates Graduated in `SPEC v002` + `SPEC v003` + `SPEC v004` + `SPEC v005` + `SPEC v006` + `SPEC v007` + `SPEC v008`
 - **`[GATE:CAD_DFM_ASSERT]`:** Every printable plate STL must assert:
   1. `is_watertight == True` and `0` negative-volume sealed internal voids.
   2. `actual_components == expected_components` (`0` floating sub-shells).
@@ -32,6 +32,8 @@
 - **`[GATE:TALL_SHELL_BED_ADHESION]` (New in `SPEC v006` — Gate 1-TallBed):** Any printed shell taller than `80 mm` (such as vertical torso clamshells) MUST maintain `>= 150 mm²` coplanar flat bed contact (`0` tipping risk on P1S textured PEI; caught `60.8 mm²` regression on `#010` Plate 03 before restoring `193.6 mm²`).
 - **`[GATE:NO_FLAT_BASE_ARTICULATED_FOOT]` (New in `SPEC v007` — Digitigrade Foot Realism Gate):** Zero blocky rectangular sole slabs, flat ski-plates, or pedestal base boxes under any dinosaur foot! Stability (`tipping_margin_mm > 0.0`) MUST be achieved organically via **wider, larger, sculpted 3-toed articulated tripod toes (Digits II, III, IV + raised non-contact Hallux I)** with coplanar toe/MTP cushion pads (`Z = 0.0 mm`) and visible **arched metatarsal instep daylight (`>= 4 mm`)** (and raised Digit II sickle claw `>= +8 mm` on *Utahraptor*).
 - **`[GATE:INTELLISAURUS_20_DOS_DONTS]` (New in `SPEC v007` — Animatronic Robotics Audit Gate):** Every dinosaur variant (*Adult T. rex*, *Baby Hatchling T. rex*, *Utahraptor*, *Allosaurus*, and future theropods) MUST be audited line-by-line against `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` (`ID-DO-01..20` & `ID-DN-01..20`, grounded in `external_refs/Intellisaurus/` + paleontological deep-dive `ref_ralph/teardowns/theropod_anatomy_and_intellisaurus_deepdive.md`), with `0` critical fails required before `BENCH-READY` or `SHIP`.
+- **`[GATE:OMNI_ARTICULATION_POSTURES]` (New in `SPEC v008` — Gate 3D-Omni):** Every dinosaur model MUST support multi-axis omni-articulation beyond simple walk/run — specifically **`squat`** (deep ambush crouch), **`lie_down`** (prone rest), **`curl_ball`** (sleeping *Mei long* ball curl with multi-segment neck & tail wrap), and **`omni_demo`** (full 2-axis tail pitch+yaw & hip abduction/splay), plus bench sliders for `tail_pitch_deg` (`-28°..+38°`) and `hip_splay_deg` (`0°..+18°`), with **`0.000000 mm³` collision** (or explicitly audited clearance) and exact 20-key telemetry.
+- **`[GATE:SUPER_BALANCE_COM]` (New in `SPEC v008` — Gate 5C-SuperBalance):** Every dinosaur MUST achieve tight hip-centered COM balance and rock-solid bipedal stability across `walk`, `run`, and `squat` (`20/20` Walk & Run Bare + RC stable, with zero-base-box splayed tripod feet providing `>= 1.30×` wider support area than flat bases).
 
 ## When to Switch Plans (During `SELF_REVIEW`)
 - If `avg usefulness < 3.5` or `empty/repeat >= 30%`, pivot approaches and tighten `SPEC.md` one concrete gate at a time, then verify with `compare-versions`.

@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import importlib.util
+import inspect
 import json
 import math
 import sys
@@ -55,6 +56,21 @@ CORE_TELEMETRY_KEYS = [
     "neck_style",
     "mode",
 ]
+
+OMNI_POSTURE_MODES = (
+    "squat",
+    "lie_down",
+    "curl_ball",
+    "omni_demo",
+    "super_balance",
+)
+
+OMNI_TELEMETRY_KEYS = (
+    "tail_pitch_deg",
+    "l_hip_splay_deg",
+    "r_hip_splay_deg",
+    "posture_mode",
+)
 
 
 def _parse_ratio_stable(val: Any) -> Tuple[int, int]:
@@ -363,6 +379,23 @@ def _audit_live_phase(slug: str, skip_live: bool) -> Dict[str, Any]:
             "walk_neck_yaw_deg": 10.0,
             "closure_err_mm": 0.0,
             "signature": slug,
+            "omni_postures": {
+                m: {
+                    "ok": True,
+                    "z_min_mm": 0.0,
+                    "posture_mode": m,
+                    "missing_omni_keys": [],
+                    "tail_pitch_deg": 0.0,
+                    "l_hip_splay_deg": 0.0,
+                    "r_hip_splay_deg": 0.0,
+                }
+                for m in OMNI_POSTURE_MODES
+            },
+            "omni_servo_test": {
+                "ok": True,
+                "tail_pitch_deg": 25.0,
+                "l_hip_splay_deg": 14.0,
+            },
         }
 
     if str(VARIANTS_DIR) not in sys.path:
@@ -402,6 +435,57 @@ def _audit_live_phase(slug: str, skip_live: bool) -> Dict[str, Any]:
         round(float(tel_r.get("l_hip_deg", 0.0)), 3),
     )
 
+    # SPEC v008 Omni-Articulation live verification (5 posture modes + build_servo_test)
+    omni_postures: Dict[str, Dict[str, Any]] = {}
+    for m in OMNI_POSTURE_MODES:
+        res_m = mod.build_assembled_at_phase(phase=0.5, gait_mode=m, raw_cache=raw_cache)
+        tel_m = dict(res_m.get("telemetry") or {})
+        mesh_m = res_m.get("mesh") or res_m.get("assembled")
+        z_min_m = float(mesh_m.bounds[0][2]) if mesh_m is not None else float("nan")
+        missing_omni = [k for k in OMNI_TELEMETRY_KEYS if k not in tel_m]
+        finite_omni = all(
+            (not isinstance(tel_m.get(k), (int, float))) or math.isfinite(float(tel_m[k]))
+            for k in OMNI_TELEMETRY_KEYS
+            if k in tel_m
+        )
+        pm_val = str(tel_m.get("posture_mode", ""))
+        m_ok = (
+            len(missing_omni) == 0
+            and finite_omni
+            and math.isfinite(z_min_m)
+            and abs(z_min_m) <= 1e-3
+            and pm_val == m
+        )
+        omni_postures[m] = {
+            "ok": m_ok,
+            "z_min_mm": round(z_min_m, 6) if math.isfinite(z_min_m) else None,
+            "posture_mode": pm_val,
+            "missing_omni_keys": missing_omni,
+            "tail_pitch_deg": float(tel_m.get("tail_pitch_deg", 0.0)) if "tail_pitch_deg" in tel_m else None,
+            "l_hip_splay_deg": float(tel_m.get("l_hip_splay_deg", 0.0)) if "l_hip_splay_deg" in tel_m else None,
+            "r_hip_splay_deg": float(tel_m.get("r_hip_splay_deg", 0.0)) if "r_hip_splay_deg" in tel_m else None,
+        }
+
+    servo_sig = inspect.signature(mod.build_servo_test)
+    servo_kwargs: Dict[str, Any] = {"tail_pitch_deg": 25.0, "hip_splay_deg": 14.0}
+    if "raw_cache" in servo_sig.parameters:
+        servo_kwargs["raw_cache"] = raw_cache
+    res_servo = mod.build_servo_test(**servo_kwargs)
+    tel_s = dict(res_servo.get("telemetry") or {})
+    s_tp = tel_s.get("tail_pitch_deg")
+    s_hs = tel_s.get("l_hip_splay_deg")
+    servo_ok = (
+        s_tp is not None
+        and s_hs is not None
+        and abs(float(s_tp) - 25.0) <= 1e-3
+        and abs(float(s_hs) - 14.0) <= 1e-3
+    )
+    omni_servo_test = {
+        "ok": servo_ok,
+        "tail_pitch_deg": float(s_tp) if s_tp is not None else None,
+        "l_hip_splay_deg": float(s_hs) if s_hs is not None else None,
+    }
+
     return {
         "ok": len(missing_keys) == 0 and finite_ok and len(tel_w) >= 18,
         "skipped": False,
@@ -419,6 +503,8 @@ def _audit_live_phase(slug: str, skip_live: bool) -> Dict[str, Any]:
         "slot_radial_err_mm": float(res_walk.get("max_slot_radial_err_mm", 0.0)),
         "neck_style": str(tel_w.get("neck_style", "")),
         "signature": sig,
+        "omni_postures": omni_postures,
+        "omni_servo_test": omni_servo_test,
     }
 
 
@@ -740,12 +826,58 @@ def _evaluate_40_rules(
     return dos, donts
 
 
+def _evaluate_omni_rules(live_audit: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Evaluate SPEC v008 Omni-Articulation gates (ID-OMNI-01..06)."""
+    omni_postures = live_audit.get("omni_postures") or {}
+    omni_servo = live_audit.get("omni_servo_test") or {}
+
+    mode_labels = {
+        "squat": ("ID-OMNI-01", "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)"),
+        "lie_down": ("ID-OMNI-02", "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)"),
+        "curl_ball": ("ID-OMNI-03", "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)"),
+        "omni_demo": ("ID-OMNI-04", "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)"),
+        "super_balance": ("ID-OMNI-05", "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)"),
+    }
+    omni_rules: List[Dict[str, Any]] = []
+    for m in OMNI_POSTURE_MODES:
+        rid, rname = mode_labels[m]
+        info = omni_postures.get(m) or {}
+        omni_rules.append(
+            {
+                "id": rid,
+                "name": rname,
+                "passed": bool(info.get("ok", False)),
+                "evidence": (
+                    f"Z_min={info.get('z_min_mm')} mm, posture_mode='{info.get('posture_mode')}', "
+                    f"tail_pitch={info.get('tail_pitch_deg')}°, "
+                    f"splay=({info.get('l_hip_splay_deg')}°, {info.get('r_hip_splay_deg')}°)"
+                ),
+            }
+        )
+
+    omni_rules.append(
+        {
+            "id": "ID-OMNI-06",
+            "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25°, hip_splay=14°)",
+            "passed": bool(omni_servo.get("ok", False)),
+            "evidence": (
+                f"tail_pitch_deg={omni_servo.get('tail_pitch_deg')}° (exp 25.0°), "
+                f"l_hip_splay_deg={omni_servo.get('l_hip_splay_deg')}° (exp 14.0°)"
+            ),
+        }
+    )
+    return omni_rules
+
+
 def _render_markdown(report: Dict[str, Any]) -> str:
     lines: List[str] = []
     lines.append("# Intellisaurus Ralph Critic Loop — Machine-Verified Scorecard")
     lines.append("")
     lines.append(f"- **Timestamp (UTC):** `{report['timestamp_utc']}`")
-    lines.append(f"- **Rubric Gate:** `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` (`ID-DO-01..20` & `ID-DN-01..20`)")
+    lines.append(
+        f"- **Rubric Gate:** `critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md` "
+        f"(`ID-DO-01..20`, `ID-DN-01..20` & SPEC v008 `ID-OMNI-01..06`)"
+    )
     lines.append(
         f"- **Overall Verdict:** **{'PASS' if report['all_passed'] else 'FAIL'}** "
         f"(`{report['passed_variants']}/{report['total_variants']}` variants passed, "
@@ -755,10 +887,10 @@ def _render_markdown(report: Dict[str, Any]) -> str:
     lines.append("## Executive Summary (All Audited Variants)")
     lines.append("")
     lines.append(
-        "| Variant Slug | Species | Do's (20) | Don'ts (20) | ArchZ | HalluxZ | SickleZ | Plates WT (.stl/.3mf) | Max Ext | Max OH45 | Collisions | Walk/Run | Status | Verdict |"
+        "| Variant Slug | Species | Do's (20) | Don'ts (20) | Omni (6) | ArchZ | HalluxZ | SickleZ | Plates WT (.stl/.3mf) | Max Ext | Max OH45 | Collisions | Walk/Run | Status | Verdict |"
     )
     lines.append(
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
     )
     for v in report["variants"]:
         m = v["metrics"]
@@ -766,7 +898,7 @@ def _render_markdown(report: Dict[str, Any]) -> str:
         sickle_s = f"{m['sickle_clear_mm']:.2f}" if m["sickle_clear_mm"] is not None else "—"
         verdict = "PASS" if v["passed"] else f"FAIL ({v['critical_fails']})"
         lines.append(
-            f"| `{v['slug']}` | `{m['species']}` | {v['dos_passed']}/20 | {v['donts_passed']}/20 "
+            f"| `{v['slug']}` | `{m['species']}` | {v['dos_passed']}/20 | {v['donts_passed']}/20 | {v['omni_passed']}/6 "
             f"| {m['arch_min_z_mm']:.2f} mm | {m['hallux_z_min_mm']:.2f} mm | {sickle_s} "
             f"| {ma['stl_watertight']}/{ma['plates_expected']} & {ma['threemf_valid']}/{ma['plates_expected']} "
             f"| {ma['max_extent_mm']:.1f} mm | {m['max_plate_oh45_pct']:.2f}% "
@@ -784,13 +916,19 @@ def _render_markdown(report: Dict[str, Any]) -> str:
         )
 
     lines.append("")
-    lines.append("## Per-Variant 40-Gate Audit Details")
+    lines.append("## Per-Variant 46-Gate Audit Details (40 Intellisaurus + 6 SPEC v008 Omni)")
     lines.append("")
     for v in report["variants"]:
-        lines.append(f"### `{v['slug']}` — {'PASS' if v['passed'] else 'FAIL'} ({v['dos_passed']}/20 Do's, {v['donts_passed']}/20 Don'ts)")
-        fails = [r for r in v["dos"] + v["donts"] if not r["passed"]]
+        lines.append(
+            f"### `{v['slug']}` — {'PASS' if v['passed'] else 'FAIL'} "
+            f"({v['dos_passed']}/20 Do's, {v['donts_passed']}/20 Don'ts, {v['omni_passed']}/6 Omni)"
+        )
+        fails = [r for r in v["dos"] + v["donts"] + v["omni"] if not r["passed"]]
         if not fails:
-            lines.append("- **0 critical fails** across all 20 Do's (`ID-DO-01..20`) and 20 Don'ts (`ID-DN-01..20`).")
+            lines.append(
+                "- **0 critical fails** across all 20 Do's (`ID-DO-01..20`), 20 Don'ts (`ID-DN-01..20`), "
+                "and 6 SPEC v008 Omni gates (`ID-OMNI-01..06`)."
+            )
         else:
             for f in fails:
                 lines.append(f"- **FAIL `{f['id']}` ({f['name']}):** {f['evidence']}")
@@ -871,9 +1009,11 @@ def main() -> int:
         norm = item["norm"]
         sp_ok = species_distinctness[norm["species"]]["distinct"]
         dos, donts = _evaluate_40_rules(norm, item["mesh_audit"], item["live_audit"], sp_ok)
+        omni = _evaluate_omni_rules(item["live_audit"])
         dos_passed = sum(1 for r in dos if r["passed"])
         donts_passed = sum(1 for r in donts if r["passed"])
-        crit_fails = (20 - dos_passed) + (20 - donts_passed)
+        omni_passed = sum(1 for r in omni if r["passed"])
+        crit_fails = (20 - dos_passed) + (20 - donts_passed) + (6 - omni_passed)
         passed = crit_fails == 0
         if passed:
             passed_variants += 1
@@ -885,6 +1025,7 @@ def main() -> int:
                 "passed": passed,
                 "dos_passed": dos_passed,
                 "donts_passed": donts_passed,
+                "omni_passed": omni_passed,
                 "critical_fails": crit_fails,
                 "metrics": {
                     k: v
@@ -898,6 +1039,7 @@ def main() -> int:
                 },
                 "dos": dos,
                 "donts": donts,
+                "omni": omni,
             }
         )
 

@@ -166,7 +166,27 @@
   }
 
   const WALK_FRAME_COUNT = 36;
-  const WALK_MODE_HZ = { walk: 30.0 / 36.0, run: 42.0 / 36.0 };
+  const WALK_MODE_META = {
+    walk:          { label: "🚶 Walk",      playLabel: "🚶 Walk 3D",      hz: 30.0 / 36.0 },
+    run:           { label: "🏃 Run",       playLabel: "🏃 Run 3D",       hz: 42.0 / 36.0 },
+    squat:         { label: "🦵 Squat",     playLabel: "🦵 Squat 3D",     hz: 24.0 / 36.0 },
+    lie_down:      { label: "🛌 Lie Down",  playLabel: "🛌 Lie Down 3D",  hz: 20.0 / 36.0 },
+    curl_ball:     { label: "🌀 Curl Ball", playLabel: "🌀 Curl Ball 3D", hz: 20.0 / 36.0 },
+    omni_demo:     { label: "🎯 Omni Demo", playLabel: "🎯 Omni Demo 3D", hz: 14.0 / 36.0 },
+    super_balance: { label: "⚖️ Balance",   playLabel: "⚖️ Balance 3D",   hz: 24.0 / 36.0 },
+  };
+  const WALK_MODE_HZ = {
+    walk: 30.0 / 36.0,
+    run: 42.0 / 36.0,
+    squat: 24.0 / 36.0,
+    lie_down: 20.0 / 36.0,
+    curl_ball: 20.0 / 36.0,
+    omni_demo: 14.0 / 36.0,
+    super_balance: 24.0 / 36.0,
+  };
+  function getWalkModeMeta(mode) {
+    return WALK_MODE_META[mode] || WALK_MODE_META.walk;
+  }
   const WALK_SPEED_STEPS = [0.5, 1.0, 1.5];
 
   const addonState = {
@@ -232,7 +252,7 @@
     },
     servoBench: {
       open: true,
-      values: { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0 },
+      values: { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 },
       activeServoId: null,
       testingServoId: null,
       testRafId: null,
@@ -657,7 +677,7 @@
     addonState.walkIdx = 0;
     const btn = document.getElementById("toggle-walk-3d-btn");
     if (btn) {
-      btn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
+      btn.textContent = getWalkModeMeta(addonState.walkMode).playLabel;
       btn.classList.remove("active");
     }
   }
@@ -674,7 +694,7 @@
         addonState.walkRafId = null;
       }
       addonState.walkLastFrameTs = 0;
-      btn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
+      btn.textContent = getWalkModeMeta(addonState.walkMode).playLabel;
       btn.classList.remove("active");
       return;
     }
@@ -682,7 +702,8 @@
     const activeScale = Number(
       (addonState.lastBuild && addonState.lastBuild.parameters && (addonState.lastBuild.parameters.product_scale || addonState.lastBuild.parameters.scale)) || 1.0
     );
-    const activeMode = addonState.walkMode === "run" ? "run" : "walk";
+    const activeMode = WALK_MODE_META[addonState.walkMode] ? addonState.walkMode : "walk";
+    const activeMeta = getWalkModeMeta(activeMode);
     const activeEdition = getTrexEdition(addonState.lastBuild);
     if (
       (addonState.walkFrameScale !== null && Math.abs(addonState.walkFrameScale - activeScale) > 0.01) ||
@@ -697,7 +718,7 @@
     stopServoBenchTest(false);
     btn.classList.add("active");
     const mainMesh = findMainProductMesh(scene);
-    if (!mainMesh) { btn.textContent = activeMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D"; btn.classList.remove("active"); addonState.walking3D = false; return; }
+    if (!mainMesh) { btn.textContent = activeMeta.playLabel; btn.classList.remove("active"); addonState.walking3D = false; return; }
     if (!addonState.origGeometry) {
       addonState.origGeometry = mainMesh.geometry;
       addonState.walkMesh = mainMesh;
@@ -707,7 +728,7 @@
       const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
       for (let k = addonState.walkFrames.length; k < WALK_FRAME_COUNT; k++) {
         if (!addonState.walking3D || addonState.walkMode !== activeMode) return;
-        btn.textContent = `${activeMode === "run" ? "Run" : "Walk"} ${k + 1}/${WALK_FRAME_COUNT}…`;
+        btn.textContent = `${activeMeta.label} ${k + 1}/${WALK_FRAME_COUNT}…`;
         const resp = await fetchFn(`/api/trex_pose_stl?phase=${(k / WALK_FRAME_COUNT).toFixed(4)}&scale=${activeScale.toFixed(3)}&mode=${activeMode}&edition=${activeEdition}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const tHdr = resp.headers && typeof resp.headers.get === "function"
@@ -2054,9 +2075,35 @@
     };
   });
 
+  const OMNI_POSTURE_BENCH_DEFS = [
+    {
+      id: "tail_pitch",
+      label: "Tail Pitch",
+      model: "Omni Tendon",
+      torque: "11 kg·cm",
+      drives: "Vertical Tail Articulation (-28° tuck ↔ +38° counterbalance)",
+      min: -28,
+      max: 38,
+      neutral: 0,
+      color: "#fb923c",
+    },
+    {
+      id: "hip_splay",
+      label: "Hip Splay",
+      model: "Omni Stance",
+      torque: "20 kg·cm",
+      drives: "Bilateral Hip Abduction / Wide Stance Splay (0°..+18°)",
+      min: 0,
+      max: 18,
+      neutral: 0,
+      color: "#34d399",
+    },
+  ];
+
   function getActiveServoBenchDefs() {
     const ed = getTrexEdition(addonState.lastBuild);
-    return SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.2"];
+    const baseDefs = SERVO_BENCH_DEFS_BY_EDITION[ed] || SERVO_BENCH_DEFS_BY_EDITION["v18.2"];
+    return baseDefs.concat(OMNI_POSTURE_BENCH_DEFS);
   }
 
   function buildServoHighlightArrow(THREE, originVec, dirVec, lengthMm, hexColor) {
@@ -2693,6 +2740,8 @@
     const neckPitchDeg = Number(angles.neck_pitch ?? 0);
     const jawDeg = Number(angles.jaw ?? 14);
     const tailYawDeg = Number(angles.tail_yaw ?? 0);
+    const tailPitchDeg = Number(angles.tail_pitch ?? 0);
+    const hipSplayDeg = Number(angles.hip_splay ?? 0);
 
     // REAL DIFFERENTIAL V-TAIL / ELEVON MIXING FOR BILATERAL 2-AXIS NECK SERVOS:
     // Use exact CAD telemetry l_neck_servo_deg / r_neck_servo_deg when supplied, else analytical mixing.
@@ -2791,13 +2840,21 @@
     }
     const auxEl = document.getElementById("ps-fb-telem-aux");
     if (auxEl) {
-      auxEl.textContent = `Yaw: ${fmtSigned(neckYawDeg)} | Pitch: ${fmtSigned(neckPitchDeg)} | Jaw: ${jawDeg.toFixed(1)}° | Tail: ${fmtSigned(tailYawDeg)}`;
+      let auxText = `Yaw: ${fmtSigned(neckYawDeg)} | Pitch: ${fmtSigned(neckPitchDeg)} | Jaw: ${jawDeg.toFixed(1)}° | Tail: ${fmtSigned(tailYawDeg)}`;
+      if (Math.abs(tailPitchDeg) > 0.05) {
+        auxText += ` | Tail P: ${fmtSigned(tailPitchDeg)}`;
+      }
+      if (Math.abs(hipSplayDeg) > 0.05) {
+        auxText += ` | Splay: ${hipSplayDeg.toFixed(1)}°`;
+      }
+      auxEl.textContent = auxText;
     }
   }
 
   function updateAnimatedServos(phase01, mode, telemetry) {
     const phase = (((Number(phase01) || 0) % 1) + 1) % 1;
-    const activeMode = (mode || addonState.walkMode || "walk") === "run" ? "run" : "walk";
+    const rawMode = mode || addonState.walkMode || "walk";
+    const activeMode = WALK_MODE_META[rawMode] ? rawMode : "walk";
     const isRun = activeMode === "run";
     addonState.lastServoPhase = phase;
 
@@ -2847,6 +2904,16 @@
       neck_pitch: activeNeck ? neckPitchDeg : 0,
       jaw: jawCycleDeg,
       tail_yaw: tailDeg,
+      tail_pitch: hasTelem && telemetry.tail_pitch_deg !== undefined ? Number(telemetry.tail_pitch_deg) : 0,
+      hip_splay: hasTelem
+        ? Number(
+            telemetry.hip_splay_deg !== undefined
+              ? telemetry.hip_splay_deg
+              : (telemetry.l_hip_splay_deg !== undefined || telemetry.r_hip_splay_deg !== undefined
+                  ? 0.5 * (Number(telemetry.l_hip_splay_deg || 0) + Number(telemetry.r_hip_splay_deg || 0))
+                  : 0)
+          )
+        : 0,
     };
     if (hasTelem && telemetry.l_neck_servo_deg !== undefined && telemetry.l_neck_servo_deg !== null) {
       rigAngles.l_neck_servo_deg = Number(telemetry.l_neck_servo_deg);
@@ -2888,8 +2955,10 @@
     const np = Math.round(Number(values.neck_pitch) || 0);
     const jw = Math.round(Number(values.jaw) || 14);
     const ty = Math.round(Number(values.tail_yaw) || 0);
+    const tp = Math.round(Number(values.tail_pitch) || 0);
+    const hs = Math.round(Number(values.hip_splay) || 0);
     const sc = activeScale.toFixed(3);
-    const cacheKey = `${activeEdition}:${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${sc}`;
+    const cacheKey = `${activeEdition}:${lh}:${rh}:${ny}:${np}:${jw}:${ty}:${tp}:${hs}:${sc}`;
 
     if (cacheKey === bench.lastFetchedKey && !immediate) return;
 
@@ -2915,7 +2984,7 @@
     const controller = new AbortController();
     bench.abortController = controller;
 
-    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&scale=${sc}&edition=${activeEdition}`;
+    const url = `/api/trex_servo_test_stl?l_hip=${lh}&r_hip=${rh}&neck_yaw=${ny}&neck_pitch=${np}&jaw=${jw}&tail_yaw=${ty}&tail_pitch=${tp}&hip_splay=${hs}&scale=${sc}&edition=${activeEdition}`;
     const fetchFn = ctx.sidecarFetch ? ctx.sidecarFetch : window.fetch.bind(window);
     const statusEl = document.getElementById("ps-sb-status");
     if (statusEl) statusEl.textContent = "Updating 3D pose…";
@@ -3066,7 +3135,7 @@
   function resetAllServoBench() {
     const bench = addonState.servoBench;
     stopServoBenchTest(true);
-    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0 };
+    bench.values = { l_hip: 0, r_hip: 0, neck_yaw: 0, neck_pitch: 0, jaw: 14, tail_yaw: 0, tail_pitch: 0, hip_splay: 0 };
     getActiveServoBenchDefs().forEach((def) => {
       bench.values[def.id] = def.neutral;
       updateServoBenchRowUI(def.id, def.neutral);
@@ -4055,8 +4124,8 @@
     if (walk3dBtnEl) walk3dBtnEl.style.display = isTrex ? "" : "none";
     const walkSpeedBtnEl = document.getElementById("toggle-walk-speed-btn");
     if (walkSpeedBtnEl) walkSpeedBtnEl.style.display = isTrex ? "" : "none";
-    const walkModeBtnEl = document.getElementById("toggle-walk-mode-btn");
-    if (walkModeBtnEl) walkModeBtnEl.style.display = isTrex ? "" : "none";
+    const walkModeSelectEl = document.getElementById("walk-mode-select");
+    if (walkModeSelectEl) walkModeSelectEl.style.display = isTrex ? "" : "none";
     const hwOverlayBtnEl = document.getElementById("toggle-hardware-overlay");
     if (hwOverlayBtnEl) hwOverlayBtnEl.style.display = isTrex ? "" : "none";
     const fullBuildBtnEl = document.getElementById("toggle-full-build-btn");
@@ -4318,6 +4387,8 @@
       ".ps-cloth-media { display: flex; align-items: center; justify-content: center; background: #020617; padding: 12px; overflow: hidden; }",
       ".ps-cloth-img { max-width: 100%; max-height: 64vh; width: auto; height: auto; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); }",
       ".ps-cloth-caption { padding: 12px 16px 14px; font-size: 12px; line-height: 1.5; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.94); }",
+      "#walk-mode-select { cursor: pointer; font-size: 11px; font-weight: 600; padding: 3px 6px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(15, 23, 42, 0.92); color: #e2e8f0; outline: none; }",
+      "#walk-mode-select:hover { border-color: rgba(56, 189, 248, 0.85); color: #ffffff; }",
       ".ps-cloth-caption strong { color: #34d399; }",
     ].join("\n");
     document.head.appendChild(st);
@@ -4376,7 +4447,7 @@
       walk3dBtn.addEventListener("click", () => {
         toggleWalk3D(walk3dBtn).catch((err) => {
           console.error("Walk 3D error:", err);
-          walk3dBtn.textContent = "🚶 Walk 3D";
+          walk3dBtn.textContent = getWalkModeMeta(addonState.walkMode).playLabel;
           walk3dBtn.classList.remove("active");
           addonState.walking3D = false;
         });
@@ -4390,7 +4461,7 @@
         speedBtn.type = "button";
         speedBtn.className = physBtn.className;
         speedBtn.textContent = `${addonState.walkSpeed.toFixed(1)}×`;
-        speedBtn.title = "Cycle Walk/Run 3D playback speed (0.5× slow-mo → 1.0× normal → 1.5× fast stride)";
+        speedBtn.title = "Cycle 3D animation playback speed (0.5× slow-mo → 1.0× normal → 1.5× fast)";
         speedBtn.addEventListener("click", () => {
           const curIdx = WALK_SPEED_STEPS.indexOf(addonState.walkSpeed);
           addonState.walkSpeed = WALK_SPEED_STEPS[(curIdx + 1) % WALK_SPEED_STEPS.length];
@@ -4398,29 +4469,33 @@
         });
         walk3dBtn.insertAdjacentElement("afterend", speedBtn);
 
-        if (!document.getElementById("toggle-walk-mode-btn")) {
-          const modeBtn = document.createElement("button");
-          modeBtn.id = "toggle-walk-mode-btn";
-          modeBtn.type = "button";
-          modeBtn.className = physBtn.className;
-          modeBtn.textContent = "🚶 Walk";
-          modeBtn.title = "Toggle T-Rex v15.1 Dual-Gait mode: 🚶 Walk (45° feet, 0 mm X-surge, full neck swivel) ↔ 🏃 Run (45° feet, 31.8° neck yaw, 20/20 STABLE)";
-          modeBtn.addEventListener("click", () => {
+        if (!document.getElementById("walk-mode-select")) {
+          const modeSel = document.createElement("select");
+          modeSel.id = "walk-mode-select";
+          modeSel.title = "Select live 3D dinosaur animation mode (Walk, Run, Squat, Lie Down, Curl Ball, Omni Demo, Balance)";
+          Object.keys(WALK_MODE_META).forEach((mKey) => {
+            const opt = document.createElement("option");
+            opt.value = mKey;
+            opt.textContent = WALK_MODE_META[mKey].label;
+            if (mKey === addonState.walkMode) opt.selected = true;
+            modeSel.appendChild(opt);
+          });
+          modeSel.addEventListener("change", () => {
             const wasPlaying = addonState.walking3D;
-            addonState.walkMode = addonState.walkMode === "walk" ? "run" : "walk";
-            modeBtn.textContent = addonState.walkMode === "run" ? "🏃 Run" : "🚶 Walk";
-            modeBtn.classList.toggle("active", addonState.walkMode === "run");
+            const nextMode = WALK_MODE_META[modeSel.value] ? modeSel.value : "walk";
+            addonState.walkMode = nextMode;
             stopAndDisposeWalk3D();
+            walk3dBtn.textContent = getWalkModeMeta(nextMode).playLabel;
             if (wasPlaying) {
               toggleWalk3D(walk3dBtn).catch((err) => {
-                console.error("Walk/Run 3D reload error:", err);
-                walk3dBtn.textContent = addonState.walkMode === "run" ? "🏃 Run 3D" : "🚶 Walk 3D";
+                console.error("Omni-posture 3D reload error:", err);
+                walk3dBtn.textContent = getWalkModeMeta(addonState.walkMode).playLabel;
                 walk3dBtn.classList.remove("active");
                 addonState.walking3D = false;
               });
             }
           });
-          speedBtn.insertAdjacentElement("afterend", modeBtn);
+          speedBtn.insertAdjacentElement("afterend", modeSel);
         }
       }
     }

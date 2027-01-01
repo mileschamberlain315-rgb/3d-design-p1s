@@ -867,3 +867,56 @@ def test_spec_v007_variants_pose_stl_and_tab_select(client: TestClient):
     assert r_back.status_code == 200
     assert r_back.json()["active_tab_id"] == "p1s-trex-walking-mech"
 
+
+def test_omni_posture_modes_and_servo_tail_pitch_hip_splay(client: TestClient):
+    """
+    Verify /api/trex_pose_stl returns 200 OK + valid X-Trex-Pose-Telemetry (with
+    matching posture_mode) for mode=squat, mode=lie_down, mode=curl_ball,
+    mode=omni_demo (and super_balance), and /api/trex_servo_test_stl with
+    tail_pitch=25&hip_splay=14 returns 200 OK + valid STL.
+    """
+    for posture_mode in ("squat", "lie_down", "curl_ball", "omni_demo", "super_balance"):
+        url = f"/api/trex_pose_stl?phase=0.25&scale=1.0&mode={posture_mode}&edition=v18.2"
+        resp = _timed(f"GET {url}", client.get, url)
+        assert resp.status_code == 200, f"mode={posture_mode}: {resp.text}"
+        assert len(resp.content) > 84, f"mode={posture_mode}: expected binary STL (>84 bytes)"
+        t_hdr = resp.headers.get("X-Trex-Pose-Telemetry")
+        assert t_hdr, f"mode={posture_mode}: missing X-Trex-Pose-Telemetry header"
+        telem = json.loads(t_hdr)
+        assert telem.get("posture_mode") == posture_mode, (
+            f"mode={posture_mode}: expected posture_mode={posture_mode!r}, got {telem.get('posture_mode')!r}"
+        )
+        mesh = trimesh.load(io.BytesIO(resp.content), file_type="stl")
+        assert len(mesh.faces) > 0, f"mode={posture_mode}: loaded STL has 0 faces"
+
+    # Also verify /api/trex_walk_telemetry accepts omni-posture mode
+    t_resp = _timed(
+        "GET /api/trex_walk_telemetry?mode=squat&edition=v18.2&frames=4",
+        client.get,
+        "/api/trex_walk_telemetry?mode=squat&edition=v18.2&frames=4",
+    )
+    assert t_resp.status_code == 200, t_resp.text
+    t_data = t_resp.json()
+    assert t_data["mode"] == "squat"
+    assert len(t_data["frames"]) == 4
+    assert t_data["frames"][0].get("posture_mode") == "squat"
+
+    # Verify /api/trex_servo_test_stl accepts tail_pitch & hip_splay and returns valid STL
+    s_url = "/api/trex_servo_test_stl?tail_pitch=25&hip_splay=14"
+    s_resp = _timed(f"GET {s_url}", client.get, s_url)
+    assert s_resp.status_code == 200, s_resp.text
+    assert len(s_resp.content) > 84, f"Expected binary STL (>84 bytes), got {len(s_resp.content)}"
+    s_hdr = s_resp.headers.get("X-Trex-Pose-Telemetry")
+    assert s_hdr, "Expected X-Trex-Pose-Telemetry header on /api/trex_servo_test_stl"
+    s_telem = json.loads(s_hdr)
+    assert s_telem.get("tail_pitch_deg") == pytest.approx(25.0, abs=0.5)
+    assert s_telem.get("l_hip_splay_deg") == pytest.approx(14.0, abs=0.5)
+    assert s_telem.get("r_hip_splay_deg") == pytest.approx(14.0, abs=0.5)
+    s_mesh = trimesh.load(io.BytesIO(s_resp.content), file_type="stl")
+    assert len(s_mesh.faces) > 0, "Servo test STL with tail_pitch/hip_splay has 0 faces"
+
+    # Ensure p1s-trex-walking-mech stays selected
+    r_sel = client.post("/api/tabs/select", json={"tab_id": "p1s-trex-walking-mech"})
+    assert r_sel.status_code == 200
+    assert r_sel.json()["active_tab_id"] == "p1s-trex-walking-mech"
+

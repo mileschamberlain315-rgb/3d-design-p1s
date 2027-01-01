@@ -55,6 +55,10 @@ from high_tech_theropod_feet_and_joints import (
     get_variant_spec,
     verify_no_base_foot,
 )
+from omni_articulation_and_postures import (
+    POSTURE_MODES,
+    compute_omni_posture_state,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -731,6 +735,48 @@ def build_variant_posed_parts(
 
     raw = raw_cache if raw_cache is not None else build_variant_raw_parts(v, p)
 
+    if gait_mode in POSTURE_MODES:
+        st = compute_omni_posture_state(gait_mode, ph01, species="trex_baby", variant=v)
+        hip_z = 134.5 * ls
+        body_bob_z = float(st["body_heave_mm"])
+        body_pitch_deg = float(st["body_pitch_deg"])
+        body_roll_deg = float(st["body_roll_deg"])
+        neck_yaw_deg = float(st["neck_yaw_deg"]) if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+        neck_pitch_deg = float(st["neck_pitch_deg"]) if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+        tail_yaw_deg = float(st["tail_yaw_deg"]) if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
+        tail_pitch_deg = float(st["tail_pitch_deg"]) if p.get("tail_pitch_deg", None) is None else float(p["tail_pitch_deg"])
+        l_hip_splay_deg = float(st["l_hip_splay_deg"])
+        r_hip_splay_deg = float(st["r_hip_splay_deg"])
+        jaw_deg = float(st["jaw_deg"]) if p.get("jaw_deg", None) is None else float(p["jaw_deg"])
+
+        R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
+        hip_local = np.array([base.HIP_SHAFT_X_BABY, 0.0, base.HIP_SHAFT_Z_BABY], dtype=np.float64)
+        hip_rot = R_body @ hip_local
+        body_T = np.eye(4)
+        body_T[:3, :3] = R_body
+        body_T[:3, 3] = [base.HIP_SHAFT_X_BABY - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+
+        leg_kin = {
+            "l": base._compute_omni_leg_kin_baby(st["l_hip_deg"], st["l_knee_extra_deg"], gait_mode),
+            "r": base._compute_omni_leg_kin_baby(st["r_hip_deg"], st["r_knee_extra_deg"], gait_mode),
+        }
+        arm_pitches = {
+            "l": round(6.0 + 0.5 * body_pitch_deg, 2),
+            "r": round(6.0 + 0.5 * body_pitch_deg, 2),
+        }
+        posed, meta = base._pose_baby_hatchling_from_state(
+            raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
+            neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
+            neck_pitch_deg=neck_pitch_deg,
+            tail_pitch_deg=tail_pitch_deg,
+            l_hip_splay_deg=l_hip_splay_deg,
+            r_hip_splay_deg=r_hip_splay_deg,
+            omni_posture_state=st,
+        )
+        meta["telemetry"]["variant"] = v
+        meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
+        return posed, meta
+
     # Keep theta_para = -body_pitch + foot_pitch strictly inside [-15.0, +54.0] arc slot!
     # A (45 deg): base_pitch -5.0/-4.5; B (48 deg): -3.6/-3.2; C (50 deg): -2.2/-2.0
     pitch_map = {"A": (-5.0, -4.5), "B": (-3.6, -3.2), "C": (-2.2, -2.0)}
@@ -813,6 +859,8 @@ def build_variant_servo_test(
     neck_pitch_deg: float = 0.0,
     jaw_deg: float = 24.0,
     tail_yaw_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    hip_splay_deg: float = 0.0,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -829,6 +877,8 @@ def build_variant_servo_test(
     n_pitch = max(-15.0, min(15.0, float(neck_pitch_deg)))
     j_deg = max(0.0, min(38.0, float(jaw_deg)))
     t_yaw = max(-20.0, min(20.0, float(tail_yaw_deg)))
+    t_pitch = max(-35.0, min(35.0, float(tail_pitch_deg)))
+    h_splay = max(0.0, min(20.0, float(hip_splay_deg)))
 
     p = make_default_params(v)
     p["scale"] = float(scale)
@@ -856,6 +906,9 @@ def build_variant_servo_test(
         raw, p, body_T, 0.0, 0.0, 0.0, hip_z,
         n_yaw, j_deg, t_yaw, leg_kin, {"l": 5.0, "r": 5.0}, gait_mode="bench_test",
         neck_pitch_deg=n_pitch,
+        tail_pitch_deg=t_pitch,
+        l_hip_splay_deg=h_splay,
+        r_hip_splay_deg=h_splay,
     )
     meta["telemetry"]["variant"] = v
     meta["telemetry"]["neck_style"] = VARIANT_METADATA[v]["neck_style"]
@@ -879,6 +932,8 @@ def build_variant_servo_test(
             "r_neck_servo_deg": meta["r_neck_servo_deg"],
             "jaw_deg": j_deg,
             "tail_yaw_deg": t_yaw,
+            "tail_pitch_deg": t_pitch,
+            "hip_splay_deg": h_splay,
         },
         "skull_world_yaw_deg": round(meta["skull_world_yaw_deg"], 2),
         "skull_world_pitch_deg": round(meta["skull_world_pitch_deg"], 2),
@@ -1472,8 +1527,8 @@ def run_variant_spec_v007_verification(variant_code: str, res_export: Dict[str, 
     g3c_max_head_tiebar_err = 0.0
     for pname, kw in bench_poses:
         bres = build_variant_servo_test(v, **kw, raw_cache=raw0)
-        assert len(bres["telemetry"]) == 18 and bres["telemetry"].get("variant") == v and bres["telemetry"].get("neck_style") == vmeta["neck_style"], (
-            f"Expected 18 telemetry keys with variant={v}, got {len(bres['telemetry'])} ({bres['telemetry'].get('variant')}, {bres['telemetry'].get('neck_style')})"
+        assert len(bres["telemetry"]) >= 22 and bres["telemetry"].get("variant") == v and bres["telemetry"].get("neck_style") == vmeta["neck_style"], (
+            f"Expected >=22 telemetry keys with variant={v}, got {len(bres['telemetry'])} ({bres['telemetry'].get('variant')}, {bres['telemetry'].get('neck_style')})"
         )
         g3c_max_pushrod_err = max(g3c_max_pushrod_err, float(bres["max_neck_pushrod_closure_err_mm"]))
         g3c_max_head_tiebar_err = max(g3c_max_head_tiebar_err, float(bres["max_head_tiebar_closure_err_mm"]))

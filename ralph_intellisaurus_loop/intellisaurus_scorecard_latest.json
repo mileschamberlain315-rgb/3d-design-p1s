@@ -1,11 +1,11 @@
 {
-  "timestamp_utc": "2027-01-01T07:13:04Z",
+  "timestamp_utc": "2027-01-01T19:33:21Z",
   "rubric_path": "critic_ralph/INTELLISAURUS_20_DOS_AND_20_DONTS.md",
   "total_variants": 12,
   "passed_variants": 12,
   "total_critical_fails": 0,
   "all_passed": true,
-  "elapsed_s": 25.71,
+  "elapsed_s": 28.5,
   "species_distinctness": {
     "allosaurus": {
       "variant_count": 3,
@@ -34,6 +34,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "allosaurus_varA_jurassic_tendon",
@@ -119,9 +120,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.19,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 2.38,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -13.93,
@@ -138,7 +139,59 @@
           -13.93,
           "bilateral_2axis",
           -17.829
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -205,7 +258,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -383,6 +436,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -390,6 +481,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "allosaurus_varB_intellisaurus_hatchet",
@@ -475,9 +567,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.22,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 2.45,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -15.323,
@@ -494,7 +586,59 @@
           -15.323,
           "bilateral_2axis",
           -18.83
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.825,
+            "r_hip_splay_deg": 6.825
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 8.0,
+            "r_hip_splay_deg": 8.0
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -561,7 +705,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -739,6 +883,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.825\u00b0, 6.825\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(8.0\u00b0, 8.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -746,6 +928,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "allosaurus_varC_crested_biomech",
@@ -831,9 +1014,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.18,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 2.43,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -18.388,
@@ -850,7 +1033,59 @@
           -18.388,
           "bilateral_2axis",
           -17.158
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 7.02,
+            "r_hip_splay_deg": 7.02
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 7.5,
+            "r_hip_splay_deg": 7.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -917,7 +1152,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -1095,6 +1330,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(7.02\u00b0, 7.02\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(7.5\u00b0, 7.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -1102,6 +1375,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "baby_varA_cute_tendon",
@@ -1187,9 +1461,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.55,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 1.69,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -12.935,
@@ -1206,7 +1480,59 @@
           -12.935,
           "bilateral_4hinge_tendon",
           -12.599
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -1273,7 +1599,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_tendon"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_4hinge_tendon"
         },
         {
           "id": "ID-DO-12",
@@ -1451,6 +1777,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -1458,6 +1822,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "baby_varB_intellisaurus_playful",
@@ -1543,9 +1908,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.62,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 1.77,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -14.229,
@@ -1562,7 +1927,59 @@
           -14.229,
           "bilateral_4hinge_gimbal",
           -16.16
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.825,
+            "r_hip_splay_deg": 6.825
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 8.0,
+            "r_hip_splay_deg": 8.0
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -1629,7 +2046,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_gimbal"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_4hinge_gimbal"
         },
         {
           "id": "ID-DO-12",
@@ -1807,6 +2224,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.825\u00b0, 6.825\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(8.0\u00b0, 8.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -1814,6 +2269,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "baby_varC_chubby_biomech",
@@ -1899,9 +2355,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.62,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 1.92,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -17.074,
@@ -1918,7 +2374,59 @@
           -17.074,
           "bilateral_4hinge_biomech",
           -16.719
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 7.02,
+            "r_hip_splay_deg": 7.02
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 7.5,
+            "r_hip_splay_deg": 7.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -1985,7 +2493,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_4hinge_biomech"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_4hinge_biomech"
         },
         {
           "id": "ID-DO-12",
@@ -2163,6 +2671,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(7.02\u00b0, 7.02\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(7.5\u00b0, 7.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -2170,6 +2716,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "trex_varA_tendon_apex",
@@ -2255,9 +2802,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.25,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 2.81,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -12.41,
@@ -2274,7 +2821,59 @@
           -12.41,
           "concealed_internal_tendon_spine",
           -21.562
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -2341,7 +2940,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=concealed_internal_tendon_spine"
+          "evidence": "keys=22, distinct_per_species=True, style=concealed_internal_tendon_spine"
         },
         {
           "id": "ID-DO-12",
@@ -2519,6 +3118,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -2526,6 +3163,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "trex_varB_intellisaurus_gimbal",
@@ -2611,9 +3249,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.46,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 2.63,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -13.651,
@@ -2630,7 +3268,59 @@
           -13.651,
           "exposed_nested_gimbal_direct_drive",
           -22.195
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.825,
+            "r_hip_splay_deg": 6.825
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 8.0,
+            "r_hip_splay_deg": 8.0
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -2697,7 +3387,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=exposed_nested_gimbal_direct_drive"
+          "evidence": "keys=22, distinct_per_species=True, style=exposed_nested_gimbal_direct_drive"
         },
         {
           "id": "ID-DO-12",
@@ -2875,6 +3565,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.825\u00b0, 6.825\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(8.0\u00b0, 8.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -2882,6 +3610,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "trex_varC_biomech_muscular",
@@ -2967,9 +3696,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 2.18,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 18,
+        "elapsed_s": 2.47,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 22,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -15.14,
@@ -2986,7 +3715,59 @@
           -15.14,
           "heavy_interlocking_ball_and_cup_armor",
           -20.06
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 7.02,
+            "r_hip_splay_deg": 7.02
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 7.5,
+            "r_hip_splay_deg": 7.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -3053,7 +3834,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=heavy_interlocking_ball_and_cup_armor"
+          "evidence": "keys=22, distinct_per_species=True, style=heavy_interlocking_ball_and_cup_armor"
         },
         {
           "id": "ID-DO-12",
@@ -3231,6 +4012,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=15, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(7.02\u00b0, 7.02\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(7.5\u00b0, 7.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -3238,6 +4057,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "utahraptor_varA_stalker_tendon",
@@ -3323,9 +4143,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.9,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 1.99,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -12.438,
@@ -3342,7 +4162,59 @@
           -12.438,
           "bilateral_2axis",
           -12.966
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 6.5,
+            "r_hip_splay_deg": 6.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -3409,7 +4281,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -3587,6 +4459,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(6.5\u00b0, 6.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -3594,6 +4504,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "utahraptor_varB_intellisaurus_sprint",
@@ -3679,9 +4590,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.87,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 2.07,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -13.681,
@@ -3698,7 +4609,59 @@
           -13.681,
           "bilateral_2axis",
           -13.577
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 6.825,
+            "r_hip_splay_deg": 6.825
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 8.0,
+            "r_hip_splay_deg": 8.0
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -3765,7 +4728,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -3943,6 +4906,44 @@
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
         }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(6.825\u00b0, 6.825\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(8.0\u00b0, 8.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
+        }
       ]
     },
     {
@@ -3950,6 +4951,7 @@
       "passed": true,
       "dos_passed": 20,
       "donts_passed": 20,
+      "omni_passed": 6,
       "critical_fails": 0,
       "metrics": {
         "slug": "utahraptor_varC_sickle_biomech",
@@ -4035,9 +5037,9 @@
         "ok": true,
         "skipped": false,
         "builder_exists": true,
-        "elapsed_s": 1.91,
-        "telemetry_key_count": 18,
-        "raw_telemetry_key_count": 17,
+        "elapsed_s": 2.09,
+        "telemetry_key_count": 22,
+        "raw_telemetry_key_count": 21,
         "missing_keys": [],
         "core_keys_ok": true,
         "walk_tail_yaw_deg": -16.418,
@@ -4054,7 +5056,59 @@
           -16.418,
           "bilateral_2axis",
           -11.492
-        ]
+        ],
+        "omni_postures": {
+          "squat": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "squat",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 1.1,
+            "l_hip_splay_deg": 7.02,
+            "r_hip_splay_deg": 7.02
+          },
+          "lie_down": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "lie_down",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 3.0,
+            "l_hip_splay_deg": 16.0,
+            "r_hip_splay_deg": 16.0
+          },
+          "curl_ball": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "curl_ball",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": 6.0,
+            "l_hip_splay_deg": 18.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "omni_demo": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "omni_demo",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -28.0,
+            "l_hip_splay_deg": 0.0,
+            "r_hip_splay_deg": 18.0
+          },
+          "super_balance": {
+            "ok": true,
+            "z_min_mm": 0.0,
+            "posture_mode": "super_balance",
+            "missing_omni_keys": [],
+            "tail_pitch_deg": -1.825,
+            "l_hip_splay_deg": 7.5,
+            "r_hip_splay_deg": 7.5
+          }
+        },
+        "omni_servo_test": {
+          "ok": true,
+          "tail_pitch_deg": 25.0,
+          "l_hip_splay_deg": 14.0
+        }
       },
       "dos": [
         {
@@ -4121,7 +5175,7 @@
           "id": "ID-DO-11",
           "name": "Software/Radio Zero-Trim & 18-Key Distinct Telemetry",
           "passed": true,
-          "evidence": "keys=18, distinct_per_species=True, style=bilateral_2axis"
+          "evidence": "keys=22, distinct_per_species=True, style=bilateral_2axis"
         },
         {
           "id": "ID-DO-12",
@@ -4298,6 +5352,44 @@
           "name": "NO Fabricated SHIP / TESTED Status or Cached-Only Metrics",
           "passed": true,
           "evidence": "status='CAD-VERIFIED (UNTESTED)', live_stl_reloaded=9, live_phase_ok=True"
+        }
+      ],
+      "omni": [
+        {
+          "id": "ID-OMNI-01",
+          "name": "SPEC v008 Omni Posture: squat (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='squat', tail_pitch=1.1\u00b0, splay=(7.02\u00b0, 7.02\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-02",
+          "name": "SPEC v008 Omni Posture: lie_down (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='lie_down', tail_pitch=3.0\u00b0, splay=(16.0\u00b0, 16.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-03",
+          "name": "SPEC v008 Omni Posture: curl_ball (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='curl_ball', tail_pitch=6.0\u00b0, splay=(18.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-04",
+          "name": "SPEC v008 Omni Posture: omni_demo (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='omni_demo', tail_pitch=-28.0\u00b0, splay=(0.0\u00b0, 18.0\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-05",
+          "name": "SPEC v008 Omni Posture: super_balance (phase=0.5, Z_min=0)",
+          "passed": true,
+          "evidence": "Z_min=0.0 mm, posture_mode='super_balance', tail_pitch=-1.825\u00b0, splay=(7.5\u00b0, 7.5\u00b0)"
+        },
+        {
+          "id": "ID-OMNI-06",
+          "name": "SPEC v008 Omni Bench Servo Test (tail_pitch=25\u00b0, hip_splay=14\u00b0)",
+          "passed": true,
+          "evidence": "tail_pitch_deg=25.0\u00b0 (exp 25.0\u00b0), l_hip_splay_deg=14.0\u00b0 (exp 14.0\u00b0)"
         }
       ]
     }

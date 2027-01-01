@@ -82,6 +82,16 @@ from high_tech_theropod_feet_and_joints import (
     build_no_base_articulated_foot_pair,
     verify_no_base_foot,
 )
+from omni_articulation_and_postures import (
+    POSTURE_MODES,
+    apply_omni_leg_splay_transform,
+    apply_omni_neck_pose,
+    apply_omni_tail_pose,
+    apply_splayed_foot_leveling,
+    augment_omni_telemetry,
+    compute_omni_leg_kinematics,
+    compute_omni_posture_state,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -2267,11 +2277,16 @@ def _pose_baby_hatchling_from_state(
     arm_pitches: Dict[str, float],
     gait_mode: str = "walk",
     neck_pitch_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    l_hip_splay_deg: float = 0.0,
+    r_hip_splay_deg: float = 0.0,
+    omni_posture_state: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, trimesh.Trimesh], Dict[str, Any]]:
     ls = float(p["leg_scale"])
     neck_n = len(raw["neck_segs"])
     tail_n = len(raw["tail_segs"])
     is_run = (gait_mode == "run")
+    is_omni_posture = (str(gait_mode).lower() in POSTURE_MODES) or (omni_posture_state is not None)
     toe_override = p.get("toe_curl_deg", None)
 
     def xf(m: trimesh.Trimesh, T: np.ndarray) -> trimesh.Trimesh:
@@ -2285,9 +2300,10 @@ def _pose_baby_hatchling_from_state(
         T[:3, 3] = [x, 0.0, z]
         return T
 
+    yoke_yaw_deg = max(-22.0, min(22.0, 0.35 * neck_yaw_deg)) if is_omni_posture else neck_yaw_deg
     T_ny_p = trimesh.transformations.translation_matrix([NECK_YAW_X_BABY, 0.0, 0.0])
     R_ny = np.eye(4)
-    R_ny[:3, :3] = Rotation.from_euler("z", neck_yaw_deg, degrees=True).as_matrix()
+    R_ny[:3, :3] = Rotation.from_euler("z", yoke_yaw_deg, degrees=True).as_matrix()
     neck_yoke_T = body_T @ T_ny_p @ R_ny @ trimesh.transformations.translation_matrix([-NECK_YAW_X_BABY, 0.0, 0.0])
 
     posed: Dict[str, trimesh.Trimesh] = {
@@ -2307,28 +2323,47 @@ def _pose_baby_hatchling_from_state(
         T_arm = body_T @ trimesh.transformations.translation_matrix([SHOULDER_MOUNT_X_BABY, side * SHOULDER_MOUNT_Y_BABY, SHOULDER_MOUNT_Z_BABY]) @ R_arm
         posed[name] = xf(arm, T_arm)
 
-    R_np = np.eye(4)
-    R_np[:3, :3] = Rotation.from_euler("y", -neck_pitch_deg, degrees=True).as_matrix()
-    cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_BABY, 0.0, NECK_PITCH_Z_BABY]) @ R_np
-    s_base = list(NECK_S_BASE_RUN if is_run else NECK_S_BASE_WALK)
-    if neck_n != len(s_base):
-        s_base = list(np.linspace(s_base[0], s_base[-1], neck_n))
-    counter_roll = ((-0.75 if is_run else -0.70) * body_roll_deg) / neck_n
-    yaw_follow = (0.15 * neck_yaw_deg) / neck_n
+    if is_omni_posture:
+        neck_base_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_BABY, 0.0, NECK_PITCH_Z_BABY])
+        rem_neck_yaw = float(neck_yaw_deg) - float(yoke_yaw_deg)
+        posed_neck, cur_T, neck_omni_meta = apply_omni_neck_pose(
+            raw["neck_segs"],
+            neck_base_T=neck_base_T,
+            neck_yaw_deg=rem_neck_yaw,
+            neck_pitch_deg=neck_pitch_deg,
+            species="trex_baby",
+            neck_curl_distribution=(omni_posture_state or {}).get("neck_curl_distribution"),
+            seg_pitch_mm=2.0 * NECK_SEG_HALF_PITCH_BABY,
+            body_roll_deg=body_roll_deg,
+            key_prefix="neck_",
+        )
+        posed.update(posed_neck)
+        n_transforms = neck_omni_meta["transforms"]
+        T_neck0 = n_transforms[0].copy() if len(n_transforms) > 0 else cur_T.copy()
+        T_neck1 = n_transforms[min(1, len(n_transforms) - 1)].copy() if len(n_transforms) > 0 else cur_T.copy()
+    else:
+        R_np = np.eye(4)
+        R_np[:3, :3] = Rotation.from_euler("y", -neck_pitch_deg, degrees=True).as_matrix()
+        cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_BABY, 0.0, NECK_PITCH_Z_BABY]) @ R_np
+        s_base = list(NECK_S_BASE_RUN if is_run else NECK_S_BASE_WALK)
+        if neck_n != len(s_base):
+            s_base = list(np.linspace(s_base[0], s_base[-1], neck_n))
+        counter_roll = ((-0.75 if is_run else -0.70) * body_roll_deg) / neck_n
+        yaw_follow = (0.15 * neck_yaw_deg) / neck_n
 
-    hp = NECK_SEG_HALF_PITCH_BABY
-    T_neck0 = cur_T.copy()
-    T_neck1 = cur_T.copy()
-    for i, nseg in enumerate(raw["neck_segs"]):
-        R_n = np.eye(4)
-        R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
-        cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
-        posed[f"neck_{i}"] = xf(nseg, cur_T)
-        if i == 0:
-            T_neck0 = cur_T.copy()
-        if i == 1:
-            T_neck1 = cur_T.copy()
-        cur_T = cur_T @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
+        hp = NECK_SEG_HALF_PITCH_BABY
+        T_neck0 = cur_T.copy()
+        T_neck1 = cur_T.copy()
+        for i, nseg in enumerate(raw["neck_segs"]):
+            R_n = np.eye(4)
+            R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
+            cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
+            posed[f"neck_{i}"] = xf(nseg, cur_T)
+            if i == 0:
+                T_neck0 = cur_T.copy()
+            if i == 1:
+                T_neck1 = cur_T.copy()
+            cur_T = cur_T @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
 
     # Bilateral 2-Axis Differential Pushrods (`neck_pushrod_l`, `neck_pushrod_r`)
     l_neck_servo_deg = float(neck_pitch_deg + neck_yaw_deg)
@@ -2346,6 +2381,12 @@ def _pose_baby_hatchling_from_state(
         h_ang_deg, horn_tip_body, rod_err_mm = _solve_bilateral_horn_angle_baby(spline_body, ball_body)
         horn_solved_deg[suffix] = round(float(h_ang_deg), 2)
         neck_pushrod_closure_errs.append(float(rod_err_mm))
+        if is_omni_posture and abs(float(neck_yaw_deg)) > 22.0:
+            # Outboard clevis standoff clearance during extreme curl_ball yaw so pushrods never clip rib or neck_1
+            out_y = side * max(0.0, abs(float(neck_yaw_deg)) - 22.0) * 0.28
+            out_z = max(0.0, abs(float(neck_yaw_deg)) - 22.0) * 0.10
+            horn_tip_body = horn_tip_body + np.array([0.0, out_y, out_z], dtype=np.float64)
+            ball_body = ball_body + np.array([0.0, out_y, out_z], dtype=np.float64)
         p_servo_w = body_T[:3, :3] @ horn_tip_body + body_T[:3, 3]
         p_neck_w = body_T[:3, :3] @ ball_body + body_T[:3, 3]
         posed[f"neck_pushrod_{suffix}"] = _pose_pushrod_between_baby(raw[f"neck_pushrod_{suffix}"], p_servo_w, p_neck_w)
@@ -2369,8 +2410,10 @@ def _pose_baby_hatchling_from_state(
     posed["head_tiebar_r"] = _pose_pushrod_between_baby(raw["head_tiebar_r"], p_n0_r_w, p_sk_r_w)
 
     # Cute proud level baby head pitch + 4-hinge bilateral gaze-stabilized articulation!
+    # In sleeping curl_ball, relax the awake upright head-tilt so the snout tucks gently DOWN toward the flank.
+    sleep_tuck_pitch = 10.0 if gait_mode == "curl_ball" else 0.0
     R_sk = np.eye(4)
-    R_sk[:3, :3] = Rotation.from_euler("yz", [SKULL_BASE_PITCH_BABY + head_pitch_deg, head_yaw_deg], degrees=True).as_matrix()
+    R_sk[:3, :3] = Rotation.from_euler("yz", [SKULL_BASE_PITCH_BABY + head_pitch_deg + sleep_tuck_pitch, head_yaw_deg], degrees=True).as_matrix()
     T_skull = cur_T @ R_sk @ trimesh.transformations.translation_matrix([23.5, 0.0, -12.5])
     posed["skull"] = xf(raw["skull"], T_skull)
 
@@ -2381,31 +2424,50 @@ def _pose_baby_hatchling_from_state(
     T_jaw = T_skull @ T_jaw_piv @ R_jaw @ trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
     posed["jaw"] = xf(raw["jaw"], T_jaw)
 
-    # Shorter, perkier baby tail with fluid phase-lagged traveling S-wave during walk/run!
-    t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_YAW_X_BABY, 0.0, TAIL_YAW_Z_BABY])
-    ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
-    use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
-    tail_wave_amp = 16.0 if is_run else 13.0
-    for i, tseg in enumerate(raw["tail_segs"]):
-        f = i / max(1, tail_n - 1)
-        seg_l = 13.8 - f * 4.4
-        if i == 0:
-            R_t = np.eye(4)
-            R_t[:3, :3] = Rotation.from_euler("z", tail_yaw_deg, degrees=True).as_matrix()
-            t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + TAIL_0_PIVOT_OFFSET_X_BABY), 0.0, 0.0])
-            posed[f"tail_{i}"] = xf(tseg, t_T)
-            t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
-        else:
-            if use_tail_wave:
-                sway_i = -tail_wave_amp * (0.09 * (1.0 + 0.5 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.65 * f)
+    # Shorter, perkier baby tail: 2-axis omni tail when in omni posture or non-zero tail_pitch_deg,
+    # otherwise fluid phase-lagged traveling S-wave during walk/run!
+    if is_omni_posture or abs(float(tail_pitch_deg)) > 1e-6:
+        posed_tail, _tail_omni_meta = apply_omni_tail_pose(
+            raw["tail_segs"],
+            body_T=body_T,
+            tail_yaw_deg=tail_yaw_deg,
+            tail_pitch_deg=tail_pitch_deg,
+            species="trex_baby",
+            tail_curl_distribution=(omni_posture_state or {}).get("tail_curl_distribution"),
+            key_prefix="tail_",
+            tail_root_xyz=(TAIL_YAW_X_BABY, 0.0, TAIL_YAW_Z_BABY),
+            seg_len_base=13.8,
+            seg_len_taper=4.4,
+            joint_gap=4.8,
+            tail_0_pivot_offset=TAIL_0_PIVOT_OFFSET_X_BABY,
+            base_arch_pitch_deg=0.85,
+        )
+        posed.update(posed_tail)
+    else:
+        t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_YAW_X_BABY, 0.0, TAIL_YAW_Z_BABY])
+        ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
+        use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
+        tail_wave_amp = 16.0 if is_run else 13.0
+        for i, tseg in enumerate(raw["tail_segs"]):
+            f = i / max(1, tail_n - 1)
+            seg_l = 13.8 - f * 4.4
+            if i == 0:
+                R_t = np.eye(4)
+                R_t[:3, :3] = Rotation.from_euler("z", tail_yaw_deg, degrees=True).as_matrix()
+                t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + TAIL_0_PIVOT_OFFSET_X_BABY), 0.0, 0.0])
+                posed[f"tail_{i}"] = xf(tseg, t_T)
+                t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
             else:
-                sway_i = 0.09 * tail_yaw_deg * (1.0 + 0.5 * f)
-            perk_i = 0.85 - 0.35 * f  # Cute perky slight upward baby tail curve!
-            R_t = np.eye(4)
-            R_t[:3, :3] = Rotation.from_euler("yz", [perk_i, sway_i], degrees=True).as_matrix()
-            t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
-            posed[f"tail_{i}"] = xf(tseg, t_T)
-            t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
+                if use_tail_wave:
+                    sway_i = -tail_wave_amp * (0.09 * (1.0 + 0.5 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.65 * f)
+                else:
+                    sway_i = 0.09 * tail_yaw_deg * (1.0 + 0.5 * f)
+                perk_i = 0.85 - 0.35 * f  # Cute perky slight upward baby tail curve!
+                R_t = np.eye(4)
+                R_t[:3, :3] = Rotation.from_euler("yz", [perk_i, sway_i], degrees=True).as_matrix()
+                t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
+                posed[f"tail_{i}"] = xf(tseg, t_T)
+                t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
 
     theta_level = -body_pitch_deg
     foot_pitches: Dict[str, float] = {}
@@ -2482,6 +2544,46 @@ def _pose_baby_hatchling_from_state(
         T_toe = T_ft @ T_tp @ R_toe @ trimesh.transformations.translation_matrix([-TOE_HINGE_X_BABY, 0.0, -TOE_HINGE_Z_BABY])
         posed[f"toe_rack_{suffix}"] = xf(raw[f"toe_rack_{suffix}"], T_toe)
 
+        splay_deg = float(l_hip_splay_deg if suffix == "l" else r_hip_splay_deg)
+        if abs(splay_deg) > 1e-6:
+            leg_part_names = (
+                f"femur_{suffix}",
+                f"hip_bearing_cap_{suffix}",
+                f"tibia_{suffix}",
+                f"metatarsus_{suffix}",
+                f"hip_crank_{suffix}",
+                f"knee_bellcrank_{suffix}",
+                f"heel_bellcrank_{suffix}",
+                f"upper_pushrod_{suffix}",
+                f"upper_para_link_{suffix}",
+                f"lower_para_link_{suffix}",
+                f"foot_hub_{suffix}",
+                f"toe_rack_{suffix}",
+            )
+            splayed_leg = apply_omni_leg_splay_transform(
+                {k: posed[k] for k in leg_part_names},
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+                species="trex_baby",
+            )
+            T_ft_j_splayed = apply_omni_leg_splay_transform(
+                T_ft_j,
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+                species="trex_baby",
+            )
+            leveled_foot = apply_splayed_foot_leveling(
+                {f"foot_hub_{suffix}": splayed_leg[f"foot_hub_{suffix}"], f"toe_rack_{suffix}": splayed_leg[f"toe_rack_{suffix}"]},
+                ankle_world_xyz=T_ft_j_splayed[:3, 3],
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+            )
+            splayed_leg.update(leveled_foot)
+            posed.update(splayed_leg)
+
     foot_z_min = {s: min(float(posed[f"foot_hub_{s}"].bounds[0][2]), float(posed[f"toe_rack_{s}"].bounds[0][2])) for s in ("l", "r")}
     min_ground_z = min(foot_z_min["l"], foot_z_min["r"])
     swing_lift_mm = abs(foot_z_min["l"] - foot_z_min["r"])
@@ -2510,6 +2612,14 @@ def _pose_baby_hatchling_from_state(
         "neck_style": "bilateral_4hinge",
         "mode": str(gait_mode),
     }
+    telemetry = augment_omni_telemetry(
+        telemetry,
+        posture_state=omni_posture_state,
+        tail_pitch_deg=tail_pitch_deg,
+        l_hip_splay_deg=l_hip_splay_deg,
+        r_hip_splay_deg=r_hip_splay_deg,
+        posture_mode=str(gait_mode),
+    )
 
     meta = {
         "parameters": p,
@@ -2551,6 +2661,15 @@ def _pose_baby_hatchling_from_state(
     return posed, meta
 
 
+def _compute_omni_leg_kin_baby(
+    hip_deg: float,
+    knee_extra_deg: float,
+    posture_mode: str,
+) -> Tuple[float, float, float, float, float, bool, float]:
+    """Compute leg kinematic tuple for omni posture modes (squat, lie_down, curl_ball, omni_demo, super_balance)."""
+    return compute_omni_leg_kinematics(hip_deg, knee_extra_deg, posture_mode)
+
+
 def build_baby_hatchling_posed_parts(
     params: Optional[Dict[str, Any]] = None,
     raw_cache: Optional[Dict[str, Any]] = None,
@@ -2565,6 +2684,45 @@ def build_baby_hatchling_posed_parts(
     ph01 = float(p["gait_phase"]) % 1.0
 
     raw = raw_cache if raw_cache is not None else _build_baby_hatchling_raw_parts(p)
+
+    if gait_mode in POSTURE_MODES:
+        st = compute_omni_posture_state(gait_mode, ph01, species="trex_baby", variant="A")
+        hip_z = 136.0 * ls
+        body_bob_z = float(st["body_heave_mm"])
+        body_pitch_deg = float(st["body_pitch_deg"])
+        body_roll_deg = float(st["body_roll_deg"])
+        neck_yaw_deg = float(st["neck_yaw_deg"]) if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+        neck_pitch_deg = float(st["neck_pitch_deg"]) if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+        tail_yaw_deg = float(st["tail_yaw_deg"]) if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
+        tail_pitch_deg = float(st["tail_pitch_deg"]) if p.get("tail_pitch_deg", None) is None else float(p["tail_pitch_deg"])
+        l_hip_splay_deg = float(st["l_hip_splay_deg"])
+        r_hip_splay_deg = float(st["r_hip_splay_deg"])
+        jaw_deg = float(st["jaw_deg"]) if p.get("jaw_deg", None) is None else float(p["jaw_deg"])
+
+        R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
+        hip_local = np.array([HIP_SHAFT_X_BABY, 0.0, HIP_SHAFT_Z_BABY], dtype=np.float64)
+        hip_rot = R_body @ hip_local
+        body_T = np.eye(4)
+        body_T[:3, :3] = R_body
+        body_T[:3, 3] = [HIP_SHAFT_X_BABY - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+
+        leg_kin = {
+            "l": _compute_omni_leg_kin_baby(st["l_hip_deg"], st["l_knee_extra_deg"], gait_mode),
+            "r": _compute_omni_leg_kin_baby(st["r_hip_deg"], st["r_knee_extra_deg"], gait_mode),
+        }
+        arm_pitches = {
+            "l": round(6.0 + 0.5 * body_pitch_deg, 2),
+            "r": round(6.0 + 0.5 * body_pitch_deg, 2),
+        }
+        return _pose_baby_hatchling_from_state(
+            raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
+            neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
+            neck_pitch_deg=neck_pitch_deg,
+            tail_pitch_deg=tail_pitch_deg,
+            l_hip_splay_deg=l_hip_splay_deg,
+            r_hip_splay_deg=r_hip_splay_deg,
+            omni_posture_state=st,
+        )
 
     if is_run:
         hip_z = 132.0 * ls
@@ -2636,6 +2794,8 @@ def build_trex_baby_hatchling_servo_test(
     neck_pitch_deg: float = 0.0,
     jaw_deg: float = 24.0,
     tail_yaw_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    hip_splay_deg: float = 0.0,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -2646,6 +2806,8 @@ def build_trex_baby_hatchling_servo_test(
     n_pitch = max(-15.0, min(15.0, float(neck_pitch_deg)))
     j_deg = max(0.0, min(38.0, float(jaw_deg)))
     t_yaw = max(-20.0, min(20.0, float(tail_yaw_deg)))
+    t_pitch = max(-35.0, min(35.0, float(tail_pitch_deg)))
+    h_splay = max(0.0, min(20.0, float(hip_splay_deg)))
 
     p = dict(DEFAULT_BABY_HATCHLING_PARAMS)
     p["scale"] = float(scale)
@@ -2673,6 +2835,9 @@ def build_trex_baby_hatchling_servo_test(
         raw, p, body_T, 0.0, 0.0, 0.0, hip_z,
         n_yaw, j_deg, t_yaw, leg_kin, {"l": 5.0, "r": 5.0}, gait_mode="bench_test",
         neck_pitch_deg=n_pitch,
+        tail_pitch_deg=t_pitch,
+        l_hip_splay_deg=h_splay,
+        r_hip_splay_deg=h_splay,
     )
 
     full = trimesh.util.concatenate(list(posed.values()))
@@ -2694,6 +2859,8 @@ def build_trex_baby_hatchling_servo_test(
             "r_neck_servo_deg": meta["r_neck_servo_deg"],
             "jaw_deg": j_deg,
             "tail_yaw_deg": t_yaw,
+            "tail_pitch_deg": t_pitch,
+            "hip_splay_deg": h_splay,
         },
         "skull_world_yaw_deg": round(meta["skull_world_yaw_deg"], 2),
         "skull_world_pitch_deg": round(meta["skull_world_pitch_deg"], 2),
@@ -2902,6 +3069,148 @@ def render_baby_hatchling_preview_png(
     draw.line([(1400, 0), (1400, 760)], fill=(51, 65, 85), width=2)
     draw.line([(1400, 380), (2000, 380)], fill=(51, 65, 85), width=2)
     canvas.save(str(out_path))
+
+
+def render_baby_hatchling_postures_sheet_png(
+    out_path: Optional[Path] = None,
+    phase: float = 0.5,
+    raw_cache: Optional[Dict[str, Any]] = None,
+) -> Path:
+    """Render a 2x2 posture showcase sheet (`squat`, `lie_down`, `curl_ball`, `omni_demo`) at `phase`."""
+    target = Path(out_path) if out_path is not None else (OUT / "postures_sheet.png")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    raw = raw_cache if raw_cache is not None else _build_baby_hatchling_raw_parts(DEFAULT_BABY_HATCHLING_PARAMS)
+
+    color_map = {
+        "upper_pushrod": (249, 115, 22),
+        "hip_crank": (234, 88, 12),
+        "knee_bellcrank": (148, 120, 96),
+        "upper_para_link": (217, 170, 56),
+        "lower_para_link": (200, 152, 42),
+        "heel_bellcrank": (180, 92, 68),
+        "femur": (186, 108, 62),
+        "tibia": (196, 118, 70),
+        "metatarsus": (176, 102, 58),
+        "hip_drive_coupler": (245, 158, 11),
+        "hip_bearing_cap": (148, 163, 184),
+        "foot_hub": (162, 92, 52),
+        "toe_rack": (140, 82, 48),
+        "chassis_core": (72, 64, 58),
+        "neck_pushrod": (56, 189, 248),
+        "head_tiebar": (52, 211, 153),
+        "neck_swivel_yoke": (108, 116, 124),
+        "neck_thrust_strap": (128, 136, 144),
+        "belly_tray": (214, 164, 112),
+        "rib": (188, 104, 56),
+        "skull": (204, 114, 58),
+        "jaw": (182, 98, 52),
+        "neck": (194, 110, 60),
+        "tail": (176, 98, 54),
+        "arm": (212, 132, 78),
+    }
+
+    def _pcol(name: str) -> Tuple[int, int, int]:
+        for k, rgb in color_map.items():
+            if name.startswith(k):
+                return rgb
+        return (180, 108, 64)
+
+    def _render_panel(
+        posed_dict: Dict[str, trimesh.Trimesh],
+        shift_vec: List[float],
+        w: int,
+        h: int,
+        title: str,
+        sub_label: str,
+        rot_cam: Optional[np.ndarray] = None,
+        draw_ground: bool = True,
+    ) -> Image.Image:
+        shift = np.asarray(shift_vec, dtype=np.float64)
+        R = np.eye(3) if rot_cam is None else rot_cam
+        ld = np.array([0.38, 0.80, 0.46], dtype=np.float64)
+        ld /= np.linalg.norm(ld)
+
+        all_v = np.vstack([
+            np.einsum("ij,kj->ik", np.asarray(m.vertices, dtype=np.float64) + shift, R)
+            for m in posed_dict.values()
+        ])
+        x0, x1 = float(all_v[:, 0].min()) - 10.0, float(all_v[:, 0].max()) + 10.0
+        z0 = -5.0 if (draw_ground and rot_cam is None) else float(all_v[:, 2].min()) - 10.0
+        z1 = float(all_v[:, 2].max()) + 12.0
+
+        img = Image.new("RGB", (w, h), (15, 23, 42))
+        draw = ImageDraw.Draw(img)
+        scale = min((w - 36) / max(1e-3, x1 - x0), (h - 80) / max(1e-3, z1 - z0))
+        ox = 18.0 + 0.5 * ((w - 36) - (x1 - x0) * scale) - x0 * scale
+        oy = h - 26.0 + z0 * scale
+
+        if draw_ground and rot_cam is None:
+            gz = int(round(oy))
+            if 44 < gz < h - 5:
+                draw.line([(12, gz), (w - 12, gz)], fill=(51, 65, 85), width=2)
+
+        tris = []
+        for pname, m in posed_dict.items():
+            verts = np.einsum("ij,kj->ik", np.asarray(m.vertices, dtype=np.float64) + shift, R)
+            faces = np.asarray(m.faces, dtype=np.int32)
+            norms = np.einsum("ij,kj->ik", np.asarray(m.face_normals, dtype=np.float64), R)
+            mask = np.isfinite(norms).all(axis=1) & (norms[:, 1] > -0.10)
+            if not np.any(mask):
+                continue
+            fs, ns = faces[mask], np.clip(norms[mask], -1.0, 1.0)
+            v0, v1, v2 = verts[fs[:, 0]], verts[fs[:, 1]], verts[fs[:, 2]]
+            depth = (v0[:, 1] + v1[:, 1] + v2[:, 1]) / 3.0
+            base_rgb = np.array(_pcol(pname), dtype=np.float64)
+            shade = 0.30 + 0.70 * np.clip(np.einsum("ij,j->i", ns, ld), 0.0, 1.0)
+            px0, py0 = ox + v0[:, 0] * scale, oy - v0[:, 2] * scale
+            px1, py1 = ox + v1[:, 0] * scale, oy - v1[:, 2] * scale
+            px2, py2 = ox + v2[:, 0] * scale, oy - v2[:, 2] * scale
+            in_v = (
+                (np.maximum.reduce([px0, px1, px2]) >= 0) & (np.minimum.reduce([px0, px1, px2]) <= w)
+                & (np.maximum.reduce([py0, py1, py2]) >= 0) & (np.minimum.reduce([py0, py1, py2]) <= h)
+            )
+            for idx in np.where(in_v)[0]:
+                rgb = tuple(int(np.clip(c, 0, 255)) for c in (base_rgb * shade[idx]))
+                tris.append((float(depth[idx]), ((px0[idx], py0[idx]), (px1[idx], py1[idx]), (px2[idx], py2[idx])), rgb))
+        tris.sort(key=lambda t: t[0])
+        for _, poly, rgb in tris:
+            draw.polygon(poly, fill=rgb)
+
+        draw.rectangle([(0, 0), (w, 48)], fill=(15, 23, 42))
+        draw.text((14, 10), title, fill=(248, 250, 252))
+        draw.text((14, 28), sub_label, fill=(148, 163, 184))
+        return img
+
+    specs = [
+        ("squat", "1. SQUAT (Deep Ambush Crouch, Z=0 Ground, phase=0.50)", None, True),
+        ("lie_down", "2. LIE_DOWN (Belly-on-Ground Prone Rest, Z=0 Ground, phase=0.50)", None, True),
+        ("curl_ball", "3. CURL_BALL (Mei Long Sleep Curl — Top-3/4 View, phase=0.50)", Rotation.from_euler("xz", [-52.0, -28.0], degrees=True).as_matrix(), False),
+        ("omni_demo", "4. OMNI_DEMO (2-Axis Tail + Hip Splay, phase=0.50)", Rotation.from_euler("xz", [-18.0, -32.0], degrees=True).as_matrix(), False),
+    ]
+    pw, ph_px = 800, 600
+    panels: List[Image.Image] = []
+    for mode, title, r_cam, gnd in specs:
+        res = build_trex_baby_hatchling_assembled_at_phase(phase=phase, scale=1.0, gait_mode=mode, raw_cache=raw)
+        tel = res["telemetry"]
+        bbox = res["bbox_mm"]
+        sub = (
+            f"BBox {bbox[0]:.0f}x{bbox[1]:.0f}x{bbox[2]:.0f}mm | "
+            f"Tail Y/P={tel['tail_yaw_deg']:+.1f}/{tel['tail_pitch_deg']:+.1f} deg | "
+            f"Splay L/R={tel['l_hip_splay_deg']:.1f}/{tel['r_hip_splay_deg']:.1f} deg | "
+            f"Neck Y/P={tel['neck_yaw_deg']:+.1f}/{tel['neck_pitch_deg']:+.1f} deg"
+        )
+        panels.append(_render_panel(res["posed"], res["bed_shift_mm"], pw, ph_px, title, sub, rot_cam=r_cam, draw_ground=gnd))
+
+    canvas = Image.new("RGB", (pw * 2, ph_px * 2), (15, 23, 42))
+    canvas.paste(panels[0], (0, 0))
+    canvas.paste(panels[1], (pw, 0))
+    canvas.paste(panels[2], (0, ph_px))
+    canvas.paste(panels[3], (pw, ph_px))
+    draw = ImageDraw.Draw(canvas)
+    draw.line([(pw, 0), (pw, ph_px * 2)], fill=(51, 65, 85), width=2)
+    draw.line([(0, ph_px), (pw * 2, ph_px)], fill=(51, 65, 85), width=2)
+    canvas.save(str(target))
+    return target
 
 
 # ---------------------------------------------------------------------------

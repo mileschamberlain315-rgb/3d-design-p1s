@@ -2285,14 +2285,30 @@ def _resolve_trex_pose_builder(ed_key: str):
     return None, None, ed_key
 
 
+_VALID_TREX_GAIT_MODES = (
+    "walk",
+    "run",
+    "squat",
+    "lie_down",
+    "curl_ball",
+    "omni_demo",
+    "super_balance",
+)
+
+
+def _normalize_trex_gait_mode(mode: Optional[str]) -> str:
+    raw = str(mode or "walk").strip().lower()
+    return raw if raw in _VALID_TREX_GAIT_MODES else "walk"
+
+
 @app.get("/api/trex_pose_stl")
 def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk", edition: str = "v18.2"):
-    """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, Walk/Run, 6-dino roster)."""
+    """Return binary STL bytes + exact 1:1 CAD telemetry header for a posed Walking Dinosaur frame (36-slot LRU-cached, 7 omni-posture modes, 18-dino roster)."""
     from fastapi.responses import Response
     import inspect, io, sys
     from pathlib import Path
 
-    gait_mode = "run" if str(mode or "walk").strip().lower() == "run" else "walk"
+    gait_mode = _normalize_trex_gait_mode(mode)
     ed_key = _normalize_trex_edition(edition)
 
     repo_root = Path(__file__).resolve().parents[2]
@@ -2411,10 +2427,10 @@ def get_trex_pose_stl(phase: float = 0.0, scale: float = 1.0, mode: str = "walk"
 
 @app.get("/api/trex_walk_telemetry")
 def get_trex_walk_telemetry(mode: str = "walk", edition: str = "v18.2", frames: int = 36):
-    """Return exact 1:1 CAD gait telemetry for all N frames of a Walk/Run cycle across all 6 dinosaurs."""
+    """Return exact 1:1 CAD gait telemetry for all N frames of any of the 7 omni-posture modes across all 18 dinosaurs."""
     import inspect
 
-    gait_mode = "run" if str(mode or "walk").strip().lower() == "run" else "walk"
+    gait_mode = _normalize_trex_gait_mode(mode)
     ed_key = _normalize_trex_edition(edition)
     n_frames = max(1, min(120, int(frames)))
 
@@ -2474,12 +2490,14 @@ def get_trex_servo_test_stl(
     neck_pitch: float = 0.0,
     jaw: float = 14.0,
     tail_yaw: float = 0.0,
+    tail_pitch: float = 0.0,
+    hip_splay: float = 0.0,
     scale: float = 1.0,
     edition: str = "v18.2",
 ):
-    """Return binary STL bytes + exact 1:1 CAD telemetry header for an individual servo bench-test pose across v18.2, utahraptor, allosaurus, baby_hatchling, compact_m1, and micro_m2 (1-deg LRU cached)."""
+    """Return binary STL bytes + exact 1:1 CAD telemetry header for an individual servo bench-test pose across all 18 dinosaur builds (1-deg LRU cached)."""
     from fastapi.responses import Response
-    import importlib, io, sys
+    import importlib, inspect, io, sys
     from pathlib import Path
 
     ed_key = _normalize_trex_edition(edition)
@@ -2544,9 +2562,11 @@ def get_trex_servo_test_stl(
     jaw_max = 48.0 if (ed_key == "allosaurus" or ed_key.startswith("allosaurus_var")) else 38.0
     jw = int(round(max(0.0, min(jaw_max, float(jaw)))))
     ty = int(round(max(-22.0, min(22.0, float(tail_yaw)))))
+    tp = int(round(max(-28.0, min(38.0, float(tail_pitch)))))
+    hs = int(round(max(0.0, min(18.0, float(hip_splay)))))
     sc = round(max(0.3, min(2.0, float(scale))), 3)
 
-    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{sc}"
+    cache_key = f"{ed_key}:{ver_tag}:{lh}:{rh}:{ny}:{np_deg}:{jw}:{ty}:{tp}:{hs}:{sc}"
     if cache_key in _TREX_SERVO_TEST_CACHE:
         cached_raw, cached_telem = _TREX_SERVO_TEST_CACHE[cache_key]
         return Response(
@@ -2559,39 +2579,24 @@ def get_trex_servo_test_stl(
         )
 
     raw_parts = _get_trex_raw_parts_cached(_mod, ed_key, ver_tag)
-
-    if ed_key == "micro_m2":
-        res = _servo_builder(
-            l_hip_deg=float(lh),
-            r_hip_deg=float(rh),
-            neck_yaw_deg=float(ny),
-            neck_pitch_deg=float(np_deg),
-            jaw_deg=float(jw),
-            scale=sc,
-            raw_cache=raw_parts,
-        )
-    elif ed_key == "compact_m1":
-        res = _servo_builder(
-            l_hip_deg=float(lh),
-            r_hip_deg=float(rh),
-            neck_yaw_deg=float(ny),
-            neck_pitch_deg=float(np_deg),
-            jaw_deg=float(jw),
-            tail_yaw_deg=float(ty),
-            scale=sc,
-            raw_cache=raw_parts,
-        )
-    else:
-        res = _servo_builder(
-            l_hip_deg=float(lh),
-            r_hip_deg=float(rh),
-            neck_yaw_deg=float(ny),
-            neck_pitch_deg=float(np_deg),
-            jaw_deg=float(jw),
-            tail_yaw_deg=float(ty),
-            scale=sc,
-            raw_cache=raw_parts,
-        )
+    _sig_params = inspect.signature(_servo_builder).parameters
+    _servo_kwargs: Dict[str, Any] = {
+        "l_hip_deg": float(lh),
+        "r_hip_deg": float(rh),
+        "neck_yaw_deg": float(ny),
+        "neck_pitch_deg": float(np_deg),
+        "jaw_deg": float(jw),
+        "scale": sc,
+    }
+    if "tail_yaw_deg" in _sig_params and ed_key != "micro_m2":
+        _servo_kwargs["tail_yaw_deg"] = float(ty)
+    if "tail_pitch_deg" in _sig_params:
+        _servo_kwargs["tail_pitch_deg"] = float(tp)
+    if "hip_splay_deg" in _sig_params:
+        _servo_kwargs["hip_splay_deg"] = float(hs)
+    if "raw_cache" in _sig_params:
+        _servo_kwargs["raw_cache"] = raw_parts
+    res = _servo_builder(**_servo_kwargs)
     buf = io.BytesIO()
     res["mesh"].export(buf, file_type="stl")
     raw = buf.getvalue()

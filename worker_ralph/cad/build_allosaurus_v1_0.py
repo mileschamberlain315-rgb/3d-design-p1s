@@ -91,6 +91,16 @@ from high_tech_theropod_feet_and_joints import (
     build_no_base_articulated_foot_pair,
     verify_no_base_foot,
 )
+from omni_articulation_and_postures import (
+    POSTURE_MODES,
+    apply_omni_leg_splay_transform,
+    apply_omni_neck_pose,
+    apply_omni_tail_pose,
+    apply_splayed_foot_leveling,
+    augment_omni_telemetry,
+    compute_omni_leg_kinematics,
+    compute_omni_posture_state,
+)
 from app.dfm_engine import audit_p1s_dfm
 from app.physics_engine import analyze_mesh_physics
 
@@ -2203,11 +2213,16 @@ def _pose_allosaurus_from_state(
     arm_pitches: Dict[str, float],
     gait_mode: str = "walk",
     neck_pitch_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    l_hip_splay_deg: float = 0.0,
+    r_hip_splay_deg: float = 0.0,
+    posture_state: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, trimesh.Trimesh], Dict[str, Any]]:
     ls = float(p["leg_scale"])
     neck_n = len(raw["neck_segs"])
     tail_n = len(raw["tail_segs"])
     is_run = (gait_mode == "run")
+    is_omni_posture = (gait_mode in POSTURE_MODES)
     toe_override = p.get("toe_curl_deg", None)
 
     def xf(m: trimesh.Trimesh, T: np.ndarray) -> trimesh.Trimesh:
@@ -2221,9 +2236,10 @@ def _pose_allosaurus_from_state(
         T[:3, 3] = [x, 0.0, z]
         return T
 
+    yoke_yaw_deg = max(-22.0, min(22.0, 0.25 * neck_yaw_deg)) if is_omni_posture else neck_yaw_deg
     T_ny_p = trimesh.transformations.translation_matrix([NECK_YAW_X_ALLO, 0.0, 0.0])
     R_ny = np.eye(4)
-    R_ny[:3, :3] = Rotation.from_euler("z", neck_yaw_deg, degrees=True).as_matrix()
+    R_ny[:3, :3] = Rotation.from_euler("z", yoke_yaw_deg, degrees=True).as_matrix()
     neck_yoke_T = body_T @ T_ny_p @ R_ny @ trimesh.transformations.translation_matrix([-NECK_YAW_X_ALLO, 0.0, 0.0])
 
     posed: Dict[str, trimesh.Trimesh] = {
@@ -2243,25 +2259,42 @@ def _pose_allosaurus_from_state(
         T_arm = body_T @ trimesh.transformations.translation_matrix([SHOULDER_MOUNT_X_ALLO, side * SHOULDER_MOUNT_Y_ALLO, SHOULDER_MOUNT_Z_ALLO]) @ R_arm
         posed[name] = xf(arm, T_arm)
 
-    R_np = np.eye(4)
-    R_np[:3, :3] = Rotation.from_euler("y", -neck_pitch_deg, degrees=True).as_matrix()
-    cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_ALLO, 0.0, NECK_PITCH_Z_ALLO]) @ R_np
-    # Graceful proud S-curved Jurassic predator neck posture (neck_0 & neck_1 match exact Cardan bilateral IK!)
-    s_base = [-1.5, +1.5, -7.2, -5.0] if not is_run else [-1.0, +1.2, -6.5, -4.8]
-    if neck_n != 4:
-        s_base = list(np.linspace(s_base[0], s_base[-1], neck_n))
-    counter_roll = ((-0.75 if is_run else -0.70) * body_roll_deg) / neck_n
-    yaw_follow = (0.15 * neck_yaw_deg) / neck_n
+    if is_omni_posture:
+        neck_base_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_ALLO, 0.0, NECK_PITCH_Z_ALLO])
+        rem_neck_yaw = neck_yaw_deg - yoke_yaw_deg
+        posed_neck, cur_T, neck_meta = apply_omni_neck_pose(
+            raw["neck_segs"],
+            neck_base_T=neck_base_T,
+            neck_yaw_deg=rem_neck_yaw,
+            neck_pitch_deg=neck_pitch_deg,
+            species="allosaurus",
+            neck_curl_distribution=(posture_state or {}).get("neck_curl_distribution"),
+            seg_pitch_mm=13.5,
+            body_roll_deg=body_roll_deg,
+            key_prefix="neck_",
+        )
+        posed.update(posed_neck)
+        T_neck1 = neck_meta["transforms"][min(1, neck_n - 1)].copy()
+    else:
+        R_np = np.eye(4)
+        R_np[:3, :3] = Rotation.from_euler("y", -neck_pitch_deg, degrees=True).as_matrix()
+        cur_T = neck_yoke_T @ trimesh.transformations.translation_matrix([NECK_PITCH_X_ALLO, 0.0, NECK_PITCH_Z_ALLO]) @ R_np
+        # Graceful proud S-curved Jurassic predator neck posture (neck_0 & neck_1 match exact Cardan bilateral IK!)
+        s_base = [-1.5, +1.5, -7.2, -5.0] if not is_run else [-1.0, +1.2, -6.5, -4.8]
+        if neck_n != 4:
+            s_base = list(np.linspace(s_base[0], s_base[-1], neck_n))
+        counter_roll = ((-0.75 if is_run else -0.70) * body_roll_deg) / neck_n
+        yaw_follow = (0.15 * neck_yaw_deg) / neck_n
 
-    T_neck1 = cur_T.copy()
-    for i, nseg in enumerate(raw["neck_segs"]):
-        R_n = np.eye(4)
-        R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
-        cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
-        posed[f"neck_{i}"] = xf(nseg, cur_T)
-        if i == 1:
-            T_neck1 = cur_T.copy()
-        cur_T = cur_T @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
+        T_neck1 = cur_T.copy()
+        for i, nseg in enumerate(raw["neck_segs"]):
+            R_n = np.eye(4)
+            R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
+            cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
+            posed[f"neck_{i}"] = xf(nseg, cur_T)
+            if i == 1:
+                T_neck1 = cur_T.copy()
+            cur_T = cur_T @ trimesh.transformations.translation_matrix([6.75, 0.0, 0.0])
 
     # Bilateral 2-Axis Differential Pushrods (`neck_pushrod_l`, `neck_pushrod_r`)
     l_neck_servo_deg = float(neck_pitch_deg + neck_yaw_deg)
@@ -2300,30 +2333,48 @@ def _pose_allosaurus_from_state(
     T_jaw = T_skull @ T_jaw_piv @ R_jaw @ trimesh.transformations.translation_matrix([-piv_x, 0.0, -piv_z])
     posed["jaw"] = xf(raw["jaw"], T_jaw)
 
-    t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_YAW_X_ALLO, 0.0, TAIL_YAW_Z_ALLO])
-    ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
-    use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
-    tail_wave_amp = 16.0 if is_run else 14.0
-    for i, tseg in enumerate(raw["tail_segs"]):
-        f = i / max(1, tail_n - 1)
-        seg_l = 16.4 - f * 3.8
-        if i == 0:
-            R_t = np.eye(4)
-            R_t[:3, :3] = Rotation.from_euler("z", tail_yaw_deg, degrees=True).as_matrix()
-            t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + TAIL_0_PIVOT_OFFSET_X_ALLO), 0.0, 0.0])
-            posed[f"tail_{i}"] = xf(tseg, t_T)
-            t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
-        else:
-            if use_tail_wave:
-                sway_i = -tail_wave_amp * (0.08 * (1.0 + 0.5 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.70 * f)
+    if is_omni_posture or abs(tail_pitch_deg) >= 1e-6:
+        posed_tail, _ = apply_omni_tail_pose(
+            raw["tail_segs"],
+            body_T=body_T,
+            tail_yaw_deg=tail_yaw_deg,
+            tail_pitch_deg=tail_pitch_deg,
+            species="allosaurus",
+            tail_curl_distribution=(posture_state or {}).get("tail_curl_distribution"),
+            tail_root_xyz=(TAIL_YAW_X_ALLO, 0.0, TAIL_YAW_Z_ALLO),
+            seg_len_base=16.4,
+            seg_len_taper=3.8,
+            joint_gap=4.8,
+            tail_0_pivot_offset=TAIL_0_PIVOT_OFFSET_X_ALLO,
+            base_arch_pitch_deg=-0.45,
+            key_prefix="tail_",
+        )
+        posed.update(posed_tail)
+    else:
+        t_T = body_T @ trimesh.transformations.translation_matrix([TAIL_YAW_X_ALLO, 0.0, TAIL_YAW_Z_ALLO])
+        ph01_t = float(p.get("gait_phase", 0.0)) % 1.0
+        use_tail_wave = (gait_mode in ("walk", "run") and p.get("tail_yaw_deg", None) is None)
+        tail_wave_amp = 16.0 if is_run else 14.0
+        for i, tseg in enumerate(raw["tail_segs"]):
+            f = i / max(1, tail_n - 1)
+            seg_l = 16.4 - f * 3.8
+            if i == 0:
+                R_t = np.eye(4)
+                R_t[:3, :3] = Rotation.from_euler("z", tail_yaw_deg, degrees=True).as_matrix()
+                t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + TAIL_0_PIVOT_OFFSET_X_ALLO), 0.0, 0.0])
+                posed[f"tail_{i}"] = xf(tseg, t_T)
+                t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
             else:
-                sway_i = 0.08 * tail_yaw_deg * (1.0 + 0.5 * f)
-            droop_i = -0.45 - 0.12 * f
-            R_t = np.eye(4)
-            R_t[:3, :3] = Rotation.from_euler("yz", [droop_i, sway_i], degrees=True).as_matrix()
-            t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
-            posed[f"tail_{i}"] = xf(tseg, t_T)
-            t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
+                if use_tail_wave:
+                    sway_i = -tail_wave_amp * (0.08 * (1.0 + 0.5 * f)) * math.sin(2.0 * math.pi * ph01_t + 0.10 - 0.70 * f)
+                else:
+                    sway_i = 0.08 * tail_yaw_deg * (1.0 + 0.5 * f)
+                droop_i = -0.45 - 0.12 * f
+                R_t = np.eye(4)
+                R_t[:3, :3] = Rotation.from_euler("yz", [droop_i, sway_i], degrees=True).as_matrix()
+                t_T = t_T @ R_t @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
+                posed[f"tail_{i}"] = xf(tseg, t_T)
+                t_T = t_T @ trimesh.transformations.translation_matrix([-(seg_l * 0.5 + 4.8), 0.0, 0.0])
 
     theta_level = -body_pitch_deg
     foot_pitches: Dict[str, float] = {}
@@ -2371,34 +2422,64 @@ def _pose_allosaurus_from_state(
         ])
 
         T_femur = body_T @ _T_xz_rot(Hx, Hz, hip_ang)
-        posed[f"femur_{suffix}"] = xf(raw[f"femur_{suffix}"], T_femur)
-        posed[f"hip_bearing_cap_{suffix}"] = xf(raw[f"hip_bearing_cap_{suffix}"], T_femur)
-        posed[f"tibia_{suffix}"] = xf(raw[f"tibia_{suffix}"], body_T @ _T_xz_rot(Kx, Kz, tibia_ang))
-        posed[f"metatarsus_{suffix}"] = xf(raw[f"metatarsus_{suffix}"], body_T @ _T_xz_rot(Ax, Az, meta_ang))
-
-        posed[f"hip_crank_{suffix}"] = xf(raw[f"hip_crank_{suffix}"], body_T @ _T_xz_rot(Hx, Hz, theta_para))
-        posed[f"knee_bellcrank_{suffix}"] = xf(raw[f"knee_bellcrank_{suffix}"], body_T @ _T_xz_rot(Kx, Kz, theta_para))
-        posed[f"heel_bellcrank_{suffix}"] = xf(raw[f"heel_bellcrank_{suffix}"], body_T @ _T_xz_rot(Ax, Az, theta_para))
+        leg_parts: Dict[str, trimesh.Trimesh] = {
+            f"femur_{suffix}": xf(raw[f"femur_{suffix}"], T_femur),
+            f"hip_bearing_cap_{suffix}": xf(raw[f"hip_bearing_cap_{suffix}"], T_femur),
+            f"tibia_{suffix}": xf(raw[f"tibia_{suffix}"], body_T @ _T_xz_rot(Kx, Kz, tibia_ang)),
+            f"metatarsus_{suffix}": xf(raw[f"metatarsus_{suffix}"], body_T @ _T_xz_rot(Ax, Az, meta_ang)),
+            f"hip_crank_{suffix}": xf(raw[f"hip_crank_{suffix}"], body_T @ _T_xz_rot(Hx, Hz, theta_para)),
+            f"knee_bellcrank_{suffix}": xf(raw[f"knee_bellcrank_{suffix}"], body_T @ _T_xz_rot(Kx, Kz, theta_para)),
+            f"heel_bellcrank_{suffix}": xf(raw[f"heel_bellcrank_{suffix}"], body_T @ _T_xz_rot(Ax, Az, theta_para)),
+        }
 
         push_ang = math.degrees(math.atan2(-(Klug_z - Cz), Klug_x - Cx))
         upper_ang = math.degrees(math.atan2(-(U2z - U1z), U2x - U1x))
         lower_ang = math.degrees(math.atan2(-(Frear_z - L1z), Frear_x - L1x))
 
-        posed[f"upper_pushrod_{suffix}"] = xf(raw[f"upper_pushrod_{suffix}"], body_T @ _T_xz_rot(Cx, Cz, push_ang))
-        posed[f"upper_para_link_{suffix}"] = xf(raw[f"upper_para_link_{suffix}"], body_T @ _T_xz_rot(U1x, U1z, upper_ang))
-        posed[f"lower_para_link_{suffix}"] = xf(raw[f"lower_para_link_{suffix}"], body_T @ _T_xz_rot(L1x, L1z, lower_ang))
+        leg_parts[f"upper_pushrod_{suffix}"] = xf(raw[f"upper_pushrod_{suffix}"], body_T @ _T_xz_rot(Cx, Cz, push_ang))
+        leg_parts[f"upper_para_link_{suffix}"] = xf(raw[f"upper_para_link_{suffix}"], body_T @ _T_xz_rot(U1x, U1z, upper_ang))
+        leg_parts[f"lower_para_link_{suffix}"] = xf(raw[f"lower_para_link_{suffix}"], body_T @ _T_xz_rot(L1x, L1z, lower_ang))
+
+        splay_deg = l_hip_splay_deg if suffix == "l" else r_hip_splay_deg
 
         T_ft_j = body_T @ trimesh.transformations.translation_matrix([Fx, side * FOOT_CENTER_Y_ALLO, Fz])
         R_ft = np.eye(4)
         R_ft[:3, :3] = Rotation.from_euler("xy", [-body_roll_deg, theta_para], degrees=True).as_matrix()
         T_ft = T_ft_j @ R_ft @ trimesh.transformations.translation_matrix([0.0, 0.0, -FOOT_ANKLE_Z_ALLO])
-        posed[f"foot_hub_{suffix}"] = xf(raw[f"foot_hub_{suffix}"], T_ft)
+        leg_parts[f"foot_hub_{suffix}"] = xf(raw[f"foot_hub_{suffix}"], T_ft)
 
         T_tp = trimesh.transformations.translation_matrix([TOE_HINGE_X_ALLO, 0.0, TOE_HINGE_Z_ALLO])
         R_toe = np.eye(4)
         R_toe[:3, :3] = Rotation.from_euler("y", -t_curl, degrees=True).as_matrix()
         T_toe = T_ft @ T_tp @ R_toe @ trimesh.transformations.translation_matrix([-TOE_HINGE_X_ALLO, 0.0, -TOE_HINGE_Z_ALLO])
-        posed[f"toe_rack_{suffix}"] = xf(raw[f"toe_rack_{suffix}"], T_toe)
+        leg_parts[f"toe_rack_{suffix}"] = xf(raw[f"toe_rack_{suffix}"], T_toe)
+
+        if abs(splay_deg) > 1e-6:
+            leg_parts = apply_omni_leg_splay_transform(
+                leg_parts,
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+                hip_xyz=(HIP_SHAFT_X_ALLO, side * 34.0, HIP_SHAFT_Z_ALLO),
+                species="allosaurus",
+            )
+            T_ft_j_splayed = apply_omni_leg_splay_transform(
+                T_ft_j,
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+                hip_xyz=(HIP_SHAFT_X_ALLO, side * 34.0, HIP_SHAFT_Z_ALLO),
+                species="allosaurus",
+            )
+            leveled_foot = apply_splayed_foot_leveling(
+                {f"foot_hub_{suffix}": leg_parts[f"foot_hub_{suffix}"], f"toe_rack_{suffix}": leg_parts[f"toe_rack_{suffix}"]},
+                ankle_world_xyz=T_ft_j_splayed[:3, 3],
+                body_T=body_T,
+                side=side,
+                splay_deg=splay_deg,
+            )
+            leg_parts.update(leveled_foot)
+        posed.update(leg_parts)
 
     foot_z_min = {s: min(float(posed[f"foot_hub_{s}"].bounds[0][2]), float(posed[f"toe_rack_{s}"].bounds[0][2])) for s in ("l", "r")}
     min_ground_z = min(foot_z_min["l"], foot_z_min["r"])
@@ -2409,25 +2490,32 @@ def _pose_allosaurus_from_state(
     tail0_z = float(posed["tail_0"].centroid[2]) - min_ground_z
     tail_end_z = float(posed[f"tail_{tail_n - 1}"].centroid[2]) - min_ground_z
 
-    telemetry = {
-        "l_hip_deg": float(round(float(leg_kin["l"][0]), 3)),
-        "r_hip_deg": float(round(float(leg_kin["r"][0]), 3)),
-        "neck_yaw_deg": float(round(float(neck_yaw_deg), 3)),
-        "neck_pitch_deg": float(round(float(neck_pitch_deg), 3)),
-        "l_neck_servo_deg": float(round(float(l_neck_servo_deg), 3)),
-        "r_neck_servo_deg": float(round(float(r_neck_servo_deg), 3)),
-        "jaw_deg": float(round(float(jaw_deg), 3)),
-        "tail_yaw_deg": float(round(float(tail_yaw_deg), 3)),
-        "body_heave_mm": float(round(float(body_bob_z), 3)),
-        "body_pitch_deg": float(round(float(body_pitch_deg), 3)),
-        "body_roll_deg": float(round(float(body_roll_deg), 3)),
-        "l_ankle_deg": float(foot_pitches["l"]),
-        "r_ankle_deg": float(foot_pitches["r"]),
-        "l_toe_curl_deg": float(toe_curls["l"]),
-        "r_toe_curl_deg": float(toe_curls["r"]),
-        "neck_style": "bilateral_2axis",
-        "mode": str(gait_mode),
-    }
+    telemetry = augment_omni_telemetry(
+        {
+            "l_hip_deg": float(round(float(leg_kin["l"][0]), 3)),
+            "r_hip_deg": float(round(float(leg_kin["r"][0]), 3)),
+            "neck_yaw_deg": float(round(float(neck_yaw_deg), 3)),
+            "neck_pitch_deg": float(round(float(neck_pitch_deg), 3)),
+            "l_neck_servo_deg": float(round(float(l_neck_servo_deg), 3)),
+            "r_neck_servo_deg": float(round(float(r_neck_servo_deg), 3)),
+            "jaw_deg": float(round(float(jaw_deg), 3)),
+            "tail_yaw_deg": float(round(float(tail_yaw_deg), 3)),
+            "body_heave_mm": float(round(float(body_bob_z), 3)),
+            "body_pitch_deg": float(round(float(body_pitch_deg), 3)),
+            "body_roll_deg": float(round(float(body_roll_deg), 3)),
+            "l_ankle_deg": float(foot_pitches["l"]),
+            "r_ankle_deg": float(foot_pitches["r"]),
+            "l_toe_curl_deg": float(toe_curls["l"]),
+            "r_toe_curl_deg": float(toe_curls["r"]),
+            "neck_style": "bilateral_2axis",
+            "mode": str(gait_mode),
+        },
+        posture_state=posture_state,
+        tail_pitch_deg=tail_pitch_deg,
+        l_hip_splay_deg=l_hip_splay_deg,
+        r_hip_splay_deg=r_hip_splay_deg,
+        posture_mode=gait_mode,
+    )
 
     meta = {
         "parameters": p,
@@ -2480,6 +2568,44 @@ def build_allosaurus_posed_parts(
     ph01 = float(p["gait_phase"]) % 1.0
 
     raw = raw_cache if raw_cache is not None else _build_allosaurus_v1_0_raw_parts(p)
+
+    if gait_mode in POSTURE_MODES:
+        pst = compute_omni_posture_state(gait_mode, ph01, species="allosaurus", variant="A")
+        hip_z = 137.0 * ls
+        body_bob_z = float(pst["body_heave_mm"])
+        body_pitch_deg = float(pst["body_pitch_deg"])
+        body_roll_deg = float(pst["body_roll_deg"])
+        neck_yaw_deg = float(pst["neck_yaw_deg"]) if p.get("neck_yaw_deg", None) is None else float(p["neck_yaw_deg"])
+        neck_pitch_deg = float(pst["neck_pitch_deg"]) if p.get("neck_pitch_deg", None) is None else float(p["neck_pitch_deg"])
+        tail_yaw_deg = float(pst["tail_yaw_deg"]) if p.get("tail_yaw_deg", None) is None else float(p["tail_yaw_deg"])
+        tail_pitch_deg = float(pst["tail_pitch_deg"]) if p.get("tail_pitch_deg", None) is None else float(p["tail_pitch_deg"])
+        l_splay = float(pst["l_hip_splay_deg"])
+        r_splay = float(pst["r_hip_splay_deg"])
+        jaw_deg = max(0.0, min(JAW_MAX_OPEN_DEG_ALLO, float(pst["jaw_deg"])))
+        if p.get("jaw_deg", None) is not None:
+            jaw_deg = max(0.0, min(JAW_MAX_OPEN_DEG_ALLO, float(p["jaw_deg"])))
+
+        R_body = Rotation.from_euler("xy", [body_roll_deg, body_pitch_deg], degrees=True).as_matrix()
+        hip_local = np.array([HIP_SHAFT_X_ALLO, 0.0, HIP_SHAFT_Z_ALLO], dtype=np.float64)
+        hip_rot = R_body @ hip_local
+        body_T = np.eye(4)
+        body_T[:3, :3] = R_body
+        body_T[:3, 3] = [HIP_SHAFT_X_ALLO - float(hip_rot[0]), 0.0, hip_z + body_bob_z]
+
+        def _omni_leg(ha: float, kr: float) -> Tuple[float, float, float, float, float, bool, float]:
+            return compute_omni_leg_kinematics(ha, kr, gait_mode)
+
+        leg_kin = {
+            "l": _omni_leg(float(pst["l_hip_deg"]), float(pst["l_knee_extra_deg"])),
+            "r": _omni_leg(float(pst["r_hip_deg"]), float(pst["r_knee_extra_deg"])),
+        }
+        arm_pitches = {"l": 6.0 if gait_mode in ("lie_down", "curl_ball") else 2.0, "r": 6.0 if gait_mode in ("lie_down", "curl_ball") else 2.0}
+        return _pose_allosaurus_from_state(
+            raw, p, body_T, body_roll_deg, body_pitch_deg, body_bob_z, hip_z,
+            neck_yaw_deg, jaw_deg, tail_yaw_deg, leg_kin, arm_pitches, gait_mode=gait_mode,
+            neck_pitch_deg=neck_pitch_deg, tail_pitch_deg=tail_pitch_deg,
+            l_hip_splay_deg=l_splay, r_hip_splay_deg=r_splay, posture_state=pst,
+        )
 
     if is_run:
         hip_z = 128.0 * ls
@@ -2551,6 +2677,8 @@ def build_allosaurus_v1_0_servo_test(
     jaw_deg: float = 24.0,
     tail_yaw_deg: float = 0.0,
     neck_pitch_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    hip_splay_deg: float = 0.0,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -2561,6 +2689,8 @@ def build_allosaurus_v1_0_servo_test(
     n_pitch = max(-15.0, min(15.0, float(neck_pitch_deg)))
     j_deg = max(0.0, min(JAW_MAX_OPEN_DEG_ALLO, float(jaw_deg)))
     t_yaw = max(-20.0, min(20.0, float(tail_yaw_deg)))
+    t_pitch = max(-35.0, min(35.0, float(tail_pitch_deg)))
+    h_splay = max(0.0, min(20.0, float(hip_splay_deg)))
 
     p = dict(DEFAULT_ALLOSAURUS_V1_0_PARAMS)
     p["scale"] = float(scale)
@@ -2587,7 +2717,8 @@ def build_allosaurus_v1_0_servo_test(
     posed, meta = _pose_allosaurus_from_state(
         raw, p, body_T, 0.0, 0.0, 0.0, hip_z,
         n_yaw, j_deg, t_yaw, leg_kin, {"l": 2.0, "r": 2.0}, gait_mode="bench_test",
-        neck_pitch_deg=n_pitch,
+        neck_pitch_deg=n_pitch, tail_pitch_deg=t_pitch,
+        l_hip_splay_deg=h_splay, r_hip_splay_deg=h_splay,
     )
 
     full = trimesh.util.concatenate(list(posed.values()))
@@ -2609,6 +2740,8 @@ def build_allosaurus_v1_0_servo_test(
             "r_neck_servo_deg": meta["r_neck_servo_deg"],
             "jaw_deg": j_deg,
             "tail_yaw_deg": t_yaw,
+            "tail_pitch_deg": t_pitch,
+            "hip_splay_deg": h_splay,
         },
         "skull_world_yaw_deg": round(meta["skull_world_yaw_deg"], 2),
         "skull_world_pitch_deg": round(meta["skull_world_pitch_deg"], 2),

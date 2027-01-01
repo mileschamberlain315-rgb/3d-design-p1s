@@ -67,3 +67,16 @@
 - [ ] **ID-DN-18 (NEVER Print Tall Vertical Shells (`> 80 mm`) on Tiny `< 150 mm²` Footprints):** High-aspect torso shells with tiny bed contact detach mid-print on Textured PEI.
 - [ ] **ID-DN-19 (NEVER Copy Third-Party STLs/DXFs Verbatim):** Use `external_refs/Intellisaurus/` strictly for architectural & kinematic learning — 100% of our CAD geometry must be original parametric code.
 - [ ] **ID-DN-20 (NEVER Fabricate `SHIP` / `TESTED` Status or Cached Metrics):** Always run live `trimesh` + physics + DFM verification on exported STLs and never mark a design `SHIP` before a real physical P1S print is logged.
+
+---
+
+## Omni-Articulation & Multi-Posture Addendum (`ID-OMNI-01..06` — `SPEC v008`)
+
+> **MANDATORY OMNI-ARTICULATION & SUPER-BALANCE ADDENDUM (`[GATE:OMNI_ARTICULATION_POSTURES]` + `[GATE:SUPER_BALANCE_COM]`):** Extends the 20 Do's & 20 Don'ts for multi-axis omni-articulated theropods across `squat`, `lie_down`, `curl_ball`, and `omni_demo` poses.
+
+- [ ] **ID-OMNI-01 (2-Axis Tail Pitch + Yaw Envelope):** Support simultaneous tail pitch (`tail_pitch_deg` across `-28°..+38°`) and lateral yaw counter-sway without segment-to-segment binding, tendon pinch, or pelvis overhang collisions (`0.000000 mm³` collision or explicitly audited clearance).
+- [ ] **ID-OMNI-02 (Hip Abduction / Splay Clearance):** Support outward hip abduction (`hip_splay_deg` across `0°..+18°`) with verified femoral-head/pelvis clearance, zero thigh-to-ribcage interference, and full double-supported hip shaft engagement across the entire splay range.
+- [ ] **ID-OMNI-03 (Deep Ambush Crouch — `squat`):** Achieve a low, coiled ambush crouch while preserving digitigrade 3-toe + MTP pad ground contact, visible arched instep daylight, and positive tipping margin inside the tripod ConvexHull.
+- [ ] **ID-OMNI-04 (Prone Rest — `lie_down`):** Fold hips, knees, ankles, and tail cleanly into a stable prone resting posture with balanced belly/sternum support and zero unphysical ground penetration or severed joint chains.
+- [ ] **ID-OMNI-05 (Sleeping *Mei long* Curl-Ball — `curl_ball`):** Coordinate multi-segment neck tuck and tail wrap into a compact sleeping *Mei long* curl-ball posture with `0.000000 mm³` (or explicitly audited) self-clearance between skull, torso, limbs, and tail tip.
+- [ ] **ID-OMNI-06 (Super-Balance CG & 20-Key Telemetry):** Verify tight hip-centered COM balance across `walk`, `run`, and `squat` (`20/20` Walk & Run Bare + RC stable), zero-base-box splayed tripod feet providing `>= 1.30×` wider support area than flat bases, and exact 20-key telemetry coverage including `omni_demo` bench sliders (`tail_pitch_deg`, `hip_splay_deg`).

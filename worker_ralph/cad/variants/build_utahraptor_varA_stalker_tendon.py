@@ -236,6 +236,8 @@ def build_servo_test(
     jaw_deg: float = 16.0,
     tail_yaw_deg: float = 0.0,
     neck_pitch_deg: float = 0.0,
+    tail_pitch_deg: float = 0.0,
+    hip_splay_deg: float = 0.0,
     scale: float = 1.0,
     raw_cache: Optional[Dict[str, Any]] = None,
     **_extra: Any,
@@ -250,6 +252,8 @@ def build_servo_test(
         jaw_deg=jaw_deg,
         tail_yaw_deg=tail_yaw_deg,
         neck_pitch_deg=neck_pitch_deg,
+        tail_pitch_deg=tail_pitch_deg,
+        hip_splay_deg=hip_splay_deg,
         scale=scale,
         raw_cache=raw_cache,
     )
