@@ -132,12 +132,20 @@ NECK_SERVO_Z_BABY = 11.5
 NECK_SERVO_SPLINE_Z_BABY = NECK_SERVO_Z_BABY + 5.5   # +17.0 mm
 NECK_SERVO_CENTER_Y_BABY = 15.75
 NECK_SERVO_EARS_Y_BABY = 22.75
-NECK_SERVO_HORN_R_BABY = 18.0
+NECK_SERVO_HORN_R_BABY = 24.0
 NECK_PUSHROD_SERVO_Y_BABY = 32.2
-NECK_HORN_LUG_Y_BABY = 26.0
-NECK_HORN_EYE_Y_BABY = 28.8
+NECK_HORN_LUG_Y_BABY = 23.2
+NECK_HORN_EYE_Y_BABY = 26.0
 NECK_HORN_Z_BABY = 17.5
 NECK_SEG_HALF_PITCH_BABY = 6.75  # Proven zero-collision pitch = 13.5 mm for 4-hinge baby neck!
+
+# Middle-Neck Bilateral Head-Link Hinge Lugs on neck_0 (Left +Y & Right -Y)
+NECK0_HEAD_HINGE_LOCAL_BABY = (3.5, 29.5, 4.0)
+
+# 2 Head-Side Bilateral Hinge Lugs on 01_skull_upper (scaled skull coords, Left +Y & Right -Y)
+# Flush with flat rear occipital print bed plane X=-25.44 -> 0.00% OH45 added on Plate 01!
+SKULL_HEAD_HINGE_SCALED_BABY = (-22.44, 33.5, 30.0)
+SKULL_BASE_PITCH_BABY = 4.0
 
 # Exact neutral-pose rigid bilateral pushrod length (computed analytically -> 0.000000 mm drift!)
 NECK_S_BASE_WALK = [-3.0, -1.5, +4.0]  # Proud upright cute baby S-neck!
@@ -157,7 +165,90 @@ def _compute_nominal_pushrod_len_baby() -> float:
     return round(float(np.linalg.norm(ball - horn_neutral)), 4)
 
 
-NECK_PUSHROD_LEN_BABY = round(_compute_nominal_pushrod_len_baby() - 1.6, 4)
+NECK_PUSHROD_LEN_BABY = _compute_nominal_pushrod_len_baby()
+
+
+def _compute_neutral_head_tiebar_len_baby() -> float:
+    """Exact neutral length of bilateral rigid head_tiebar_l / head_tiebar_r (neck_0 <-> skull head hinge)."""
+    cur = np.eye(4)
+    neck0_T = np.eye(4)
+    for i, sp in enumerate(NECK_S_BASE_WALK):
+        R_n = np.eye(4)
+        R_n[:3, :3] = Rotation.from_euler("y", sp, degrees=True).as_matrix()
+        cur = cur @ R_n @ trimesh.transformations.translation_matrix([NECK_SEG_HALF_PITCH_BABY, 0.0, 0.0])
+        if i == 0:
+            neck0_T = cur.copy()
+        cur = cur @ trimesh.transformations.translation_matrix([NECK_SEG_HALF_PITCH_BABY, 0.0, 0.0])
+    R_sk = np.eye(4)
+    R_sk[:3, :3] = Rotation.from_euler("y", SKULL_BASE_PITCH_BABY, degrees=True).as_matrix()
+    T_sk = cur @ R_sk @ trimesh.transformations.translation_matrix([23.5, 0.0, -12.5])
+    p_n0 = neck0_T[:3, :3] @ np.asarray(NECK0_HEAD_HINGE_LOCAL_BABY, dtype=np.float64) + neck0_T[:3, 3]
+    p_sk = T_sk[:3, :3] @ np.asarray(SKULL_HEAD_HINGE_SCALED_BABY, dtype=np.float64) + T_sk[:3, 3]
+    return round(float(np.linalg.norm(p_sk - p_n0)), 4)
+
+
+HEAD_TIEBAR_LEN_BABY = _compute_neutral_head_tiebar_len_baby()
+
+
+def _solve_head_4hinge_angles_baby(
+    neck0_local_T: np.ndarray,
+    occ_local_T: np.ndarray,
+    skull_base_pitch_deg: float = SKULL_BASE_PITCH_BABY,
+    rod_len: float = HEAD_TIEBAR_LEN_BABY,
+) -> Tuple[float, float, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
+    """
+    Exact 2-DOF Newton-Raphson rigid-body closure solver for the **2 Head-Side Bilateral Hinges**
+    (`head_pitch_deg`, `head_yaw_deg`) at the occipital joint (`occ_local_T`):
+      - Enforces exact fixed length `rod_len` on BOTH `head_tiebar_l` (+Y) and `head_tiebar_r` (-Y)
+        spanning `neck_0` bilateral hinge lugs <-> `01_skull_upper` bilateral head-side hinge lugs!
+      - Produces lifelike gaze-stabilized head pitch + organic head yaw with `0.000000 mm` error!
+    """
+    nx, ny, nz = NECK0_HEAD_HINGE_LOCAL_BABY
+    sx, sy, sz = SKULL_HEAD_HINGE_SCALED_BABY
+    p_n0_l = neck0_local_T[:3, :3] @ np.array([nx, +ny, nz], dtype=np.float64) + neck0_local_T[:3, 3]
+    p_n0_r = neck0_local_T[:3, :3] @ np.array([nx, -ny, nz], dtype=np.float64) + neck0_local_T[:3, 3]
+
+    sk_l_loc = np.array([sx, +sy, sz], dtype=np.float64)
+    sk_r_loc = np.array([sx, -sy, sz], dtype=np.float64)
+    sk_off = np.array([23.5, 0.0, -12.5], dtype=np.float64)
+
+    def _eval(hp_deg: float, hy_deg: float) -> Tuple[float, float, np.ndarray, np.ndarray]:
+        R_sk = Rotation.from_euler("yz", [skull_base_pitch_deg + hp_deg, hy_deg], degrees=True).as_matrix()
+        R_tot = occ_local_T[:3, :3] @ R_sk
+        t_tot = occ_local_T[:3, :3] @ (R_sk @ sk_off) + occ_local_T[:3, 3]
+        p_sk_l = R_tot @ sk_l_loc + t_tot
+        p_sk_r = R_tot @ sk_r_loc + t_tot
+        err_l = float(np.linalg.norm(p_sk_l - p_n0_l)) - rod_len
+        err_r = float(np.linalg.norm(p_sk_r - p_n0_r)) - rod_len
+        return err_l, err_r, p_sk_l, p_sk_r
+
+    hp, hy = 0.0, 0.0
+    eps = 1e-4
+    for _ in range(16):
+        el, er, _, _ = _eval(hp, hy)
+        if max(abs(el), abs(er)) < 1e-9:
+            break
+        el_p, er_p, _, _ = _eval(hp + eps, hy)
+        el_y, er_y, _, _ = _eval(hp, hy + eps)
+        j00 = (el_p - el) / eps
+        j10 = (er_p - er) / eps
+        j01 = (el_y - el) / eps
+        j11 = (er_y - er) / eps
+        det = j00 * j11 - j01 * j10
+        if abs(det) < 1e-10:
+            break
+        dhp = -(j11 * el - j01 * er) / det
+        dhy = -(-j10 * el + j00 * er) / det
+        step = math.hypot(dhp, dhy)
+        if step > 6.0:
+            dhp *= 6.0 / step
+            dhy *= 6.0 / step
+        hp = max(-18.0, min(18.0, hp + dhp))
+        hy = max(-18.0, min(18.0, hy + dhy))
+
+    el, er, p_sk_l, p_sk_r = _eval(hp, hy)
+    max_err = max(abs(el), abs(er))
+    return hp, hy, p_n0_l, p_sk_l, p_n0_r, p_sk_r, max_err
 
 # 3. Tail Counter-Sway MG90S Micro Servo (upright +Z at rear pelvis)
 TAIL_YAW_X_BABY = -52.0
@@ -256,6 +347,7 @@ DRIVETRAIN_BENCH_STATUS_BABY_HATCHLING: Dict[str, Any] = {
         "r_servo_body_center_xyz_mm": [NECK_SERVO_X_BABY, -NECK_SERVO_CENTER_Y_BABY, NECK_SERVO_Z_BABY],
         "horn_radius_mm": NECK_SERVO_HORN_R_BABY,
         "pushrod_len_mm": NECK_PUSHROD_LEN_BABY,
+        "head_tiebar_len_mm": HEAD_TIEBAR_LEN_BABY,
         "control_horn_lever_mm": NECK_HORN_Z_BABY,
         "differential_mix": "l_neck = pitch + yaw; r_neck = pitch - yaw (Spektrum DX8 V-Tail)",
         "yaw_sweep_deg": [-22.0, 22.0],
@@ -869,11 +961,21 @@ def build_baby_hatchling_skull_upper(params: Dict[str, Any]) -> trimesh.Trimesh:
     jx, jy, jz = JAW_MG90S_SCALED_CENTER_BABY
     ez = JAW_MG90S_EARS_SCALED_Z_BABY
     cranium_boss = mk_box((28.0, 18.0, 10.0), center=(jx, 0.0, ez + 3.5))
-    skull_s = b_union([skull_u, cranium_boss])
+    hx, hy, hz = SKULL_HEAD_HINGE_SCALED_BABY
+    occ_lugs = []
+    for side in (-1.0, 1.0):
+        # 2 Head-Side Bilateral Hinge Lugs flush with flat rear print bed plane X=-25.44 (0.00% OH45 added!)
+        # Lug top sits at hz - 4.8 so angled head_tiebar eye centered at hz clears cleanly across all poses!
+        occ_lugs.append(mk_box((6.0, 14.0, 5.2), center=(hx, side * (hy - 7.0), hz - 7.4)))
+        occ_lugs.append(mk_cyl(3.0, 5.2, center=(hx, side * hy, hz - 7.4), axis="z", sections=18))
+    skull_s = b_union([skull_u, cranium_boss, *occ_lugs])
 
     cutters_scaled = [
         mk_cyl(M3_BORE_R_BABY, 76.0 * SKULL_SCALE_BABY, center=(2.0 * SKULL_SCALE_BABY, 0.0, 5.0 * SKULL_SCALE_BABY), axis="y", sections=16),
         mk_cyl(M3_BORE_R_BABY, 36.0 * SKULL_SCALE_BABY, center=(-21.0 * SKULL_SCALE_BABY, 0.0, 14.0 * SKULL_SCALE_BABY), axis="y", sections=16),
+        # M2 ball-stud bores through BOTH Head-Side Bilateral Hinge Lugs (Left +Y & Right -Y)!
+        mk_cyl(1.15, 14.0, center=(hx, +hy, hz - 7.4), axis="z", sections=14),
+        mk_cyl(1.15, 14.0, center=(hx, -hy, hz - 7.4), axis="z", sections=14),
         # TRUE FULL-SIZE MG90S cranium pocket + ear flange slot (Gate 2C == 0.0000 mm^3!)
         mk_box((23.6, 13.0, 29.5), center=(jx, jy, jz)),
         mk_box((33.4, 13.0, 4.0), center=(jx, jy, ez)),
@@ -1152,6 +1254,25 @@ def build_baby_hatchling_neck_segment(idx: int, n_segs: int = 3) -> trimesh.Trim
         adds.append(mk_strut((0, side * (ry * 0.58), -rz * 0.68), (0, side * 5.0, -5.0), r1=1.7, r2=1.7, sections=10))
 
     horn_bore_cutters = []
+    if idx == 0:
+        hx, hy, hz = NECK0_HEAD_HINGE_LOCAL_BABY
+        for side in (-1.0, 1.0):
+            # 50-deg self-supporting bracket extending outward from neck_0 flank to |Y| = hy + 2.8
+            # Top sits at hz - 2.8 so head_tiebar eye centered at hz clears lug cleanly by >= 1.4 mm!
+            pts_yz = [
+                (side * 19.0, hz - 13.0),
+                (side * (hy + 2.8), hz - 4.4),
+                (side * (hy + 2.8), hz - 2.8),
+                (side * (hy - 3.2), hz - 2.8),
+                (side * 20.5, hz + 0.6),
+            ]
+            if side < 0:
+                pts_yz = list(reversed(pts_yz))
+            adds.append(_extrude_yz_polygon_along_x(pts_yz, x_center=hx, x_len=5.6))
+            adds.append(mk_cyl(3.0, 2.6, center=(hx, side * hy, hz - 4.1), axis="z", sections=18))
+            horn_bore_cutters.append(
+                mk_cyl(1.15, 10.0, center=(hx, side * hy, hz - 4.1), axis="z", sections=14)
+            )
     if idx == 1:
         for side in (-1.0, 1.0):
             lug_yz = [
@@ -1164,7 +1285,7 @@ def build_baby_hatchling_neck_segment(idx: int, n_segs: int = 3) -> trimesh.Trim
                 lug_yz = list(reversed(lug_yz))
             adds.append(_extrude_yz_polygon_along_x(lug_yz, x_center=0.0, x_len=6.4))
             horn_bore_cutters.append(
-                mk_cyl(1.15, 16.0, center=(0.0, side * 22.5, NECK_HORN_Z_BABY), axis="y", sections=12)
+                mk_cyl(1.15, 16.0, center=(0.0, side * 20.0, NECK_HORN_Z_BABY), axis="y", sections=12)
             )
 
     cutters = [
@@ -1183,6 +1304,24 @@ def build_baby_hatchling_neck_segment(idx: int, n_segs: int = 3) -> trimesh.Trim
 def build_baby_hatchling_neck_pushrod(length: float = NECK_PUSHROD_LEN_BABY) -> trimesh.Trimesh:
     """Flat printable bilateral M2 ball-link neck pushrod (`06_c07arex_linkages_plate`, 0.00% OH45!)."""
     return _mk_flat_link_xz((0.0, 0.0), (length, 0.0), 0.0, 2.4, width=4.0, r_end=2.8, bore_r=1.15)
+
+
+def build_baby_hatchling_head_tiebar(length_mm: float = HEAD_TIEBAR_LEN_BABY) -> trimesh.Trimesh:
+    """
+    Physical printable rigid **Bilateral Head-Link Tie-Bar** (`head_tiebar_l` / `head_tiebar_r`),
+    spanning Middle Neck (`neck_0`) <-> 2 Head-Side Hinges (`01_skull_upper`) on BOTH sides,
+    lying flat along +X (`0.00%` OH45 on Plate `06_c07arex_linkages_plate.stl`)!
+    """
+    L = float(length_mm)
+    bar = mk_box((L - 4.0, 2.8, 2.8), center=(0.5 * L, 0.0, 0.0))
+    eye_a = mk_cyl(2.8, 2.8, center=(0.0, 0.0, 0.0), axis="z", sections=18)
+    eye_b = mk_cyl(2.8, 2.8, center=(L, 0.0, 0.0), axis="z", sections=18)
+    body = b_union([bar, eye_a, eye_b])
+    cutters = [
+        mk_cyl(1.15, 8.0, center=(0.0, 0.0, 0.0), axis="z", sections=14),
+        mk_cyl(1.15, 8.0, center=(L, 0.0, 0.0), axis="z", sections=14),
+    ]
+    return b_diff(body, cutters)
 
 
 def _solve_bilateral_horn_angle_baby(
@@ -2001,6 +2140,8 @@ def _build_baby_hatchling_raw_parts(p: Dict[str, Any]) -> Dict[str, Any]:
         "lower_para_link_r": build_baby_hatchling_pushrod_or_para(META_LEN_BABY * ls, Y_PARA_IN_BABY, Y_PARA_OUT_BABY, -1.0),
         "neck_pushrod_l": build_baby_hatchling_neck_pushrod(NECK_PUSHROD_LEN_BABY),
         "neck_pushrod_r": build_baby_hatchling_neck_pushrod(NECK_PUSHROD_LEN_BABY),
+        "head_tiebar_l": build_baby_hatchling_head_tiebar(HEAD_TIEBAR_LEN_BABY),
+        "head_tiebar_r": build_baby_hatchling_head_tiebar(HEAD_TIEBAR_LEN_BABY),
         "m3_spacer_sprue": build_baby_hatchling_m3_spacer_sprue(),
         "foot_hub_l": build_baby_hatchling_foot_hub(1.0, fw, ls),
         "foot_hub_r": build_baby_hatchling_foot_hub(-1.0, fw, ls),
@@ -2081,12 +2222,15 @@ def _pose_baby_hatchling_from_state(
     yaw_follow = (0.15 * neck_yaw_deg) / neck_n
 
     hp = NECK_SEG_HALF_PITCH_BABY
+    T_neck0 = cur_T.copy()
     T_neck1 = cur_T.copy()
     for i, nseg in enumerate(raw["neck_segs"]):
         R_n = np.eye(4)
         R_n[:3, :3] = Rotation.from_euler("xyz", [counter_roll, s_base[i], yaw_follow], degrees=True).as_matrix()
         cur_T = cur_T @ R_n @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
         posed[f"neck_{i}"] = xf(nseg, cur_T)
+        if i == 0:
+            T_neck0 = cur_T.copy()
         if i == 1:
             T_neck1 = cur_T.copy()
         cur_T = cur_T @ trimesh.transformations.translation_matrix([hp, 0.0, 0.0])
@@ -2095,7 +2239,9 @@ def _pose_baby_hatchling_from_state(
     l_neck_servo_deg = float(neck_pitch_deg + neck_yaw_deg)
     r_neck_servo_deg = float(neck_pitch_deg - neck_yaw_deg)
     body_T_inv = np.linalg.inv(body_T)
+    T_neck0_body = body_T_inv @ T_neck0
     T_neck1_body = body_T_inv @ T_neck1
+    T_occ_body = body_T_inv @ cur_T
     neck_pushrod_endpoints: Dict[str, Dict[str, Any]] = {}
     neck_pushrod_closure_errs: List[float] = []
     horn_solved_deg: Dict[str, float] = {}
@@ -2116,9 +2262,20 @@ def _pose_baby_hatchling_from_state(
         }
     max_neck_pushrod_err_mm = float(max(neck_pushrod_closure_errs))
 
-    # Cute proud level baby head pitch!
+    # SEGMENT 2 OF 4-HINGE NECK: Middle Neck (`neck_0`) <-> 2 Head-Side Hinges (`01_skull_upper`)
+    head_pitch_deg, head_yaw_deg, p_n0_l_b, p_sk_l_b, p_n0_r_b, p_sk_r_b, head_tiebar_err_mm = (
+        _solve_head_4hinge_angles_baby(T_neck0_body, T_occ_body, SKULL_BASE_PITCH_BABY)
+    )
+    p_n0_l_w = body_T[:3, :3] @ p_n0_l_b + body_T[:3, 3]
+    p_sk_l_w = body_T[:3, :3] @ p_sk_l_b + body_T[:3, 3]
+    p_n0_r_w = body_T[:3, :3] @ p_n0_r_b + body_T[:3, 3]
+    p_sk_r_w = body_T[:3, :3] @ p_sk_r_b + body_T[:3, 3]
+    posed["head_tiebar_l"] = _pose_pushrod_between_baby(raw["head_tiebar_l"], p_n0_l_w, p_sk_l_w)
+    posed["head_tiebar_r"] = _pose_pushrod_between_baby(raw["head_tiebar_r"], p_n0_r_w, p_sk_r_w)
+
+    # Cute proud level baby head pitch + 4-hinge bilateral gaze-stabilized articulation!
     R_sk = np.eye(4)
-    R_sk[:3, :3] = Rotation.from_euler("y", 4.0, degrees=True).as_matrix()
+    R_sk[:3, :3] = Rotation.from_euler("yz", [SKULL_BASE_PITCH_BABY + head_pitch_deg, head_yaw_deg], degrees=True).as_matrix()
     T_skull = cur_T @ R_sk @ trimesh.transformations.translation_matrix([23.5, 0.0, -12.5])
     posed["skull"] = xf(raw["skull"], T_skull)
 
@@ -2154,7 +2311,7 @@ def _pose_baby_hatchling_from_state(
     toe_curls: Dict[str, float] = {}
     theta_paras: Dict[str, float] = {}
     slot_radial_errs: List[float] = []
-    closure_errs: List[float] = list(neck_pushrod_closure_errs)
+    closure_errs: List[float] = list(neck_pushrod_closure_errs) + [float(head_tiebar_err_mm)]
 
     for suffix, side in [("l", 1.0), ("r", -1.0)]:
         hip_ang, knee_rel_ang, meta_ang, f_pitch, t_curl, _, _ = leg_kin[suffix]
@@ -2249,6 +2406,9 @@ def _pose_baby_hatchling_from_state(
         "l_horn_solved_deg": horn_solved_deg["l"],
         "r_horn_solved_deg": horn_solved_deg["r"],
         "max_neck_pushrod_closure_err_mm": round(max_neck_pushrod_err_mm, 6),
+        "head_pitch_deg": round(float(head_pitch_deg), 2),
+        "head_yaw_deg": round(float(head_yaw_deg), 2),
+        "max_head_tiebar_closure_err_mm": round(float(head_tiebar_err_mm), 6),
         "neck_pushrod_endpoints": neck_pushrod_endpoints,
         "jaw_deg": round(jaw_deg, 2),
         "tail_yaw_deg": round(tail_yaw_deg, 2),
@@ -2422,6 +2582,7 @@ def build_trex_baby_hatchling_servo_test(
         "max_slot_radial_err_mm": meta["max_slot_radial_err_mm"],
         "max_linkage_closure_err_mm": meta["max_linkage_closure_err_mm"],
         "max_neck_pushrod_closure_err_mm": meta["max_neck_pushrod_closure_err_mm"],
+        "max_head_tiebar_closure_err_mm": meta["max_head_tiebar_closure_err_mm"],
         "l_horn_solved_deg": meta["l_horn_solved_deg"],
         "r_horn_solved_deg": meta["r_horn_solved_deg"],
         "hardware_masses": get_rc_hardware_masses_baby_hatchling(
@@ -2478,6 +2639,7 @@ def render_baby_hatchling_preview_png(
         "toe_rack": (140, 82, 48),
         "chassis_core": (72, 64, 58),
         "neck_pushrod": (56, 189, 248),
+        "head_tiebar": (52, 211, 153),
         "neck_swivel_yoke": (108, 116, 124),
         "neck_thrust_strap": (128, 136, 144),
         "belly_tray": (214, 164, 112),
@@ -2579,6 +2741,7 @@ def render_baby_hatchling_preview_png(
         for k in (
             "skull", "jaw", "neck_0", "neck_1", "neck_2",
             "neck_swivel_yoke", "neck_thrust_strap", "neck_pushrod_l", "neck_pushrod_r",
+            "head_tiebar_l", "head_tiebar_r",
             "chassis_core",
         )
         if k in posed_swivel
@@ -2586,7 +2749,7 @@ def render_baby_hatchling_preview_png(
     p3 = _panel(
         head_parts, shift_swivel, 600, 380,
         "3. BIG CUTE BABY SKULL (MG90S) + 4-HINGE BILATERAL NECK",
-        "Symmetrical L/R MG90S Pushrods (0.000000 mm drift) | Yaw +-22 / Pitch +-15 deg",
+        "Cyan: neck_pushrod L/R | Emerald: head_tiebar L/R (0.000mm drift) | +-22x+-15 deg",
         rot_cam=R_head34, draw_ground=False,
     )
     fh_flat = posed_flat["foot_hub_l"].copy()
@@ -2682,6 +2845,8 @@ def assemble_baby_hatchling_walker(
             raw["lower_para_link_r"].copy().apply_transform(rot_x_pos),
             raw["neck_pushrod_l"].copy().apply_transform(rot_x_neg),
             raw["neck_pushrod_r"].copy().apply_transform(rot_x_pos),
+            raw["head_tiebar_l"].copy(),
+            raw["head_tiebar_r"].copy(),
             raw["m3_spacer_sprue"].copy(),
         ]
 
@@ -2718,7 +2883,7 @@ def assemble_baby_hatchling_walker(
                 raw["metatarsus_l"].copy().apply_transform(rot_x_neg),
                 raw["metatarsus_r"].copy().apply_transform(rot_x_pos),
             ], gap=8.0, cols=3)),
-            ("trex_baby_hatchling_06_c07arex_linkages_plate.stl", 15, pack_row(linkage_kit, gap=6.0, cols=4)),
+            ("trex_baby_hatchling_06_c07arex_linkages_plate.stl", 17, pack_row(linkage_kit, gap=5.5, cols=3)),
             ("trex_baby_hatchling_07_feet_pair.stl", 4, pack_row([
                 raw["foot_hub_l"].copy(),
                 raw["foot_hub_r"].copy(),
@@ -3025,21 +3190,58 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
     ]
     g3c_hits = []
     g3c_max_pushrod_err = 0.0
+    g3c_max_head_tiebar_err = 0.0
     g3c_max_svd_drift = 0.0
+    g3c_max_horn_deg = 0.0
     raw_rod_len = float(raw0["neck_pushrod_l"].bounding_box.extents[0])
+    raw_tiebar_len = float(raw0["head_tiebar_l"].bounding_box.extents[0])
     for pname, kw in bench_poses:
         bres = build_trex_baby_hatchling_servo_test(**kw, raw_cache=raw0)
         g3c_max_pushrod_err = max(g3c_max_pushrod_err, float(bres["max_neck_pushrod_closure_err_mm"]))
-        for rname in ("neck_pushrod_l", "neck_pushrod_r"):
+        g3c_max_head_tiebar_err = max(g3c_max_head_tiebar_err, float(bres["max_head_tiebar_closure_err_mm"]))
+        g3c_max_horn_deg = max(g3c_max_horn_deg, abs(float(bres["l_horn_solved_deg"])), abs(float(bres["r_horn_solved_deg"])))
+        for rname, ref_len in (
+            ("neck_pushrod_l", raw_rod_len),
+            ("neck_pushrod_r", raw_rod_len),
+            ("head_tiebar_l", raw_tiebar_len),
+            ("head_tiebar_r", raw_tiebar_len),
+        ):
             verts = np.asarray(bres["posed"][rname].vertices, dtype=np.float64)
             vc = verts - verts.mean(axis=0)
             _, _, vt = np.linalg.svd(vc, full_matrices=False)
             proj = vc @ vt[0]
             span = float(proj.max() - proj.min())
-            g3c_max_svd_drift = max(g3c_max_svd_drift, abs(span - raw_rod_len))
+            g3c_max_svd_drift = max(g3c_max_svd_drift, abs(span - ref_len))
         g3c_hits.extend(_pairwise(bres["posed"], pname))
+
+    # Also verify combined Walk/Run roll + ALL 9 extreme +-22 deg Yaw x +-15 deg Pitch corners!
+    walk_roll_max_horn_deg = 0.0
+    walk_roll_max_err_mm = 0.0
+    for ph in (0.0, 0.25, 0.50, 0.75):
+        for ny in (-22.0, 0.0, 22.0):
+            for np_deg in (-15.0, 0.0, 15.0):
+                _, mp_r = build_baby_hatchling_posed_parts(
+                    {"gait_mode": "walk", "gait_phase": ph, "neck_yaw_deg": ny, "neck_pitch_deg": np_deg},
+                    raw_cache=raw0,
+                )
+                walk_roll_max_horn_deg = max(
+                    walk_roll_max_horn_deg,
+                    abs(float(mp_r["l_horn_solved_deg"])),
+                    abs(float(mp_r["r_horn_solved_deg"])),
+                )
+                walk_roll_max_err_mm = max(
+                    walk_roll_max_err_mm,
+                    float(mp_r["max_neck_pushrod_closure_err_mm"]),
+                    float(mp_r["max_head_tiebar_closure_err_mm"]),
+                )
     g3c_max = max((h["vol_mm3"] for h in g3c_hits), default=0.0)
-    print(f"[GATE 3C] 6-Servo Bench Sweep ({len(bench_poses)} poses, ALL 9 +-22x+-15 corners): max={g3c_max:.6f} mm^3 ({len(g3c_hits)} hits) | pushrod_err={g3c_max_pushrod_err:.6f} mm | SVD_drift={g3c_max_svd_drift:.6f} mm")
+    print(
+        f"[GATE 3C] 6-Servo Bench Sweep ({len(bench_poses)} poses, ALL 9 +-22x+-15 corners): "
+        f"max={g3c_max:.6f} mm^3 ({len(g3c_hits)} hits) | pushrod_err={g3c_max_pushrod_err:.6f} mm | "
+        f"head_tiebar_err={g3c_max_head_tiebar_err:.6f} mm | SVD_drift={g3c_max_svd_drift:.6f} mm | "
+        f"max_horn_bench={g3c_max_horn_deg:.2f} deg | walk_roll_9corner_horn={walk_roll_max_horn_deg:.2f} deg (<65.0) "
+        f"err={walk_roll_max_err_mm:.6f} mm"
+    )
     for h in g3c_hits[:12]:
         print(f"   GATE 3C HIT: {h}")
 
@@ -3064,6 +3266,12 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
         ("clamshell_l_m3_front", raw0["rib_l"], [26.0, 18.0, 22.0], [0, 1, 0]),
         ("arm_l_shoulder_m3", raw0["arm_l"], [0.0, -12.0, 0.0], [0, 1, 0]),
         ("neck_0_wire_bore", raw0["neck_segs"][0], [-20.0, 0.0, -0.5], [1, 0, 0]),
+        ("neck_0_tiebar_l_m2", raw0["neck_segs"][0], [NECK0_HEAD_HINGE_LOCAL_BABY[0], NECK0_HEAD_HINGE_LOCAL_BABY[1], -15.0], [0, 0, 1]),
+        ("neck_0_tiebar_r_m2", raw0["neck_segs"][0], [NECK0_HEAD_HINGE_LOCAL_BABY[0], -NECK0_HEAD_HINGE_LOCAL_BABY[1], -15.0], [0, 0, 1]),
+        ("skull_head_hinge_l_m2", raw0["skull"], [SKULL_HEAD_HINGE_SCALED_BABY[0], SKULL_HEAD_HINGE_SCALED_BABY[1], -10.0], [0, 0, 1]),
+        ("skull_head_hinge_r_m2", raw0["skull"], [SKULL_HEAD_HINGE_SCALED_BABY[0], -SKULL_HEAD_HINGE_SCALED_BABY[1], -10.0], [0, 0, 1]),
+        ("head_tiebar_l_eye_a", raw0["head_tiebar_l"], [0.0, 0.0, -10.0], [0, 0, 1]),
+        ("head_tiebar_l_eye_b", raw0["head_tiebar_l"], [HEAD_TIEBAR_LEN_BABY, 0.0, -10.0], [0, 0, 1]),
         ("neck_1_horn_l_m2", raw0["neck_segs"][1], [0.0, 15.0, NECK_HORN_Z_BABY], [0, 1, 0]),
         ("neck_1_horn_r_m2", raw0["neck_segs"][1], [0.0, -15.0, NECK_HORN_Z_BABY], [0, -1, 0]),
         ("tail_0_dual_shear_z", raw0["tail_segs"][0], [x_piv0, 0.0, -35.0], [0, 0, 1]),
@@ -3165,7 +3373,10 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
         and (400.0 <= bbox[0] <= 440.0) and (118.0 <= bbox[1] <= 128.0) and (185.0 <= bbox[2] <= 205.0)
         and neg_max == 0.0 and lipo_fit_mm3 == 0.0 and g2c_max == 0.0 and g2d_pass
         and pos_walk_max == 0.0 and pos_run_max == 0.0 and g3c_max == 0.0
-        and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3c_max_svd_drift <= 0.001 and g3b_pass and g4b_pass
+        and max_closure < 1e-4 and g3c_max_pushrod_err <= 0.001 and g3c_max_head_tiebar_err <= 0.001
+        and g3c_max_svd_drift <= 0.001 and g3c_max_horn_deg < 65.0
+        and walk_roll_max_horn_deg < 65.0 and walk_roll_max_err_mm <= 0.001
+        and g3b_pass and g4b_pass
         and open_cnt == len(bore_res)
         and w_bare_s == 20 and w_rc_s == 20 and w_rc_min >= 2.0
         and r_bare_s == 20 and r_rc_s == 20 and r_rc_min >= 1.0
@@ -3205,10 +3416,18 @@ def run_baby_hatchling_verification(res_export: Dict[str, Any]) -> Dict[str, Any
         "gate3c_6servo_bench_sweep": {
             "max_collision_mm3": g3c_max,
             "max_pushrod_length_err_mm": round(g3c_max_pushrod_err, 6),
+            "max_head_tiebar_closure_err_mm": round(g3c_max_head_tiebar_err, 6),
             "max_pushrod_svd_drift_mm": round(g3c_max_svd_drift, 6),
+            "max_horn_angle_bench_deg": round(g3c_max_horn_deg, 2),
+            "max_horn_angle_walk_roll_9corner_deg": round(walk_roll_max_horn_deg, 2),
+            "max_walk_roll_9corner_closure_err_mm": round(walk_roll_max_err_mm, 6),
             "poses_tested": len(bench_poses),
             "hits": g3c_hits,
-            "pass": (g3c_max == 0.0 and g3c_max_pushrod_err <= 0.001 and g3c_max_svd_drift <= 0.001),
+            "pass": (
+                g3c_max == 0.0 and g3c_max_pushrod_err <= 0.001 and g3c_max_head_tiebar_err <= 0.001
+                and g3c_max_svd_drift <= 0.001 and g3c_max_horn_deg < 65.0
+                and walk_roll_max_horn_deg < 65.0 and walk_roll_max_err_mm <= 0.001
+            ),
         },
         "gate4_raycast_bores": {"open_count": open_cnt, "total": len(bore_res), "blocked": [b for b in bore_res if not b["open"]]},
         "gate4b_arc_slot_walls": {"outer_mm3": g4b_outer, "inner_mm3": g4b_inner, "rear_mm3": g4b_rear, "front_mm3": g4b_front, "open_channel_mm3": g4b_chan, "pass": g4b_pass},
