@@ -1,0 +1,635 @@
+{
+  "varA_tight": {
+    "variant": {
+      "key": "varA_tight",
+      "filename": "coupon_v10_varA_tight",
+      "offset_mm": -0.05,
+      "pips": 1,
+      "description": "Tight press-fit / baseline (-0.05 mm bore & pocket offset)"
+    },
+    "stl_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varA_tight.stl",
+    "threemf_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varA_tight.3mf",
+    "bbox_mm": [
+      105.0,
+      62.0,
+      9.0
+    ],
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "shells": 1,
+    "sealed_negative_voids": 0,
+    "oh45_pct": 0.0,
+    "oh60_pct": 0.0,
+    "bed_flat_mm2": 4881.0,
+    "printed_mass_g": 24.91,
+    "printed_volume_cm3": 20.09,
+    "est_p1s_draft_min": 34.7,
+    "dfm_est_fine_hours": 1.42,
+    "dfm_score_pct": 100.0,
+    "bores_open": "13/13",
+    "raycast_details": [
+      {
+        "name": "608-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          14.5
+        ],
+        "nominal_mm": 21.95,
+        "depth_mm": 7.0,
+        "through_mm": 12.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "6802-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          -14.0
+        ],
+        "nominal_mm": 23.95,
+        "depth_mm": 5.0,
+        "through_mm": 16.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_servo_pocket",
+        "xy": [
+          16.5,
+          12.5
+        ],
+        "nominal_mm": "45.42x24.92",
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_1",
+        "xy": [
+          -9.5,
+          7.5
+        ],
+        "nominal_mm": 2.45,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_2",
+        "xy": [
+          -9.5,
+          17.5
+        ],
+        "nominal_mm": 2.45,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_3",
+        "xy": [
+          42.5,
+          7.5
+        ],
+        "nominal_mm": 2.45,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_4",
+        "xy": [
+          42.5,
+          17.5
+        ],
+        "nominal_mm": 2.45,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_1",
+        "xy": [
+          -4.355,
+          -10.046
+        ],
+        "nominal_mm": 3.35,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_2",
+        "xy": [
+          3.671,
+          -15.061
+        ],
+        "nominal_mm": 3.35,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_3",
+        "xy": [
+          12.768,
+          -17.669
+        ],
+        "nominal_mm": 3.35,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_1",
+        "xy": [
+          22.232,
+          -17.669
+        ],
+        "nominal_mm": 4.15,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_2",
+        "xy": [
+          31.329,
+          -15.061
+        ],
+        "nominal_mm": 4.15,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_3",
+        "xy": [
+          39.355,
+          -10.046
+        ],
+        "nominal_mm": 4.15,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      }
+    ],
+    "assertions": {
+      "watertight_1_shell": true,
+      "zero_overhangs_gt_45": true,
+      "all_bores_raycast_open": true,
+      "xy_le_125mm": true,
+      "pla_mass_lt_30g": true,
+      "pla_mass_lt_35g": true,
+      "p1s_draft_lt_35min": true,
+      "dfm_overall_pass": true
+    },
+    "all_gates_passed": true
+  },
+  "varB_nominal": {
+    "variant": {
+      "key": "varB_nominal",
+      "filename": "coupon_v10_varB_nominal",
+      "offset_mm": 0.0,
+      "pips": 2,
+      "description": "Nominal recommended fit (0.00 mm bore & pocket offset)"
+    },
+    "stl_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varB_nominal.stl",
+    "threemf_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varB_nominal.3mf",
+    "bbox_mm": [
+      105.0,
+      62.0,
+      9.0
+    ],
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "shells": 1,
+    "sealed_negative_voids": 0,
+    "oh45_pct": 0.0,
+    "oh60_pct": 0.0,
+    "bed_flat_mm2": 4875.0,
+    "printed_mass_g": 24.91,
+    "printed_volume_cm3": 20.09,
+    "est_p1s_draft_min": 34.7,
+    "dfm_est_fine_hours": 1.42,
+    "dfm_score_pct": 100.0,
+    "bores_open": "13/13",
+    "raycast_details": [
+      {
+        "name": "608-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          14.5
+        ],
+        "nominal_mm": 22.0,
+        "depth_mm": 7.0,
+        "through_mm": 12.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "6802-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          -14.0
+        ],
+        "nominal_mm": 24.0,
+        "depth_mm": 5.0,
+        "through_mm": 16.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_servo_pocket",
+        "xy": [
+          16.5,
+          12.5
+        ],
+        "nominal_mm": "45.47x24.97",
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_1",
+        "xy": [
+          -9.5,
+          7.5
+        ],
+        "nominal_mm": 2.5,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_2",
+        "xy": [
+          -9.5,
+          17.5
+        ],
+        "nominal_mm": 2.5,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_3",
+        "xy": [
+          42.5,
+          7.5
+        ],
+        "nominal_mm": 2.5,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_4",
+        "xy": [
+          42.5,
+          17.5
+        ],
+        "nominal_mm": 2.5,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_1",
+        "xy": [
+          -4.355,
+          -10.046
+        ],
+        "nominal_mm": 3.4,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_2",
+        "xy": [
+          3.671,
+          -15.061
+        ],
+        "nominal_mm": 3.4,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_3",
+        "xy": [
+          12.768,
+          -17.669
+        ],
+        "nominal_mm": 3.4,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_1",
+        "xy": [
+          22.232,
+          -17.669
+        ],
+        "nominal_mm": 4.2,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_2",
+        "xy": [
+          31.329,
+          -15.061
+        ],
+        "nominal_mm": 4.2,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_3",
+        "xy": [
+          39.355,
+          -10.046
+        ],
+        "nominal_mm": 4.2,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      }
+    ],
+    "assertions": {
+      "watertight_1_shell": true,
+      "zero_overhangs_gt_45": true,
+      "all_bores_raycast_open": true,
+      "xy_le_125mm": true,
+      "pla_mass_lt_30g": true,
+      "pla_mass_lt_35g": true,
+      "p1s_draft_lt_35min": true,
+      "dfm_overall_pass": true
+    },
+    "all_gates_passed": true
+  },
+  "varC_loose": {
+    "variant": {
+      "key": "varC_loose",
+      "filename": "coupon_v10_varC_loose",
+      "offset_mm": 0.08,
+      "pips": 3,
+      "description": "Loose slip / easy-press fit (+0.08 mm bore & pocket offset)"
+    },
+    "stl_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varC_loose.stl",
+    "threemf_path": "/Users/mileschamberlain/3d-design-p1s/outputs/spec_v010_coupons/coupon_v10_varC_loose.3mf",
+    "bbox_mm": [
+      105.0,
+      62.0,
+      9.0
+    ],
+    "is_watertight": true,
+    "is_winding_consistent": true,
+    "shells": 1,
+    "sealed_negative_voids": 0,
+    "oh45_pct": 0.0,
+    "oh60_pct": 0.0,
+    "bed_flat_mm2": 4865.2,
+    "printed_mass_g": 24.91,
+    "printed_volume_cm3": 20.09,
+    "est_p1s_draft_min": 34.7,
+    "dfm_est_fine_hours": 1.42,
+    "dfm_score_pct": 100.0,
+    "bores_open": "13/13",
+    "raycast_details": [
+      {
+        "name": "608-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          14.5
+        ],
+        "nominal_mm": 22.08,
+        "depth_mm": 7.0,
+        "through_mm": 12.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "6802-2RS_bearing_bore",
+        "xy": [
+          -35.5,
+          -14.0
+        ],
+        "nominal_mm": 24.08,
+        "depth_mm": 5.0,
+        "through_mm": 16.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_servo_pocket",
+        "xy": [
+          16.5,
+          12.5
+        ],
+        "nominal_mm": "45.55x25.05",
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_1",
+        "xy": [
+          -9.5,
+          7.5
+        ],
+        "nominal_mm": 2.58,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_2",
+        "xy": [
+          -9.5,
+          17.5
+        ],
+        "nominal_mm": 2.58,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_3",
+        "xy": [
+          42.5,
+          7.5
+        ],
+        "nominal_mm": 2.58,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "STS3250_M2.5_ear_4",
+        "xy": [
+          42.5,
+          17.5
+        ],
+        "nominal_mm": 2.58,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_1",
+        "xy": [
+          -4.355,
+          -10.046
+        ],
+        "nominal_mm": 3.48,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_2",
+        "xy": [
+          3.671,
+          -15.061
+        ],
+        "nominal_mm": 3.48,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_clearance_3",
+        "xy": [
+          12.768,
+          -17.669
+        ],
+        "nominal_mm": 3.48,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_1",
+        "xy": [
+          22.232,
+          -17.669
+        ],
+        "nominal_mm": 4.28,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_2",
+        "xy": [
+          31.329,
+          -15.061
+        ],
+        "nominal_mm": 4.28,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      },
+      {
+        "name": "AK60_M3_insert_3",
+        "xy": [
+          39.355,
+          -10.046
+        ],
+        "nominal_mm": 4.28,
+        "depth_mm": 9.0,
+        "through_mm": 9.0,
+        "hit_count": 0,
+        "is_open_through_bore": true,
+        "hit_distances_mm": []
+      }
+    ],
+    "assertions": {
+      "watertight_1_shell": true,
+      "zero_overhangs_gt_45": true,
+      "all_bores_raycast_open": true,
+      "xy_le_125mm": true,
+      "pla_mass_lt_30g": true,
+      "pla_mass_lt_35g": true,
+      "p1s_draft_lt_35min": true,
+      "dfm_overall_pass": true
+    },
+    "all_gates_passed": true
+  }
+}

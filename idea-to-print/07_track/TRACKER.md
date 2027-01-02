@@ -1,6 +1,9 @@
 # Idea-to-Print Production Tracker (`idea-to-print/07_track/TRACKER.md`)
 
 > Print your `varA/B/C` coupons first using [`CALIPER_AND_FIRST_PRINT_CARD.md`](../04_test_print/CALIPER_AND_FIRST_PRINT_CARD.md). Zero designs may enter `SHIP` without physical print logs here.
+>
+> **SPEC v010 Hardware Calibration Coupons (Ready-to-Print for `#006` / `#010` / `#011` — ALL designs remain strictly `UNTESTED`):**
+> `outputs/spec_v010_coupons/coupon_v10_var{A_tight,B_nominal,C_loose}.{stl,3mf}` (608-2RS, 6802-2RS, STS3250, and AK60-6 M3 clearance/heat-set fit coupons; verified `100% PASS` by Wave 11 Critic).
 
 | ID | Design | Stage | Print Status | VarA/B/C Coupon STL | Material (P1S) | Est. Weight | Critic Score |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
